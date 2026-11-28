@@ -1,0 +1,1167 @@
+% =====================================================================================
+%  Task A - Molecular identity and protein architecture of retron-associated reverse
+%  transcriptases.  STAGE 4 BASELINE + CONCISE EVIDENCE-LED SCIENTIFIC REVISION, 2026-11-25.
+%
+%  PROPOSED FOR REVIEW; no accepted Borg resources or data modified.
+%
+%  Refer to the actual database chapter included in Thesis.tex:
+%  DATABASE_CHAPTER_FINAL_NON23_refined.tex (\label{rt-mining-characterization}).
+%
+%  TRACEABILITY CONVENTION, used throughout:
+%    % [N.xxx]  a row of OVERLEAF_TASK_A/03_TASK_A_WRITING_AUTHORITY/TASK_A_THESIS_NUMBER_REGISTER.tsv
+%    % [A.xxx]  a row of 01_evidence_inventory/PROPOSED_NUMBER_REGISTER_ADDENDUM_v2.tsv
+%               *** NOT YET MERGED INTO THE SOURCE REGISTER. 21 ACCEPTED, 7 CORRECTED,
+%                   5 PROVISIONAL. All provisional analyses remain explicitly qualified. ***
+%    % [CL-xx]  a row of 01_evidence_inventory/SCIENTIFIC_CLAIM_AND_CORRECTION_LEDGER.tsv,
+%               whose required_qualifier appears in the sentence itself, not only here.
+%    % [E-0x]   a correction recorded in 01_evidence_inventory/ERRATUM_2026-11-25_v1.md
+%
+%  LABEL PREFIX rtmol: - the database chapter owns gc:, and a collision would silently
+%  cross-reference the wrong chapter.
+% =====================================================================================
+
+\chapter{Molecular identity and protein architecture of retron-associated reverse transcriptases}
+\label{ch:rtmol}
+
+% =====================================================================================
+% Section 1 — proposed scientific revision (review pending); bibliography TODOs are intentionally retained.
+\section{Introduction and biological objectives}
+\label{rtmol:sec:intro}
+
+
+The preceding chapter describes how the genomic
+resource was assembled and how retron-associated
+sequences were annotated (\cref{rt-mining-characterization,sec:gc:units}).
+Here, the unit of analysis is the \emph{unique protein
+sequence}, rather than the genomic occurrence. We ask three questions. Which catalytic and
+evolutionary features support RT-like molecular
+identity and retron-lineage association? What
+conserved regions and domain architectures can
+be recognized across the proteins? And what
+do available experimental structures and predicted
+models reveal, or fail to reveal, about molecular
+features relevant to RNA recognition?
+
+These questions are examined using record-quality
+checks, RT sequence profiles, controlled comparisons
+with other RT families, domain analyses and
+experimental or predicted structures. Sequence
+homology, structural resemblance, binding and
+productive RT--DNA synthesis represent distinct
+levels of evidence. This chapter characterizes
+the protein component; candidate ncRNAs and
+native RT--ncRNA correspondence are treated
+separately in next sections.
+
+% FA-01 (evidence classes) IS NOT PLACED HERE, deliberately, 2026-11-25.
+% The asset exists at figures_task_a/drafts/FA-01_v1.png and is ready to
+% insert, but every number it draws -- 4 / 2,520 / 51,706 / 21,358 / 2,699
+% proteins over 2 / 56 / 3,116 / 3,303 / 157 clusters -- is already given in
+% Table~\ref{tab:rtmol:tiers-views}, which additionally carries the V1-V4
+% eligibility views. Placing both would duplicate the same evidence in two
+% forms. To use the figure instead of the table rows, paste:
+%   \begin{figure}[tbp]\centering
+%   \includegraphics[width=\textwidth]{figures_task_a/drafts/FA-01_v1.png}
+%   \caption[Evidence classes supporting the canonical retron-labelled RTs]{%
+%   Overlapping evidence classes, NOT successive filters; cluster counts are
+%   not additive, and the two not-assessable rows share clusters (2,332 +
+%   1,309 incidences against 3,303 distinct).}
+%   \label{rtmol:fig:evidencegap}
+%   \end{figure}
+
+\section{Materials and analytical scope}
+\label{rtmol:sec:pop}
+
+\subsection{Analysis populations and methods}
+\label{rtmol:sub:denominators}
+
+We analyse the 78,287 canonical, distinct retron-labelled amino-acid sequences
+established in the preceding chapter (\cref{sec:gc:units}). The redundancy
+grouping used throughout this chapter is introduced here rather than inherited:
+those sequences were clustered with MMseqs2 \texttt{linclust} at
+\texttt{-{}-min-seq-id 0.30}, giving 5,598 clusters whose representative is the
+sha256 of the representative sequence. A 30\%-identity cluster is a
+\emph{sequence-redundancy unit}; no tree, ancestry or monophyly is established
+or claimed for it. Sequence-level measurements are not independent evolutionary
+observations, so cluster representation is noted where informative. The analyses below use different \emph{eligible} populations,
+not a sequential series of filters (\cref{tab:rtmol:coverage}).
+No validated independent binary \emph{true retron} versus
+\emph{not retron} filter was applied. Molecular evidence
+for an RT-like catalytic core, retron-lineage association,
+genomic system annotation, analytical eligibility and
+experimentally demonstrated retron activity are
+different conclusions. In particular, a system label
+does not establish recognition of a cognate RNA partner.
+
+The canonical population was retained: analysis
+thresholds define where measurements can be interpreted,
+not which proteins pass a retron-identity test.
+Unassessable catalytic positions, unsearched extensions
+and missing structures are not biological negatives.
+The evidence tiers and eligibility views are distinguished
+below (\cref{tab:rtmol:tiers-views}).
+% [N.POP.1] [N.POP.3]
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrp{0.37\linewidth}@{}}
+\toprule
+\textbf{Analysis or evidence class} & \textbf{Proteins} &
+\textbf{Clusters} & \textbf{Interpretation}\\
+\midrule
+Canonical retron-labelled sequences & 78,287 & 5,598 & Starting analytical population\\
+Translation verified against nucleotide record & 75,090 & 3,921 & Concordant protein--gene translation\\
+Boundary-partial gene call & 20,095 & 2,251 & Incomplete genomic window, not necessarily erroneous translation\\
+In-frame stop codon & 1,291 & 923 & Proposed exclusion from future structure-prediction sets\\
+True translation mismatch & 86 & 80 & Confirmed protein--nucleotide disagreement\\
+RT catalytic pair assessable & 67,821 & 3,684 & Both \texttt{RVT\_1} positions can be evaluated\\
+Both catalytic aspartates intact & 67,451 & 3,621 & Subset of assessable proteins\\
+C-terminal extension eligible for domain scan & 63,538 & -- & At least 30 residues; 14,749 unsearched\\
+Four labelled fusion classes & 19,521 & 1,278 & Distinct cluster union across four labels\\
+Eligible within fusion classes & 16,011 & -- & 3,510 labelled proteins not searched\\
+Exact full-length ESMFold model & 6,172 & 877 & Computational structure available\\
+Exact experimental RT-chain match & 4 & 2 & Sequence-exact deposited structure\\
+\bottomrule
+\end{tabularx}
+\caption[Task A analytical populations and eligibility]{%
+Non-exclusive evidence and eligibility sets. These rows are \emph{not a
+filtering funnel}. The denominators vary by analysis; a dash indicates
+that no separately verified cluster count is reported for the subset.
+Quality flags overlap with each other and with analytical eligibility.
+An unassessable motif, unsearched domain or unavailable structure is
+not evidence of biological absence.}
+\label{tab:rtmol:coverage}
+\end{table}
+% [N.P2.4] [N.RT.1/3] [A.N.ARCH.19/20] [A.N.EST.1] [N.EXP.1]
+% Addendum statuses: A.N.ARCH.19/20 CORRECTED, A.N.EST.1 ACCEPTED.
+
+Protein sequences were checked against translations from their own nucleotide
+records. RT profiles defined catalytic match states; controlled comparisons
+with reference RT families assessed evolutionary association; domain-profile,
+remote-homology and structural comparisons examined molecular extensions.
+We distinguished experimental observations from predicted folds, and
+computational annotations from independent functional evidence.
+
+The principal instruments, with the versions and thresholds actually used,
+were as follows. Domain detection used HMMER 3.4 \texttt{hmmsearch} against
+Pfam-A 37.0 (21,979 profiles, one library file) at the curated gathering
+threshold \texttt{-{}-cut\_ga}, with a permissive arm at $E$ and domain-$E$
+$10^{-3}$ reported separately. Multi-database signatures came from
+InterProScan 5.70-102.0 at member-database defaults, which are \emph{not}
+Pfam gathering thresholds, over 14 member databases. Remote
+profile--profile comparison used HH-suite \texttt{hhblits} and
+\texttt{hhsearch}. Phylogenetic analyses used IQ-TREE maximum likelihood over
+a 46-unit reference set and roughly 150 reliably homologous RT-core columns,
+with the joint support bar declared in advance as SH-aLRT $\geq$ 80 and
+UFBoot $\geq$ 95 across two alignments, three masks and two reference
+compositions. Structure prediction used ESMFold v1 and AlphaFold3; structural
+comparison used Foldseek all-against-all TM and TM-align fold assignment
+against four candidate targets. Per-analysis denominators, selection
+predicates, source tables and the independence caveats attached to each
+instrument are recorded in the Task A methods and numerical registers.
+
+Two independence caveats govern how the instruments may be combined. Pfam
+gathering thresholds are only weakly independent of the detectors that
+produced the retron labels, because some detector profiles are Pfam-seeded,
+and the type labels themselves are not independent at all. Within
+InterProScan the member databases differ: Gene3D (CATH) and SUPERFAMILY
+(SCOP) are structure-derived and independent of Pfam, while others share
+source alignments, so agreement across member databases is annotation-level
+concordance rather than independent biochemical validation.
+% METHODS: METHODS_DATABASES_REGISTER.tsv, instruments M-A-01, M-A-05, M-A-07,
+% M-P-01, M-S-01, M-S-02, M-S-06, M-S-07. No new analysis was run for this
+% revision; versions and thresholds are transcribed from that register.
+
+Nucleotide-record checks found that partial gene boundaries
+were substantially more common than translation mismatches
+(\cref{tab:rtmol:coverage}). These quality flags did not
+remove any protein from the frozen canonical collection. The only proposed sequence-quality exclusion
+for \emph{future} structure-prediction and evaluation sets concerns
+the 1,291 proteins with in-frame stops; applying it would lose 553
+sequence clusters. That proposed restriction was not applied
+retroactively to the accepted resource.
+% [N.P2.4-7] [N.V2.1] [CL-26-27]; no claim that quality filters
+% were applied globally to accepted proteins. Stop-interrupted
+% proteins occur in 923 clusters, but entire loss is 553 clusters.
+% Detailed nucleotide-quality categories remain in accepted registers.
+
+
+\subsection{Molecular evidence and analysis eligibility}
+\label{rtmol:sub:evidence}
+
+Evidence tiers describe the available type of molecular
+support; V1--V4 views specify analytical uses
+(\cref{tab:rtmol:tiers-views}). Neither is a validated
+retron/not-retron classifier. Tier~2 is a curated
+architecture-profile result, not experimental evidence
+of retron function; Tier~4 indicates incomplete
+assessability rather than a negative identity call.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+\textbf{Tier or view} & \textbf{Proteins} &
+\textbf{Clusters} & \textbf{Interpretation}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Molecular evidence tiers}}\\
+Tier 1 & 4 & 2 & Experimental chain-exact retron RT support\\
+Tier 2 & 2,520 & 56 & Curated architecture-profile evidence\\
+Tier 3 & 51,706 & 3,116 & Generic RT evidence; lineage unresolved\\
+Tier 4 & 21,358 & 3,303 & Not assessable with the available profiles\\
+Tier 5 & 2,699 & 157 & Annotated non-RT accessory protein\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Eligibility and reference views}}\\
+V1: model-ready & 50,653 & 1,824 & Zero eligibility reason codes\\
+V2: discovery-retained & 24,931 & 4,428 &
+  Divergent or incomplete candidates retained\\
+V3: accessory role & 2,699 & 157 & Separate from RT modelling\\
+V4: experimental reference & 4 & 2 &
+  Exact experimental structural match\\
+\bottomrule
+\end{tabularx}
+\caption[Evidence tiers and analysis-eligibility views]{%
+Numbers refer to canonical proteins. The tiers are
+priority-assigned evidence classes and the views
+define different analysis sets; neither validates
+retron identity. Cluster counts are not additive,
+because a sequence cluster can span multiple
+classes. The four views contain 6,411 summed
+cluster incidences, but only 5,598 distinct
+clusters exist in the canonical population.}
+\label{tab:rtmol:tiers-views}
+\end{table}
+% [N.TIER.1-5] [N.ELIG.1-6] [CL-30]
+% V1 zero reason codes does not certify gene completeness.
+
+V1 covers 50,653 proteins yet only 1,824 of 5,598
+sequence clusters; choosing it alone would leave
+3,774 clusters without representation. V2 retains
+24,931 proteins across 4,428 clusters, preserving
+divergent and incomplete candidates rather than
+discarding them because a particular measurement
+was unavailable. The appropriate view depends
+on the biological question, not on a binary
+claim that one view contains the true retrons.
+% [N.ELIG.1-6]
+
+\section{Molecular evidence for reverse-transcriptase identity}
+\label{rtmol:sec:rt}
+
+\subsection{Conservation of the catalytic core}
+\label{rtmol:sub:catalytic}
+
+The \texttt{RVT\_1} profile aligns the catalytic aspartates to match
+states 154 and 155. Conservation is measured \emph{per match state}, and each
+state carries its own denominator: aspartate is present at 0.9992 among the
+67,891 proteins assessable at state 154, and at 0.9953 among the 67,826
+assessable at state 155. The paired measurement is narrower. Of the 67,821
+proteins assessable at \emph{both} positions, 67,451 retain both aspartates
+and 370 carry a non-canonical residue at one or both, distributed across 150
+sequence clusters. The other 10,466 canonical proteins are \emph{not
+assessable}, rather than demonstrated catalytic variants.
+
+A record-level audit asked whether those 370 variants are translation or
+gene-call artefacts rather than genuine sequence features. Ten of their 150
+clusters were examined and none showed a nucleotide-record defect. The
+non-canonical residues in the audited clusters are therefore real features of
+the recorded sequences; because ten of 150 clusters were examined, this does
+not establish that all 370 variants are free of sequence artefacts. A third
+profile position, a non-catalytic aspartate at state 74, is conserved at 0.9990
+over its own 66,991 assessable proteins and is not part of the catalytic pair.
+Together these results support a widely conserved RT-like catalytic
+architecture, not experimentally verified activity of each protein.
+% [N.RT.1-8] [N.P2.19] [CL-01] [CL-26]
+% CORRECTED 2026-11-25: the 0.9992/0.9953 frequencies are per-match-state
+% measures with denominators 67,891 (N.RT.6) and 67,826 (N.RT.7). The earlier
+% text attributed both to the 67,821 pair-assessable set (N.RT.1), which is a
+% different counting unit: rvt1_state versus rt_sequence.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-02_v2.png}
+\caption[Conservation and assessability of RT catalytic positions]{%
+\textbf{Residue conservation across the 205-state \texttt{RVT\_1} frame,
+with the frame's own limits drawn on it.} Upper panel: modal-residue
+fraction at each match state, measured over the proteins assessable
+\emph{at that state}, so each state carries its own denominator: the
+catalytic aspartates are conserved at 0.9992 over 67,891 proteins at
+state 154 and 0.9953 over 67,826 at state 155, and the non-catalytic
+aspartate at state 74 at 0.9990 over 66,991. Lower panel: Shannon entropy
+at the same states. Grey hairlines mark the 23 of 205 columns that fail
+concordance between two independently constructed alignments. The frame
+spans 58.4\% of Eco2's experimentally defined RT domain, and the region
+of highest observed contact to the processed RNA--DNA product
+(auth 263--368) lies outside it. Match states are profile columns, not
+transferable residue coordinates; a position that cannot be assessed is
+a coverage limit, not evidence of absent catalysis.}
+\label{rtmol:fig:conservation}
+\end{figure}
+
+This frame does not describe the whole RT protein. It spans only
+58.4\% of Eco2's experimentally defined RT domain; the segment
+with strongest observed contact to its processed RNA--DNA
+product lies outside it. Moreover, 23 of 205 profile columns fail
+concordance between independently constructed alignments.
+These are limits on transferring profile coordinates into
+candidate RNA-interaction regions. Other conserved profile positions
+(H64, non-catalytic D74, T/S150 and S159) provide potential sequence
+landmarks for later comparisons, but their contribution to retron
+recognition or specificity has not been established.
+% [N.RT.9-14] [N.P1.14] [CL-02]; D74 is not a catalytic DD.
+% Match states are profile columns, not universally transferable
+% amino-acid coordinates or independently validated binding sites.
+
+\subsection{Generic RT identity versus retron ancestry}
+\label{rtmol:sub:fold}
+
+Comparisons among deposited RT structures from six families
+show a shared catalytic fold. This supports the expected
+RT-like architecture, but a conserved fold shared with other
+RT lineages cannot, by itself, identify a protein as
+retron-associated. Family association therefore requires
+comparative evolutionary evidence beyond catalytic conservation.
+% [N.STR.1-7] [CL-03]; 20 chains, 19 distinct molecules.
+
+\section{Retron-lineage association and comparative RT evolution}
+\label{rtmol:sec:lineage}
+
+\subsection{Comparative findings}
+\label{rtmol:sub:holdout}
+
+In a whole-cluster holdout analysis, in which an entire
+30\%-identity cluster is removed from the reference set and then
+placed back, 28 of 31 retron units were recovered within their
+own reference family, and \emph{none of the 31} was placed
+inside the clade of group II intron, DRT, DGR or G2L4. The two
+non-recoveries are sister to the lone retroviral reference. This
+is the strongest single positive statement the comparative
+analysis supports. The equivalent control, group II intron,
+recovered 14 of 15 units. These are reference-recovery rates
+over 46 independent units; they are not sensitivity,
+specificity, precision or a false-discovery rate for the entire
+RT population.
+% [N.P1.8-9] [CL-05]
+
+Across ten phylogenetic analyses varying alignments, masks and
+reference composition, the retron references formed a clade in
+all ten \emph{in the declared sensitivity test, which prunes the
+single retroviral reference}. The unpruned result must be read
+alongside it: there the retron arm is recovered as a clade in
+four of five trees under one reference composition and none of
+five under the other, obstructed in five of five by the lone
+MMLV sequence, which falls inside the retron group. Topology is
+therefore robust to alignment and masking but not to that one
+reference sequence, and an orientation \emph{set} rather than a
+single outgroup is needed to settle it.
+
+Support is the second limit. The decisive split passed the
+prespecified joint criterion (SH-aLRT at least 80 and ultrafast
+bootstrap at least 95) in only two of ten trees, with UFBoot
+median 92.0 across the range 74--98. The group-II-intron method
+control formed a clade in six trees and passed the same
+criterion in none, with UFBoot median 65.5. Because the control
+has independently curated labels, 15 independent clusters and 50
+genera and is still recovered \emph{less} reliably than the
+subject, the limitation is \emph{not specific to retrons}.
+Limited information in the roughly 150 reliably homologous
+RT-core columns is a plausible explanation for it, but this
+design does not isolate that cause: alignment and masking
+choices, the small number of reference units, and
+substitution-model fit are not separated from column count by
+the experiments performed. The retron result must not be read
+as stronger than its own control.
+% [N.P1.5-7] [CL-04]
+% CORRECTED 2026-11-25: "clade in all ten" is N.P1.5, the sensitivity test
+% with the retroviral reference PRUNED. N.P1.5 requires the unpruned result
+% (4/5 RC_A, 0/5 RC_B, obstructed by MMLV in 5/5) to be reported alongside.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-08_v2.png}
+\caption[Conditional retron-lineage evidence and method control]{%
+\textbf{The lineage result shown beside the control that calibrates it,
+and beside the comparators that do not exist.} Panel A: branch support
+for the decisive split in each of ten trees spanning two alignments,
+three masks and two reference compositions; dashed lines mark the
+prespecified joint criterion (SH-aLRT $\geq$ 80 and UFBoot $\geq$ 95).
+\emph{All ten trees are the declared sensitivity test with the single
+retroviral (MMLV) reference pruned.} The unpruned analyses are not part
+of this extract and are reported in the text, where the retron arm is a
+clade in four of five trees under one reference composition and none of
+five under the other. Filled circles meet both thresholds. The retron
+subject meets them in two of ten trees and the group-II-intron method
+control in none, so the control is recovered \emph{less} reliably than
+the subject and the limitation is not specific to retrons; limited
+information in roughly 150 RT-core columns is a plausible explanation
+rather than a demonstrated cause. Panel B: independent 30\%-identity
+clusters available per comparator family, against the declared minimum
+of ten. Nine of twelve families are explicit zeros, so no statement
+about retron versus those families is possible in either direction.
+Per-protein placement is not reportable from this design (19 of 36
+stable across five seeds).}
+\label{rtmol:fig:lineage}
+\end{figure}
+
+\subsection{Limits of independent references}
+\label{rtmol:sub:references}
+
+Only retron and group-II-intron references met the minimum
+of ten independent sequence clusters defined for this
+comparison; nine of twelve comparator groups had no
+independently assigned family reference at all.
+
+The reference arm also required repair before it could be used.
+In the independent tier, 158 of 184 retron reference sequences
+(85.87\%) were exact substrings of our own accepted population,
+while every comparator arm scored 0.0000. This is the same
+asymmetry, at the same magnitude, that had previously
+disqualified an external published alignment from use here, and
+it lives in the sequences rather than the labels, so cluster
+weighting cannot repair it. The analysis was therefore rerun on
+a population-free composition of 19 retron and 15
+group-II-intron clusters, which is the primary composition for
+every inference reported above. That composition carries its own
+caveat: 22 of its 26 retron units come from a single published
+source, so the retron arm is single-source-dominated. More
+extensive and independently verified comparators are needed
+before making general claims about separation from other RT
+families.
+% [N.P1.2-4]
+% ADDED 2026-11-25: N.P1.3 (85.87% Gate 0 asymmetry in our own arm) and
+% N.P1.4 (single-source dominance) were in comments only; both bear directly
+% on how strongly the lineage result may be read.
+% [N.P1.2-4] [CL-06-07]; the earlier reference arm with
+% 85.87% exact-substring overlap was excluded from independent
+% evidence; placement LWRs are not membership probabilities.
+
+Taken together, these results provide \emph{reference-conditioned
+retron-lineage support}, while monophyly remains unresolved
+under the adopted support criterion. No retron-classifier
+sensitivity, specificity or false-discovery rate can be
+inferred from this reference design.
+
+\section{Molecular regions and protein-architecture diversity}
+\label{rtmol:sec:regions}
+
+\subsection{Conserved landmarks and limits of boundary transfer}
+\label{rtmol:sub:partition}
+
+Each canonical protein can be represented by a matched RT core,
+two internal insertions and N- and C-terminal extensions.
+This exhaustive five-object partition supplies operational
+sequence coordinates but does not define experimentally verified
+fingers, palm and thumb domains.
+% [A.N.DEN.3] ACCEPTED [CL-15]
+
+The numbered RT0--RT7 motifs were originally defined as
+conserved \emph{sequence blocks} within RTs, not eight
+independently folded domains. RT2a denotes an insertion
+or extended segment in historical RT comparisons.
+Group-II-intron maturases also possess a separately
+described domain~X, implicated in intron-RNA splicing;
+this is not the retron region X defined in Ec86
+(\cref{tab:rtmol:regions}). In the group-II-intron
+protein LtrA, the domain arrangement and its RNA
+substrate differ from the retron systems studied here.
+\cite{xiong1990,blocker2005}
+% Provenance: the deposited ALIGN_000044 source recovered for
+% Zimmerly (2001) is a group-II-intron alignment (66 ORFs),
+% NOT a universal RT0--RT7 coordinate map. The bibliography
+% entry zimmerly2001 contains placeholder metadata; do not cite.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.23\linewidth}X X@{}}
+\toprule
+\textbf{Historical name} & \textbf{Meaning in its source} &
+\textbf{Task A transferability}\\
+\midrule
+RT0--RT4, RT6--RT7, RT2a &
+  Historical conserved RT sequence blocks and an insertion region &
+  Exact universal residue intervals not supported\\
+RT5 &
+  Catalytic sequence block including YADD &
+  Conserved catalytic anchor mapped to profile states 154--155\\
+Group-II maturase X &
+  Separate maturase region associated with intron splicing &
+  Not equivalent to retron region X; no retron-wide interval\\
+Retron region X &
+  Historical Ec86 sequence/recognition landmark &
+  Ec86 N105/A106/H109 near states 60--64; alignment caveat\\
+Retron region Y &
+  Ec86 reference anchor; later chimera and binding constructs &
+  V243/T244/G245 near states 200--202; larger constructs
+  are \emph{not} this motif anchor\\
+Fingers/palm/thumb &
+  Three-dimensional RT subdomain descriptions &
+  No validated universal residue mask from the tested conventions\\
+\bottomrule
+\end{tabularx}
+\caption[Historical RT-region concepts and supported landmarks]{%
+Historical motif names, experimental constructs and structural
+subdomains refer to different coordinate systems. Profile match
+states are not absolute protein residue positions. Lack of
+a transferable universal boundary does not demonstrate absence
+of the underlying structural region.}
+\label{tab:rtmol:regions}
+\end{table}
+% [N.NOT.6] [CL-13-15] [N.RT.14]; RT5 = Eco2 Y199-A200-D201-D202;
+% Ec86 region X 105/106/109, region Y 243/244/245.
+
+RT5/YADD and the two Ec86 landmarks are therefore
+positive outputs of the mapping work. However, region-X
+profile states 60 and 63 lack concordance between the
+two alignments, so residue-level transfer must remain
+qualified. The Ec86 region-Y anchor at 243--245
+must also be kept distinct from two different
+experimental constructs in two different studies: the
+91-residue C-terminal region 230--320 delimited by
+domain-exchange constructs \cite{inouye1999}, and the
+purified RNA-binding fragment 255--320
+\cite{inouye2004}. The latter binds a defined synthetic
+recognition RNA in vitro, which is not evidence that
+the entire region-Y interval can be projected onto
+every retron RT.
+% CORRECTED 2026-11-25: 230-320 is the domain-exchange region recorded in
+% FDA10_region_evidence_status.tsv as Inouye et al. 1999 JBC
+% (10.1074/jbc.274.44.31236), a different study from the 2004 binding
+% measurement. Both keys exist uniquely in References.bib.
+
+Attempts to assign complete RT0--RT7/RT2a or
+fingers/palm/thumb masks were not reproducible across
+the historical references, alignments and structural
+conventions. The specialized \texttt{RVT\_thumb} and
+\texttt{RVT\_connect} profiles also rarely matched
+the full register (6 and 2 proteins, respectively);
+these are observations about particular detection
+models, not evidence that retron RTs lack a thumb.
+The full five-object sequence partition still
+quantifies inserted and extended \emph{intervals};
+the sequence content and biological role of those
+intervals need further work.
+% [CL-14/15]; two profile denominators = 78,292
+% (the full register, intentionally not a canonical rate).
+
+A separate motif audit examined reported retron
+sequence landmarks and controls. The region-X
+test had a passing control, whereas six other
+historical motif rows lacked negative controls;
+a proposed general PQG[GA] landmark was withdrawn.
+The redundancy-controlled family comparison is
+the appropriate basis for claims of differential
+prevalence, and these pilot motif observations
+do not establish a general retron-specific
+sequence signature. Similarly, the C-terminal
+\texttt{EGxxD} positional result below is
+descriptive because its own length- and
+composition-matched null has not been run.
+% [CL-16/17]; MOT-08 control passed; MOT-01..06
+% were never independently adjudicated; MOT-13 withdrawn;
+% R05 provides the controlled family comparison.
+% Do not quote unsupported enrichment folds as specificity.
+
+\subsection{Evidence for RT-fused domains}
+\label{rtmol:sec:arch}
+
+Mestre et al.\ \cite{mestre2020} described four candidate RT-fused
+domain architectures: type I-C TOPRIM, type XI
+trypsin-like protease, type XII TIR and type VII-A1
+DUF3800. These are biological \emph{architecture
+hypotheses associated with retron-annotated systems},
+not diagnostic markers that are exclusive to retrons.
+The type labels originate from the retron classification
+and are not themselves independent verification
+of the associated domain or of retron function.
+Our analyses asked whether those architecture
+assignments were supported by independently
+interpretable sequence, remote-homology or
+structural evidence (\cref{tab:rtmol:fusions}).
+% REFERENCE RECONCILED 2026-11-25: References.bib defines mestre2020 six
+% times. All six are the SAME work - Nucleic Acids Research 48(22):12632-12647
+% (2020), doi 10.1093/nar/gkaa1149 - differing only in author-name formatting
+% and in whether number/doi are present. BibTeX resolves \cite{mestre2020} to
+% the first definition, which is the complete one, so the key is safe to use.
+% The duplicates are not removed here: References.bib is shared with other
+% chapters. Proposed dedupe is recorded in
+% writing_notes/task_a_review/TASK_A_SCIENTIFIC_REVIEW_AND_CHANGES.md.
+These domain families have been reported in retron-associated
+systems and indicate that retron RTs can be coupled to
+different potential effector functions. TOPRIM is associated
+with nucleic-acid processing, the trypsin family with
+proteolysis, TIR with signalling or enzymatic effector
+mechanisms, while DUF3800 lacks a validated biochemical
+function. These are \emph{family-level hypotheses}, not
+demonstrations of the named activities in every sequence.
+They are also not unique identifiers of retron ancestry.
+% PRIMARY REFERENCES TO VERIFY: Mestre et al. (2020)
+% classification; experimentally characterized Eco2 RT--TOPRIM;
+% independent retron-TIR antiphage assays.
+
+All detection counts are restricted to proteins whose
+C-terminal extension was at least 30 residues long;
+the unsearched remainder is not evidence of domain absence.
+% [A.N.ARCH.19/20] CORRECTED [CL-10]
+
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}llrrrrX@{}}
+\toprule
+\textbf{Class} & \textbf{Domain} & \textbf{Labelled} &
+\textbf{Clus.} & \textbf{Searched} & \textbf{GA hit} &
+\textbf{Interpretation}\\
+\midrule
+I-C & TOPRIM & 10,302 & 468 & 7,898 & 2 &
+Fold hypothesis supported by other evidence in tested representatives\\
+XI & Trypsin & 6,497 & 633 & 5,967 & 1,551 &
+25.99\% of searched; hits in 46 clusters\\
+XII & TIR & 2,432 & 247 & 1,879 & 1,023 &
+54.44\% of searched; hits in 17 clusters\\
+VII-A1 & DUF3800 & 290 & 45 & 267 & 0 &
+Remote homology, not curated profile detection\\
+\midrule
+\textbf{Total} & & \textbf{19,521} & \textbf{1,278} & \textbf{16,011} & -- &
+Clusters are a distinct union, never a sum; 3,510 not searched\\
+\bottomrule
+\end{tabularx}
+\caption[RT fusion classes and their curated-profile detection]{%
+Counts of exact canonical proteins, with Pfam gathering-threshold
+detections over \emph{searched} C-terminal extensions rather than
+the complete labelled population. Type-XI has 1,551 curated trypsin-family hits and type XII has
+1,023 TIR hits under their stated eligibility predicates. Across labels, 1,393
+cluster incidences represent 1,278 distinct 30\%-identity
+clusters; those cluster counts must not be summed.}
+\label{tab:rtmol:fusions}
+\end{table}
+% [A.N.ARCH.16/17/19/20] CORRECTED [E-01/02/03]
+% FA-03 extraction from old FDA07 is stale; figure remains pending.
+
+The full-length Pfam library independently recovers
+domain-family evidence for many type XI and XII
+proteins but rarely detects TOPRIM in I-C or
+DUF3800 in VII-A1. Multiple InterPro member
+databases add annotation-level concordance for
+trypsin and TIR, although some share reference
+knowledge or related models. Thus disagreement
+among instruments is partly a question of
+sequence divergence and profile sensitivity,
+not automatically a disagreement about whether
+a protein extension exists.
+% [CL-39] Full-length library denominators use a
+% different exact-sequence bridge than the O3>=30 panel;
+% detailed counts and versions belong in Methods/Supplement.
+
+Selected predicted C-terminal domains were then
+compared with experimental fold references. Of
+the representatives examined, 11 of 11 I-C models
+resembled the Eco2 TOPRIM fold, 6 of 9 XI models
+were assigned a trypsin-like fold, and 6 of 7
+\emph{canonical} XII models resembled the TIR
+reference. None of three VII-A1 models supported
+a fold assignment. These are representative
+\emph{computational predictions}, not assays of
+catalysis or population-wide validation. The
+three separately selected atypical XII models
+must not be pooled with the seven canonical XII
+models without changing the denominator.
+% [N.STR.8-12] [CL-35] [N.STR.18] PROVISIONAL
+% pooled XII = 6/10; not used as the canonical result.
+% Models pooled ESMFold and AF3: predictor agreement
+% is not independent experimental evidence.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-03_v1.png}
+\caption[Evidence for four annotated fusion classes]{%
+\textbf{The four asserted RT-fusion architectures seen through five
+instruments, each with the denominator it actually searched.} Columns
+use four different counting units -- protein, protein $\times$ database
+$\times$ signature, query profile and modelled representative -- and
+share no common numeric scale, so cells are compared within a column and
+never across one. Two of the five instruments are not independent of the
+classification under test, because the type labels and the profiles
+derive from the same annotation lineage. Colour encodes whether the
+instrument detected, supported, failed to detect, or was never run on
+that class; a cell that was not run is a coverage statement, not a
+negative result. No cell promotes any class to experimental support.}
+\label{rtmol:fig:instruments}
+\end{figure}
+
+The very low curated TOPRIM detection in I-C is most
+consistent with limited profile sensitivity, rather
+than showing that the protein extensions lack TOPRIM.
+Experimental Eco2 provides an independent TOPRIM
+architecture and evidence of nuclease-related
+effector activity in that particular retron
+system \cite{wang2025}. All 11 selected
+I-C representatives tested by predicted-structure comparison
+resembled the experimentally characterized Eco2 TOPRIM fold,
+with reference controls; the observation does not establish a
+functional TOPRIM domain in every labelled I-C protein.
+% [N.STR.8/14/17] [CL-34]
+
+In VII-A1, remote profile--profile comparison recruited
+DUF3800-annotated sequences for nine of 16 query profiles
+and none of 16 controls. This supports DUF3800
+\emph{family association} in the tested representatives,
+despite no curated call, but does not determine a fold
+or biochemical function. The 221 examined modules represent
+only 13 clusters at 30\% identity, and 56 of those
+221 modules (25\%) are C-terminally incomplete, so
+the diagnostic region is absent and their family
+assignment is \emph{unresolved rather than negative}.
+The structural non-assignment has an identified cause:
+the Pfam family PF12686 has no experimental structure,
+so the dated PDB70 search snapshot contained no
+DUF3800 fold reference to match against. This bounds
+the result; it does not imply that DUF3800 has no fold
+or that later reference structures could not alter it.
+% [N.P3.1/3/5] [A.N.P3.8] CORRECTED [CL-32/33]
+
+A further asymmetry bounds how these architectures may be
+read evolutionarily. No non-retron deposited reference
+contains one of these effector folds, which might appear to
+make the folds diagnostic of retrons; but five of the six
+retron references are equally negative, because they are
+themselves non-fusion types. The effector folds are therefore
+\emph{type-associated rather than lineage-associated}, and
+their absence from other RT families cannot be read as
+retron specificity.
+
+Taken together, these comparisons support \emph{variation in
+RT-associated protein architectures} and show where a negative
+profile result reflects limited detection. They do not show
+whether a domain determines ncRNA partner selection or
+controls a later stage of retron-mediated defence; those
+questions require functional experiments.
+% ADDED 2026-11-25: TASK_A_COMPLETION_ASSESSMENT.md B,
+% "Effector folds are type-associated, not lineage-associated".
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-17_v1.png}
+\caption[Predicted fold comparison of selected extension modules]{%
+\textbf{Fold assignment of predicted C-terminal modules, one point per
+modelled representative.} Panel A: target-normalised TM-score to the
+assigned reference fold. Panel B: the margin over the next-best of four
+candidate targets, which bounds how much could be assigned at all. The
+unit is the \emph{modelled representative}, never the protein and never
+the cluster, and the representatives are a designed selection rather
+than a random sample, so these are not class rates. ESMFold and
+AlphaFold3 models are pooled and are not independent of one another;
+two predictors agreeing is not independent validation. The Eco2 control
+recovers its own TOPRIM domain at TM 0.972, and predicted Eco2 agrees
+with deposited 9I2G at TM 0.921 full-length and 0.974 over the core,
+which bounds the method. A predicted fold is a computational
+hypothesis, not an experimental determination.}
+\label{rtmol:fig:folds}
+\end{figure}
+
+The additional signature databases provide annotation-level
+concordance for TIR and trypsin domains, not fully independent
+biochemical validation. A trypsin-family active-site
+histidine pattern, where detected, is also a sequence signature
+rather than evidence of protease activity.
+% [A.N.ARCH.22] PROVISIONAL; detailed member-database
+% statistics retained in the supporting register.
+
+\subsection{Extension motifs and other candidates}
+\label{rtmol:sub:motif}
+
+The first C-terminal \texttt{EGxxD} pattern occurs in
+7,782 of 63,538 eligible sequences across 327 clusters.
+Its median position separates the annotated fusion types
+from the others. In type I-C the median first occurrence
+is 111 residues into the extension (6,539 positive of
+7,898 searched, 109 clusters), close to the motif
+position in Eco2 (112), whose experimentally assigned
+TOPRIM boundary is at offset 107. Type XII has a median
+of 109 (356 of 1,879, 30 clusters) and type XI a
+markedly later median of 211 (229 of 5,967, 53
+clusters). In the five most populated non-fusion
+types, the corresponding medians are 36--46 residues.
+It is the \emph{position} that separates the types, not
+the presence of the pattern: detection rates range from
+0.5\% to 82.8\% across types and the pattern is a
+five-residue regular expression, so its occurrence rate
+is not a sensitivity.
+This is a descriptive within-dataset positional contrast
+consistent with a distinctive architecture in the
+annotated fusion classes. However, no length- and
+composition-matched sequence null was evaluated, and
+a short motif by itself does not establish a TOPRIM
+fold, catalytic activity or retron specificity. % [N.ARCH.2-6] [CL-36]
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-18_v2.png}
+\caption[Position of an EGxxD-like extension motif]{%
+\textbf{Where the motif sits, not whether it is present.} Per-type
+distribution of the first \texttt{EGxxD} occurrence within the
+C-terminal extension (box, interquartile range; point, median; whisker,
+observed range), on a log axis, for types with at least 30 positives.
+Each type is annotated with its own numerator, denominator and cluster
+count. The dashed and dotted references are experimental Eco2
+coordinates: its assigned TOPRIM boundary at offset 107 and its own
+motif at 112. The annotated fusion types sit near or beyond that
+boundary (I-C median 111, XII 109, XI 211) while the well-populated
+non-fusion types sit at 36--46. Detection rates vary from 0.5\% to
+82.8\% between types and are rates for a five-residue regular
+expression, never a sensitivity. No composition- and length-matched
+null exists for this pattern, so this is a contrast \emph{between types
+within the population} and not a demonstration that the position
+discriminates retrons from other families.}
+\label{rtmol:fig:egxxd}
+\end{figure}
+
+A preliminary search also suggested RlmD-like,
+Schlafen-like, kinase-like and endonuclease-like extensions
+in 317 proteins. These remain \emph{provisional module
+candidates}, not experimentally established retron
+effectors or separate retron lineages.
+% [A.N.ARCH.23] PROVISIONAL [CL-11]:
+% 32 RlmD-like, 24 Schlafen-like, 228 histidine-kinase-like,
+% 33 endonuclease-like; final two single-database only.
+
+Separately encoded neighbouring proteins are already
+described in the genomic-context chapter and are not
+included in the fused-domain frequencies here.
+% [A.N.CLB.1] ACCEPTED; [A.N.CLB.2] PROVISIONAL [CL-22].
+
+\section{Structural evidence and experimentally characterized molecular features}
+\label{rtmol:sec:struct}
+
+\subsection{Experimental and predicted structural coverage}
+\label{rtmol:sub:four}
+
+Only four of the 78,287 canonical sequences, representing
+two clusters, are exact matches to deposited experimental
+retron RT chains. This is a measure of \emph{exact structural
+representation within the frozen collection}, not a count
+of every retron system studied experimentally. Eco2 and
+Ec86, the systems supplying much of the published molecular
+detail, are outside the canonical sequence population.
+% [N.EXP.1-2] [CL-19]
+
+The structural analyses address distinct subsets, not
+a population-wide fold validation. The experimental
+reference comparison included 20 deposited RT chains
+representing 19 distinct molecules from six families.
+Every family tested shares the RT core fold, with median
+query-normalised TM-scores spanning a narrow band from
+0.649 to 0.839: retron to retron 0.839, retron to
+diversity-generating retroelement 0.779, retron to group II
+intron 0.749, retron to G2L4 0.736, retron to
+defence-associated RT 0.687, and retron to retroviral
+0.649, the most distant comparison tested. Fifteen selected ESMFold representatives from
+divergent RT groups, none with a deposited structure,
+reached core TM-scores of 0.804--0.873 against deposited
+retron cores.
+
+This is a result rather than a gap, and it sets the
+limit of what structure can decide here. Because the
+core fold is shared by every RT family tested, including
+the retroviral outgroup, the core establishes
+\emph{reverse transcriptase} and cannot establish
+\emph{retron}. Retron-lineage association therefore has
+to come from the comparative evolutionary and
+architectural evidence above, not from core-fold
+similarity.
+% [N.STR.1-7] [TASK_A_COMPLETION_ASSESSMENT.md A]
+% EXPANDED 2026-11-25: the full six-family ladder and the 15-representative
+% ESMFold range were accepted results absent from the prose; "representative"
+% replaced by "median", which is what N.STR.1-6 record.
+
+Exact full-length ESMFold models exist for 6,172
+canonical proteins in 877 sequence clusters, but
+only selected models were used in the targeted
+comparisons. Their existence is not evidence
+that their folds, confidence or RNA-binding
+surfaces have been validated. A separate
+\emph{precomputed}, provisionally reconciled
+5,256-by-5,256 TM-score matrix contains
+27,625,536 pairwise values for \emph{cropped RT
+cores}; its identifiers correspond to 3,713
+canonical proteins in 601 clusters. This
+matrix is informative for core structural
+diversity, but not for the C-terminal effector
+folds or RT--RNA binding specificity.
+% [N.STR.7-8] [CL-20-21] [A.N.EST.5] PROVISIONAL
+% Matrix has structural comparison entries that extend
+% beyond the canonical population; 5,256 is not 5,256
+% distinct canonical proteins.
+
+AlphaFold3 coverage must be reported separately:
+30,289 canonical proteins have an availability
+flag, whereas only 19 have an extracted model
+path and corresponding confidence summaries
+in the accepted snapshot. The available
+models therefore cannot be treated as a
+uniformly analysed structural population.
+Absence of predicted aligned error data
+prevents a PAE-based assessment of relative
+domain-orientation uncertainty, not a
+description of coordinates or local confidence
+where those are available. Additional
+predicted models may support future
+comparisons of putative molecular surfaces,
+insertions and domain arrangements once
+sequence identity, model completeness and
+confidence are evaluated for the actual
+subset being compared.
+% [N.AF3.1-2] [CL-29]; 19 usable extracted models;
+% do not inspect or modify the live AF3 tree.
+% [A.N.EST.1/3/4/6/8] [N.STR.1-8] [CL-20-21]
+% Experimental core reference: 20 chains, 19 distinct molecules, 6 families.
+% Structural coverage and individual panels are separate measures.
+% Detailed estate: 44,608 readable files -> 20,501 sequence multisets
+% -> 20,280 distinct chain sequences; 1,397 of 5,109 models
+% truncated in one collection. [A.N.EST.5] PROVISIONAL:
+% 5,256-by-5,256 core comparison, not an effector analysis.
+% [N.AF3.1] 30,289 AF3 flags but only 19 extracted usable
+% models: flags must not be called usable structural evidence.
+
+% \begin{figure}[tbp]\centering
+% \includegraphics[width=\textwidth]{figures_task_a/drafts/FA-11_v1.png}
+% \caption[Experimental references and computational structure coverage]{%
+% \textbf{What is on disk, what is distinct, and what is usable --- five
+% counting units that are never pooled.} The ladder descends from readable
+% structure files through L3 sequence multisets and distinct chain
+% sequences to the canonical proteins they correspond to and the
+% 30\%-identity clusters those proteins occupy, on a log axis. The
+% collapse from 44,608 files to 877 clusters is redundancy, not loss:
+% 17,714 files correspond to 6,172 distinct canonical proteins, about 2.87
+% files per protein. Collection labels are inherited or design labels and
+% are not evidence, and the join key is sequence identity only. The
+% ceilings at right bound what the estate can support: no predicted
+% aligned error anywhere, so no orientation-confidence estimate for any
+% model; 1,397 of 5,109 models C-terminally truncated at exactly 398
+% residues; and 30,289 AlphaFold3 availability flags against 19 extracted
+% usable models. An availability flag is not a usable structure, and a
+% prediction is not an experiment.}
+% \label{rtmol:fig:estate}
+% \end{figure}
+
+\subsection{Molecular observations relevant to RNA recognition}
+\label{rtmol:sub:eco2}
+
+Experimental Eco2 is a fusion-bearing reference
+in which RT, TOPRIM and processed msDNA--msRNA
+assemble into a trimeric nucleoprotein complex
+\cite{wang2025}. Contact measurements across
+deposited states locate substantial
+\emph{processed RNA--DNA hybrid-product}
+contacts in RT residues 263--368, outside
+the \texttt{RVT\_1} profile span. The region
+therefore offers a biologically motivated
+candidate surface for future comparisons,
+but these contacts are not direct observations
+of initial precursor-ncRNA recognition.
+The TOPRIM domain has relatively few contacts
+to the product in these states, which does
+not rule out its independently studied
+nuclease-related activity or alternative
+reaction-state interactions. A subunit
+interface loop involving R332 is consistent
+with an assembly contribution, without
+uniquely assigning the effect of mutation
+to assembly rather than recognition.
+% [N.EXP.3-7] [CL-02/31]
+% CITATION TO VERIFY: Eco2 primary structural and mutational papers.
+
+Ec86 supplies the one biochemical observation of
+precursor recognition anywhere in this evidence estate:
+its purified 66-residue RT fragment (residues
+255--320) binds a synthetic recognition-RNA fragment
+containing the branching G and the recognition
+stem--loop, with a reported dissociation constant near
+$5\times10^{-8}$\,M \cite{inouye2004}. Two bounds
+apply. It is a fragment and a synthetic substrate, not
+a measurement of selective binding by a complete native
+RT to an intact precursor RNA within the canonical
+collection. And Ec86 is a \emph{non-fusion} type II-A3
+system, so this measurement says nothing about whether
+the fusion architectures that occupy much of this
+chapter alter precursor recognition.
+% [N.EXP.8] [CL-31]
+% CORRECTED 2026-11-25: the earlier text specified a "28-nucleotide"
+% substrate. That length appears in no accepted Task A register, extract or
+% ledger row; N.EXP.8 records only the fragment interval and the Kd. The
+% unsourced length is removed rather than reproduced. ISSUE Q-3: verify the
+% substrate length against Inouye et al. 2004 and restore it if confirmed.
+
+The structural findings therefore offer useful
+candidate molecular regions for subsequent testing,
+without establishing native partner specificity or
+productive RT--DNA synthesis in the analysed population.
+
+% FIGURE PROPOSAL (separate figure-review session):
+% Experimental Eco2 architecture + processed-product contacts
+% (RT 263--368 versus TOPRIM), and Ec86 255--320 fragment.
+% Distinguish product-bound from precursor-binding experiments.
+
+\section{Discussion and implications for RT--ncRNA correspondence}
+\label{rtmol:sec:integrated}
+
+The protein evidence establishes conserved RT catalytic
+landmarks and a diversity of retron-\emph{associated}
+architectures, but it does not validate retron lineage
+membership or enzymatic activity across the entire
+annotated population. The different fusion domains offer
+hypotheses about possible downstream effector mechanisms;
+no result here identifies the protein determinants of
+selective precursor-ncRNA recognition.
+
+\subsection{Unresolved identities and annotation limits}
+\label{rtmol:sub:unresolved}
+
+Some retron-labelled anchors have an associated-protein
+role rather than a detected RT core. In particular, 2,699
+canonical proteins in 157 clusters lack an RT-core match
+and carry a non-RT accessory assignment. Their more
+specific phosphoribosyltransferase identity derives from
+the system annotation and is not independently established
+by biochemical data. Separately, 19,409 proteins have
+\emph{unresolved family-identity evidence}; this need
+not mean they lack an annotation-derived retron type.
+The alternative accessory-count predicates and unresolved
+flags are retained in the supporting register.
+% [N.PRT.1-3] [A.N.POP.7] ACCEPTED [CL-12/30/42]
+
+A sensitivity, specificity or false-discovery estimate for
+retron protein identity would require an independently
+characterized test set with appropriate alternative RT
+families. The mining labels, tool consensus and related
+eligibility flags cannot provide such ground truth.
+In the accepted canonical atlas, 75,664 proteins
+carry the system-RT annotation flag; this
+means the annotation resource places them in
+a retron-labelled system. The flag does not
+independently establish that a neighbouring
+candidate RNA was found, a molecular partnership
+was verified or RT--DNA was produced. Genomic
+co-occurrence, physical binding, selective
+recognition and productive RT--DNA synthesis
+are distinct evidence levels.
+% [N.NOT.1-2] [A.N.POP.6] ACCEPTED [CL-30/31]
+
+
+\subsection{Molecular annotation and feature resources}
+\label{rtmol:sub:atlas}
+
+A completed molecular-annotation atlas makes the
+characterization reusable at the exact-protein level.
+Three row-aligned tables contain the accepted protein
+annotations, the later pilot evidence and the
+eligibility assignments. They share 78,292 distinct
+sequence-hash identifiers, including the 78,287 canonical proteins used here.
+% ; the join has no
+% duplicate or malformed keys in the accepted audit.
+The tables describe different \emph{annotations},
+not three independent measurements of retron identity.
+% SOURCE: MOLECULAR_ATLAS_SOURCE_REGISTER.tsv ATL-01..03;
+% CHAPTER_BLUEPRINT_v2.md three-way join validation.
+% The 78,292 full register is mentioned here ONLY to
+% define the shared atlas schema, not a competing
+% biological population denominator.
+
+The available fields include protein and RT-profile
+evidence, catalytic-state outcomes, sequence lengths
+and insertion/extension intervals, candidate domain
+calls, selected evolutionary and structure-evidence
+flags, genomic-system annotation and nucleotide
+record-quality flags. Their measurement coverage
+varies by feature: the five-object sequence
+partition is defined across the canonical set;
+both catalytic positions are assessable in
+67,821 proteins; and the architecture search
+has 63,538 extension-eligible proteins
+(\cref{tab:rtmol:coverage}). Missingness
+therefore needs to retain its original meaning:
+\emph{not searched}, \emph{not assessable},
+\emph{searched without a hit} or
+\emph{not yet available}.
+Two superficially similar columns must not be used
+interchangeably: one records whether states 74, 154 and 155
+are \emph{addressable} and the other whether 154 and 155 are
+\emph{assessable}. They disagree for 5,362 proteins (6.85\%),
+and the eligibility views use the latter. Reporting a
+catalytic rate without naming which column produced it is a
+reproducibility defect rather than a rounding difference.
+% [N.RT.1] [N.ARCH.1] [CL-15/20/29]
+% PROMOTED 2026-11-25 from a comment: axis_B_catalytic versus
+% catalytic_core_addressable, 5,362 disagreements
+% (TASK_A_COMPLETION_ASSESSMENT.md C).
+
+A distinct sequence-representation resource contains
+embeddings generated using ESM-C 300M. The accepted
+\texttt{FDA09} coverage extract reports embeddings for
+32,879 of the 78,287 canonical proteins, or 42.0\%,
+obtained by intersecting the embedding index with the
+canonical sequence hashes.
+
+Coverage is lower in sequence-cluster terms than in
+protein terms, and the gap matters for any downstream
+use. Within the model-ready view, embeddings cover
+47.3\% of proteins but only 27.7\% of that view's 1,824
+clusters; within the discovery-retained view the figures
+are 31.8\% of proteins against 29.3\% of 4,428 clusters.
+Cluster counts are not additive across views, so no
+pooled cluster coverage is quoted here. The practical
+consequence is that the embedded subset over-represents
+densely populated clusters, and any sampling,
+featurization or train/test split built on it must be
+cluster-aware rather than protein-aware.
+
+These embeddings are stored separately from the
+row-aligned annotation atlas, as are individual predicted
+structure models and large structural-similarity
+matrices. Model outputs may be joined to annotations by
+verified exact-sequence identifiers, but their existence
+does not establish protein function, cognate RT--ncRNA
+binding, compatibility or orthogonality.
+% VERIFIED 2026-11-25 against the accepted extract
+% OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_atlas_FDA/
+%   FDA09_embedding_coverage.tsv
+% The four eligibility views partition the canonical population exactly
+% (50,653 + 24,931 + 2,699 + 4 = 78,287) and their embedded counts sum to
+% 23,950 + 7,916 + 1,009 + 4 = 32,879. The earlier "NOT attached; verify
+% provenance" caveat is therefore discharged. Cluster counts across the four
+% views sum to 6,411 incidences against 5,598 distinct clusters and are NOT
+% summed here.
+
+These molecular assets can support later
+sampling, cluster-aware comparisons, model
+featurization and hypothesis generation.
+They are not suitable as ground-truth labels
+for retron identity: using the annotation-derived
+evidence tier, system label or eligibility
+view as a target would evaluate reproduction
+of the annotation system rather than independent
+molecular biology.
+% [CL-30] [TASK_A_COMPLETION_ASSESSMENT.md C]
+% Full feature dictionary, evidence classes and
+% coverage/missingness matrix remain supplementary.
+
+\subsection{Biological implications}
+\label{rtmol:sub:implications}
+
+This section supplies traceable protein sequences, interpretable
+catalytic and structural landmarks, candidate domain
+architectures and explicit uncertainty about their
+evolutionary assignments. It does not establish which
+precursor RNA an RT recognizes or whether natural or
+swapped pairs remain functional. The next steps are
+therefore to characterize the ncRNAs independently,
+establish defensible native genomic relationships and,
+ultimately, test precursor recognition and RT--DNA
+production across native and non-native pairs. Additional
+independent RT-family references, representative experimental
+structures and targeted domain biochemistry would help
+resolve the major molecular ambiguities.
+
+% FUTURE SUPPLEMENTARY MATERIAL — source-linked audit tables:
+% complete record-quality classes (incl. no-CDS, U/X and stop uncertainty);
+% detailed evolutionary reference design and placement diagnostics;
+% historical subdomain reconstruction; instrument-specific fusion output;
+% provisional additional modules and neighbour-domain census;
+% structure-multiset redundancy, model truncation and AF3 availability;
+% complete numerical register and correction ledger.
+% This revision does NOT claim those supplementary tables already exist.
+% FA-16 remains an UNRUN proposed experiment, not an empirical figure.
+% Bibliography TODOs remain unverified, not invented.

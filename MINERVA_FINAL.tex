@@ -1,0 +1,137 @@
+% Concise thesis chapter drafted from MINERVA_CHAPTER_SOURCE_PACK.md (18 November 2026).
+% This file is a scientific summary; the larger MINERVA.tex draft is unchanged.
+% Bibliography: verify/add Li, Brixi et al. (2026) to References.bib before submission.
+
+\chapter{Identification and characterization of candidate retron-associated non-coding RNAs}
+\label{chap:minerva-final}
+
+\section{Rationale: retron RT loci without RNA annotations}
+
+Identifying a retron reverse transcriptase (RT) does not necessarily identify
+its associated non-coding RNA (ncRNA). Retron RNAs can be difficult to recognize
+from primary sequence alone, and the available covariance models (CMs) describe
+only a subset of their diversity. In our collection, many retron-labelled RT
+loci lacked a corresponding CM-based RNA annotation. We investigated whether
+this gap could be reduced by searching the genomic neighbourhoods of these
+RTs, and whether previously unannotated sequences could be supported by
+comparative-genomic and RNA structural evidence.
+
+Two distinct questions guided the analysis: could existing RNA models recover
+annotations missed by the original search procedure, and could a method that
+does not require a known RNA family identify regions worth examining for
+potentially uncharacterized RNA elements?
+
+\section{Searching genomic sequence with existing covariance models}
+
+The initial retron RNA annotation procedure had searched already-extracted
+non-coding sequences rather than the complete genomic neighbourhood around
+each RT. We therefore searched RT-adjacent genomic intervals directly with
+Infernal and the 21 available retron RNA CMs. This change allowed the same
+models to examine sequence that had not previously been supplied to them.
+
+In the largest CM-screened cohort (1,275 loci), 34 loci without a stored
+ncRNA annotation yielded a CM-detectable region, and 21 loci with an existing
+weak annotation acquired stronger support. These 55 cases represent annotation
+recovery with existing models, not the discovery of new RNA families. Some
+CM alignments also extended into the beginning of the annotated RT coding
+region, showing that a strictly upstream search could truncate detectable
+sequence. These observations establish a concrete limitation of the original
+annotation procedure and motivate searching the genomic context directly.
+
+\section{Minerva-assisted localization of candidate RNA regions}
+
+To investigate sequences not readily assigned to an existing RNA family, we
+used \emph{Minerva} (Li, Brixi et al., 2026), a pretrained prokaryotic genome
+language model. Its base-pairing interaction head estimates
+nucleotide--nucleotide pairing signals from genomic context without requiring
+a query RNA sequence or a multiple sequence alignment. We used the released
+checkpoint without retron-specific fine-tuning.
+
+For each RT locus, we analysed up to 2,000 bp upstream of the RT start plus
+50 nt of coding sequence, in RT transcriptional orientation. Overlapping
+150-nt windows, advanced in steps of 25 nt, were scored for predicted
+base-paired positions. The highest-ranking windows were merged and rescored
+to define candidate intervals. The procedure deliberately nominates
+intervals even when the scores are weak; a nomination is therefore a region
+to examine rather than a positive RNA identification.
+
+We assessed whether these intervals coincided with annotated or independently
+CM-detectable RNA regions and compared the rankings with positional and
+RNAfold-based alternatives and with matched non-retron genomic regions. In
+the 90-locus discovery set, candidate intervals occupied 19.9\% of the
+searched sequence yet contained 33 of 34 independently detected CM hits.
+This corresponds to a 5.04-fold concentration relative to the hit-weighted
+expectation under uniform placement. It demonstrates useful concentration
+of known-family RNA evidence into a smaller search space.
+
+The important qualification is that every successfully analysed retron locus
+\emph{and} every successfully analysed matched non-retron anchor yielded a
+candidate by construction. The model's scores provided a ranking signal, but
+the presence of a nominated interval was not discriminative. A simple
+RT-proximity rule was competitive for known RNAs close to the RT; an advantage
+from Minerva over conventional nomination across the discovery problem
+was not established.
+
+\section{Candidate RNA families supported by genomic conservation}
+
+We next examined whether nominated sequences recur at corresponding
+positions beside homologous RTs in different genomes. Candidate sequences
+were compared by RNA sequence homology; recurrence was evaluated in
+RT-family-aware genomic collections, with equal-length regions mirrored
+downstream of the RT as positional controls. This distinguishes a recurring
+RT-associated position from sequence matches found elsewhere in the same
+genomic neighbourhood.
+
+After reconciling repeated candidate labels across cohorts by RNA sequence
+homology, the analysis yielded 168 nonredundant candidate entities. Of these,
+41 had high-confidence genomic-association evidence: they occurred at conserved
+positions across at least ten genomes and ten genera without a matching
+downstream control hit. Thirty-five of these 41 entities were not detected
+by the available retron CMs. Across the complete catalogue, 146 of 168
+entities lacked support from the 21-model retron CM library.
+
+One family was also assessed in genomic contexts outside the cohorts used
+to identify it. Its candidate RNA sequence recurred at the corresponding
+position in 22 of 75 newly sampled loci across ten genera. This strengthens
+the case for a conserved genomic association in that family. It does not
+identify the sequence as a functional retron RNA, and lack of detection by
+the local CM library does not establish novelty relative to all known
+non-coding RNAs.
+
+\section{Evolutionary evidence for candidate RNA structures}
+
+Predicted RNA secondary structures were examined through alignments of
+homologous candidate sequences and R-scape covariation analyses. Sequence-only
+and structure-aware alignments were considered separately because alignment
+choices can materially affect apparent covariation.
+
+Among 16 adjudicated candidate families assessed structurally, none of the
+proposed complete consensus folds met the study's frozen whole-structure
+corroboration criterion. That criterion was stringent even for known retron
+RNA controls, however, so failure to meet it should not be interpreted as
+absence of RNA structure. At the level of individual helices, nine of the
+16 families had a significant, locally covarying region supported in both
+alignment approaches at corresponding nucleotide positions. These results
+provide evidence for local evolutionary structural constraint, while leaving
+the full secondary structures unresolved. Most catalogue entities (136 of
+168) have not undergone this comparative structural assessment.
+
+\section{Interpretation}
+
+The analyses establish three different outcomes. First, searching genomic
+sequence directly with existing CMs recovers retron RNA annotations that
+the original extraction-based procedure missed. Second, Minerva can
+prioritize intervals enriched for independently detectable RNA evidence,
+although its added value over simpler nomination approaches remains
+unresolved. Third, comparative genomics identifies candidate sequence
+families with strong positional associations to related RTs, with local
+structural evidence available for a subset.
+
+The resulting confidence is strongest for \emph{genomic association},
+more limited for \emph{RNA secondary structure}, and not yet established
+for \emph{functional retron identity}. None of the candidates reported
+here has been demonstrated in this study to be transcribed, to interact
+with its associated RT, or to support RT-dependent DNA synthesis.
+
+\section{ncRNA structure annotation}
+\label{sec:minerva-ncrna-structure-annotation}
