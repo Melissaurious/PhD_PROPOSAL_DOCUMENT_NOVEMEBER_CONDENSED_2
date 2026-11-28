@@ -38,15 +38,16 @@
 % - Protein characterization / appendix: F02 RT family composition,
 %   F03 Bacteria/Archaea, F04D protein lengths, call completeness and
 %   conflicting/mixed classifications (keep one headline in the main text).
-% - Appendix: full seven-category tool signatures table and F09
-%   two-unit tool-concordance Venn (removed from condensed main text).
+% - MAIN: F09 two-unit tool-concordance Venn; move the complete
+%   seven-category tool signature table to the appendix.
 % - RNA characterization / appendix: F15 21-model RNA inventory and
 %   F18 candidate-interval lengths; inclusion/borderline details.
 % - Appendix: Khan/Buffington reference geometry table and individual
-%   locus examples, RNA/CDS boundary rules, R1A3C architecture
-%   schematic, G2B model-specific distance heatmap, nested RNA hits.
-% - MAIN: retain G1R2 as evidence that model-dependent orientation
-%   calls require careful interpretation, not as proof of antisense RNA.
+%   locus examples, RNA/CDS boundary rules, G2B distance heatmap and
+%   nested RNA hit details.
+% - MAIN: retain both R1A3C (architectural classes; references versus
+%   mined cases) and G1R2 (model-dependent strand/position patterns).
+%   Neither is evidence by itself of biologically verified antisense RNA.
 % - Appendix or data descriptor: full unit crosswalk and reconciled
 %   association-system inventories (including type-III duplicate merges).
 % ======================================================================
@@ -187,11 +188,22 @@ assumed either correct or incorrect on the basis of concordance alone.
 Shared reference data and related classification assumptions also
 limit the independence of multi-tool agreement.
 
-% APPENDIX: move the full seven-combination table
-% (tab:retron-tool-signatures) and the original two-unit Venn graphic
-% F09_two_venns_comparative_FINAL_v01.png to a supplementary subsection.
-% The essential comparison (53.17% vs 25.81%) is in the paragraph above.
-% Restore \label{fig:f09final} only when the appendix figure exists.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F09_two_venns_comparative_FINAL_v01.png}
+\caption[Tool concordance at observation and exact-protein levels]{Exclusive
+myRT, PADLOC and DefenseFinder detection combinations among distinct
+retron-labelled observations and exact RT sequences. Protein-level
+signatures combine calls across occurrences of the identical sequence;
+they do not necessarily represent agreement at one genomic locus.
+RNA percentages shown in the original panels correspond to included
+matches from the 19 retron RNA models.}
+\label{fig:f09final}
+\end{figure}
+
+% APPENDIX: place the numerical seven-tool-combination table
+% (tab:retron-tool-signatures) and detailed RNA co-detection breakdown
+% here; F09 remains in the main text.
 
 Candidate ncRNAs were sought with Infernal covariance models
 \cite{nawrocki2013infernal,mestre2020}. The descriptive 21-model
@@ -228,8 +240,23 @@ co-oriented with that RT \cite{khan2025,buffington2025}. These are
 reference-coordinate reconstructions, not a measurement of pipeline
 recovery or a uniform functional-validation set.
 
-The mined candidates have more heterogeneous configurations
-(Figure~\ref{fig:g1r2}). For example, candidate Type~V RNAs are
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth,keepaspectratio]{OVERLEAF_FIGURES_2026-11-23/figures/R1A3_schematic_AI_audited_custom_v01.png}
+\caption[Genomic configurations of reference and mined RNA candidates]{
+Position, orientation and intervening-CDS schematic classes for
+published Khan/Buffington reference RNA placements and computational
+candidate RNA placements. The mined summary refers to the 19-model
+retron RNA subset (306,553 included placements); the reference and
+mined populations use different observation units. Some class
+assignments depend on the definition of an intervening CDS.}
+\label{fig:r1a3c}
+\end{figure}
+
+Figure~\ref{fig:r1a3c} summarizes the main arrangement classes
+in reference and mined candidates, keeping their distinct counting
+units separate. The mined candidates have more heterogeneous
+configurations (Figure~\ref{fig:g1r2}). For example, candidate Type~V RNAs are
 frequently downstream of their selected RT-associated CDS, whereas
 some models report overlapping and apparently opposite-strand
 placements. These are \emph{model calls}, not established alternative
