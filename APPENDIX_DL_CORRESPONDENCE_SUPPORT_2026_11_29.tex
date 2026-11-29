@@ -1,6 +1,6 @@
 % NON-DESTRUCTIVE SUPPORTING CHAPTER to accompany
 % RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex.
-% Insert under \appendix in Thesis.tex ONLY after replacing the two originals.
+% Included under \appendix in Thesis.tex as of 29 November 2026.
 % Material selected from YARA_6x6_refined.tex and NOVEMBER_25_DL_PART.tex.
 % Original complete 1,446-line and 182-line files remain untouched.
 % The appendix retains key reproducibility and sensitivity caveats;
@@ -18,28 +18,11 @@ rather than as a representative sample of retron diversity.
 The nominated genomic pairing should not be conflated with
 productive recognition in a cell-free assay.
 
-\begin{table}[htbp]
-\centering\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llllcccc@{}}
-\toprule
-System & Organism of origin & Phylum & Subtype &
-RT clade & RT (aa) & YxDD position & ncRNA (nt) \\
-\midrule
-Kva1 & \textit{Klebsiella variicola} & Proteobacteria & II-A1 & 1 & 318 & 183 & 232 \\
-Tsp1 & \textit{Tolypothrix} sp.\ NIES-40 & Cyanobacteria & XIII & 10 & 471 & 340 & 238 \\
-Ebu1 & \textit{Enterobacter bugandensis} & Proteobacteria & III-A2 & 9 & 334 & 210 & 205 \\
-Cxx1 & \textit{Nitrospira} sp.\ ST-bin & Nitrospirae & XI & 8 & 544 & 196 & 122 \\
-Kva2 & \textit{Klebsiella variicola} & Proteobacteria & IX & 7 & 327 & 221 & 173 \\
-Eas1 & \textit{Enterobacter asburiae} & Proteobacteria & III-A3 & 9 & 378 & 245 & 266 \\
-\bottomrule
-\end{tabular}
-\caption{Selection-panel details from the archived YARA comparison.
-RT clades follow Mestre et al.\ \cite{mestre2020}; the position is
-the reported catalytic YxDD site. The measured assay construct may
-not coincide with the sequence analysed here.}
-\label{tab:dl_panel_provenance}
-\end{table}
+The full organism, subtype, RT-clade and catalytic-motif
+summary is retained in the main chapter
+(Table~\ref{tab:system_summary}); the details below
+document the sequence comparisons and their controls.
+
 
 Global RT sequence alignments gave 27.6--35.9\% pairwise identity
 (mean 31.0\%). For RNA, raw nucleotide identity was 45.0--54.5\%.
@@ -87,10 +70,12 @@ RPFace & Gated protein / RNA views & Bidirectional cross-attention & Interface p
 \caption{Executed implementations in the Study I investigation.
 The first seven yield scalar pair-level predictions; the last
 two yield position-indexed contact or interface quantities.
-ProRB's energy scale is not a probability. The RPIPred code-release
-name must be mapped to the correct publication before final citation.}
+ProRB's energy scale is not a probability.}
 \label{tab:dl_methods_overview}
 \end{table}
+
+% BIBLIOGRAPHY TODO (not a scientific finding): confirm which RPIPred
+% publication matches the executed code release before final submission.
 
 There were seven scalar-producing method names, 13
 ranking-equivalent model views and 18 native score
