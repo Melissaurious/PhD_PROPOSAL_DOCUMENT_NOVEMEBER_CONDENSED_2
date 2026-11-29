@@ -3,10 +3,11 @@
 % For a trial build use \bibliography{References,DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29}
 % or append these verified keys to your existing References.bib.
 % The metadata was checked against public publisher, PubMed, conference or
-% preprint sources on 2026-11-29; abbreviated or absent authors where marked
-% still require completion before final thesis submission.
+% preprint sources on 2026-11-29; most author lists are now complete, but original-release mapping and
+% several historical entries in References.bib still require review.
 % Do not substitute the older RPI-Pred SVM paper for the RPIPred code release.
-% No citation is proposed for RPIPred until that mapping is resolved.
+% No primary method-paper citation is assigned to RPIPred until the
+% exact executed code-release/publication mapping is established.
 
 @article{dl_esm2_2023,
   author = {Lin, Zeming and others},
@@ -33,22 +34,24 @@
 }
 
 @article{dl_rnafm2024,
-  author = {Hu, Zhihang and Sun, Siqi and Chen, Jiayang and others},
+  author = {Shen, Tao and Hu, Zhihang and Sun, Siqi and others},
   title = {Accurate RNA 3D structure prediction using a language model-based deep learning approach},
   journal = {Nature Methods},
   volume = {21},
   pages = {2287--2298},
   year = {2024},
   doi = {10.1038/s41592-024-02487-0},
-  note = {Includes the RNA-FM foundation model; check final author ordering}
+  note = {RhoFold+ paper; distinguishes the 2024 structure predictor from the original RNA-FM publication}
 }
 
 @article{dl_ipminer2016,
+  author = {Pan, Xiaoyong and Fan, Yong-Xian and Yan, Junchi and Shen, Hong-Bin},
   title = {{IPMiner}: hidden ncRNA-protein interaction sequential pattern mining with stacked autoencoder for accurate computational prediction},
   journal = {BMC Genomics},
+  volume = {17},
+  pages = {582},
   year = {2016},
-  doi = {10.1186/s12864-016-2931-8},
-  note = {Complete author metadata before submission}
+  doi = {10.1186/s12864-016-2931-8}
 }
 
 @article{dl_zhmolgraph2025,
@@ -62,45 +65,53 @@
 }
 
 @misc{dl_coral2026,
+  author = {Catalano, Mario and Pepe, Gerardo and Appierdo, Romina and Ausiello, Gabriele and McWhite, Claire and Gambosi, Giorgio and Helmer-Citterich, Manuela and Gherardini, Pier Federico},
   title = {Cross-Attention Over RNA And Protein Sequences Enables Generalizable Interaction Prediction},
   year = {2026},
-  howpublished = {bioRxiv preprint},
+  howpublished = {bioRxiv preprint, version 2},
   doi = {10.64898/2026.04.22.720174},
-  note = {CORAL; author list and precise preprint version require final confirmation}
+  url = {https://www.biorxiv.org/content/10.64898/2026.04.22.720174v2}
 }
 
-@misc{dl_lncrnapi2026,
-  title = {Prediction of lncRNA-protein interacting pairs using LLM embeddings based on evolutionary information},
+@article{dl_lncrnapi2026,
+  author = {Choudhury, Shubham and Bajiya, Nisha and Raghava, Gajendra P. S.},
+  title = {Prediction of lncRNA-protein interacting pairs using {LLM} embeddings based on evolutionary information},
+  journal = {Frontiers in Bioinformatics},
+  volume = {6},
+  pages = {1837747},
   year = {2026},
-  howpublished = {Frontiers in Bioinformatics},
   doi = {10.3389/fbinf.2026.1837747},
-  note = {lncrnaPI; complete authors and confirm repository version underlying the three executed arms}
+  note = {Model-version correspondence to the three executed feature variants remains to be audited}
 }
 
 @article{dl_seqmg2025,
+  author = {Ma, Teng and Jiang, Mingjian and Pang, Shunpeng and Zhang, Zhi and Hang, Huaibin and Zhou, Wei and Zhang, Yuanyuan},
   title = {{SeqMG-RPI}: A Sequence-Based Framework Integrating Multi-Scale RNA Features and Protein Graphs for RNA-Protein Interaction Prediction},
   journal = {Journal of Chemical Information and Modeling},
+  volume = {65},
+  number = {9},
+  pages = {4698--4713},
   year = {2025},
-  doi = {10.1021/acs.jcim.5c00176},
-  note = {Complete author list before submission}
+  doi = {10.1021/acs.jcim.5c00176}
 }
 
 @article{dl_prorb2026,
+  author = {Xue, Yiming and Liu, Xiaojian and Zhu, Weimin and Wang, Shengfan and Shen, Hong-Bin and Pan, Xiaoyong},
   title = {{ProRB}: a structure-free unified framework for joint prediction and design of protein--RNA interactions},
   journal = {Nucleic Acids Research},
   volume = {54},
   number = {17},
+  pages = {gkag870},
   year = {2026},
-  doi = {10.1093/nar/gkag870},
-  note = {Complete authors and final page/article number before submission}
+  doi = {10.1093/nar/gkag870}
 }
 
 @misc{dl_rpcontact2025,
+  author = {Jiang, Jiuhong and Zhang, Xing and Zhan, Jian and Miao, Zhichao and Zhou, Yaoqi},
   title = {{RPcontact}: Improved prediction of RNA-protein contacts using RNA and protein language models},
   year = {2025},
   howpublished = {bioRxiv preprint},
-  doi = {10.1101/2025.06.02.657171},
-  note = {Complete authors and search for a version of record before submission}
+  doi = {10.1101/2025.06.02.657171}
 }
 
 @misc{dl_rpface2026,
@@ -132,14 +143,14 @@
 }
 
 @article{dl_proteinbert2022,
+  author = {Brandes, Nadav and Ofer, Dan and Peleg, Yam and Rappoport, Nadav and Linial, Michal},
   title = {{ProteinBERT}: a universal deep-learning model of protein sequence and function},
   journal = {Bioinformatics},
   volume = {38},
   number = {8},
   pages = {2102--2110},
   year = {2022},
-  doi = {10.1093/bioinformatics/btac020},
-  note = {Complete author list before submission}
+  doi = {10.1093/bioinformatics/btac020}
 }
 
 
@@ -175,4 +186,16 @@
   pages = {235--242},
   year = {2000},
   doi = {10.1093/nar/28.1.235}
+}
+
+
+% Original RNA-FM foundation model, distinct from the later RhoFold+ article.
+@misc{dl_rnafm2022,
+  author = {Chen, Jiayang and Hu, Zhihang and Sun, Siqi and Tan, Qingxiong and Wang, Yixuan and Yu, Qinze and Zong, Licheng and Hong, Liang and Xiao, Jin and Shen, Tao and King, Irwin and Li, Yu},
+  title = {Interpretable RNA Foundation Model from Unannotated Data for Highly Accurate RNA Structure and Function Predictions},
+  year = {2022},
+  howpublished = {arXiv preprint},
+  eprint = {2204.00300},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2204.00300}
 }
