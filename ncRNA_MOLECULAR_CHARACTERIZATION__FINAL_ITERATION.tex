@@ -58,13 +58,19 @@ identified RNA population; the broader genomic discovery and
 model-specific detection statistics are reported in the database chapter.
 Family assignment supplies a hypothesis about related RNA sequence
 and secondary structure, but its consensus positions still need to be
-mapped onto an individual candidate.
+mapped onto an individual candidate. The preceding database analysis
+also exposed competing and nested RNA placements (particularly weaker
+opposite-strand TypeIIA2 calls); we treat these as potential annotation
+artifacts, not as independently established RNA architectures. Their
+strand, overlap and model provenance matter when testing molecular
+feature locations.
 
 We first asked whether features beyond the original CM call could
 support RNA recognition. A terminal inverted-repeat criterion was
 observed in 81.3\% of published retron RNA references, compared with
 9.6\% of examined group-II-intron RNA spans and 11.1\% of
-composition-preserving shuffled sequences. This provides a useful
+composition-preserving shuffled sequences; these comparison sets test
+both related RNA mechanisms and compositional explanations. This provides a useful
 \emph{presence-like} structural feature in the tested samples, but
 it did not accurately establish whole-RNA coordinates against
 genomic background. An external Rfam retron-msr model also showed
@@ -197,9 +203,14 @@ as validated per-sequence structure labels across the accepted
 RNA inventory. No complete population-wide msr/msd coordinate
 partition was established. The unsuccessful attempt to transfer
 measured template coordinates through family-model consensus
-positions further illustrated the problem: its comparison to
-a simple positional baseline did not meet the predetermined
-improvement criterion. Therefore, the experimentally informed
+positions further illustrated the problem: median interval overlap
+was 0.9296 for model-coordinate transfer versus 0.8986 for a simple
+fractional-position baseline (paired test $p=0.076$), while
+leave-one-genus-out evaluation favored the baseline
+(0.8750 versus 0.8876). The predefined criterion was therefore
+not met, despite relatively high absolute overlap. This is
+a useful negative result: a plausible architecture-transfer
+procedure did not demonstrate improvement beyond position alone. Therefore, the experimentally informed
 architecture is a source of precise \emph{reference landmarks}
 and candidate hypotheses, rather than a completed annotation
 of every exact RNA sequence.
@@ -239,13 +250,14 @@ examined 1,086 candidate RNAs from three families, generating
 11,946 folds. The study varied the candidate RNA boundary
 and thermodynamic parameters, rather than treating the
 CM-matched interval as necessarily the complete precursor.
-Most tested RNAs retained substantial subsets of their
-predicted base pairs under the defined perturbations, although
-the degree of agreement fell under joint boundary and
-parameter changes. This identifies potentially useful
-\emph{prediction-stable} features in the sampled families;
-it does not quantify stability in all model families or
-directly measure the native free-RNA conformation.
+Across the three sampled families, median base-pair retention under
+the reported $\pm50$-nt extent perturbation was 85.1\%, 77.6\% and
+91.1\%; retention under joint extent and thermodynamic-parameter
+changes was lower (54.9--74.5\%). Sequence de-redundancy and taxonomic
+reweighting were included as robustness checks for this sampled
+population. These results identify potentially useful
+\emph{prediction-stable} features, but cannot establish their
+accuracy or quantify stability in unsampled RNA families.
 
 Second, R-scape analyses tested comparative support for
 model-proposed secondary structures in four families,
@@ -282,18 +294,25 @@ the recorded source limitations.}
 
 Third, folding predictions were evaluated against observed
 intramolecular base pairs in 14 native-context structural
-deposits from six retron systems. Agreement varied among systems
-and depended on the molecular assembly represented in the
-structure; repeated chains or deposits did not supply
+deposits from six retron systems. The median observed-pair recovery
+was 83.93\% at the deposit unit and 96.43\% at the system unit;
+these are descriptive summaries of different nested units, not
+independent estimates of population accuracy. Agreement varied
+among systems and depended on the molecular assembly represented
+in the structure; repeated chains or deposits did not supply
 independent retron systems. In particular, an engineered
 Eco1 structure containing a separately supplied a2
 oligonucleotide tests an intermolecular state that cannot
 be recovered by folding one continuous RNA sequence.
-Reanalysis of published Eco1 variant measurements also
-linked some predicted structural changes to RT-DNA abundance,
-but sublibrary-specific readouts and contrasting effects
-prevent treating that correlation as a general causal
-feature of retron RNAs. These comparisons support a
+A reanalysis of published Eco1 mutation libraries found positive
+associations between predicted structure retention and RT-DNA abundance
+in two specific sublibraries (msd break/compensate: $n=84$,
+$\rho=0.471$; msr single-base: $n=174$, $\rho=0.187$).
+Other sublibraries showed contrasting effects, and variant readouts
+were subject to construct-specific confounding. These are
+within-one-system associations rather than proof of a general
+causal architecture or retron-specific folding behavior
+\cite{crawford2025}. These comparisons support a
 \emph{state- and system-dependent} use of structure predictions.
 
 \paragraph{Feature availability for downstream research.}
@@ -376,6 +395,11 @@ investigation of native RT--ncRNA correspondence. The
 present chapter does not presume that this proposed study
 has been executed.
 
+% PRINT/FIGURE GATE: the existing F3 and F4 draft PDFs are verified in
+% figures_task_b/drafts/, but their annotations are too dense for confident
+% committee reading at normal portrait-page scale. A short visual-redesign
+% pass is recommended; do NOT alter numerical source tables or interpret
+% the current DRAFT figures as approved.
 % SUPPORTING MATERIAL: existing F1 figure (RiNALMo) and F6
 % fold-vs-deposit figure, full T5 reference cases, B03 boundary
 % perturbation and family tables, MINERVA controls/candidate list,
