@@ -46,24 +46,14 @@ are described in the preceding chapter; here the emphasis is on
 \section{Can retron-associated ncRNAs be characterized beyond existing family labels?}
 \label{tbfinal:sec:identity}
 
-To examine the molecular reach of existing RNA-family models, we compared
-candidate sequences with published references and evaluated additional
-sequence- and structure-based signatures. The molecular inventory
-contains 23,133 distinct exact oriented sequences extracted from
-covariance-model (CM) detections. Of these, 16,197 are associated with
-19 retron-family models, while 6,936 are associated only with two
-separately retained non-defence retron models. These counts describe
-the sequences available for characterization, not an independently
-identified RNA population; the broader genomic discovery and
-model-specific detection statistics are reported in the database chapter.
-Family assignment supplies a hypothesis about related RNA sequence
-and secondary structure, but its consensus positions still need to be
-mapped onto an individual candidate. The preceding database analysis
-also exposed competing and nested RNA placements (particularly weaker
-opposite-strand TypeIIA2 calls); we treat these as potential annotation
-artifacts, not as independently established RNA architectures. Their
-strand, overlap and model provenance matter when testing molecular
-feature locations.
+Using the candidate RNA collection established in the database chapter,
+we tested whether molecular signatures and reference-grounded evidence
+could improve characterization beyond existing covariance-model (CM)
+family assignments. We compared candidate sequences with published RNA
+references, structural sequence features and independent representation
+methods. The family models provide homology and proposed pairing
+information, but their consensus positions are not automatically
+nucleotide-level annotations of each candidate RNA.
 
 We first asked whether features beyond the original CM call could
 support RNA recognition. A terminal inverted-repeat criterion was
@@ -323,11 +313,12 @@ be attached to the exact candidate RNA sequences.
 Among the 23,133 sequences, existing assets include
 16,357 RNAfold predictions, 17,323 pooled
 RiNALMo embeddings and 10,549 region-level token embeddings.
-The union of RNAs with any embedding is 17,328; a further
-143 have a fold but no embedding, yielding 17,471 with
-at least one fold or embedding and 5,662 with neither.
-These are representation assets, not experimentally
-mapped architecture coordinates. The accepted RNA collection
+These assets address different questions: RNAfold provides a
+predicted pairing pattern, while RiNALMo supplies numerical
+features for sequence comparison and modelling. Their sequence
+coverage overlaps, and 5,662 exact RNAs have neither a fold
+nor an embedding. Neither asset type by itself provides
+experimentally mapped architecture coordinates. The accepted RNA collection
 currently contains no deposited-structure-derived feature
 annotations transferred onto its individual RNA records;
 only 39 exact sequences have source-mapped measured
@@ -352,8 +343,9 @@ Pooled RiNALMo embedding & 17,323 &
 Per-sequence model input feature \\
 Region-level token embedding & 10,549 &
 Model feature from a different sequence extent \\
-\textbf{Any embedding or RNAfold prediction} & \textbf{17,471} &
-Available representation, not a measured feature \\
+% Combined "any fold or embedding" coverage omitted intentionally:
+% numerical sequence embeddings and predicted base pairs do not answer
+% the same scientific question; their union belongs in asset QA.
 Complete measured-template correspondence & 39 &
 Nucleotide-level transfer from a published product \\
 Deposited-structure-derived per-RNA annotation & 0 &
@@ -365,8 +357,9 @@ No accepted population-wide mapped coordinate release \\
 \caption[Available retron RNA molecular representations and measured labels]{
 \textbf{Molecular annotation and representation availability.}
 Denominator: 23,133 distinct exact oriented CM-extracted RNA sequences.
-Counts of different embedding and fold assets overlap and must not
-be summed. The 39 complete product-template correspondences are
+Counts of different embedding and fold assets overlap and are
+reported by asset type rather than pooled. The 39 complete
+product-template correspondences are
 source-linked reference mappings, not 39 independent evolutionary
 systems. A family-consensus a1/a2 window is not a nucleotide-level
 annotation of each RNA molecule.}
@@ -397,10 +390,16 @@ investigation of native RT--ncRNA correspondence. The
 present chapter does not presume that this proposed study
 has been executed.
 
-% PRINT/FIGURE GATE: F3 remains scientifically relevant but its original
-% labels are very small at thesis print scale; it needs a source-preserving
-% layout pass before FINAL PDF signoff. F6 was already re-rendered for
-% thesis dimensions and is used as the second main figure.
+% FIGURE SELECTION FOR AUTHOR REVIEW: F3 is a SOURCE-REFERENCE
+% illustration of Ec67/Ec86, not a population-level architecture
+% result. Its print labels are very small. Consider replacing its main
+% position with a T5 source-data-driven chart (81 measured references,
+% 36 comparable cases, 32 containing placements / 30 unambiguous /
+% 2 secondary placements / 4 shortfalls), with a small Ec67/Ec86
+% architectural inset and full F3 moved to supplement.
+% Such a NEW composite figure must not be claimed to exist or be
+% source-verified until generated and checked. F6 was previously
+% re-rendered to thesis dimensions and remains main-text evidence.
 % SUPPORTING MATERIAL: existing F1 (RiNALMo) and F4 (covariation/power),
 % full T5 reference cases, B03 boundary
 % perturbation and family tables, MINERVA controls/candidate list,
