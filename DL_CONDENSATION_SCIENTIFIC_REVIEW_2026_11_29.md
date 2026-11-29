@@ -41,9 +41,11 @@ I deliberately **did not use `DL_CHAPTER_DRAFT.md`** to construct this version, 
 
 1. `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` — the revised unified chapter, now including the restored full YARA system table, compact nine-method table and a consolidated final experimental-implications section.
 2. `APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29.tex` — supporting analyses, methods, sensitivity checks, old panel provenance, and proposed assay controls.
-3. `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib` — 18 new method/representation and evidence-source citations; metadata gaps are explicitly marked.
-4. `DL_FIGURE_REQUESTS_BORG_2026_11_29.md` — scoped source-grounded requests for two high-priority scientific figures.
-5. This review and integration guide.
+3. `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib` — 19 method/representation and evidence-source entries, with publisher-verified authors added where available.
+4. `References_CLEANED_2026_11_29.bib` — non-destructive, single-entry-per-key copy of the original bibliography.
+5. `DL_REFERENCES_AND_BUILD_AUDIT_2026_11_29.md` — current bibliography, `?` diagnostics, figure availability and outstanding source checks.
+6. `DL_FIGURE_REQUESTS_BORG_2026_11_29.md` — scoped source-grounded requests for two high-priority scientific figures.
+7. This review and integration guide.
 
 The original `YARA_6x6_refined.tex` and `NOVEMBER_25_DL_PART.tex` files are unchanged. `Thesis.tex` **has now been updated** to compile the unified chapter, DL appendix and additional bibliography.
 
@@ -131,23 +133,23 @@ To make a meaningful comparison, predefine the specific target and perform match
 5. **No valid causal modality weights measured.** Variance shares, attention mass, feature importance, partner swap sensitivity and learnable parameters are different quantities.
 6. **Transferring reported prediction accuracy is ungrounded.** Several methods have mismatched output classes and negative definitions; comparisons here are descriptive transfer probes.
 7. **Source citation gaps.** The original 1,446-line DL file uses just one explicit `\cite{ruffolo2025design}` call, despite naming many published models.
-8. **Some existing bibliography keys are duplicated.** `References.bib` includes repeated entries (e.g. `mestre2020` and `millman2020`) and two `buffington2024`/`buffington2025` records referencing the same DOI but with inconsistent author/version details. Clean these globally before final submission.
+8. **Duplicate bibliography keys have been bypassed for the thesis build.** The original `References.bib` contains 21 repeated keys; a cleaned 103-entry copy is now loaded by `Thesis.tex`. Some distinct keys may still refer to the same publication, and provenance differences (e.g. `buffington2024`/`buffington2025`) warrant later review.
 
 ## Bibliography and verification notes
 
-The bibliography addendum also cites primary eCLIP and PDB sources to clarify different evidence classes, and provides proposed citations for ESM-2, ProtTrans/ProtT5, DNABERT-2, RNA-FM, IPMiner, ZHMolGraph, CORAL, lncrnaPI, SeqMG-RPI, ProRB, RPcontact, RPFace, ViennaRNA, RNAforester and ProteinBERT. It preferentially records DOI/publisher links, with missing author names marked instead of guessed. The existing `ruffolo2025design` entry was already present and agrees with the Nature paper DOI 10.1038/s41586-025-09298-z. The six-system/YARA section's original citations to Inouye, Mestre, Khan and Buffington are already in the main bibliography.
+The bibliography addendum also cites primary eCLIP and PDB sources to clarify different evidence classes, and provides proposed citations for ESM-2, ProtTrans/ProtT5, DNABERT-2, RNA-FM, IPMiner, ZHMolGraph, CORAL, lncrnaPI, SeqMG-RPI, ProRB, RPcontact, RPFace, ViennaRNA, RNAforester and ProteinBERT. It preferentially records DOI/publisher links, with previously incomplete author names filled where verified. The original RNA-FM paper is now cited separately from the later RhoFold+ study. The existing `ruffolo2025design` entry was already present and agrees with the Nature paper DOI 10.1038/s41586-025-09298-z. The six-system/YARA section's original citations to Inouye, Mestre, Khan and Buffington are already in the main bibliography.
 
-Before acceptance: (i) complete missing author lists; (ii) verify whether newer final versions supersede cited bioRxiv drafts; (iii) resolve which scientific publication corresponds to the `RPIPred` release (it must not be conflated with older `RPI-Pred`); (iv) reconcile CORAL and lncrnaPI exact released version/feature mapping; (v) check the Cxx1 transcript boundary (122 vs 142 nt in historical materials); and (vi) compile with all citations and source-figure paths resolved.
+Before acceptance: (i) audit inherited bibliography metadata and any final versions superseding bioRxiv drafts; (ii) resolve the exact executed `RPIPred` release-to-paper provenance, without conflating it with older SVM-based `RPI-Pred`; (iii) confirm lncrnaPI variant mapping; (iv) check the Cxx1 transcript boundary (122 versus 142 nt in historical materials); and (v) inspect the full Overleaf/BibTeX build logs if any `?` markers persist. See `DL_REFERENCES_AND_BUILD_AUDIT_2026_11_29.md`.
 
 ## Current thesis integration (completed in GitHub)
 
-`Thesis.tex` now compiles `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` in place of the two archived sources. The archive includes remain commented out. The bibliography command references `References.bib` plus `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib`. Under `\\appendix`, the active `\\include{APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29}` is present.
+`Thesis.tex` now compiles `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` in place of the two archived sources. The archive includes remain commented out. The bibliography command references the new `References_CLEANED_2026_11_29.bib` plus `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib`, preserving the original `References.bib` unchanged. Under `\\appendix`, the active `\\include{APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29}` is present.
 
 The additional file is a **selected supplementary chapter**, not a literal transfer of every paragraph from the 1,446-line original. It includes method-level inventory, sequence-comparison controls, score decompositions, statistical calibrations, implementation and representation checks, family-exclusion results, auxiliary experiments and proposed assay controls. The full original LaTeX remains available for provenance.
 
 The restored full YARA table is preserved in the main chapter and its duplicate was removed from the supplement. The unresolved RPIPred paper-to-code mapping is now an internal bibliography TODO in the supplement, not reader-facing scientific text. There is no separate final `Conclusions` heading; outcomes and next tests are consolidated within the final experimental-implications section.
 
-The new figures have **not** been generated or inserted. A LaTeX structural/reference-key check passed, but a full thesis build and independent numerical producer audit have not been completed. Verify final bibliography metadata and original figure assets before submission.
+The new figures have **not** been generated or inserted. Static checks of the active thesis found no missing labels, citation keys or current image assets, and no duplicate bibliography keys after cleanup. A full thesis build and independent numerical producer audit have not been completed. See the separate build audit for `?` troubleshooting.
 
 ## Scope of this review
 
