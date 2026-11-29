@@ -1,285 +1,386 @@
 % =============================================================================
-% TASK B — FINAL ITERATION: CHAPTER-FIRST SCIENTIFIC STORYBOARD
-% 29 November 2026 — FOR AUTHOR REVIEW; DESIGN_ONLY, NOT APPROVED RESULTS.
+% TASK B — CONCISE THESIS-PROPOSAL RESULTS DRAFT | 29 November 2026
+% A NEW, NON-ACTIVE DRAFT. Do not include together with
+% ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex (which remains unchanged).
 %
-% This is a NEW, NON-ACTIVE planning draft. The current included
-% ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex is NOT modified here.
-% Do not \include this chapter together with the existing Task B chapter.
+% This is a 3-Results-section, committee-facing scientific narrative, not
+% a full methods/producer report. The previous annotated storyboard remains
+% recoverable in Git history (commit 8aef5668f02f44c1b4d5996a07277c2085671e26).
 %
-% Source: 39-investigation Task B audit, Borg Phase-1 source reconciliation,
-% AS-IS/IDEAL research bridge, current condensed introduction, experimental
-% reference and structural handoffs. Historical numbers are SOURCE-REPORTED,
-% not independently rerun here. All figures are proposed placements.
+% SOURCES: accepted Task B producer/writing/figure evidence, independent review
+% of 39 investigations, Phase-1 reconciliation, earlier REVIEW manuscript, and
+% the condensed introduction/database chapters. Numbers are SOURCE-REPORTED;
+% this drafting pass did not rerun the original experiments.
 %
-% PRINCIPLE: the molecular question, not the chronology of software, defines
-% the Results narrative. Structure/coordinate claims MUST state whether they
-% are observed, source-transferred, family-model-implied, predicted, or unknown.
+% SCIENTIFIC FREEZE CHECKS (not grounds for another broad audit):
+% - T5: distinguish 32/36 with at least one containing CM placement,
+%   30/36 unambiguous containing cases, 2 competing secondary placements,
+%   and four actual shortfalls (two retron-CM, two outgroup-CM).
+% - Some per-RNA feature counts use distinct EXACT-oriented sequences; models,
+%   hits, references, deposits and systems are DIFFERENT denominators.
+% - The RNA family consensus a1/a2 positions are not per-RNA nucleotide labels.
+% - Review candidate figures at proposal print size; figures here are DRAFT.
+% - Verify BibTeX keys and manuscript cross-references before final compilation.
+%
+% Do not alter any accepted RNA dataset, launch scientific computations or
+% portray the proposed feature-mapping extension below as completed Results.
 % =============================================================================
 
 \chapter{Molecular characterization of retron-associated non-coding RNAs}
 \label{tbfinal:chapter}
 
-The preceding chapters established candidate retron loci and characterized the
-associated reverse transcriptase proteins. We now ask what can be learned about
-the RNA components: how sequence-family evidence classifies candidates, which
-molecular structures can be located at nucleotide resolution, how robustly those
-structures are supported by experiments and evolution, and which features can be
-carried into the later analysis of native RT--RNA correspondence. The central
-challenge is not merely to obtain an RNA sequence or a predicted fold but to
-establish which molecular landmarks can be assigned to individual candidates,
-with stated evidence and uncertainty.
+Following the establishment of a traceable retron collection and the
+molecular characterization of its reverse transcriptases, we examined
+the candidate RNA components. We asked three linked questions:
+\emph{(i)} what molecular evidence can distinguish or support
+retron-associated ncRNAs beyond their existing family-model assignments;
+\emph{(ii)} which architectural landmarks can be located at nucleotide
+resolution, particularly the a1/a2 inverted repeat, RNA regions implicated
+in priming, and the DNA-template region; and \emph{(iii)} which predicted
+or comparative structural features are sufficiently interpretable to
+inform subsequent analyses of RT--RNA correspondence. The genomic mining
+workflow, database composition and candidate-locus quality assessment
+are described in the preceding chapter; here the emphasis is on
+\emph{molecular characterization and what was learned from the tests}.
 
-% READER NOTE: This chapter is a Results PLAN, not a final scientific manuscript.
-% Sections below contain research notes rather than as-yet-unverified conclusions.
-% Keep the genome-mining pipeline in the database chapter, except for one concise
-% counting-unit reminder. Do not imply that homology is activity evidence.
-
-\section{Candidate RNA populations and molecular identity evidence}
+\section{Can retron-associated ncRNAs be characterized beyond existing family labels?}
 \label{tbfinal:sec:identity}
 
-\subsection{The exact-sequence inventory and family-model hypotheses}
-\label{tbfinal:sub:population}
+To examine the molecular reach of existing RNA-family models, we compared
+candidate sequences with published references and evaluated additional
+sequence- and structure-based signatures. The molecular inventory
+contains 23,133 distinct exact oriented sequences extracted from
+covariance-model (CM) detections. Of these, 16,197 are associated with
+19 retron-family models, while 6,936 are associated only with two
+separately retained non-defence retron models. These counts describe
+the sequences available for characterization, not an independently
+identified RNA population; the broader genomic discovery and
+model-specific detection statistics are reported in the database chapter.
+Family assignment supplies a hypothesis about related RNA sequence
+and secondary structure, but its consensus positions still need to be
+mapped onto an individual candidate.
 
-% QUESTION: What candidate RNA material is available, and what does the existing
-% model assignment contribute at the family and nucleotide-alignment levels?
-%
-% EXISTING: 23,133 exact oriented RNA sequences recovered from CM-ascertained
-% intervals. 16,197 correspond to 19 retron-family CMs; 6,936 correspond only
-% to two non-defence retron models. These are not two independent validation
-% stages. The wider 333,532 CM hits and 563,707 retained loci use other units.
-% Keep the CM model, score, strand, hit span, model-coordinate alignment,
-% inclusion/borderline state, competing candidates, and source RT/locus links.
-%
-% METHODS: exact sequence hashes, model-family registry, hit and locus provenance;
-% family-stratified counts at exact-RNA, RT and genomic-locus units.
-% LIMIT: CM extent and consensus columns do not measure transcript boundaries.
-%
-% TABLE 1 [EXISTING DATA]: exact-RNA versus hit versus locus counting units;
-% retrieval/classification coverage, modeled/unmodeled types and QC availability.
-% FIGURE 1A [EXISTING, REFORMAT]: model-family coverage and distinct exact-RNA
-% counts, separating genomic redundancy and non-defence-retron-model subgroup.
-% THESIS: compact section; full model inventory and genomic geometry in supplement.
+We first asked whether features beyond the original CM call could
+support RNA recognition. A terminal inverted-repeat criterion was
+observed in 81.3\% of published retron RNA references, compared with
+9.6\% of examined group-II-intron RNA spans and 11.1\% of
+composition-preserving shuffled sequences. This provides a useful
+\emph{presence-like} structural feature in the tested samples, but
+it did not accurately establish whole-RNA coordinates against
+genomic background. An external Rfam retron-msr model also showed
+markedly family-dependent recognition: 1,366 of 2,260
+\texttt{TypeIA\_IIAI} candidates, versus four of 286
+\texttt{TypeIIA3\_proteo} and none of 2,220
+\texttt{TypeIC1\_IC2} candidates. Its recognition of one lineage
+therefore cannot serve as a universal retron RNA marker. These
+comparisons are additional homology- or structure-associated evidence,
+not independent measurements of the complete RNA architecture
+\cite{mestre2020,kalvari2021rfam}.
 
-\subsection{How far RNA homology and auxiliary sequence evidence extend}
-\label{tbfinal:sub:recognition}
+We also evaluated whether a frozen RNA language-model representation
+could improve sequence discrimination where the retron CMs missed
+published reference RNAs. RiNALMo embeddings separated 68 such
+reference positives from 340 length- and GC-matched Rfam comparators
+(AUROC 0.8555); the AUROC fell to 0.7436 against 74 RNAs from
+RT-associated genomic windows processed through the same pipeline.
+Those latter labels cannot establish a clean biological negative
+comparison: all 74 also received retron-CM detections. In a separate
+low-prevalence molecule-disjoint ranking test, precision at 50\%
+recall was 0.0114, below the prespecified 0.10 target. Thus
+the representation contains a useful ranking signal in the examined
+comparisons but did not resolve the intended independent
+RNA-identity discrimination task. We retain these as a concise
+methodological outcome rather than a central molecular identity claim.
 
-% QUESTION: Where do CM recognition, reference matching and independent sequence
-% features agree, and where is the evidence insufficient?
-%
-% EXISTING: published-reference comparisons, model opportunity by subtype,
-% terminal inverted-repeat signal with group-II-intron/shuffled controls,
-% external Rfam comparison; selected nested/opposite-strand family cases.
-% RiNALMo and deployment assays constitute a methodological stress test:
-% the original provenance-matched 74 nominal negatives cannot currently be
-% treated as certified biological non-retron RNAs. No retraining justified.
-% MINERVA is an exploratory candidate-nomination study; report succinctly
-% what alternative discovery was attempted and why no candidate is promoted.
-%
-% TABLE 1B [EXISTING]: reference-class evidence hierarchy and genuine CM misses
-% versus 'not modeled / not searchable', using original denominators.
-% FIGURE 1B [OPTIONAL MAIN]: family-model coverage / annotation eligibility.
-% SUPPLEMENT: RiNALMo AUROCs/deployment/threshold controls and MINERVA cases.
-% NO NEW CLASSIFIER unless independently verified alternative-RNA controls exist.
+Finally, the MINERVA genome-language-model exploration asked whether
+alternative candidate nomination could recover RNA elements missed
+by the existing models. Its recorded shortlist contained 168
+non-redundant candidate entities, including 146 without a match
+from the 21-model panel. However, the proposed novel families did
+not meet the prespecified comparative structural corroboration
+criterion (0 of 16 candidate families), and candidate recurrence
+alone did not justify adding new RNA annotations. This exploratory
+result is informative about discovery limitations; its detailed
+controls and candidate catalogue belong in supporting material.
 
-\section{Molecular architecture: from reference observations to RNA coordinates}
+Taken together, the identification experiments support
+\emph{family-dependent RNA recognition and localized structural
+signals}; they did not yield a broadly transferable molecular
+identity discriminator. We therefore proceeded to ask which specific
+nucleotide-level features could be anchored to experimentally
+studied retron molecules.
+
+% PRESENTATION NOTE (not a new analysis): If needed, summarize CM/Rfam/IR,
+% RiNALMo and MINERVA as a four-row "question–test–finding–decision" table.
+% The existing F1_discrimination_vs_deployability.pdf is suited to the
+% Supplement, not the principal architectural argument of this chapter.
+% Full locus-level anomaly/strand statistics remain in the database chapter.
+
+\section{Which molecular architectural features can be located on the RNA?}
 \label{tbfinal:sec:architecture}
 
-\subsection{Measured template and resolved structural landmarks}
-\label{tbfinal:sub:experimental_anchors}
+The conventional retron RNA contains regions termed msr and msd,
+flanked by complementary a1/a2 segments, with an RNA priming site
+associated with synthesis of the RT-derived DNA. Because retron
+systems vary in their initiation chemistry and mature product
+states, we treated these as features to investigate rather than
+assuming that every candidate follows one canonical arrangement
+\cite{mestre2020,wang2022cryoem}. We combined measured
+reverse-transcription products, published molecular structures,
+and explicit nucleotide-frame correspondence to determine what
+could actually be located on reference and candidate sequences.
 
-% CENTRAL BIOLOGY: What is known about a1/a2, priming-related positions,
-% RNA:DNA hybrid, copied-template intervals, and their molecular states?
-%
-% EXISTING P03/P05/T5: 81 published reference entries have sequenced RT-DNA
-% template intervals. In the 36 containment-testable reference cases, 32 have
-% at least one containing CM placement, of which 30 are unambiguous; four have
-% genuine noncontainment. These are reference and placement counts, not
-% independent biological replicates. A reported 39 accepted exact RNAs can be
-% mapped to measured template coordinates under an explicit source frame.
-% Ec67/Ec86 have observed a1/a2 paired positions; Ec67 has a MODELLED covalent
-% 2'-5' RNA--DNA junction in repeated structures of ONE system; Ec86 has
-% noncovalent close contact, NOT a second observed covalent junction.
-% Se72's noncanonical priming is a published, state-specific counterexample.
-%
-% SOURCE CHECKS: refs 1450 and 1731 have secondary CM placements; identify
-% four true shortfalls and state each model class. Verify construct, molecule,
-% PDB chain and nucleotide-frame offsets before main figure publication.
-% A copied sequence is NOT a complete msd or a transcript-end measurement.
-%
-% FIGURE 2A [EXISTING SOURCES, COMPOSITE]: genome/CM/published RNA/experimentally
-% copied product/PDB-state tracks; solid observed versus dashed predicted;
-% include exact a1/a2 observed pairs and separate branch-state symbols.
-% TABLE 2 [EXISTING, RECONCILE]: 81 references, 36 testable cases, 32/30/4,
-% projection completeness and independent biological-system denominators.
-% MAIN: reference-grounded coordinate correspondence; full table supplemental.
+\paragraph{Measured template correspondence.}
+Among 175 published Khan reference entries, 81 carry a
+sequenced-product-derived reverse-transcription template interval.
+Of 36 references for which both the product interval and a CM placement
+can be compared, 32 have at least one model-detected interval
+containing the measured template; 30 have an unambiguous containing
+placement and two have competing secondary placements. Four
+references have an actual measured-template shortfall relative to
+their detected interval, including two retron-family-model and
+two non-defence-retron-model cases. The measured interval could be
+mapped with complete, unique nucleotide correspondence to 39
+distinct accepted RNA sequences. The product-derived interval
+specifies the nucleotides found in DNA; it does not determine the
+native RNA termini or the full extent of msd.
 
-\subsection{Individual-RNA annotation of a1/a2 and structural features}
-\label{tbfinal:sub:perRNA}
+\paragraph{Observed structural landmarks.}
+For published Retron-Eco2 (Ec67) and Retron-Eco1 (Ec86)
+complexes, we compared the CM-proposed a1/a2 regions with
+base pairs read from experimentally deposited RNA coordinates.
+Three a1/a2 pairs were observed in Ec67 and six in Ec86,
+within the corresponding predicted windows. The accepted Ec67
+RNA sequence uses the same reference coordinate frame; the accepted
+Ec86 sequence has a one-nucleotide offset relative to the
+published RNA. The distinction matters because an exact
+family-coordinate label is not automatically an exact
+sequence-coordinate label.
 
-% HIGHEST-PRIORITY *POSSIBLE* NEW STUDY — DESIGN_ONLY / NOT APPROVED.
-%
-% BIOLOGICAL QUESTION: Across retron RNA model families, which exact RNA
-% sequences can receive unambiguous NUCLEOTIDE-LEVEL a1/a2/helix coordinates,
-% and which cannot? How well do these coordinates agree with independent
-% reference structural landmarks?
-%
-% CURRENT GAP: prior 346,455 historical architecture annotation rows repeat
-% only 21 distinct family consensus a1/a2/core coordinate tuples. They are
-% MODEL-COLUMN COORDINATES, not a nucleotide map verified per RNA.
-% The accepted resource has NO population-wide mapped msr/msd boundary and
-% NO deposited-structure-derived annotation attached to exact RNA records.
-% 16,357 existing RNAfold predictions do not fill this experimental-label gap.
-%
-% IF APPROVED — INPUTS: full 23,133 exact-RNA source inventory and original
-% per-hit cmalign mappings; primary retron CM subgroup 16,197 analyzed separately
-% from 6,936 non-defence retron-model subgroup; included and borderline hits as
-% distinct strata; existing per-sequence folds/bpRNA, original RT/locus links;
-% published RNA sequence/construct/template/PDB frames.
-%
-% METHOD: (1) map CM consensus columns to EACH target RNA's genomic/oriented
-% nucleotide coordinates with gaps, strand, insertions and partial coverage;
-% (2) report possible a1/a2 and other helix endpoints and model dependence;
-% (3) compare independent thermodynamic-predicted pair support as prediction,
-%     not independent experimental proof of CM-derived structure;
-% (4) check exact experimentally mapped reference positions where possible;
-% (5) retain ambiguity, conflicts and ABSTAIN rather than invent coordinates.
-%
-% CONTROLS: known exact reference offsets, deliberately shifted-coordinate
-% negatives, overlapping/opposite-strand model alternatives, model coverage,
-% seed/exposure uncertainty, conserved versus changed family/lineage branches.
-% Report exact-RNA counts; for evolutionary inferences use independent
-% RT/cassette lineage groups rather than duplicated genomic observations.
-%
-% PRIMARY ENDPOINT: family-specific proportion of candidates with complete,
-% partially mapped, ambiguous or unavailable a1/a2/helix coordinates; separate
-% observed, homology-transferred, model-inferred and predicted evidence grades.
-% Evaluate nucleotide/pair agreement ONLY for genuinely comparable reference
-% systems. This does not claim a native transcript boundary or actual branch
-% chemistry when there is no corresponding measurement.
-%
-% FIGURE 2B [NEW ONLY IF APPROVED]: family x feature x evidence-quality/abstention
-% matrix, exact-RNA denominator and evolutionary representation.
-% TABLE 3 [NEW ONLY IF APPROVED]: exact sequence ID, source model and span,
-% mapped nucleotide coordinates, predicted pairs, independent reference checks,
-% ambiguity reasons and downstream feature eligibility.
-% STOP: family model cannot unambiguously locate a feature -> leave it unmapped;
-% a universal canonical architecture is NOT imposed.
+The branching-site evidence also differs by molecular state:
+the Ec67 structures model a covalent RNA--DNA 2$'$--5$'$
+junction at a guanosine, whereas Ec86 shows short noncovalent
+contacts to a candidate guanosine rather than a modelled covalent
+linkage in the examined structures. Deposited RNA:DNA hybrids
+also fall within the source-measured template intervals in four
+eligible reference cases, with exact nucleotide-boundary agreement
+in selected comparisons. These observations strengthen
+the source-level architectural interpretation for named systems,
+rather than proving a common architecture across retron families.
 
-\subsection{Architecture diversity and family-specific exceptions}
-\label{tbfinal:sub:heterogeneity}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}
+\caption[Experimentally anchored retron RNA architecture]{
+\textbf{Experimentally anchored architecture in Ec67 and Ec86.}
+Comparison of proposed a1/a2 windows with observed RNA base pairs,
+source-mapped RT-DNA template positions and RNA--DNA structural
+contacts. Ec67's modelled covalent junction and Ec86's noncovalent
+contact represent different kinds of evidence. Molecular
+states and nucleotide coordinate offsets must be preserved.
+This is a selected reference comparison, not a population-wide
+annotation or a measurement of native transcript termini.
+Figure from the existing Task B source package; layout and
+source-coordinate annotations require final figure approval.}
+\label{tbfinal:fig:architecture}
+\end{figure}
 
-% QUESTION: Which loci depart from conventional strand/distance arrangements,
-% and which departures are CM shadows versus credible atypical candidates?
-% EXISTING: TypeIIA2 nested opposite-strand calls are often weaker companion
-% model hits; TypeXIIIA_firmi distant/opposite-strand calls unresolved; TypeV
-% gene-separated context; large TypeIA_IIAI gap peak confounded by repeated
-% genomes and one intervening CDS. Retain all source candidates and uncertainties.
-% A hit on the opposite strand is NOT experimentally proved transcription.
-% CONTROLS for evolutionary claims: exact RT/cassette/background ancestry,
-% original annotated intervening genes, duplicate windows; no global distance
-% or length filter. Do not confuse 'zero annotated gene' with complete gene data.
-% FIGURE 2C [OPTIONAL]: selected genomic architecture examples with competing
-% explanations. Most family geometry and overlap distributions -> Supplement.
+\paragraph{How far can those landmarks be transferred?}
+This was the central annotation limitation uncovered by the
+project. Historical a1/a2 assignments across 346,455 annotation
+rows consisted of only 21 distinct family-level
+\emph{consensus-coordinate} patterns; they were not verified
+nucleotide positions separately mapped to each RNA molecule.
+Explicit alignment-based a1/a2 projections were examined in
+39 experimentally anchored references, but were not propagated
+as validated per-sequence structure labels across the accepted
+RNA inventory. No complete population-wide msr/msd coordinate
+partition was established. The unsuccessful attempt to transfer
+measured template coordinates through family-model consensus
+positions further illustrated the problem: its comparison to
+a simple positional baseline did not meet the predetermined
+improvement criterion. Therefore, the experimentally informed
+architecture is a source of precise \emph{reference landmarks}
+and candidate hypotheses, rather than a completed annotation
+of every exact RNA sequence.
 
-\section{RNA structure predictions, conservation and experimental correspondence}
+The practical conclusion is that architecture can be described
+at several distinct levels: an experimentally observed feature
+in a named system; a sequence-coordinate feature transferred
+by a checked alignment; a family-model structural hypothesis;
+or a predicted fold with no independent molecular landmark.
+These levels must remain explicit when comparing systems and
+constructing RNA features for downstream research.
+
+% FIGURE/RESULTS DECISION: F3 is the main molecular figure.
+% The existing T5 reference containment source table provides 81/36/32/30/4
+% with the two ambiguous secondary placements explicitly documented.
+% Detailed per-reference positions, model classes and a1/a2 coordinates
+% belong in an appendix; no universal msr/msd call is asserted here.
+% Proposed NEW experiment (NOT RUN): family-aware consensus-column-to-exact
+% RNA-coordinate mapping with strand/gap/partial-hit/conflict checks;
+% positive exact-reference offsets, deliberately shifted negative offsets;
+% independent reference validation and ancestry-aware family coverage.
+% Report feature-specific eligibility and ABSTAIN counts, not invented
+% transcript/branch coordinates.
+
+\section{What structural evidence is available beyond a few molecular references?}
 \label{tbfinal:sec:structure}
 
-\subsection{Predicted fold stability under candidate boundary uncertainty}
-\label{tbfinal:sub:robustness}
+Experimental RNA architectures are available for only a small
+number of retron systems. We therefore tested whether predicted
+secondary structures remain stable to uncertain sequence
+boundaries, whether homologous RNAs show evolutionary evidence
+for paired regions, and how predictions correspond to observed
+structures where source-matched coordinates are available.
 
-% EXISTING B03: 1,086 RNAs (three families), 11,946 folds and boundary/parameter
-% perturbation comparisons. Control for within-sample redundancy is described.
-% Biological question: does an RNA retain predicted paired regions across
-% plausible flanking/extents? This measures PREDICTION STABILITY, NOT accuracy.
-% FIGURE 3A [EXISTING]: pair retention by perturbation and sampled RNA family.
-% OPTIONAL NEW B [NOT APPROVED]: extend to new FAMILY/LINEAGE STRATA only if
-% needed to characterize features identified by proposed architecture study A.
-% No need to refold each redundant genomic hit or force unsupported boundaries.
+First, an RNAfold extent-and-parameter perturbation analysis
+examined 1,086 candidate RNAs from three families, generating
+11,946 folds. The study varied the candidate RNA boundary
+and thermodynamic parameters, rather than treating the
+CM-matched interval as necessarily the complete precursor.
+Most tested RNAs retained substantial subsets of their
+predicted base pairs under the defined perturbations, although
+the degree of agreement fell under joint boundary and
+parameter changes. This identifies potentially useful
+\emph{prediction-stable} features in the sampled families;
+it does not quantify stability in all model families or
+directly measure the native free-RNA conformation.
 
-\subsection{Evolutionary evidence for specific RNA structural elements}
-\label{tbfinal:sub:covariation}
+Second, R-scape analyses tested comparative support for
+model-proposed secondary structures in four families,
+with explicit estimates of statistical power. In those
+diverse CM-guided alignments, observed significant
+covarying-pair counts were close to their estimated
+power-based expectations (30/30.4, 49/47.2, 42/40.8 and
+58/59.6, respectively). By contrast, tests on
+near-identical sequence clusters had insufficient
+power, so their lack of significant covariation was not
+interpreted as evidence against pairing. Two diverse
+families also produced significant candidate pairs
+outside the proposed consensus structure; these motivate
+structural hypotheses, but the alignments were themselves
+CM-guided. They are not yet an independent demonstration
+of additional helices or retron-specific RNA structure.
 
-% EXISTING P07/B11: four diverse family CM-guided alignments have R-scape
-% evidence at measured statistical power; 38 and 45 off-consensus significant
-% candidate pairs in two families. Earlier sequence-clustered B11 null tests
-% were largely powerless. SAME-ALIGNMENT CaCoFold is not an independent test.
-% Claim only: STRUCTURAL HYPOTHESES CONDITIONAL ON CM GUIDANCE, FAMILY,
-% ANCESTRY, ALIGNMENT, PAIR POWER AND TARGET SELECTION.
-% OPTIONAL NEW C [NOT APPROVED]: one predeclared biologically important helix,
-% sufficiently diverse independent RT/cassette lineages, sequence-only and
-% model-conditioned alignments, matched REAL RNA alignment/artifact controls,
-% power and multiplicity accounting. Stop if independent endpoint alignment
-% or statistical power is inadequate. Do not rerun all covariation tests.
-% FIGURE 3B [EXISTING / POSSIBLE NEW]: pair support versus power and assumptions.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figures_task_b/drafts/F4_covariation_vs_power.pdf}
+\caption[Comparative RNA structural evidence and statistical power]{
+\textbf{Structural support evaluated against statistical power.}
+Observed and expected covarying pairs are compared within the
+four tested RNA families, with low-divergence examples illustrating
+that lack of statistical power is not evidence of absent pairing.
+Because the alignments were generated using family covariance
+models, this is model-conditional comparative evidence. Significant
+pairs outside consensus structures remain candidates for
+independent structural investigation. Existing Task B figure;
+final interpretation and print-scale layout are subject to
+the recorded source limitations.}
+\label{tbfinal:fig:covariation}
+\end{figure}
 
-\subsection{Observed structures and relation to published functional data}
-\label{tbfinal:sub:observed}
+Third, folding predictions were evaluated against observed
+intramolecular base pairs in 14 native-context structural
+deposits from six retron systems. Agreement varied among systems
+and depended on the molecular assembly represented in the
+structure; repeated chains or deposits did not supply
+independent retron systems. In particular, an engineered
+Eco1 structure containing a separately supplied a2
+oligonucleotide tests an intermolecular state that cannot
+be recovered by folding one continuous RNA sequence.
+Reanalysis of published Eco1 variant measurements also
+linked some predicted structural changes to RT-DNA abundance,
+but sublibrary-specific readouts and contrasting effects
+prevent treating that correlation as a general causal
+feature of retron RNAs. These comparisons support a
+\emph{state- and system-dependent} use of structure predictions.
 
-% EXISTING B06: compare predicted intramolecular base pairs to observable
-% positions in native-context PDB deposits: 14 deposits from roughly six
-% biological systems, NOT 36 independent chains. The engineered Eco1
-% 14-nt a2 supplied in trans is a distinct molecular state and must not be
-% scored as a free single-RNA-fold failure. Existing unrelated RNA comparator
-% is not matched for length/construct state; no retron-specificity inference.
-% EXISTING B05: Eco1 variant readouts differ among sublibraries/endpoints;
-% separate predicted fold retention/RT-DNA correlation and mutation tolerance;
-% include all signs and measurement confounds, not a universal causal conclusion.
-% FIGURE 3C [EXISTING, REFORMAT]: observed-vs-predicted pairing in defined
-% reference constructs, biological system/deposit counts and state labels.
-% SUPPLEMENT: full structure/chain metadata and variant-control tables.
-% NEW wet-lab RNA-end or compensation/rescue is a DIFFERENT, optional
-% mechanistic project, not necessary to finish a computational RNA-feature
-% characterization chapter.
+\paragraph{Feature availability for downstream research.}
+We finally asked what molecular information could actually
+be attached to the exact candidate RNA sequences.
+Among the 23,133 sequences, existing assets include
+16,357 RNAfold predictions, 17,323 pooled
+RiNALMo embeddings and 10,549 region-level token embeddings.
+The union of RNAs with any embedding is 17,328; a further
+143 have a fold but no embedding, yielding 17,471 with
+at least one fold or embedding and 5,662 with neither.
+These are representation assets, not experimentally
+mapped architecture coordinates. The accepted RNA collection
+currently contains no deposited-structure-derived feature
+annotations transferred onto its individual RNA records;
+only 39 exact sequences have source-mapped measured
+template intervals. Table~\ref{tbfinal:tab:features}
+separates the quantities relevant to molecular
+characterization and later native-partner analysis.
 
-\section{Evidence-graded molecular features and readiness for Task C}
-\label{tbfinal:sec:resource}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}XrX@{}}
+\toprule
+\textbf{Existing RNA-side asset or evidence} &
+\textbf{Exact RNAs} & \textbf{Interpretation} \\
+\midrule
+Oriented candidate nucleotide sequence & 23,133 &
+CM-ascertained interval, not known native transcript \\
+RNAfold prediction & 16,357 &
+Predicted secondary structure on an exact interval \\
+Pooled RiNALMo embedding & 17,323 &
+Per-sequence model input feature \\
+Region-level token embedding & 10,549 &
+Model feature from a different sequence extent \\
+\textbf{Any embedding or RNAfold prediction} & \textbf{17,471} &
+Available representation, not a measured feature \\
+Complete measured-template correspondence & 39 &
+Nucleotide-level transfer from a published product \\
+Deposited-structure-derived per-RNA annotation & 0 &
+Reference observations not yet assigned in the RNA release \\
+Per-RNA a1/a2 and msr/msd boundaries & -- &
+No accepted population-wide mapped coordinate release \\
+\bottomrule
+\end{tabularx}
+\caption[Available retron RNA molecular representations and measured labels]{
+\textbf{Molecular annotation and representation availability.}
+Denominator: 23,133 distinct exact oriented CM-extracted RNA sequences.
+Counts of different embedding and fold assets overlap and must not
+be summed. The 39 complete product-template correspondences are
+source-linked reference mappings, not 39 independent evolutionary
+systems. A family-consensus a1/a2 window is not a nucleotide-level
+annotation of each RNA molecule.}
+\label{tbfinal:tab:features}
+\end{table}
 
-\subsection{The representation inventory is not the feature-label inventory}
-\label{tbfinal:sub:features}
+\paragraph{Synthesis and planned extension.}
+These investigations identify a molecularly informative,
+but unevenly annotated, RNA collection: specific reference
+systems have experimentally observed structural features;
+some families show stable predicted pairings and comparative
+support; and many exact sequences have reusable numerical
+representations. What remains incomplete for the original
+Task B objective is a \emph{sequence-specific map of
+architectural features across eligible RNA families}.
+A focused subsequent study would project CM alignment
+columns to each exact RNA's coordinates, check strand,
+insertions and partial model coverage, distinguish alternative
+placements, and test feature locations against the
+experimentally mapped references wherever possible.
+Its primary outcomes would be family-specific feature
+coverage, agreement, ambiguity and explicit abstention,
+with genomic redundancy and evolutionary lineages handled
+according to the inference being made. Such annotations,
+if successfully validated and approved, could furnish
+interpretable RNA-side inputs for the next chapter's
+investigation of native RT--ncRNA correspondence. The
+present chapter does not presume that this proposed study
+has been executed.
 
-% EXISTING: 23,133 exact RNA sequences, 16,357 existing RNAfold predictions;
-% 17,328 with any EMBEDDING plus 143 FOLD-ONLY = 17,471 with embedding and/or
-% fold; 5,662 with neither. Older T7 caption '17,328 any representation' is
-% wrong if predicted folds count. Only 39 accepted RNA sequences have reported
-% completely mapped measured template intervals. Zero accepted RNAs currently
-% carry deposited structure-derived nucleotide annotations in the release.
-% These are different evidence and counting units, not 17,471 validated RNA
-% molecular architectures.
-%
-% FIGURE 4 [EXISTING SOURCE + POSSIBLE STUDY A]: by family/evidence tier,
-% source-linked exact sequence, model-hypothesis, predicted pairs, measured site,
-% confirmed/ambiguous/unknown and whether eligible for Task C.
-% TABLE 4 [EXISTING, CORRECT]: counts/denominators/traceable data fields,
-% embedding input span, observed labels and missingness/abstention.
-
-\subsection{Bounded implications for native RT--ncRNA correspondence}
-\label{tbfinal:sub:taskC}
-
-% Research purpose: produce auditable RNA-side inputs for the next chapter:
-% RNA family context, exact sequence/length, uncertainty-graded structure,
-% conserved motifs when supported, and features/embeddings with source version.
-% Keep native association separate from molecular recognition/compatibility:
-% those are questions for Task C and prospective assays, already distinguished
-% in the thesis introduction. Avoid repeating generic warnings in each paragraph.
-% Priority: RNA annotations that are INDIVIDUAL-MOLECULE specific and meaningful,
-% not more features that merely encode the same CM family label.
-
-\section{Synthesis and scientific decisions}
-\label{tbfinal:sec:synthesis}
-
-% SUMMARY STRUCTURE, to complete only from verified outcomes:
-% 1. What RNA populations and candidate families were recoverable?
-% 2. Which a1/a2/template/priming features were actually observed and mapped?
-% 3. How far can individual-RNA structure predictions be defended by model
-%    coverage, independent reference observation and comparative evolution?
-% 4. Which exact-RNA feature entries exist for Task C, and which remain unknown?
-% 5. Which truly new study, IF ANY, changes a defensible biological claim?
-%
-% WORK DISPOSITION: preserve T5, reference structure, controlled B03/P07,
-% state-corrected B06 and qualified resource findings; keep RiNALMo/MINERVA,
-% B05 full sublibrary audit and failed P04 transfer concise or supplemental.
-% Proposed per-RNA architecture mapping (A) is a CONDITIONAL priority; broader
-% RNAfold tests (B), independent helix experiment (C), discovery and new wet lab
-% require separate biological hypotheses, input feasibility and explicit approval.
-% NO NEW BIOLOGICAL COMPUTATION OR THESIS INCLUDE CHANGE IS AUTHORIZED HERE.
+% SUPPORTING MATERIAL: existing F1 figure (RiNALMo) and F6
+% fold-vs-deposit figure, full T5 reference cases, B03 boundary
+% perturbation and family tables, MINERVA controls/candidate list,
+% detailed CM-family models, full Eco1 sublibrary outcomes,
+% and source/annotation feature matrix.
+% SCIENTIFIC STATUS: NO new analysis was executed in writing this draft.
+% The proposed coordinate-mapping study is NOT approved or part of Results.
 % =============================================================================
