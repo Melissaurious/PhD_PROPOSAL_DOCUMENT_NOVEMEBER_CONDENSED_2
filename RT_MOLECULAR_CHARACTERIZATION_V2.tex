@@ -750,21 +750,80 @@ resolved at type level one type retains 8 of its 22, so \textbf{no statement
 about that type, or comparing it with any other, is made anywhere in this
 work}. The type examined in detail below retains 95 of 103.
 
-\paragraph{Two deliverables.} The placement tree reports where
-\pending{approximately 500 stratified representatives, and in tabular form all
-10,350,} attach, with per-query weights, pendant lengths and abstention counts,
-every statement of the form ``attaches within clade~X''. Separately, a de novo
-tree of a single type, in which our sequences are tips carrying their own
-branches rather than grafts onto a fixed topology, mirrors the type-specific
-tree of the published survey. Type~XI is the natural target on three grounds:
-it holds the most unanchored diversity among well-covered types, with 4,935
-eligible proteins across 1,319 core clusters; its reference coverage is 95 of
-103 tips; and the published survey reports candidate novel XI-like lineages
-there, so the comparison engages a specific published claim rather than
-producing a tree in isolation. Type~XII supplies the outgroup as the nearest
-type with adequate coverage. Expected outcome: \pending{the distribution of
-placements across published clades, and whether unanchored diversity
-concentrates in particular clades or is dispersed, are unmeasured}.
+\paragraph{What the placement reached.} All 10,387 queries --- 10,350 Tier~B
+representatives, one per eligible core cluster and standing for 54,431 proteins
+across 91 phyla, together with the calibration and negative panels --- were
+placed in a single batch, so no threshold is transferred between runs, and the
+realised in-batch calibration reproduced the standalone run to five decimal
+places. \textbf{8,794 of the 10,335 reference-free core clusters ($85.1\%$)
+received a placement passing the pendant rule, standing for 28,783 proteins.}
+Against the achievable ceiling --- the 9,234 reference-free clusters that have
+an eligible representative at all --- the figure is $95.2\%$. The shortfall is
+two different things and is not merged: 1,101 clusters had no eligible
+representative and were never queried, and 440 were queried and abstained. The
+$2.11\%$ of the collection that exact identity could reach is therefore no
+longer the limit on evolutionary statements; the limit is now what a placement
+can support.
+
+\paragraph{Reference-free diversity disperses, but not evenly.} Every one of
+the 12 published clades receives reference-free queries, spread across 1,443 of
+3,625 reference edges, so this is not one unexplored corner of the tree. The
+distribution is nonetheless not that of the reference-anchored representatives
+placed in the same batch, which is the correct control because both are our
+proteins differing only in whether a published reference sits in their cluster
+($\chi^2 = 195.0$, 11 d.f.). Reference-free diversity is enriched around clade
+11 (odds ratio $3.23$) and depleted around clades 1 and 9 ($0.54$ and $0.56$).
+Two qualifications travel with that. The ratios for the smallest clades rest on
+1--24 reference tips and 4--8 anchored comparators and are unstable. And the
+clade 11 enrichment is measured where the reference set is itself thinnest, so
+part of it is a statement about missing references rather than about our
+proteins --- which is why no claim is made about the corresponding published
+type, for which only 8 of 22 tips are available.
+
+\paragraph{Abstentions, and the two reasons the rule is weaker than it looks.}
+440 Tier~B queries ($4.25\%$) abstained. \textbf{All 440 are unanchored and
+none of the 1,116 anchored representatives abstained}, and they concentrate in
+small clusters --- $5.4\%$ of singletons against 0 of the 68 clusters holding
+100 or more proteins --- which is what one expects if abstention tracks
+divergence from the reference set rather than any property of the query.
+
+The rule is nonetheless weaker than its calibration suggested, in two ways that
+are reported rather than smoothed. First, the Tier~B pendant histogram declines
+smoothly through the threshold with no gap, and \textbf{207 queries ($2.00\%$)
+fall inside the $0.205$-unit window in which no calibration observation
+exists}; 73 pass and 134 abstain, and nothing available resolves which side is
+right. Second, and more material: \textbf{the separation between retron and
+non-retron pendant lengths is a property of the placement program's default
+edge-selection heuristic, not of pendant length itself.} Re-placing the
+identical batch while evaluating all 3,625 edges rather than a candidate
+subset raises the canonical maximum from $1.438$ to $1.846$, against an
+unchanged non-retron minimum of $1.643$ --- the two distributions overlap, and
+no separating window exists. All 20 non-retron references are still rejected at
+the threshold in both configurations, so the rule still does the job it was
+built for; what fails is the claim of a \emph{gap}. Under exhaustive evaluation
+160 Tier~B decisions flip, abstentions rise to 513, and the top edge differs
+for $21.3\%$ of queries. The primary run is the default configuration, because
+a threshold is valid only in the configuration it was calibrated in, but this
+qualification is cited wherever the rule is.
+
+Two further results reinforce the clade-level restriction from independent
+directions. Under exhaustive evaluation the median query needs three edges to
+accumulate $95\%$ of its likelihood weight and $39.5\%$ need more than three,
+so individual edge assignments are not sharp. And placing the same Tier~A
+panel through the published alignment mechanism instead of the fixed frame
+agrees on the top edge for only $60\%$ of queries but on the clade for
+$90.4\%$. \textbf{Clade-level statements are supported; edge-level and
+sister-relationship statements are not, and none is made.}
+
+\paragraph{The remaining deliverable.} A de novo tree of a single type, in
+which our sequences are tips carrying their own branches rather than grafts
+onto a fixed topology, mirrors the type-specific tree of the published survey.
+Type~XI is the target: it holds 4,935 eligible proteins across 1,319 core
+clusters, its reference coverage is 95 of 103 tips, and the published survey
+reports candidate novel XI-like lineages there, so the comparison engages a
+specific published claim. Type~XII supplies the outgroup.
+\pending{The type~XI topology and the position of our tips within it are not
+yet analysed.}
 
 \paragraph{One standing qualifier.} A published type label is a classifier
 output, not a lineage: the published thresholds overlap for 17 of 29 types, so
@@ -873,10 +932,9 @@ Structural alignment of candidate models against RT, unrelated-fold and
 non-RT-polymerase target sets, criteria recalibrated to cohort size ratios and
 frozen before scoring & days\\
 \addlinespace
-\cref{rtmol:sec:tree} & Placement distribution; type~XI de novo tree &
-Deliverables C and D of the validated placement protocol, with the pendant
-rule frozen at 1.5. Placement must be read within a single batch, because
-pendant length is not exactly run-invariant & days\\
+\cref{rtmol:sec:tree} & Type~XI de novo topology &
+Deliverable D. Placement (C) is complete: $85.1\%$ of reference-free clusters
+reached, with the heuristic-dependence qualification reported & hours\\
 \bottomrule
 \end{tabularx}
 \caption[Pending results and the procedures that produce them]{%
