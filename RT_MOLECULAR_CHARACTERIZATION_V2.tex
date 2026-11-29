@@ -780,7 +780,8 @@ across 91 phyla, together with the calibration and negative panels --- were
 placed in a single batch, so no threshold is transferred between runs, and the
 realised in-batch calibration reproduced the standalone run to five decimal
 places. \textbf{8,794 of the 10,335 reference-free core clusters ($85.1\%$)
-received a placement passing the pendant rule, standing for 28,783 proteins.}
+received a placement passing the pendant rule, standing for 28,783 proteins}
+(\cref{rtmol:fig:placement} shows the Tier~A subset).
 Against the achievable ceiling --- the 9,234 reference-free clusters that have
 an eligible representative at all --- the figure is $95.2\%$. The shortfall is
 two different things and is not merged: 1,101 clusters had no eligible
@@ -838,6 +839,35 @@ panel through the published alignment mechanism instead of the fixed frame
 agrees on the top edge for only $60\%$ of queries but on the clade for
 $90.4\%$. \textbf{Clade-level statements are supported; edge-level and
 sister-relationship statements are not, and none is made.}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_task_a/F46c_tierA_placement.pdf}
+\caption[Tier~A representatives placed on the recalibrated reference
+framework]{\textbf{Where our representatives attach to the published
+framework.} \textbf{This is a placement onto a recalibrated published
+topology, not a de novo phylogeny}: branch lengths have been re-optimised and
+are not the published lengths, and the topology itself is held fixed. All 500
+Tier~A representatives are drawn --- 484 placements, 5 flagged just below the
+abstention threshold, and 11 abstentions --- as an outer ring with their own
+markers rather than as tips, filled for the 168 whose cluster contains an exact
+match to a published reference and open for the 332 unanchored. Two sit on
+edges ancestral to more than one published clade and are shown as such rather
+than forced into one. \textbf{Abstentions are drawn as abstentions}, hatched
+and pinned to the rim outside the pendant scale so that an unplaceable query
+cannot be read as a large value on it. Clades with fewer than ten usable
+reference tips are marked, because the anchored-against-unanchored contrast is
+not interpretable on them --- these are the clades carrying the inflated odds
+ratios in the concentration result. One clade receives colour but no arc:
+contiguity in this rendering is not monophyly. \textbf{A best-edge placement is
+not evidence of retron identity}: a published non-retron reverse transcriptase
+places at likelihood weight $1.0000$, which is why abstention is governed by
+pendant length and never by weight. A core cluster is a redundancy unit and
+never a lineage. The framework is 1,814 of the 1,928 published tips, with
+per-clade coverage that is not uniform and is reported per clade in the text.
+The threshold's dependence on the placement program's edge-selection heuristic
+is a methodological qualification and is stated in the text rather than here.}
+\label{rtmol:fig:placement}
+\end{figure}
 
 \paragraph{A de novo tree of one type, and why it returns a negative.}
 Placement grafts queries onto a fixed published topology, so our proteins never
