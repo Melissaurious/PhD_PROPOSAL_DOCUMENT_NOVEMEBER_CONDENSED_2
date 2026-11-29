@@ -384,6 +384,12 @@ occurs in 82 of 177 retron units ($0.46$) and in 3 of 7 group~II intron units
 Region~Y is reported as indicative only and carries no weight in any
 conclusion.
 
+Conservation across the core is in any case positional rather than global:
+over the full-core stratum only 161 of 3,295 group-by-state cells are fully
+invariant, across 165 states and the 20 groups that reach ten distinct
+proteins (\cref{rtmol:fig:core}D). Near-invariance belongs to a few specific
+positions, principally the catalytic ones, and not to the core as a whole.
+
 The practical consequence is that the one candidate sequence signature for Q2
 is a \emph{literal local-sequence feature}, not a positional one --- the third
 of the three outcomes set out above, and the one that was least expected. What
@@ -627,14 +633,38 @@ only against the nearest retron structure, so the experiment can return ``this
 is a group~II intron maturase'' rather than being able only to confirm or fail
 to confirm a retron.
 
-\paragraph{Primary endpoint.} The fraction of ambiguous candidates whose
-identity is resolved by structure, reported separately for Q1 resolution
-(RT-like fold recovered) and Q2 resolution (retron association supported beyond
-sequence). \textbf{Recovery of generic RT homology without retron resolution is
-an informative result and will be reported as such.} Expected outcome:
-\pending{of the 77 modelled C4 candidates, the number recovering an RT fold
-above the control-calibrated margin is unmeasured}; \pending{the number
-additionally resolving retron association is unmeasured}.
+\paragraph{Primary endpoint, and the gate in front of it.} The intended
+endpoint is the fraction of ambiguous candidates whose identity structure
+resolves, reported separately for Q1 resolution (an RT-like fold recovered
+above the decoy-calibrated threshold) and Q2 resolution (retron association
+supported beyond sequence), with recovery of generic RT homology and no retron
+resolution reported as the informative outcome it would be. Ahead of it sits a
+reproducibility gate, declared first because a cohort rate means nothing if the
+instrument does not reproduce: the 28 proteins modelled by both predictors are
+compared against each other on identical sequences, and the cohort scoring
+proceeds only if that agreement clears a prospectively frozen bar.
+
+\textbf{The gate failed, and the stop rule fired.} The frozen criterion
+required at least 24 of 28 pairs at a structural-similarity score of $0.70$ or
+above, conjunctively with a median of $0.80$; the observed values were 23 of 28
+and a median of $0.862$. Cohort rates were therefore not computed, no threshold
+was moved, no target set expanded and no panel enlarged. The disagreement is
+genuine rather than instrumental: all 28 pairs carry byte-identical parsed
+sequences verified residue by residue, and the measurement chain itself
+reproduces exactly when a model is compared with itself.
+
+Two things make this a usable result rather than a dead end. First, the failure
+is about \emph{geometry and not fold}: all 28 pairs exceed the conventional
+same-fold threshold of $0.50$, so the two predictors agree on the fold in every
+case and disagree on detailed placement in five. Second, and recorded as a
+qualified observation, \textbf{the gate was set above the decision threshold of
+the endpoint it gates} --- Q1 decides at $0.50$, the level at which the
+instrument demonstrably does reproduce --- which is a specification error made
+before any score existed. Correcting it is legitimate only prospectively: with
+the numbers in view, lowering the bar is precisely the move that
+pre-registration exists to prevent, so the bar stands and the failure is
+reported. \pending{Q1 and Q2 cohort rates are not computed, pending a
+re-specified gate at adequate size.}
 
 \paragraph{What the feasibility work established, and what it did not.}
 The earlier structural exercise calibrated this instrument; it did not
@@ -744,21 +774,132 @@ resolved at type level one type retains 8 of its 22, so \textbf{no statement
 about that type, or comparing it with any other, is made anywhere in this
 work}. The type examined in detail below retains 95 of 103.
 
-\paragraph{Two deliverables.} The placement tree reports where
-\pending{approximately 500 stratified representatives, and in tabular form all
-10,350,} attach, with per-query weights, pendant lengths and abstention counts,
-every statement of the form ``attaches within clade~X''. Separately, a de novo
-tree of a single type, in which our sequences are tips carrying their own
-branches rather than grafts onto a fixed topology, mirrors the type-specific
-tree of the published survey. Type~XI is the natural target on three grounds:
-it holds the most unanchored diversity among well-covered types, with 4,935
-eligible proteins across 1,319 core clusters; its reference coverage is 95 of
-103 tips; and the published survey reports candidate novel XI-like lineages
-there, so the comparison engages a specific published claim rather than
-producing a tree in isolation. Type~XII supplies the outgroup as the nearest
-type with adequate coverage. Expected outcome: \pending{the distribution of
-placements across published clades, and whether unanchored diversity
-concentrates in particular clades or is dispersed, are unmeasured}.
+\paragraph{What the placement reached.} All 10,387 queries --- 10,350 Tier~B
+representatives, one per eligible core cluster and standing for 54,431 proteins
+across 91 phyla, together with the calibration and negative panels --- were
+placed in a single batch, so no threshold is transferred between runs, and the
+realised in-batch calibration reproduced the standalone run to five decimal
+places. \textbf{8,794 of the 10,335 reference-free core clusters ($85.1\%$)
+received a placement passing the pendant rule, standing for 28,783 proteins}
+(\cref{rtmol:fig:placement} shows the Tier~A subset).
+Against the achievable ceiling --- the 9,234 reference-free clusters that have
+an eligible representative at all --- the figure is $95.2\%$. The shortfall is
+two different things and is not merged: 1,101 clusters had no eligible
+representative and were never queried, and 440 were queried and abstained. The
+$2.11\%$ of the collection that exact identity could reach is therefore no
+longer the limit on evolutionary statements; the limit is now what a placement
+can support.
+
+\paragraph{Reference-free diversity disperses, but not evenly.} Every one of
+the 12 published clades receives reference-free queries, spread across 1,443 of
+3,625 reference edges, so this is not one unexplored corner of the tree. The
+distribution is nonetheless not that of the reference-anchored representatives
+placed in the same batch, which is the correct control because both are our
+proteins differing only in whether a published reference sits in their cluster
+($\chi^2 = 195.0$, 11 d.f.). Reference-free diversity is enriched around clade
+11 (odds ratio $3.23$) and depleted around clades 1 and 9 ($0.54$ and $0.56$).
+Two qualifications travel with that. The ratios for the smallest clades rest on
+1--24 reference tips and 4--8 anchored comparators and are unstable. And the
+clade 11 enrichment is measured where the reference set is itself thinnest, so
+part of it is a statement about missing references rather than about our
+proteins --- which is why no claim is made about the corresponding published
+type, for which only 8 of 22 tips are available.
+
+\paragraph{Abstentions, and the two reasons the rule is weaker than it looks.}
+440 Tier~B queries ($4.25\%$) abstained. \textbf{All 440 are unanchored and
+none of the 1,116 anchored representatives abstained}, and they concentrate in
+small clusters --- $5.4\%$ of singletons against 0 of the 68 clusters holding
+100 or more proteins --- which is what one expects if abstention tracks
+divergence from the reference set rather than any property of the query.
+
+The rule is nonetheless weaker than its calibration suggested, in two ways that
+are reported rather than smoothed. First, the Tier~B pendant histogram declines
+smoothly through the threshold with no gap, and \textbf{207 queries ($2.00\%$)
+fall inside the $0.205$-unit window in which no calibration observation
+exists}; 73 pass and 134 abstain, and nothing available resolves which side is
+right. Second, and more material: \textbf{the separation between retron and
+non-retron pendant lengths is a property of the placement program's default
+edge-selection heuristic, not of pendant length itself.} Re-placing the
+identical batch while evaluating all 3,625 edges rather than a candidate
+subset raises the canonical maximum from $1.438$ to $1.846$, against an
+unchanged non-retron minimum of $1.643$ --- the two distributions overlap, and
+no separating window exists. All 20 non-retron references are still rejected at
+the threshold in both configurations, so the rule still does the job it was
+built for; what fails is the claim of a \emph{gap}. Under exhaustive evaluation
+160 Tier~B decisions flip, abstentions rise to 513, and the top edge differs
+for $21.3\%$ of queries. The primary run is the default configuration, because
+a threshold is valid only in the configuration it was calibrated in, but this
+qualification is cited wherever the rule is.
+
+Two further results reinforce the clade-level restriction from independent
+directions. Under exhaustive evaluation the median query needs three edges to
+accumulate $95\%$ of its likelihood weight and $39.5\%$ need more than three,
+so individual edge assignments are not sharp. And placing the same Tier~A
+panel through the published alignment mechanism instead of the fixed frame
+agrees on the top edge for only $60\%$ of queries but on the clade for
+$90.4\%$. \textbf{Clade-level statements are supported; edge-level and
+sister-relationship statements are not, and none is made.}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_task_a/F46c_tierA_placement.pdf}
+\caption[Tier~A representatives placed on the recalibrated reference
+framework]{\textbf{Where our representatives attach to the published
+framework.} \textbf{This is a placement onto a recalibrated published
+topology, not a de novo phylogeny}: branch lengths have been re-optimised and
+are not the published lengths, and the topology itself is held fixed. All 500
+Tier~A representatives are drawn --- 484 placements, 5 flagged just below the
+abstention threshold, and 11 abstentions --- as an outer ring with their own
+markers rather than as tips, filled for the 168 whose cluster contains an exact
+match to a published reference and open for the 332 unanchored. Two sit on
+edges ancestral to more than one published clade and are shown as such rather
+than forced into one. \textbf{Abstentions are drawn as abstentions}, hatched
+and pinned to the rim outside the pendant scale so that an unplaceable query
+cannot be read as a large value on it. Clades with fewer than ten usable
+reference tips are marked, because the anchored-against-unanchored contrast is
+not interpretable on them --- these are the clades carrying the inflated odds
+ratios in the concentration result. One clade receives colour but no arc:
+contiguity in this rendering is not monophyly. \textbf{A best-edge placement is
+not evidence of retron identity}: a published non-retron reverse transcriptase
+places at likelihood weight $1.0000$, which is why abstention is governed by
+pendant length and never by weight. A core cluster is a redundancy unit and
+never a lineage. The framework is 1,814 of the 1,928 published tips, with
+per-clade coverage that is not uniform and is reported per clade in the text.
+The threshold's dependence on the placement program's edge-selection heuristic
+is a methodological qualification and is stated in the text rather than here.}
+\label{rtmol:fig:placement}
+\end{figure}
+
+\paragraph{A de novo tree of one type, and why it returns a negative.}
+Placement grafts queries onto a fixed published topology, so our proteins never
+acquire branches of their own. A second, smaller experiment was therefore built
+in which they do: a de novo maximum-likelihood tree of 400 tips --- 258 of our
+type~XI representatives, standing for 1,935 eligible proteins, with 95
+published type~XI references and 47 type~XII references as an outgroup ---
+mirroring the type-specific tree of the published survey, which reports
+candidate novel XI-like lineages there.
+
+\textbf{It does not support the conclusions it was designed to test, and the
+reason is characters rather than taxa.} At face value 205 of our 258 tips fall
+in clades containing no published reference, which would be a large unsampled
+diversity claim; the support values refuse it, the 162-tip block carrying most
+of that count standing at a bootstrap value of 28. The outgroup is not
+monophyletic --- 45 of the 47 type~XII references sit inside the ingroup ---
+so the root is not placed and no basal, ancestral or early-diverging statement
+is available. Support is bimodal in the way 204 distinct site patterns across
+400 tips predicts: a median of 97 with the deep nodes among the 52 below 50,
+so shallow splits resolve and the backbone does not. Only eight groups of two
+or three tips are supported above the threshold. \textbf{No novel type~XI
+lineage is claimed, and no count of them.}
+
+One result does survive, and it is not the one sought. \textbf{The published
+type~XI/type~XII boundary is not recoverable from the RT core alone}: two types
+the classifier separates, sister types within one published clade, are
+interdigitated here with no supported boundary between them. That is de novo
+corroboration of the standing qualifier below, reached independently of the
+classifier's own calibration. Resolving the question the experiment was built
+for needs more characters rather than fewer tips --- the RT core plus flanking
+regions, with its own model selection and controls --- and that is a separate
+experiment which has not been run.
 
 \paragraph{One standing qualifier.} A published type label is a classifier
 output, not a lineage: the published thresholds overlap for 17 of 29 types, so
@@ -862,15 +1003,16 @@ Re-run the six-profile panel including \texttt{Trypsin\_2}, \texttt{TIR},
 The constant is now derived (median 145, p90 250 over 19 chains); the
 architecture counts still use the superseded 106 and are upper bounds & hours\\
 \addlinespace
-\cref{rtmol:sec:rescue} & Recovery rate among the 764 modelled candidates &
-Structural alignment of candidate models against RT, unrelated-fold and
-non-RT-polymerase target sets, criteria recalibrated to cohort size ratios and
-frozen before scoring & days\\
+\cref{rtmol:sec:rescue} & Q1 and Q2 recovery, currently gated &
+Enlarge the both-predictor agreement set beyond 28 and re-specify the gate at
+the endpoint's own decision threshold, both declared before scoring. All other
+assets are built: 93 reference structures across three target sets, 764 models,
+592 error matrices & days\\
 \addlinespace
-\cref{rtmol:sec:tree} & Placement distribution; type~XI de novo tree &
-Deliverables C and D of the validated placement protocol, with the pendant
-rule frozen at 1.5. Placement must be read within a single batch, because
-pendant length is not exactly run-invariant & days\\
+\cref{rtmol:sec:tree} & Resolution of within-type structure &
+A purpose-built alignment of the RT core plus flanks, with its own model
+selection and controls. The 205-state frame cannot resolve a 400-tip panel,
+which is a character limit and not a sampling one & new experiment\\
 \bottomrule
 \end{tabularx}
 \caption[Pending results and the procedures that produce them]{%
