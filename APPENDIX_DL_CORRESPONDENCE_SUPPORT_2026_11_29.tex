@@ -181,16 +181,19 @@ The 3,521 genomic groups were split
 10,180/1,272/1,268 across train/validation/test,
 but 16 test records duplicated exact training pairs.
 The 400-locus 2AFC evaluation reused loci across
-alternative comparisons (139,172 different-family
-and 20,336 same-family ordered comparisons);
-seeds and pairwise comparisons are not independent
-biological replicates.
+139,172 different-family and 20,336 same-family
+ordered comparisons (the latter excludes 92
+byte-identical-ncRNA comparisons). Moreover, 19.5\%
+of test rows have a same-family neighbour with
+sequence containment at least 0.9 within the test set.
+Neither seeds nor pairwise comparisons are
+independent biological replicates.
 
 \begin{table}[htbp]
 \centering\small
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Family withheld & Excluded-family RT-choice & Matched removal control \\
+Family withheld & Held-out-family LOCO & Group-matched control \\
 \midrule
 TypeIB1 & $0.6017\pm0.0217$ & $0.7419\pm0.0084$ \\
 TypeIIIA3 & $0.5363\pm0.0274$ & $0.6115\pm0.0185$ \\
@@ -198,15 +201,38 @@ TypeIV & $0.5020\pm0.0380$ & $0.7136\pm0.0348$ \\
 TypeXIII\_Mx65 & $0.6474\pm0.0161$ & $0.7391\pm0.0241$ \\
 \bottomrule
 \end{tabular}
-\caption{Same-family RT-choice 2AFC for four
-held-out families, compared with controls removing
-similar numbers of training genomic groups while
-retaining the test family. Mean $\pm$ SD across
-three training seeds; each pair of arms shares
-the family-specific evaluation loci.}
+\caption{Same-family RT-choice for four held-out-family
+experiments (LOCO in the producer artefacts), compared
+with controls removing the same number of training
+\emph{groups}, not necessarily the same number of
+training rows. The evaluation family remained
+represented in each control. Mean $\pm$ SD reflects
+three model initialisations for one removal draw per
+main arm, not independent sampling uncertainty.
+Within each family the two arms share evaluation loci.}
 \label{tab:dl_conditional_lofo_app}
 \label{tab:dl_conditional_lofo}
 \end{table}
+
+The group-matched removals matched 63, 95, 48 and 64
+training groups, respectively, but not training-row counts:
+for TypeIB1, 454 rows were removed in the LOCO arm
+versus 285 in the group-matched arm. TypeXIII\_Mx65's
+group-matched draw retained 282 of 315 family rows
+after removing 33 within-family rows.
+An additional TypeIB1 \emph{row-matched} control,
+not available for the other families, gave
+RT-choice $0.7113\pm0.0260$ and involved three
+independent removal draws. It is distinct from
+the group-matched TypeIB1 value $0.7419\pm0.0084$.
+The \texttt{rand\_TypeIV\_s2} checkpoint has a
+flagged unexplained validation-loss outlier and
+should be included in audit reports, not treated
+as an independent population-level replicate.
+The per-family evaluations use different matrices
+(114$^2$, 82$^2$, 78$^2$, 73$^2$): their scores
+must not be directly subtracted from the
+400-locus in-domain evaluation.
 
 A 128-target protein-substitution control gave
 mean RNA NLL 1.2115 for the genomic RT,
