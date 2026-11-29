@@ -19,27 +19,44 @@
 \section{Rationale: what must a protein--RNA model learn?}
 \label{sec:dl_aims}
 
-The preceding chapters establish candidate retron populations and examine molecular
-features of their reverse transcriptases (RTs) and associated non-coding RNAs
-(ncRNAs). The research rationale in Section~\ref{sec:retron-thesis-rationale}
-identifies a further question: can features of these molecules be used to infer
-their native correspondence and, eventually, their productive compatibility?
-The distinction is central. Genomic proximity can nominate a cognate RT--ncRNA
-association, but does not prove binding, RT-DNA synthesis or exclusive use of that
-RNA. Likewise, a generic protein--RNA interaction prediction is not a measurement
-of retron reverse-transcription activity.
+The preceding chapters describe a large-scale, traceable collection of
+candidate retron systems and examine molecular signatures of their reverse
+transcriptases (RTs) and associated non-coding RNAs (ncRNAs).
+This creates an opportunity beyond component characterisation:
+in canonical retrons, the RNA serves as the substrate and template
+for its associated RT. When RT identity, candidate RNA architecture,
+genomic context and annotation consistency jointly support a locus,
+the inferred native RT--ncRNA association can provide a
+\emph{biologically informed training label} without requiring a separate
+experiment for every genomic occurrence. Such associations could
+support learning of native correspondence at a scale difficult to
+obtain from individually characterised retron complexes.
 
-We therefore investigated two complementary computational strategies.
-First, we asked whether released protein--RNA prediction methods express
-partner-dependent preferences on a common six-system retron panel. Rather than
-treating their scores as validated compatibility predictions, we examined what
-influences those scores and whether genomic partners are favoured. Second,
-we adapted a protein-conditioned RNA sequence model to retron associations,
-asking whether an RT provides information about its associated RNA beyond
-broad retron-family identity. Both investigations inform the design of a
-future cell-free assay in which the missing functional labels could be measured.
-The endpoint of interest is productive RT-DNA synthesis under defined conditions,
-not prediction of generic binding or cellular genome-editing activity.
+Their evidentiary scope must nevertheless match the question.
+A well-supported genomic association is a candidate native pair,
+not an experimentally verified binding event or RT-DNA-producing
+combination. It is reasonable to hypothesise productive use of
+the associated RNA in a bona fide canonical retron, but the
+available annotation does not establish activity for every
+candidate, and it says still less about whether an RT can
+also use alternative RNAs. Accordingly, the genomic resource
+offers a potentially large \emph{weakly supervised} dataset
+for correspondence; biochemical activity and selectivity
+are distinct targets for subsequent validation and learning.
+
+Within this framework, we investigated two complementary approaches.
+First, we evaluated whether published protein--RNA predictors
+express meaningful partner-dependent preferences on a common
+six-system retron panel, rather than interpreting their outputs
+as validated compatibility measurements. Second, we adapted a
+protein-conditioned RNA model to a pilot corpus of genomic
+retron associations and examined whether RT identity contributes
+to retrieval of the associated RNA, including within families.
+The combined aim is to establish what these model formulations
+can learn from existing evidence, and how prospective
+cell-free RT-DNA measurements could test and improve them.
+This implements the longer-term rationale in
+Section~\ref{sec:retron-thesis-rationale}.
 
 \section{A small retron panel linking computational and experimental questions}
 \label{sec:cell_free_retron_selection}
@@ -137,7 +154,23 @@ models predict an energy for complexes, contact predictors return
 residue--nucleotide maps, and conditional generators predict RNA
 sequence distributions given a protein. These outputs do not share
 a numerical scale, a negative class or a biological endpoint.
-In addition, pair-level train/test separation may leave homologous
+
+The corresponding biological datasets supply different types
+of evidence. For example, eCLIP maps RNA-binding protein
+associations and enriched binding regions in cells
+\cite{dl_eclip2016,dl_eclip2020}; structures archived in the
+Protein Data Bank can resolve particular protein--RNA
+interfaces \cite{dl_pdb2000}. These sources provide experimental
+evidence but differ in molecular coverage, resolution and
+possible selection biases. Retron genome mining instead
+provides scalable \emph{candidate native-partner labels},
+not experimentally observed interfaces or measured affinity.
+Thus the potential advantage of the retron collection is
+\emph{task-relevant scale and biological context}, not an
+assertion that it is universally more reliable than
+experimental protein--RNA datasets.
+
+Pair-level train/test separation may also leave homologous
 molecules or pretraining exposure shared across partitions.
 We therefore treated published predictor outputs as an
 \emph{exploratory transfer probe}, rather than a comparison of
@@ -269,12 +302,23 @@ analyses are documented further in Appendix~\ref{app:dl:scoring}.
 The most informative result is not a method leaderboard.
 Many outputs on this panel are driven largely by individual
 molecule effects; evidence for stable, biologically meaningful
-partner discrimination is limited. Importantly, no complete
-functional $6\times6$ activity matrix exists here to establish
-whether a model's preferred alternative combinations actually
-fail to produce RT-DNA. The mismatch between generic interaction
-training objectives and the desired retron-specific activity
-endpoint motivates testing another learning formulation.
+partner discrimination is limited. These analyses also identify
+practical requirements for later models: report RT-wide and
+RNA-wide score tendencies before interpreting pair effects,
+test candidate rankings rather than raw score magnitude alone,
+and evaluate checkpoint, score-scale and label-selection
+sensitivity. Such diagnostics can be reused on the curated
+genomic correspondence resource and, subsequently, on
+measured functional pairs. They do not by themselves prove
+that a new architecture is necessary. However, the mismatch
+between generic interaction labels and the retron question
+motivates investigating a learning objective based on
+native RT--ncRNA associations.
+
+No complete functional $6\times6$ activity matrix exists here
+to establish whether a model's preferred alternatives produce
+RT-DNA, so these comparisons cannot assess biochemical
+specificity.
 
 \section{Study II: can an RT-conditioned RNA model recover genomic correspondence?}
 \label{sec:dl_conditional_transition}
@@ -294,14 +338,20 @@ transcription.
 We adapted the guide-RNA generation component described by
 Ruffolo \emph{et al.} \cite{ruffolo2025design}. Its frozen ESM-2
 encoder supplies per-residue protein representations to an RNA
-decoder through cross-attention. The retron adaptation used
-12,720 genomically associated RT--ncRNA records, with
-10,180/1,272/1,268 records in training/validation/test
-and no shared genomic groups across these partitions
-(3,521 groups). RNA inputs were covariance-model alignment
-spans, represented as a single segment because reliable
-\emph{msr}/\emph{msd} boundaries were not consistently available.
-No experimentally validated secondary structure was supplied.
+decoder through cross-attention. This feasibility study used a
+\emph{pilot genomic-association corpus} of 12,720 RT--ncRNA
+records, rather than the final reconciled molecular-pair
+resources described in the database chapter.
+The training/validation/test partitions contained
+10,180/1,272/1,268 records and did not share their
+3,521 genomic groups across partitions. RNA inputs were
+covariance-model alignment spans, represented as a single
+segment because reliable \emph{msr}/\emph{msd} boundaries
+were not consistently available. No experimentally
+validated secondary structure was supplied. The resulting
+evaluation examines the feasibility of conditional learning
+from genomic associations; it is not an evaluation of the
+final curated correspondence dataset.
 
 The model scores a pair by mean teacher-forced negative
 log-likelihood (NLL) in nats per included RNA token:
@@ -359,15 +409,20 @@ independent biological replicates.}
 \end{table}
 
 The within-family contrast is the more relevant result for
-partner correspondence: family identity alone cannot
+partner correspondence: broad family identity alone cannot
 choose between two members of that family. The model
 favoured the genomic RT in 80.8\% of same-family RT-choice
 comparisons, but its RNA-choice performance was only 60.4\%.
 This asymmetry is an observed property of conditional scoring,
 not evidence that an RT is intrinsically more important
-than an RNA. Within-family evolutionary relatedness,
-composition and linked-cassette inheritance remain potential
-explanations of the apparent correspondence.
+than an RNA. The same-family comparison is already a
+meaningful control against trivial \emph{between-family}
+discrimination. It does not, however, control explicitly
+for \emph{within-family} evolutionary relatedness,
+sequence composition, or linked-cassette inheritance.
+Testing these alternative explanations on the more
+recently reconciled correspondence resource is a
+prospective investigation, not an analysis claimed here.
 
 \subsection{Does this preference generalise to retron families absent from training?}
 \label{subsec:dl_conditional_lofo}
@@ -393,8 +448,10 @@ the RNA alignment spans can omit relevant flanks, and
 the original six-system panel is not an independent test
 for these checkpoints because several exact or closely
 related pairs occur in training. The main contribution
-of this study is conditional \emph{genomic correspondence}
-with a clearly demonstrated generalisation limitation.
+of this pilot study is conditional \emph{genomic correspondence}
+with a demonstrated limitation for the four families
+withheld from training, motivating evaluation on the
+updated, evidence-stratified resource.
 
 \section{Connecting the models to functional retron experiments}
 \label{sec:dl_joint_implications}
@@ -406,8 +463,13 @@ the evaluation target must be defined before comparing methods.
 Study II shows that protein conditioning can improve retrieval
 of associated RNA sequences within familiar retron families,
 but does not yet disentangle molecular compatibility from
-evolutionary correspondence. Both require direct functional
-reference data to become useful for specificity assessment.
+evolutionary correspondence. These findings motivate
+\emph{two linked learning objectives}: first, learn native
+correspondence using carefully curated genomic associations;
+second, test whether those representations or predictions
+relate to measured productive compatibility. A novel
+network architecture is one possible future route, not
+a conclusion compelled by the present transfer analyses.
 
 The proposed next step is the full $6\times6$ RT--ncRNA
 matrix in which RT-DNA product is measured for all six
@@ -438,19 +500,29 @@ cross-activity in the same tested panel.
 Binding would require a separate measurement.
 
 Such experiments could also \emph{improve} the computational
-work. Functional outcomes could be compared with the stored
+work. Functional outcomes could be compared with stored
 score and likelihood matrices without reinterpreting
-unmeasured pairs as negatives. Retrained or calibrated
-models could then use measured product output, while keeping
-genomic-association training labels distinct from biochemical
-labels. Most importantly, candidate sets should include
-both closely related RTs and divergent systems, and
-evaluation splits should group homologous molecules and
-related loci. This would allow future analyses to ask
-whether RT motifs, domains or structures and RNA
-sequence/architecture features contain complementary
-information about productive pairing, beyond family labels
-and sequence composition.
+unmeasured pairs as inactive. These data could support
+prospective ranking, calibration or fine-tuning against
+measured product output, provided reaction conditions and
+detection limits are explicitly recorded. The six-system
+matrix would be an informative \emph{pilot evaluation},
+not sufficient by itself to train a general functional
+predictor from scratch. A broader functional reference
+should include close RT neighbours as well as divergent
+systems, and evaluate independent protein/RNA/locus
+groups to limit evolutionary and sequence leakage.
+
+Future correspondence experiments should test against
+RNA-only or otherwise controlled conditioning baselines,
+within-family homology-matched alternatives, and RT-wide
+and RNA-wide score effects. Molecular characterization
+offers hypotheses about informative RT motifs, domains
+and structures and RNA sequence, boundaries and
+secondary-structure features; controlled ablations would
+be needed to establish which features improve predictive
+performance. These are \emph{future tests}, not findings
+from the present pilot analyses.
 
 \section{Conclusions and immediate priorities}
 \label{sec:dl_overall_conclusions}
@@ -464,13 +536,16 @@ families represented in training but weaker transfer
 to four withheld families. Neither is a direct result
 about biochemical orthogonality.
 
-The priorities are therefore to validate the RNA
-construct boundaries and experimental controls, obtain
-a reproducible functional matrix, and test whether
-measured pair-dependent RT-DNA output is predicted
-better than by single-molecule, family and phylogenetic
-baselines. This links the database and molecular
-characterisation results to a testable route towards
-prediction, refinement and eventual generation of
-retron RT--ncRNA systems, without claiming that a
-functional design model has already been demonstrated.
+The priorities are therefore to establish evidence-stratified
+and independence-aware correspondence benchmarks from the
+curated resource; validate RNA construct boundaries and
+cell-free assay controls; and obtain a reproducible
+functional activity matrix. A future model should be
+evaluated against single-molecule, family and
+phylogenetic baselines, asking whether its predictions
+add information about \emph{native pairing} and,
+separately, \emph{measured RT-DNA production}.
+This connects genomic evidence and molecular
+characterisation to a feasible programme of model
+evaluation and refinement, with prospective design
+as a longer-term objective rather than an established result.
