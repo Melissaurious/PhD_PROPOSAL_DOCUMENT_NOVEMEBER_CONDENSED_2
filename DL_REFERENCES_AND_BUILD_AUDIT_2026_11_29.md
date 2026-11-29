@@ -40,10 +40,16 @@ These are static checks, **not proof that Overleaf completed a correct BibTeX/La
 
 ## Methods table
 
-The current `tab:dl_method_summary_main` combines the two source tables from `NOVEMBER_25_DL_PART.tex`: input features/fusion, published learning objective, executed checkpoint/retraining/corpus, and type of output. There are nine named methods: seven scalar-producing and two position-resolved. The appendix retains the detailed original-method inventory and technical scoring cautions.
+The current `tab:dl_method_summary_main` combines the two source tables from `NOVEMBER_25_DL_PART.tex`: input features/fusion, published learning objective, executed checkpoint/retraining/corpus, and type of output. There are nine named methods: seven scalar-producing and two position-resolved. The appendix no longer duplicates the methods table; it retains only version/scoring conventions and selected quantitative sensitivity checks. The two original tables remain archived in `NOVEMBER_25_DL_PART.tex`.
 
 ## New figure status
 
 All **existing** active `\\includegraphics` assets were found in the GitHub repository. The optional suggested Study I and Study II result figures have not been created and are **not referenced in `Thesis.tex`**, so they cannot explain existing `?` markers. Use `DL_FIGURE_REQUESTS_BORG_2026_11_29.md` to commission them.
 
 **Verification scope:** GitHub source inspection plus publisher/preprint metadata verification for selected DL citations; no complete TeX/PDF build or original result rerun was performed in this session.
+
+## Appendix placement and condensation (29 November update)
+
+`Appendix_C_RETRON_MINING_SUPPORT.tex` now anchors `F03_melissa_preferred_FINAL_v01.png` immediately after the bacterial/archaeal comparison text, within `landscape` and a non-floating `[H]` figure. The extra commented F03 block and forced page-break lines were removed. The figure is otherwise unchanged; the correction addresses float placement, not the evidence represented in the original figure.
+
+The four compiled appendices retain the Mestre source-method table, application overview, genomic source/RT-family/RNA/geometry tables and figures, and selected DL numerical checks. Redundant prefatory explanations and the repeated DL method table were cut. The main scientific claims and original producer texts were not changed in this pass. Static source checks again found zero missing citation keys, missing active cross-references, duplicate labels or missing referenced image paths; actual rendering still requires a fresh LaTeX build.
