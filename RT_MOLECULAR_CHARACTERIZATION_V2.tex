@@ -633,14 +633,38 @@ only against the nearest retron structure, so the experiment can return ``this
 is a group~II intron maturase'' rather than being able only to confirm or fail
 to confirm a retron.
 
-\paragraph{Primary endpoint.} The fraction of ambiguous candidates whose
-identity is resolved by structure, reported separately for Q1 resolution
-(RT-like fold recovered) and Q2 resolution (retron association supported beyond
-sequence). \textbf{Recovery of generic RT homology without retron resolution is
-an informative result and will be reported as such.} Expected outcome:
-\pending{of the 77 modelled C4 candidates, the number recovering an RT fold
-above the control-calibrated margin is unmeasured}; \pending{the number
-additionally resolving retron association is unmeasured}.
+\paragraph{Primary endpoint, and the gate in front of it.} The intended
+endpoint is the fraction of ambiguous candidates whose identity structure
+resolves, reported separately for Q1 resolution (an RT-like fold recovered
+above the decoy-calibrated threshold) and Q2 resolution (retron association
+supported beyond sequence), with recovery of generic RT homology and no retron
+resolution reported as the informative outcome it would be. Ahead of it sits a
+reproducibility gate, declared first because a cohort rate means nothing if the
+instrument does not reproduce: the 28 proteins modelled by both predictors are
+compared against each other on identical sequences, and the cohort scoring
+proceeds only if that agreement clears a prospectively frozen bar.
+
+\textbf{The gate failed, and the stop rule fired.} The frozen criterion
+required at least 24 of 28 pairs at a structural-similarity score of $0.70$ or
+above, conjunctively with a median of $0.80$; the observed values were 23 of 28
+and a median of $0.862$. Cohort rates were therefore not computed, no threshold
+was moved, no target set expanded and no panel enlarged. The disagreement is
+genuine rather than instrumental: all 28 pairs carry byte-identical parsed
+sequences verified residue by residue, and the measurement chain itself
+reproduces exactly when a model is compared with itself.
+
+Two things make this a usable result rather than a dead end. First, the failure
+is about \emph{geometry and not fold}: all 28 pairs exceed the conventional
+same-fold threshold of $0.50$, so the two predictors agree on the fold in every
+case and disagree on detailed placement in five. Second, and recorded as a
+qualified observation, \textbf{the gate was set above the decision threshold of
+the endpoint it gates} --- Q1 decides at $0.50$, the level at which the
+instrument demonstrably does reproduce --- which is a specification error made
+before any score existed. Correcting it is legitimate only prospectively: with
+the numbers in view, lowering the bar is precisely the move that
+pre-registration exists to prevent, so the bar stands and the failure is
+reported. \pending{Q1 and Q2 cohort rates are not computed, pending a
+re-specified gate at adequate size.}
 
 \paragraph{What the feasibility work established, and what it did not.}
 The earlier structural exercise calibrated this instrument; it did not
@@ -949,10 +973,11 @@ Re-run the six-profile panel including \texttt{Trypsin\_2}, \texttt{TIR},
 The constant is now derived (median 145, p90 250 over 19 chains); the
 architecture counts still use the superseded 106 and are upper bounds & hours\\
 \addlinespace
-\cref{rtmol:sec:rescue} & Recovery rate among the 764 modelled candidates &
-Structural alignment of candidate models against RT, unrelated-fold and
-non-RT-polymerase target sets, criteria recalibrated to cohort size ratios and
-frozen before scoring & days\\
+\cref{rtmol:sec:rescue} & Q1 and Q2 recovery, currently gated &
+Enlarge the both-predictor agreement set beyond 28 and re-specify the gate at
+the endpoint's own decision threshold, both declared before scoring. All other
+assets are built: 93 reference structures across three target sets, 764 models,
+592 error matrices & days\\
 \addlinespace
 \cref{rtmol:sec:tree} & Resolution of within-type structure &
 A purpose-built alignment of the RT core plus flanks, with its own model
