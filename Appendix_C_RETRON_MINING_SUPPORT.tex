@@ -18,21 +18,16 @@
 \chapter{Supplementary analyses of RT mining and retron annotation}
 \label{appendix:database-support}
 
-The condensed database chapter emphasizes the analytical decisions
-that define the molecular resources used in subsequent investigations.
-This appendix preserves the more detailed descriptions of input
-catalogues, annotation composition, candidate RNA evidence and genomic
-architecture. The material is organized by scientific question rather
-than the original order of pipeline outputs.
+Supplementary source inventories, annotation distributions and
+genomic-geometry summaries for Chapter~\ref{rt-mining-characterization}
+are presented below. Denominators differ between records,
+exact proteins and candidate RNA placements.
 
 \section{Input catalogues and uneven genomic representation}
 \label{app:db:sources}
 
-The mining inventory drew on six genomic collections with partially
-overlapping coverage. Table~\ref{table:genome_comparison} reports the
-source-catalogue inputs, not distinct biological genomes or a measure
-of successfully screened assemblies. Retaining this accounting makes
-the origin of the computational corpus inspectable.
+Table~\ref{table:genome_comparison} reports six overlapping
+source-catalogue inventories, not unique screened genomes.
 
 \begin{table}[htbp]
 \centering
@@ -56,14 +51,9 @@ MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
 \label{table:genome_comparison}
 \end{table}
 
-The original analyses also compared the concentration of detection
-records with that of exact protein sequences in species represented
-in the NCBI-associated subset. Table~\ref{tab:rt-deposition} shows
-how heavily sampled taxa can dominate observation counts without
-accounting for a comparable share of exact protein sequences. The
-exact-sequence proportion is an upper bound because the same protein
-can occur in multiple species; neither percentage measures retron
-prevalence within organisms.
+Table~\ref{tab:rt-deposition} contrasts record concentration with
+exact-protein diversity in an NCBI-annotated subset; the sequence
+percentage is an upper bound and neither share measures prevalence.
 
 \begin{table}[htbp]
 \centering
@@ -80,22 +70,14 @@ Exact protein sequences & 412,555 & 17.21\%\\
 \end{tabular}
 \end{table}
 
-The available source-level taxonomy annotations were not uniformly
-complete across higher ranks, particularly when NCBI-derived lineages
-were compared with GTDB annotations. The analysis therefore did not
-combine their rank-specific frequencies into an unqualified
-corpus-wide phylum distribution.
+NCBI and GTDB taxonomic ranks were not combined into an
+unqualified corpus-wide phylum distribution.
 
 \section{RT-family representation and predicted protein lengths}
 \label{app:db:families}
 
-Beyond the retron-focused subset, the exact-sequence repertoire
-contains several bacterial RT family labels. Figure~\ref{fig:f02}
-shows their representation at the amino-acid sequence level rather
-than by number of repeated genomic records. Mixed-family
-assignments are displayed separately from unambiguous classes;
-the figure is an overview of annotation labels, not an
-independent molecular reclassification.
+Figure~\ref{fig:f02} shows RT-family labels per exact amino-acid
+sequence, with mixed annotations identified separately.
 
 \begin{figure}[htbp]
 \centering
@@ -107,67 +89,33 @@ independent molecular reclassification.
 \label{fig:f02}
 \end{figure}
 
-The distribution of major family labels also differs across
-bacterial- and archaeal-assigned sequences
-(Figure~\ref{fig:f03}). Because the available numbers of
-annotated sequences differ substantially, the plotted
-comparisons are descriptive of the sampled resource and do
-not estimate family prevalence across complete domains of life.
+Figure~\ref{fig:f03} compares family labels in bacterial- and
+archaeal-assigned exact sequences. Domain categories overlap
+and their sample sizes are unequal; proportions are descriptive.
 
-% \begin{landscape}
-% \begin{figure}[H]
-% \centering
-% \includegraphics[
-%     width=0.95\linewidth,
-%     height=0.75\textheight,
-%     keepaspectratio
-% ]{OVERLEAF_FIGURES_2026-11-23/figures/F03_melissa_preferred_FINAL_v01.png}
-
-% \caption[RT family representation in Bacteria and Archaea]{
-% Numbers and within-domain proportions of distinct exact protein
-% sequences assigned to the displayed RT family labels in bacterial
-% and archaeal records. The respective denominators are 484,917 and
-% 7,202 exact sequences. These groups overlap by 341 sequences,
-% and 9,783 sequences lack a domain assignment; they are therefore
-% not a partition of the 501,561-sequence collection. The panel
-% percentages describe each annotated domain separately and are
-% not organism-level prevalence estimates.
-% }
-% \label{fig:f03}
-% \end{figure}
-% \end{landscape}
-
-\clearpage
+% Landscape pages begin and end at their insertion point.
+% [H] prevents F03 floating to the next appendix section.
 \begin{landscape}
-\begin{figure}[p]
+\begin{figure}[H]
 \centering
 \includegraphics[
-    width=\linewidth,
-    height=0.72\textheight,
+    width=0.95\linewidth,
+    height=0.74\textheight,
     keepaspectratio
 ]{OVERLEAF_FIGURES_2026-11-23/figures/F03_melissa_preferred_FINAL_v01.png}
-\caption[RT family representation in Bacteria and Archaea]{%
-Numbers and within-domain proportions of distinct exact protein
-sequences assigned to the displayed RT family labels in bacterial
-and archaeal records. The respective denominators are 484,917 and
-7,202 exact sequences. These groups overlap by 341 sequences,
-and 9,783 sequences lack a domain assignment; they are therefore
-not a partition of the 501,561-sequence collection. The panel
-percentages describe each annotated domain separately and are
-not organism-level prevalence estimates.%
-}
+\caption[RT family representation in Bacteria and Archaea]{Numbers
+and within-domain proportions of exact RT sequences assigned
+to bacterial ($n=484{,}917$) and archaeal ($n=7{,}202$)
+records. The groups share 341 sequences; another 9,783 lack
+a domain assignment. Domain-specific proportions are not
+organism-level prevalence estimates.}
 \label{fig:f03}
 \end{figure}
 \end{landscape}
-\clearpage
 
-Predicted protein length varies within and between family labels
-(Figure~\ref{fig:f04d}; Table~\ref{tab:rt-lengths}). These
-lengths reflect annotated coding sequences, including possible
-partial predictions and fusion proteins. Length differences
-alone do not establish family identity or domain organization;
-their molecular significance is taken up in the protein
-characterization.
+Table~\ref{tab:rt-lengths} and Figure~\ref{fig:f04d}
+summarize predicted protein lengths; partial CDS calls
+and fusions can influence the distributions.
 
 \begin{table}[htbp]
 \centering
@@ -195,14 +143,9 @@ RVT-DGRs & 76,111 & 359 & 316--404\\
 \section{Complementarity of retron discovery tools}
 \label{app:db:tool-signatures}
 
-The main chapter summarizes three-tool agreement at the distinct
-observation and exact-protein levels. Table~\ref{tab:retron-tool-signatures}
-preserves the seven exclusive combinations of myRT, PADLOC and
-DefenseFinder detections and the candidate ncRNA co-detection rates
-within each group. Different annotation criteria and overlapping
-reference resources mean that agreement cannot be read as three
-independent functional confirmations; single-tool calls also require
-independent assessment rather than automatic rejection.
+Table~\ref{tab:retron-tool-signatures} reports exclusive
+myRT/PADLOC/DefenseFinder combinations, with RNA co-detection
+per distinct observation and exact protein.
 
 \begin{table}[htbp]
 \centering
@@ -233,12 +176,9 @@ myRT + PADLOC + DefenseFinder & 352,705 & 73.12 & 20,203 & 59.15\\
 \section{Candidate RNA model inventory and interval lengths}
 \label{app:db:rna-inventory}
 
-Figure~\ref{fig:f15} records the number of reported candidates
-and their Infernal inclusion status across the 21-model RNA
-reference panel. The 19 retron ncRNA models are distinguished
-from two non-defence retron-like models. The figure describes
-model detections, including overlapping predictions, rather
-than independent biological transcripts.
+Figure~\ref{fig:f15} separates included and borderline
+RNA-model detections across 19 retron and two outgroup models.
+Some placements overlap.
 
 \begin{figure}[htbp]
 \centering
@@ -247,13 +187,8 @@ than independent biological transcripts.
 \label{fig:f15}
 \end{figure}
 
-Figure~\ref{fig:f18} describes the sequence intervals aligned
-to those RNA models. Because model-defined alignment spans
-and uncertain transcript boundaries affect these measurements,
-the plotted lengths should not be interpreted as experimentally
-established mature ncRNA lengths. Detailed molecular analysis
-can instead consider exact oriented sequences, prediction
-confidence and sequence/structure information together.
+Figure~\ref{fig:f18} shows model-aligned RNA interval
+lengths, not experimentally established mature transcripts.
 
 \begin{figure}[htbp]
 \centering
@@ -265,14 +200,9 @@ confidence and sequence/structure information together.
 \section{Published reference geometry and candidate spacing}
 \label{app:db:geometry}
 
-The published Khan and Buffington retron references permit
-a focused comparison of reconstructed RNA placement relative
-to RT coding intervals. Table~\ref{tab:rt-reference-geometry}
-preserves upstream, overlapping and downstream placements as
-well as two conventions for counting annotated intervening CDSs.
-Published-coordinate reconstruction is not a blind detection
-benchmark, and RNA interval definitions are not identical
-between the two source collections.
+Table~\ref{tab:rt-reference-geometry} reports reconstructed
+RNA placement and intervening-CDS counts from published
+Khan and Buffington reference coordinates.
 
 \begin{table}[htbp]
   \centering
@@ -319,23 +249,14 @@ between the two source collections.
   \end{threeparttable}
 \end{table}
 
-Individual examples highlight the need for contextual interpretation.
-Khan system 257 has a reported 961-bp RNA--RT separation but its
-window is clipped at the contig edge and is excluded from the
-240-placement comparison. System 290 has a reported 976-bp
-separation and an intervening NDT-profile CDS whose boundary
-partly overlaps the RT annotation. System 1609 has a downstream
-candidate RNA. These genomic examples illustrate coordinate
-and coding-boundary considerations, without presuming a
-specific RT-DNA assay result for each example \cite{khan2025}.
+Boundary-sensitive examples include Khan system 257
+(contig-edge clipping, excluded from the 240 placements)
+and system 290 (intervening NDT-profile CDS partially
+overlapping the annotated RT) \cite{khan2025}.
 
-The candidate RNA--RT separation distributions also differ
-among covariance models (Figure~\ref{fig:g2b}). The unusually
-frequent 1,037-bp configuration reflects repeated genomic
-backgrounds, rather than an equivalent number of independent
-RNA--RT architectures. Model-stratified distance distributions
-should be interpreted alongside orientation, CDS overlap,
-anchor reliability and the duplicate status of genomic records.
+Figure~\ref{fig:g2b} reports RNA--CDS separation by RNA
+model. The recurrent 1,037-bp configuration is concentrated
+in repeated genomic backgrounds, not independent loci.
 
 \begin{figure}[htbp]
 \centering
@@ -346,38 +267,7 @@ anchor reliability and the duplicate status of genomic records.
 \label{fig:g2b}
 \end{figure}
 
-\section{Interpretation of different evidence layers}
-\label{app:db:evidence}
-
-Table~\ref{tab:rt-evidence-levels} records the kinds of
-conclusions supported by protein profiles, RNA homology,
-genomic context, published references and particular
-functional assays. The table also documents why these
-observations are not interchangeable. In particular, a
-genomic association should retain its evidence provenance
-until a specific molecular or functional hypothesis is tested.
-
-\begin{table}[htbp]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption[Interpretation of retron system evidence]{Evidence dimensions used to characterize candidate retron systems. They describe what is supported by the computational mining and reference correspondence work, and what additional evidence would be needed for a stronger molecular claim.}
-\label{tab:rt-evidence-levels}
-\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.33\linewidth}@{}}
-\toprule
-\textbf{Evidence dimension} & \textbf{Supported observation} & \textbf{Not established by that observation}\\
-\midrule
-Protein annotation & An anchor matches an RT or retron-related protein profile & Correct native RT assignment in every locus\\
-RNA-family homology & A genomic interval has an included retron RNA-model match & Transcription or authentic processed RNA boundaries\\
-Genomic context & A candidate RNA occurs near an annotated protein and has defined strand/position & Direct physical recognition or functional association\\
-Reference correspondence & RNA or RT sequences and coordinates correspond to published source material & Universal biochemical validation of all reference entries\\
-Functional assay & A specific experiment reports an RT-DNA or defence-associated readout & General transfer of that activity to all predicted database associations\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-This appendix preserves the original descriptive analyses
-while the main chapter retains only the results needed
-to justify the final resource definitions. Exact sequence
-representations, locus-level records and RNA candidate
-associations remain distinct entities throughout.
+% The evidence-level comparison table was removed from this appendix
+% because the main database and DL chapters already explain it.
+% Reproduce the table from historical versions if needed for a
+% methods dossier; there are no active cross-references to it.
