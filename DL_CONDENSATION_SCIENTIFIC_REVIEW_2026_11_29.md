@@ -39,12 +39,13 @@ I deliberately **did not use `DL_CHAPTER_DRAFT.md`** to construct this version, 
 
 ## New deliverables
 
-1. `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` — a 477-line unified chapter; replaces the two old includes, not an additional include.
+1. `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` — the revised unified chapter, now including the restored full YARA system table, compact nine-method table and a consolidated final experimental-implications section.
 2. `APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29.tex` — supporting analyses, methods, sensitivity checks, old panel provenance, and proposed assay controls.
 3. `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib` — 18 new method/representation and evidence-source citations; metadata gaps are explicitly marked.
-4. This review and integration guide.
+4. `DL_FIGURE_REQUESTS_BORG_2026_11_29.md` — scoped source-grounded requests for two high-priority scientific figures.
+5. This review and integration guide.
 
-The original files and `Thesis.tex` are unchanged.
+The original `YARA_6x6_refined.tex` and `NOVEMBER_25_DL_PART.tex` files are unchanged. `Thesis.tex` **has now been updated** to compile the unified chapter, DL appendix and additional bibliography.
 
 ## The intended scientific story (five steps)
 
@@ -63,12 +64,12 @@ The original files and `Thesis.tex` are unchanged.
 | Item | Location | Scientific reason |
 |---|---|---|
 | Main question, provenance/limits of six-system panel | Main | Defines what labels exist |
-| Six-row system-length/subtype table | Main | Enough to understand the comparison |
+| Original eight-column six-system YARA table | Main | Retains organisms, subtypes, RT clades, YxDD positions and sequence lengths |
 | Existing three-panel molecular-diversity figure (F3) | Main for now; option to demote later | Shows no close RT neighbours; proves what panel does and does not test |
-| Organism, RT clade, YxDD positions, aligner parameters, exact RNAforester p-value | Appendix | Important provenance, not needed for the methodological argument |
+| Sequence-alignment parameters, RNA control comparisons, exact RNAforester p-value | Appendix | Original system table is in the main chapter; additional analytical detail is supporting evidence |
 | General PURE/T7 illustration (`in_vitro_methods.png`) | Hidden | Generic panel shows capped/polyadenylated mRNA; may mislead about retron ncRNA transcription |
 | Six by six *conceptual* genomic-label / unknown-outcome diagram | **New proposed main figure** | Visually prevents the common error "off-diagonal = negative" |
-| Full 9-method input/fusion/output table | Appendix | A long tool taxonomy obscures the question |
+| Compact 9-method summary table in main; full model/fusion/output inventory in appendix | Both | The concise table orients readers; detailed release and scoring conventions support audit |
 | Brief prose on composition / learned embeddings / structure / fusion | Main | Explains representation **principles**, not just tool names |
 | Mathematical main-effects/pair-residual equation | Main | Essential to interpret the chosen analysis |
 | Gaussian beta null and exact variance-share conventions | Appendix | Required for detailed reproducibility, not for basic biological inference |
@@ -86,15 +87,15 @@ The original files and `Thesis.tex` are unchanged.
 
 ## Recommended figures, in order of importance
 
-**Figure 1 — The evidence and assay-design schematic (must add).** A 6×6 matrix with rows as RTs, columns as ncRNAs. Six genomic diagonals labelled "genomic association" (NOT "active"), thirty other cells labelled "unmeasured"; use a second, empty functional-readout layer showing intended future RT-DNA quantification. A legend must separate genomic status from assay activity. Include the positive and negative assay controls below, if legible. This one figure could replace considerable prose and should be the first figure a non-DL committee member sees.
+For concrete producer instructions, source checks and values, use **`DL_FIGURE_REQUESTS_BORG_2026_11_29.md`** (the authoritative, updated handoff).
 
-**Figure 2 — Conditional genomic retrieval (must add).** Paired bars or points for 2AFC, contrasting RT-choice with RNA-choice and same-family with different-family comparisons. Display all five seed values if available, else state explicitly that whiskers are seed SD and do not imply biological independent replication. Chance line 0.5. Do not use a precision-recall interpretation of these numbers.
+**Priority 1 — Conditional correspondence and generalization (essential):** Combine in-domain 2AFC RT-choice/RNA-choice (same and different family) with the four leave-one-family-out versus matched-removal comparisons in one figure. The 0.5 chance line, seed error bars and genomic-label-versus-function distinction must remain explicit.
 
-**Figure 3 — Leave-one-family-out matched controls (strongly recommended).** Four families, with a joined pair of points for excluded-family versus group-matched record-removal control, from the original 3-seed means. Make clear each comparison uses the *same held-out evaluation loci*, but different families have different evaluation sets. This is a better generalisation display than another panel of in-domain performance metrics.
+**Priority 2 — Published-predictor diagnostic (essential):** Show how 6×6 outputs may depend on RT/RNA-wide preferences and how 13 genomic retrieval views compare with the additive Recall@1 reference `1/6`, alongside the selection-aware joint relabelling result `p=0.1333`. Build from the original full-precision matrices, not from rounded thesis values.
 
-**Figure 4 — What determines a model score? (optional, useful only if clearly defined).** Show a compact representative example of RT effect, RNA effect, residual on a named native score scale, next to an illustrative 6×6 score matrix. Keep the text "variance of outputs over these six RTs and RNAs — NOT internal learned weights". Include the p=0.1333 joint-label result near the figure or in a short table. Avoid a many-method bar leaderboard.
+**Optional — Genomic labels versus functional activity:** A small 6×6 conceptual diagram showing six nominated genomic pairs and thirty off-diagonal *activity-unknown* combinations, with a separate prospective RT-DNA readout layer. Useful in a mid-evaluation talk but not a substitute for results figures.
 
-**Existing Figure F3 — molecular diversity (secondary importance).** Useful but could be reduced if the thesis already presents RT/RNA molecular characterisation with stronger figures. It supports the **limitation** that the panel lacks close neighbours, not a claim of orthogonality.
+**Already retained:** The molecular-diversity Figure F3 and original six-retron YARA summary table. No extra display is needed just to repeat the method overview.
 
 ### Figures deliberately not required in the main chapter
 
@@ -138,28 +139,15 @@ The bibliography addendum also cites primary eCLIP and PDB sources to clarify di
 
 Before acceptance: (i) complete missing author lists; (ii) verify whether newer final versions supersede cited bioRxiv drafts; (iii) resolve which scientific publication corresponds to the `RPIPred` release (it must not be conflated with older `RPI-Pred`); (iv) reconcile CORAL and lncrnaPI exact released version/feature mapping; (v) check the Cxx1 transcript boundary (122 vs 142 nt in historical materials); and (vi) compile with all citations and source-figure paths resolved.
 
-## Safe integration in Thesis.tex (no files were overwritten)
+## Current thesis integration (completed in GitHub)
 
-Replace
+`Thesis.tex` now compiles `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` in place of the two archived sources. The archive includes remain commented out. The bibliography command references `References.bib` plus `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib`. Under `\\appendix`, the active `\\include{APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29}` is present.
 
-```tex
-\include{YARA_6x6_refined}
-\include{NOVEMBER_25_DL_PART}
-```
+The additional file is a **selected supplementary chapter**, not a literal transfer of every paragraph from the 1,446-line original. It includes method-level inventory, sequence-comparison controls, score decompositions, statistical calibrations, implementation and representation checks, family-exclusion results, auxiliary experiments and proposed assay controls. The full original LaTeX remains available for provenance.
 
-with
+The restored full YARA table is preserved in the main chapter and its duplicate was removed from the supplement. The unresolved RPIPred paper-to-code mapping is now an internal bibliography TODO in the supplement, not reader-facing scientific text. There is no separate final `Conclusions` heading; outcomes and next tests are consolidated within the final experimental-implications section.
 
-```tex
-\include{RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29}
-```
-
-Then change `\bibliography{References}` to `\bibliography{References,DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29}` for a trial build (or append unique entries directly to `References.bib`). Under `\appendix`, include:
-
-```tex
-\include{APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29}
-```
-
-Do not compile both the old and new chapters together: several labels are intentionally preserved. The figure `F3_molecular_diversity_revised_molecule_colours_amber.png` already exists in the repository. The new concept/retrieval/generalisation figures are **not** created here; the text does not claim they are included. Check all references after integration.
+The new figures have **not** been generated or inserted. A LaTeX structural/reference-key check passed, but a full thesis build and independent numerical producer audit have not been completed. Verify final bibliography metadata and original figure assets before submission.
 
 ## Scope of this review
 
