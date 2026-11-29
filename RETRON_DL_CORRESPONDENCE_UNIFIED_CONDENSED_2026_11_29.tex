@@ -71,28 +71,64 @@ They span six subtypes and five RT clades (Table~\ref{tab:system_summary});
 this is a deliberately small panel, not a statistically representative
 sample of retron diversity \cite{mestre2020,han2026detectrons}.
 
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-System & Retron subtype & RT length (aa) & ncRNA length (nt) \\
-\midrule
-Kva1 & II-A1 & 318 & 232 \\
-Tsp1 & XIII & 471 & 238 \\
-Ebu1 & III-A2 & 334 & 205 \\
-Cxx1 & XI & 544 & 122 \\
-Kva2 & IX & 327 & 173 \\
-Eas1 & III-A3 & 378 & 266 \\
-\bottomrule
-\end{tabular}
-\caption{The six selected RT--ncRNA systems and sequence lengths used for
-panel characterisation. Lengths are not automatically final assay-construct
-boundaries; the Cxx1 RNA boundary in particular requires confirmation.
-Organisms, catalytic-motif positions and selection provenance are retained
-in Appendix~\ref{app:dl:panel}.}
-\label{tab:system_summary}
+% \begin{table}[htbp]
+% \centering
+% \small
+% \setlength{\tabcolsep}{6pt}
+% \begin{tabular}{@{}lccc@{}}
+% \toprule
+% System & Retron subtype & RT length (aa) & ncRNA length (nt) \\
+% \midrule
+% Kva1 & II-A1 & 318 & 232 \\
+% Tsp1 & XIII & 471 & 238 \\
+% Ebu1 & III-A2 & 334 & 205 \\
+% Cxx1 & XI & 544 & 122 \\
+% Kva2 & IX & 327 & 173 \\
+% Eas1 & III-A3 & 378 & 266 \\
+% \bottomrule
+% \end{tabular}
+% \caption{The six selected RT--ncRNA systems and sequence lengths used for
+% panel characterisation. Lengths are not automatically final assay-construct
+% boundaries; the Cxx1 RNA boundary in particular requires confirmation.
+% Organisms, catalytic-motif positions and selection provenance are retained
+% in Appendix~\ref{app:dl:panel}.}
+% \label{tab:system_summary}
+% \end{table}
+
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.18}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllcccc@{}}
+    \toprule
+    \textbf{System} &
+    \textbf{Organism of origin} &
+    \textbf{Phylum} &
+    \textbf{Retron subtype} &
+    \textbf{RT clade} &
+    \textbf{RT (aa)} &
+    \textbf{YxDD position} &
+    \textbf{ncRNA (nt)} \\
+    \midrule
+    Kva1 & \textit{Klebsiella variicola} & Proteobacteria & II-A1 & 1 & 318 & 183 & 232 \\
+    Tsp1 & \textit{Tolypothrix} sp. NIES-40 & Cyanobacteria & XIII & 10 & 471 & 340 & 238 \\
+    Ebu1 & \textit{Enterobacter bugandensis} & Proteobacteria & III-A2 & 9 & 334 & 210 & 205 \\
+    Cxx1 & \textit{Nitrospira} sp. ST-bin & Nitrospirae & XI & 8 & 544 & 196 & 122 \\
+    Kva2 & \textit{Klebsiella variicola} & Proteobacteria & IX & 7 & 327 & 221 & 173 \\
+    Eas1 & \textit{Enterobacter asburiae} & Proteobacteria & III-A3 & 9 & 378 & 245 & 266 \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \caption[Characteristics of the selected retron systems]{
+  Molecular and taxonomic characteristics of the six retron RT--ncRNA systems.
+  RT clades follow the classification of Mestre et al.~\cite{mestre2020}.
+  RT lengths are reported in amino acids (aa), ncRNA lengths in nucleotides (nt),
+  and YxDD positions indicate the position of the conserved RT catalytic motif.
+  }
+  \label{tab:system_summary}
 \end{table}
 
 Pairwise RT identities were 27.6--35.9\% across the 15 comparisons;
