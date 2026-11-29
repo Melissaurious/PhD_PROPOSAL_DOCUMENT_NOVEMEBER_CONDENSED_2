@@ -71,30 +71,6 @@ They span six subtypes and five RT clades (Table~\ref{tab:system_summary});
 this is a deliberately small panel, not a statistically representative
 sample of retron diversity \cite{mestre2020,han2026detectrons}.
 
-% \begin{table}[htbp]
-% \centering
-% \small
-% \setlength{\tabcolsep}{6pt}
-% \begin{tabular}{@{}lccc@{}}
-% \toprule
-% System & Retron subtype & RT length (aa) & ncRNA length (nt) \\
-% \midrule
-% Kva1 & II-A1 & 318 & 232 \\
-% Tsp1 & XIII & 471 & 238 \\
-% Ebu1 & III-A2 & 334 & 205 \\
-% Cxx1 & XI & 544 & 122 \\
-% Kva2 & IX & 327 & 173 \\
-% Eas1 & III-A3 & 378 & 266 \\
-% \bottomrule
-% \end{tabular}
-% \caption{The six selected RT--ncRNA systems and sequence lengths used for
-% panel characterisation. Lengths are not automatically final assay-construct
-% boundaries; the Cxx1 RNA boundary in particular requires confirmation.
-% Organisms, catalytic-motif positions and selection provenance are retained
-% in Appendix~\ref{app:dl:panel}.}
-% \label{tab:system_summary}
-% \end{table}
-
 
 \begin{table}[H]
   \centering
@@ -226,9 +202,39 @@ Separate released arms or feature variants produced 13 distinct ranking
 views and 18 native numerical readings. Two additional methods,
 RPcontact and RPFace, produced positional contact or interface
 predictions rather than scalar scores \cite{dl_rpcontact2025,dl_rpface2026}.
-The complete method/output and execution inventory is retained in
-Appendix~\ref{app:dl:methods}; RPIPred's paper-to-code citation mapping
-still needs confirmation.
+Table~\ref{tab:dl_method_summary_main} distinguishes the
+models by their representation, integration and prediction target.
+The full execution and score-scale inventory is given in
+Appendix~\ref{app:dl:methods}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Method & Protein--RNA representation and integration & Output examined \\
+\midrule
+CORAL & Pretrained sequence embeddings; cross-attention & Pair score \\
+ZHMolGraph & Pooled protein/RNA embeddings; late fusion & Pair score \\
+IPMiner & Sequence-composition features; late fusion & Pair score \\
+RPIPred & Sequence/ProteinBERT features; cross-attention & Pair score \\
+lncrnaPI & Sequence descriptors or embeddings; feature fusion & Pair score \\
+SeqMG-RPI & Protein graph and RNA features; late fusion & Pair score \\
+ProRB & Protein/RNA embeddings; interaction operators & Predicted binding energy \\
+\midrule
+RPcontact & Sequence embeddings; positional cross-attention & Contact map \\
+RPFace & Protein/RNA features; positional cross-attention & Interface profiles \\
+\bottomrule
+\end{tabularx}
+\caption{Overview of the nine executed protein--RNA prediction methods.
+The first seven yielded pair-level scalar readings; RPcontact and RPFace
+yielded position-resolved predictions and were not included in
+scalar-score rankings. These outputs do not measure retron RT-DNA
+production. Detailed model variants and native score conventions are
+provided in Appendix~\ref{app:dl:methods}.}
+\label{tab:dl_method_summary_main}
+\end{table}
 
 Each score matrix has RTs as rows and ncRNAs as columns. Scores from
 different methods were \emph{not} averaged: probabilities, logits,
@@ -491,97 +497,50 @@ updated, evidence-stratified resource.
 
 \section{Connecting the models to functional retron experiments}
 \label{sec:dl_joint_implications}
-
-The two studies provide complementary tools, not competing
-estimates of RT-DNA synthesis. Study I shows why a pair-level
-score may largely reflect molecule-wide tendencies and why
-the evaluation target must be defined before comparing methods.
-Study II shows that protein conditioning can improve retrieval
-of associated RNA sequences within familiar retron families,
-but does not yet disentangle molecular compatibility from
-evolutionary correspondence. These findings motivate
-\emph{two linked learning objectives}: first, learn native
-correspondence using carefully curated genomic associations;
-second, test whether those representations or predictions
-relate to measured productive compatibility. A novel
-network architecture is one possible future route, not
-a conclusion compelled by the present transfer analyses.
-
-The proposed next step is the full $6\times6$ RT--ncRNA
-matrix in which RT-DNA product is measured for all six
-genomic combinations and 30 alternatives. RTs could be
-prepared by a defined cell-free expression protocol and
-ncRNAs by in-vitro transcription; the final preparation
-must specify whether protein expression used a reconstituted
-PURE system or an extract, rather than treating them as
-equivalent \cite{shimizu2001,milligan1987,beckert2011}.
-The generic illustration formerly labelled
-\texttt{in\_vitro\_methods.png} is omitted because it
-does not depict a retron-specific preparation.
-The detailed protocol belongs to a methods appendix
-once the experimental procedure is established.
-
-A defensible activity matrix should quantify confirmed
-RT-DNA product under comparable conditions, with
-independent reaction replicates, cognate positive controls,
-no-RT and no-RNA reactions, DNA-template carryover controls,
-and, where available, a catalytically inactive RT control.
-Protein yield, RNA integrity, product recovery and the
-assay detection limit must be considered before interpreting
-a low-signal cell as incompatible. Activity is a quantitative
-product readout; \emph{selectivity} compares products across
-candidate RNAs for one RT; and \emph{orthogonality} requires
-high intended activity together with sufficiently low
-cross-activity in the same tested panel.
-Binding would require a separate measurement.
-
-Such experiments could also \emph{improve} the computational
-work. Functional outcomes could be compared with stored
-score and likelihood matrices without reinterpreting
-unmeasured pairs as inactive. These data could support
-prospective ranking, calibration or fine-tuning against
-measured product output, provided reaction conditions and
-detection limits are explicitly recorded. The six-system
-matrix would be an informative \emph{pilot evaluation},
-not sufficient by itself to train a general functional
-predictor from scratch. A broader functional reference
-should include close RT neighbours as well as divergent
-systems, and evaluate independent protein/RNA/locus
-groups to limit evolutionary and sequence leakage.
-
-Future correspondence experiments should test against
-RNA-only or otherwise controlled conditioning baselines,
-within-family homology-matched alternatives, and RT-wide
-and RNA-wide score effects. Molecular characterization
-offers hypotheses about informative RT motifs, domains
-and structures and RNA sequence, boundaries and
-secondary-structure features; controlled ablations would
-be needed to establish which features improve predictive
-performance. These are \emph{future tests}, not findings
-from the present pilot analyses.
-
-\section{Conclusions and immediate priorities}
 \label{sec:dl_overall_conclusions}
 
-These investigations establish two bounded findings:
-published protein--RNA predictors did not provide
-convincing, stable evidence of selective genomic matching
-on the six-system panel, while an RT-conditioned RNA
-model showed within-family genomic correspondence for
-families represented in training but weaker transfer
-to four withheld families. Neither is a direct result
-about biochemical orthogonality.
+The two investigations inform different stages of the same question.
+On the six-system panel, published protein--RNA predictors did not
+provide stable evidence of selective recovery of genomic partners;
+their scores frequently reflected general RT or RNA tendencies.
+The RT-conditioned model, in contrast, learned information relevant
+to genomic correspondence within represented retron families,
+but showed weaker transfer to four withheld families. Neither
+result establishes functional compatibility or orthogonality.
+Together, they motivate testing native correspondence on the
+curated genomic resource and evaluating productive RT-DNA
+synthesis as a separate experimental outcome.
 
-The priorities are therefore to establish evidence-stratified
-and independence-aware correspondence benchmarks from the
-curated resource; validate RNA construct boundaries and
-cell-free assay controls; and obtain a reproducible
-functional activity matrix. A future model should be
-evaluated against single-molecule, family and
-phylogenetic baselines, asking whether its predictions
-add information about \emph{native pairing} and,
-separately, \emph{measured RT-DNA production}.
-This connects genomic evidence and molecular
-characterisation to a feasible programme of model
-evaluation and refinement, with prospective design
-as a longer-term objective rather than an established result.
+A proposed cell-free $6\times6$ assay would measure RT-DNA
+product for the six nominated genomic pairs and 30 alternative
+RT--ncRNA combinations, using defined RT and RNA preparations
+\cite{shimizu2001,milligan1987,beckert2011}. Interpretable
+low-product results require replicated measurements, verified
+protein and RNA preparations, suitable cognate controls,
+no-RT/no-RNA and DNA-carryover controls, and an established
+detection limit. A catalytic-inactive RT is a useful additional
+control where feasible (Appendix~\ref{app:dl:assay}).
+Product yield measures activity; differences among RNAs
+tested with one RT inform selectivity; and orthogonality
+requires low cross-activity alongside successful intended
+reactions. Physical binding is a separate endpoint.
+
+This matrix would provide a focused \emph{functional evaluation
+set}, not enough independent examples to train a general
+activity-prediction network from scratch. Immediate priorities
+are to validate RNA construct boundaries, establish reliable
+RT-DNA readouts, and evaluate model predictions against both
+genomic and functional labels without conflating them.
+Future modelling on the reconciled RT--ncRNA pairs should
+compare protein-only, RNA-only, family and homology-matched
+baselines, retain independent groups in validation, and
+test whether molecular features add predictive information
+beyond shared ancestry. This would support progressive
+model refinement and prospective design without assuming
+that a novel architecture or functional specificity has
+already been established.
+
+% FIGURE REQUEST (not displayed until numerical assets are checked):
+% Study I: score-ranking diagnostics versus additive-reference retrieval;
+% Study II: same/different-family 2AFC and matched withheld-family controls.
+% Do not label unmeasured off-diagonal combinations as inactive.
