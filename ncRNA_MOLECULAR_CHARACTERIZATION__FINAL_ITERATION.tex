@@ -1,7 +1,7 @@
 % =============================================================================
 % TASK B — CONCISE THESIS-PROPOSAL RESULTS DRAFT | 29 November 2026
-% A NEW, NON-ACTIVE DRAFT. Do not include together with
-% ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex (which remains unchanged).
+% ACTIVE PROPOSAL CHAPTER in Thesis.tex; the old
+% ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex remains unchanged and excluded.
 %
 % This is a 3-Results-section, committee-facing scientific narrative, not
 % a full methods/producer report. The previous annotated storyboard remains
@@ -186,8 +186,8 @@ contact represent different kinds of evidence. Molecular
 states and nucleotide coordinate offsets must be preserved.
 This is a selected reference comparison, not a population-wide
 annotation or a measurement of native transcript termini.
-Figure from the existing Task B source package; layout and
-source-coordinate annotations require final figure approval.}
+This panel depicts the experimentally examined reference molecules and
+retains their distinct observation and coordinate categories.}
 \label{tbfinal:fig:architecture}
 \end{figure}
 
@@ -275,22 +275,24 @@ structural hypotheses, but the alignments were themselves
 CM-guided. They are not yet an independent demonstration
 of additional helices or retron-specific RNA structure.
 
-\begin{figure}[htbp]
+\begin{landscape}
+\begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,keepaspectratio]{figures_task_b/drafts/F4_covariation_vs_power.pdf}
-\caption[Comparative RNA structural evidence and statistical power]{
-\textbf{Structural support evaluated against statistical power.}
-Observed and expected covarying pairs are compared within the
-four tested RNA families, with low-divergence examples illustrating
-that lack of statistical power is not evidence of absent pairing.
-Because the alignments were generated using family covariance
-models, this is model-conditional comparative evidence. Significant
-pairs outside consensus structures remain candidates for
-independent structural investigation. Existing Task B figure;
-final interpretation and print-scale layout are subject to
-the recorded source limitations.}
-\label{tbfinal:fig:covariation}
+\includegraphics[width=200mm,keepaspectratio]{figures_task_b/drafts/F6_deposit_level_fold_recovery.pdf}
+\caption[Predicted RNA secondary structure and observed base pairs]{
+\textbf{Recovery of experimentally observed RNA base pairs by thermodynamic
+secondary-structure prediction.} Native-context retron structures are
+summarized at the deposit and biological-system levels; repeated chains
+within a deposited assembly are not independent systems. Retron-Eco1
+provides a within-system molecular-state comparison: in engineered
+filaments a2 is supplied as a separate oligonucleotide, so its
+intermolecular pairing cannot be recovered by a single-RNA fold.
+The available non-retron structures differ substantially in RNA
+length and assembly state and are shown only as descriptive context,
+not as a matched test of retron-specific prediction accuracy.}
+\label{tbfinal:fig:fold_vs_observed}
 \end{figure}
+\end{landscape}
 
 Third, folding predictions were evaluated against observed
 intramolecular base pairs in 14 native-context structural
@@ -395,13 +397,12 @@ investigation of native RT--ncRNA correspondence. The
 present chapter does not presume that this proposed study
 has been executed.
 
-% PRINT/FIGURE GATE: the existing F3 and F4 draft PDFs are verified in
-% figures_task_b/drafts/, but their annotations are too dense for confident
-% committee reading at normal portrait-page scale. A short visual-redesign
-% pass is recommended; do NOT alter numerical source tables or interpret
-% the current DRAFT figures as approved.
-% SUPPORTING MATERIAL: existing F1 figure (RiNALMo) and F6
-% fold-vs-deposit figure, full T5 reference cases, B03 boundary
+% PRINT/FIGURE GATE: F3 remains scientifically relevant but its original
+% labels are very small at thesis print scale; it needs a source-preserving
+% layout pass before FINAL PDF signoff. F6 was already re-rendered for
+% thesis dimensions and is used as the second main figure.
+% SUPPORTING MATERIAL: existing F1 (RiNALMo) and F4 (covariation/power),
+% full T5 reference cases, B03 boundary
 % perturbation and family tables, MINERVA controls/candidate list,
 % detailed CM-family models, full Eco1 sublibrary outcomes,
 % and source/annotation feature matrix.
