@@ -8,7 +8,7 @@
 
 The original six-system YARA table is restored with organism, phylum, subtype, RT clade, protein length, YxDD position and RNA length. Existing **Figure `fig:6x6_similarity`** is the three-panel molecular-diversity comparison of RT alignment, RNA sequence similarity and RNAfold/RNAforester predicted-structure similarity. Preserve both unless a demonstrable numerical or presentation problem exists. These are *molecular characterization* illustrations, not compatibility readouts.
 
-The nine-method summary is now a main-text table (`tab:dl_method_summary_main`); the full method-by-method representations and score types remain in the appendix (`tab:dl_methods_overview`). **Do not add a second figure simply to repeat the methods table.**
+The nine-method summary in the main chapter (`tab:dl_method_summary_main`) already combines representations, fusion, reported learning objectives, checkpoint/corpus provenance and output types. The appendix has been condensed and no longer repeats that table. **Do not create a methods figure merely to duplicate it.**
 
 ## Essential new figure 1 — What did published protein–RNA predictors actually discriminate?
 
