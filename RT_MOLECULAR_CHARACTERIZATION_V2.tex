@@ -589,18 +589,19 @@ cohort C4 that carry an intact catalytic pair with no accepted profile hit.
 cohorts is thin and had to be established before criteria could be set. A model
 counts as usable only if it exists, its parsed sequence matches the registered
 sequence exactly, and its median confidence reaches 70. On that definition two
-predictors between them cover 763 of the 3,190 candidates ($23.9\%$): 168 of
-1,342 in C2a, 181 of 451 in C2b, 337 of 1,058 in C2c and 77 of 339 in C4.
-Three consequences are carried into every statement. \textbf{C4 is a
-77-protein case series, not a 339-protein survey}, and its denominator is 77.
-Coverage varies roughly threefold across cohorts, so cohorts are never pooled.
-And the modelled subset is not a random sample --- models exist because a
-protein entered an earlier representative or inference draw, one of which was
-an identity-clean selection --- so every result reads as a rate \emph{among
-modelled candidates} and never as an estimate for the cohort. The two
-predictors are nearly disjoint, overlapping on only 27 proteins, which removes
-any cross-instrument check on the remaining 736 but supplies those 27 as a
-same-sequence agreement control at no additional computation. Where a candidate has no usable model, one is
+predictors between them cover 764 of the 3,190 candidates, in 371 redundancy
+clusters: 169 proteins in 102 clusters for C2a, 181 in 111 for C2b, 337 in 173
+for C2c and 77 in 51 for C4. Three consequences are carried into every
+statement. \textbf{C4 is a 77-protein case series in 51 clusters, not a
+339-protein survey.} Coverage varies roughly threefold across cohorts, so
+cohorts are never pooled. And the modelled subset is not a random sample ---
+models exist because a protein entered an earlier representative or inference
+draw, one of which was an identity-clean selection --- so every result reads as
+a rate \emph{among modelled candidates}, with the cluster as the unit, and
+never as an estimate for the cohort. The two predictors are nearly disjoint,
+overlapping on 28 proteins; that removes any cross-instrument check on the
+other 736 and makes those 28 the only same-sequence agreement control
+available, which is reported before any cohort result. Where a candidate has no usable model, one is
 generated with ESMFold \cite{lin2023esmfold}, which is tractable at this size. Candidates are searched against the target sets with
 Foldseek \cite{vankempen2024foldseek}, which makes an all-against-all search of
 a few thousand models feasible, and every retained hit is re-scored by explicit
@@ -861,7 +862,7 @@ Re-run the six-profile panel including \texttt{Trypsin\_2}, \texttt{TIR},
 The constant is now derived (median 145, p90 250 over 19 chains); the
 architecture counts still use the superseded 106 and are upper bounds & hours\\
 \addlinespace
-\cref{rtmol:sec:rescue} & Recovery rate among the 763 modelled candidates &
+\cref{rtmol:sec:rescue} & Recovery rate among the 764 modelled candidates &
 Structural alignment of candidate models against RT, unrelated-fold and
 non-RT-polymerase target sets, criteria recalibrated to cohort size ratios and
 frozen before scoring & days\\
