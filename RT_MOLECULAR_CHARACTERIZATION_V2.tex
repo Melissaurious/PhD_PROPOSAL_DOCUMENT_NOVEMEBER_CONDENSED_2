@@ -815,15 +815,37 @@ agrees on the top edge for only $60\%$ of queries but on the clade for
 $90.4\%$. \textbf{Clade-level statements are supported; edge-level and
 sister-relationship statements are not, and none is made.}
 
-\paragraph{The remaining deliverable.} A de novo tree of a single type, in
-which our sequences are tips carrying their own branches rather than grafts
-onto a fixed topology, mirrors the type-specific tree of the published survey.
-Type~XI is the target: it holds 4,935 eligible proteins across 1,319 core
-clusters, its reference coverage is 95 of 103 tips, and the published survey
-reports candidate novel XI-like lineages there, so the comparison engages a
-specific published claim. Type~XII supplies the outgroup.
-\pending{The type~XI topology and the position of our tips within it are not
-yet analysed.}
+\paragraph{A de novo tree of one type, and why it returns a negative.}
+Placement grafts queries onto a fixed published topology, so our proteins never
+acquire branches of their own. A second, smaller experiment was therefore built
+in which they do: a de novo maximum-likelihood tree of 400 tips --- 258 of our
+type~XI representatives, standing for 1,935 eligible proteins, with 95
+published type~XI references and 47 type~XII references as an outgroup ---
+mirroring the type-specific tree of the published survey, which reports
+candidate novel XI-like lineages there.
+
+\textbf{It does not support the conclusions it was designed to test, and the
+reason is characters rather than taxa.} At face value 205 of our 258 tips fall
+in clades containing no published reference, which would be a large unsampled
+diversity claim; the support values refuse it, the 162-tip block carrying most
+of that count standing at a bootstrap value of 28. The outgroup is not
+monophyletic --- 45 of the 47 type~XII references sit inside the ingroup ---
+so the root is not placed and no basal, ancestral or early-diverging statement
+is available. Support is bimodal in the way 204 distinct site patterns across
+400 tips predicts: a median of 97 with the deep nodes among the 52 below 50,
+so shallow splits resolve and the backbone does not. Only eight groups of two
+or three tips are supported above the threshold. \textbf{No novel type~XI
+lineage is claimed, and no count of them.}
+
+One result does survive, and it is not the one sought. \textbf{The published
+type~XI/type~XII boundary is not recoverable from the RT core alone}: two types
+the classifier separates, sister types within one published clade, are
+interdigitated here with no supported boundary between them. That is de novo
+corroboration of the standing qualifier below, reached independently of the
+classifier's own calibration. Resolving the question the experiment was built
+for needs more characters rather than fewer tips --- the RT core plus flanking
+regions, with its own model selection and controls --- and that is a separate
+experiment which has not been run.
 
 \paragraph{One standing qualifier.} A published type label is a classifier
 output, not a lineage: the published thresholds overlap for 17 of 29 types, so
@@ -932,9 +954,10 @@ Structural alignment of candidate models against RT, unrelated-fold and
 non-RT-polymerase target sets, criteria recalibrated to cohort size ratios and
 frozen before scoring & days\\
 \addlinespace
-\cref{rtmol:sec:tree} & Type~XI de novo topology &
-Deliverable D. Placement (C) is complete: $85.1\%$ of reference-free clusters
-reached, with the heuristic-dependence qualification reported & hours\\
+\cref{rtmol:sec:tree} & Resolution of within-type structure &
+A purpose-built alignment of the RT core plus flanks, with its own model
+selection and controls. The 205-state frame cannot resolve a 400-tip panel,
+which is a character limit and not a sampling one & new experiment\\
 \bottomrule
 \end{tabularx}
 \caption[Pending results and the procedures that produce them]{%
