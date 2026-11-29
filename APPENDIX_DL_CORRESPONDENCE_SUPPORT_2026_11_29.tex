@@ -1,117 +1,73 @@
-% NON-DESTRUCTIVE SUPPORTING CHAPTER to accompany
+% Condensed scientific supplement to
 % RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex.
-% Included under \appendix in Thesis.tex as of 29 November 2026.
-% Material selected from YARA_6x6_refined.tex and NOVEMBER_25_DL_PART.tex.
-% Original complete 1,446-line and 182-line files remain untouched.
-% The appendix retains key reproducibility and sensitivity caveats;
-% it is not a replacement for original numerical producer receipts.
-% Source files include commented warnings requiring later resolution.
+% Preserves the numerical controls needed to interpret the main findings.
+% Full historical analyses remain in NOVEMBER_25_DL_PART.tex and
+% YARA_6x6_refined.tex; no upstream producer results were rerun here.
 
-\chapter{Supporting methods and sensitivity analyses for RT--ncRNA learning}
+\chapter{Supporting analyses for RT--ncRNA correspondence learning}
 \label{appendix:dl-correspondence}
 
-\section{Experimental-panel provenance and RNA comparisons}
+\section{Six-system panel: comparison controls}
 \label{app:dl:panel}
 
-The six-system comparison was selected as an exploratory testbed
-rather than as a representative sample of retron diversity.
-The nominated genomic pairing should not be conflated with
-productive recognition in a cell-free assay.
+The full six-system summary is in Table~\ref{tab:system_summary}.
+Global RT alignments gave 27.6--35.9\% identity (mean 31.0\%);
+raw RNA identities were 45.0--54.5\%. Each RNA pair was
+compared against 1,000 dinucleotide-preserving shuffles;
+none of the 15 pairs showed significant positive sequence
+similarity after multiple-testing correction.
+RNAfold and RNAforester comparisons against shuffled-and-refolded
+controls gave the strongest predicted-structure comparison for
+Tsp1--Eas1 ($z=2.98$, Holm-adjusted $p=0.030$)
+\cite{dl_viennarna2011,dl_rnaforester2003}.
+These results do not establish functional interchangeability.
 
-The full organism, subtype, RT-clade and catalytic-motif
-summary is retained in the main chapter
-(Table~\ref{tab:system_summary}); the details below
-document the sequence comparisons and their controls.
+% Methods retained from original source for reproduction:
+% Protein: Biopython PairwiseAligner/BLOSUM62, gap -11/-1.
+% RNA: +2/-1, gap -5/-2; RNAfold 2.6.0 at 37 C;
+% RNAforester 2.0.1, sequence contribution disabled.
+% Reconcile the historical Cxx1 RNA boundaries (122 vs 142 nt).
 
-
-Global RT sequence alignments gave 27.6--35.9\% pairwise identity
-(mean 31.0\%). For RNA, raw nucleotide identity was 45.0--54.5\%.
-Every pair was compared with 1,000 dinucleotide-preserving
-shuffled controls. None of the 15 RNA pairs showed significant
-positive sequence similarity after the reported multiple-testing
-correction. RNAfold-predicted secondary structures were compared
-with RNAforester under shuffled-and-refolded controls; Tsp1 and Eas1
-showed the strongest structural comparison ($z=2.98$,
-Holm-adjusted $p=0.030$) \cite{dl_viennarna2011,dl_rnaforester2003}.
-This is a comparison of predictions, not a test of
-RNA homology, recognition, or enzymatic compatibility.
-
-% Reproducibility provenance from source:
-% Global RT alignments: Biopython PairwiseAligner, BLOSUM62,
-% gap open -11 and extend -1.
-% RNA alignment +2/-1, gap opening -5 and extension -2.
-% RNAfold: ViennaRNA 2.6.0, 37 degrees C.
-% RNAforester: v2.0.1, sequence contribution disabled.
-% Confirm exact input sequence boundaries before citing an assay outcome.
-% Cxx1 RNA is 122 nt here but a legacy source mentions 142 nt.
-% In-house dPCR versus publication-based selection still to reconcile.
-
-\section{Compared protein--RNA methods and scoring conventions}
+\section{Method versions and scoring conventions}
 \label{app:dl:methods}
 
-\begin{table}[htbp]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}lXXX@{}}
-\toprule
-Method & Protein / RNA representation & Fusion & Native output \\
-\midrule
-CORAL & Per-token ESM-2 / DNABERT-2 & Bidirectional cross-attention & Probability, logit \\
-ZHMolGraph & Mean-pooled ProtT5 / RNA-FM & Late concatenation & Probability \\
-IPMiner & Conjoint triad / RNA 4-mers & Autoencoders, late fusion, forests & Probability \\
-RPIPred & One-hot or ProteinBERT / padded one-hot RNA & Directional cross-attention & Two-class probability \\
-lncrnaPI & Composition or ESM-2 / RNA descriptors or DNABERT-2 & Feature-pipeline variants & Probability, raw CatBoost score \\
-SeqMG-RPI & ESM-2 contact graph / multiple RNA views & Late fusion & Probability, logit \\
-ProRB & ESM-C / RNA-FM & Joint interaction operators & Predicted free energy \\
-RPcontact & ESM-2 / ERNIE-RNA & Position-resolved cross-attention & Contact map \\
-RPFace & Gated protein / RNA views & Bidirectional cross-attention & Interface profiles \\
-\bottomrule
-\end{tabularx}
-\caption{Executed implementations in the Study I investigation.
-The first seven yield scalar pair-level predictions; the last
-two yield position-indexed contact or interface quantities.
-ProRB's energy scale is not a probability.}
-\label{tab:dl_methods_overview}
-\end{table}
+Table~\ref{tab:dl_method_summary_main} summarises the
+nine executed implementations and their reported objectives.
+Seven methods produced scalar pair readings: 13 distinct
+ranking views and 18 native numerical readings.
+These comprise four ZHMolGraph arms, three lncrnaPI
+feature variants and two RPIPred variants, with additional
+native numerical scales for CORAL, the three lncrnaPI
+variants and SeqMG-RPI. Monotone re-expressions
+of one score matrix are not independent predictions.
 
-% BIBLIOGRAPHY TODO (not a scientific finding): confirm which RPIPred
-% publication matches the executed code release before final submission.
+IPMiner was project-retrained on RPI488 using five seeds;
+SeqMG-RPI was project-trained on one ATH948 fold.
+Other checkpoints or released variants may differ in
+training data, feature preprocessing or score scale.
+Probabilities, logits, CatBoost scores and ProRB
+free energies must not be numerically averaged.
+The published training targets are not direct labels of
+retron RT-DNA synthesis.
 
-There were seven scalar-producing method names, 13
-ranking-equivalent model views and 18 native score
-readings. Four ZHMolGraph arms, three lncrnaPI feature
-variants and two RPIPred variants contribute more than
-one view under a published name. A second native scale
-is available for CORAL, three lncrnaPI arms and SeqMG-RPI.
-Derived monotone re-readings are not independent predictions.
-IPMiner was retrained across five seeds on the authors'
-RPI488 data, and SeqMG-RPI was independently trained on
-one ATH948 fold rather than evaluated with an author
-checkpoint. Interpretation is therefore implementation-specific.
+% Bibliography TODO: identify the exact publication associated with
+% the executed RPIPred W1/W2 release before adding its primary cite.
 
-Some cited studies use randomly re-paired whole-molecule
-negatives, others residue--nucleotide contacts, while
-ProRB estimates affinity over observed complexes.
-No scalar can be interpreted as an absolute probability
-of RT-DNA production on this panel. Component exposure
-through pretrained encoders was not excluded.
-
-\section{Score decomposition, scale and genomic-assignment checks}
+\section{Score decomposition and genomic-pair controls}
 \label{app:dl:scoring}
 
-For the balanced matrix $M_{ij}=\mu+r_i+c_j+e_{ij}$,
-the output-variance decomposition uses
+For the complete $6\times6$ matrix
+$M_{ij}=\mu+r_i+c_j+e_{ij}$, the unadjusted
+sums of squares are
 \begin{equation}
-SS_{\rm RT}=6\sum_i r_i^2,\qquad
-SS_{\rm RNA}=6\sum_j c_j^2,\qquad
-SS_{\rm pair}=\sum_{ij}e_{ij}^2 .
+SS_{\rm RT}=6\sum_i r_i^2,\quad
+SS_{\rm RNA}=6\sum_j c_j^2,\quad
+SS_{\rm pair}=\sum_{ij}e_{ij}^2.
 \end{equation}
-Shares are unadjusted for degrees of freedom (5, 5 and 25),
-with population-style sums of squares. A matrix of independent
-Gaussian scores has an expected pair share of $25/35=71.43\%$
-and $SS_{\rm pair}/SS_{\rm total}\sim{\rm Beta}(12.5,5)$.
-That is a reference for unstructured scores, not
-a null hypothesis about molecular recognition.
+These quantify variation of model outputs, not the
+learned importance of either molecule. The residual
+has 25 of 35 degrees of freedom, so even independent
+unstructured scores can have a large residual share.
 
 \begin{table}[htbp]
 \centering\small
@@ -125,45 +81,26 @@ RPI7317, recovered normalization & 26.0 & 14.4 & 59.6 \\
 RPI7317, shipped normalization & 69.5 & 24.3 & 6.3 \\
 \bottomrule
 \end{tabular}
-\caption{Probability-scale variance shares obtained by decomposing
-each arm's five-author-fold \emph{mean score matrix}.
-These are not learned protein/RNA modality weights.
-A decomposition of a mean matrix differs in general from
-a mean of per-fold decompositions.}
+\caption{Variance shares for each ZHMolGraph arm's
+mean matrix over five author-released fold checkpoints.
+These are score components, not modality weights;
+decomposition after averaging is not identical to averaging
+per-fold decompositions.}
 \label{tab:dl_zhmolgraph_components}
 \end{table}
 
-Nonlinear transforms change additive residuals.
-For one ZHMolGraph view, the pair share was 59.6\%
-on probability and 6.7\% on logit, while the RT share
-on logit was 82.7\%. Passing the fitted additive matrix
-through a sigmoid manufactured 36.6 of the 59.6
-probability-scale points. Such apparent pair structure
-must be interpreted on its named output scale.
+For one arm, the apparent pair share changed from
+59.6\% on probability scale to 6.7\% on logit scale,
+without changing within-row rankings. Rank reversals
+offer a complementary monotone-scale-invariant
+diagnostic, but cannot establish correct recognition.
 
-A ranking-based preference reversal is a change in
-which RNA ranks higher when a different RT is queried.
-It survives a strictly monotone output transform.
-Across six RT rows and 15 RNA pairs, the attainable
-maximum is 135 reversals, despite 225 nominal
-row-pair/RNA-pair comparisons. Independent uniform
-row orderings have expected count 112.5.
-CORAL and ProRB had zero reversals; RPIPred W2
-had 119, a number not unusually high under this
-independent-orderings reference. Preference variation
-is not evidence of correct molecular recognition.
-
-Under exact additivity, the same RNA ordering
-appears in all six rows. Consequently,
-Recall@1 must be $1/6$ and mean reciprocal
-rank $H_6/6$, no simulation required.
-All 720 one-to-one assignments have identical
-total scores in an exactly additive matrix,
-because each uses each RT and each RNA once.
-Assignment ranking therefore removes additive
-marginals, but is not invariant under nonlinear
-rescaling and imposes a matching constraint
-that biological cross-reactivity need not obey.
+In an exactly additive matrix all six RTs rank RNAs
+in the same order: genomic Recall@1 is $1/6$ and
+MRR is $H_6/6$. Every one-to-one RNA assignment
+has an identical total score. Thus the assignment
+test cancels RT and RNA marginals, although
+nonlinear score transformations can still alter ranks.
 
 \begin{table}[htbp]
 \centering\small
@@ -177,68 +114,33 @@ Compared views & Best genomic rank & Relabellings at least as good & Exact $p$ \
 6 non-probability readings & 29 & 163/720 & 0.2264 \\
 \bottomrule
 \end{tabular}
-\caption{Exact joint ncRNA-label relabelling across all
-720 permutations, applying the same relabelling to every
-model view. The position of the genomic assignment
-among 720 matchings is a rank, not a $p$-value.
-The test is calibrated under exchangeability of
-ncRNA labels; correlated biological features can
-still confound molecular interpretation.}
+\caption{Joint ncRNA-label relabelling over all
+720 assignments; the same relabelling was applied
+to every compared view. An individual assignment
+rank is not itself a $p$-value. The test assumes
+exchangeability of RNA labels.}
 \label{tab:dl_joint_relabelling}
 \end{table}
 
-A restriction from six to four better-supported
-genomic associations did not rescue retrieval
-when the baseline was recalculated for the
-restricted query set. The number of native
-readings exceeding their own additive MRR
-reference fell from 6/18 to 3/18 in the
-RT-to-RNA query direction. The opposite
-RNA-to-RT direction moved from 6/18 to
-8/18, underscoring that conditioning on
-different molecule marginals changes a
-thresholded summary.
+% Upstream receipts: additive_decomposition.json,
+% ASSIGNMENT_NULL.tsv, sr12_joint_relabelling_test.tsv.
+% Reproduce statistics from full-precision scores.
 
-An injected-effect sensitivity analysis found
-that the 720-assignment rank attained 80\%
-power for a modelled diagonal boost of
-0.361 main-effect standard deviations under
-the median-background simulation. Recall@1
-needed 1.407 under the same construction;
-the reversal count never reached 80\%
-power in its sweep. These are \emph{design
-sensitivity floors}, not observed evidence.
-The best single view, lncrnaPI W3, exceeded
-its own modelled assignment floor but did
-not survive the joint relabelling test.
-
-% Detailed upstream data for a final thesis supplement:
-% analysis_pair_specificity_2026-11-09/derived/additive_decomposition.json
-% analysis_pair_specificity_2026-11-09/ASSIGNMENT_NULL.tsv
-% scientific_review/receipts/sr12_joint_relabelling_test.tsv
-% scientific_review/receipts/sr11_pair_term_sensitivity_floor.tsv
-% Full-precision matrices are essential: rounded scores produce fake ties.
-
-\section{Internal representations, checkpoint variation and padding}
+\section{Checkpoint variation and representation checks}
 \label{app:dl:implementation}
 
-Under partner swaps, the separate molecular encoders
-of IPMiner, SeqMG-RPI, RPIPred and ZHMolGraph
-are invariant to the proposed partner by design
-or, where checked, numerical precision.
-Different quantities must remain separate:
-variance in an intermediate representation;
-reorganisation of a position-indexed profile;
-variance in a final scalar score; and softmax
-attention mass. They have different denominators.
-A lack of a positional axis makes the positional
-quantity undefined, not zero.
+In IPMiner, SeqMG-RPI, RPIPred and ZHMolGraph,
+the separate molecular encoders were partner-invariant
+by architecture or at the checked numerical precision.
+Any pair dependence of these representations therefore
+entered at or after fusion. This does not mean their
+final outputs lacked pair effects.
 
 \begin{table}[htbp]
 \centering\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-ZHMolGraph arm & RT marginal & RNA marginal & Full 36 cells & Pair residuals \\
+ZHMolGraph arm & RT marginal & RNA marginal & All cells & Pair residuals \\
 \midrule
 NPInter2 recovered & 0.60 & 0.47 & 0.53 & 0.17 \\
 NPInter2 shipped & 0.73 & 0.60 & 0.61 & 0.06 \\
@@ -246,75 +148,43 @@ RPI7317 recovered & 0.73 & 0.20 & 0.63 & 0.22 \\
 RPI7317 shipped & 0.87 & 0.07 & 0.29 & 0.02 \\
 \bottomrule
 \end{tabular}
-\caption{Median Kendall rank correlation across ten pairwise
-comparisons of five released fold checkpoints per arm.
-Fold checkpoints, independent retraining seeds and released
-feature-pipeline variants are different forms of variability.}
+\caption{Median Kendall rank correlation among
+five author fold checkpoints, computed across
+their ten pairwise comparisons for each arm.
+Fold variation is distinct from seed or
+feature-variant variation.}
 \label{tab:dl_zhmolgraph_stability}
 \end{table}
 
-For the NPInter2 shipped arm the five fold scores
-differed in every cell by at least 0.865 probability
-units. Across arms the pair-residual ordering was
-less stable than RT marginal ranking. A five-fold
-mean is a valid aggregate, not a representative
-single checkpoint.
+Padding audits found substantial attention mass on
+padded positions in the released RPIPred W1
+(60.3--78.6\% under real-protein-row averaging)
+and ProRB (37.5--61.5\% across the recorded directions).
+These are implementation-specific observations;
+attention mass does not verify molecular contacts
+or explain score rankings causally.
 
-In the released RPIPred W1 implementation, between
-60.3 and 78.6\% of attention mass landed on padded
-RNA positions when averaged over real protein rows;
-averaging across all 2,804 stored protein rows gives
-70.3--86.2\%. The estimators should not be mixed.
-For ProRB, recorded cross-attention placed
-44.0--61.5\% on padded RNA keys in one direction
-and 37.5--52.2\% on padded protein keys in the
-other. These are implementation-specific
-interpretability findings. The audits neither
-establish contact locations nor show that padding
-caused a particular score ranking.
-
-% Source figures CH2_variance_components,
-% CH2_scale_sensitivity_of_the_pair_term,
-% CH2_rank_level_pair_dependence,
-% CH2_architecture_to_output,
-% CH2_padding_and_attention_audit are not assumed
-% to exist at the root of this thesis repository.
-% Verify their paths and corrected captions before uncommenting.
-
-\section{Conditional model dataset, family exclusions and exploratory controls}
+\section{Conditional model: evaluation provenance and controls}
 \label{app:dl:conditional}
 
-The retron adaptation uses the guide-RNA generator
-in Ruffolo et al.\ \cite{ruffolo2025design}, retaining
-a frozen ESM-2 t6 8M protein encoder and a
-cross-attentive RNA decoder. The retron adaptation
-has 705,930 trainable parameters excluding the
-frozen encoder. Nucleotide inputs were normalised
-to lowercase A/C/G/T and one sequence segment;
-gaps and padding were excluded from loss.
-The scoring statistic is mean NLL per predicted
-non-masked RNA token, in nats per token.
+The adapted guide-RNA model of Ruffolo et al.\
+\cite{ruffolo2025design} used a frozen ESM-2 t6/8M
+protein encoder, a cross-attentive RNA decoder,
+and 705,930 trainable parameters excluding the encoder.
+Loss was the mean negative log-likelihood per
+unmasked RNA token.
 
-The 12,720 genomic records contained 11,528
-distinct RT sequences, 10,471 distinct RNA
-sequences and 11,671 distinct RT--RNA sequence
-pairs. There were 3,521 genomic groups;
-grouped train/validation/test sizes were
-10,180/1,272/1,268. Sixteen test records
-were byte-identical to training pairs.
-This is a documented limitation of direct
-sequence independence, not evidence of
-experimental cross-reactivity.
-
-For the 400-locus score matrix, the different-family
-RT-choice and RNA-choice 2AFC strata had
-139,172 ordered comparisons, and the same-family
-strata 20,336 after byte-identical alternative
-RNA sequences were excluded. The thousands of
-cells reuse individual loci and thus do not
-represent that many independent biological tests.
-The five final-epoch seed measurements are also
-not biological replicates.
+The pilot corpus contained 12,720 genomic records,
+11,528 distinct RTs, 10,471 distinct RNA sequences,
+and 11,671 distinct RT--RNA sequence pairs.
+The 3,521 genomic groups were split
+10,180/1,272/1,268 across train/validation/test,
+but 16 test records duplicated exact training pairs.
+The 400-locus 2AFC evaluation reused loci across
+alternative comparisons (139,172 different-family
+and 20,336 same-family ordered comparisons);
+seeds and pairwise comparisons are not independent
+biological replicates.
 
 \begin{table}[htbp]
 \centering\small
@@ -328,69 +198,44 @@ TypeIV & $0.5020\pm0.0380$ & $0.7136\pm0.0348$ \\
 TypeXIII\_Mx65 & $0.6474\pm0.0161$ & $0.7391\pm0.0241$ \\
 \bottomrule
 \end{tabular}
-\caption{Same-family RT-choice 2AFC for four separately
-withheld retron families, compared with corresponding
-group-matched training-record removal controls.
-Mean $\pm$ SD over three seeds per arm. Each excluded
-and control condition uses the same held-out family loci.
-The original split files were audited, but their
-generator script was not retained.}
+\caption{Same-family RT-choice 2AFC for four
+held-out families, compared with controls removing
+similar numbers of training genomic groups while
+retaining the test family. Mean $\pm$ SD across
+three training seeds; each pair of arms shares
+the family-specific evaluation loci.}
 \label{tab:dl_conditional_lofo_app}
 \label{tab:dl_conditional_lofo}
 \end{table}
 
-The fine-tuned model's 128-target protein-substitution
-control showed mean RNA NLL 1.2115 for genomic RTs,
-1.2727 for substituted within-family RTs, 1.5550
-for substituted different-family RTs, 1.4129 for
-non-retron RTs and 1.7316 for irrelevant non-RT
-proteins; zeroed protein representations gave
-2.7599. The zeroed representation is an
-off-distribution computational control and
-not a verified non-binder.
+A 128-target protein-substitution control gave
+mean RNA NLL 1.2115 for the genomic RT,
+1.2727 for within-family substitutes, 1.5550
+for different-family RTs, 1.4129 for non-retron
+RTs and 1.7316 for unrelated non-RT proteins.
+Zeroed protein representations gave 2.7599;
+this off-distribution manipulation is not a
+biologically validated negative control.
 
-An exploratory RNA dot-bracket auxiliary objective
-did not improve pooled RT-choice under the reported
-configuration (change $-0.0010$). One exploratory
-contrastive-training recipe increased NLL separation
-while decreasing pooled RT-choice from 0.9532
-to 0.9072 and increasing validation NLL from
-approximately 1.176 to 1.699. Since that
-comparison changed multiple training decisions,
-it does not establish that structural supervision
-or contrastive objectives are generally ineffective.
-Neither exploration is used to claim that RNA
-structure is unimportant for retron function.
+Two auxiliary training explorations were
+inconclusive: an RNA dot-bracket objective
+changed pooled RT-choice by $-0.0010$ in the
+reported configuration, while one contrastive
+recipe altered several training choices and
+reduced RT-choice from 0.9532 to 0.9072.
+They cannot establish that RNA structure or
+contrastive learning is intrinsically unhelpful.
 
-\section{Proposed assay controls and methodological status}
+\section{Experimental activity labels: minimum controls}
 \label{app:dl:assay}
 
-The planned 36-condition cell-free RT--ncRNA test
-should be designed to distinguish a true low-product
-combination from an uninformative failed reaction.
-A cognate positive control detects preparation
-failure; no-RT, no-RNA and no-template conditions
-test background; appropriate DNase/sample-cleanup
-controls test transcription-template carryover;
-and where feasible, a catalytic-dead RT tests
-whether product formation depends on RT catalysis.
-Orthogonal confirmation of RT-DNA identity,
-recovery efficiency, RNA integrity and protein
-production will determine whether a reaction
-can be quantified. Assay replicates must be
-independent and properly normalised.
-
-The current source sections do not establish
-a complete replicated RT-DNA activity matrix.
-Consequently, no off-diagonal pair is labelled
-inactive here, and an orthogonality percentage
-must not be computed from the six genomic
-associations. Cellular editing-reporter
-measurements in the literature cannot be
-silently substituted for biochemical product
-measurements \cite{buffington2025,khan2025}.
-
-% The archived generic "in_vitro_methods.png" illustration is omitted
-% deliberately. If later restored, it belongs here only after checking
-% that it does not depict capped/polyadenylated RNA as if that were
-% the retron ncRNA T7 transcription protocol.
+A future $6\times6$ RT-DNA readout needs independent
+replicates, cognate positives, no-RT/no-RNA controls,
+template-carryover checks and appropriate confirmation
+of product identity, RNA integrity and protein recovery.
+A catalytically inactive RT provides an additional
+control where feasible. Unmeasured combinations are
+not functional negatives; comparisons of alternative
+product yields, not genomic pairing alone, are needed
+to assess selectivity and orthogonality
+\cite{buffington2025,khan2025}.
