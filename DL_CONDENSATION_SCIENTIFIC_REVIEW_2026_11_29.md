@@ -1,6 +1,29 @@
 # Scientific editorial review — merged retron compatibility / deep-learning chapter
 29 November 2026
 
+## How to use this document
+
+This Markdown file is an **editorial and research-decision note**, not a chapter to insert with `\\include{}`. Read it while reviewing the main .tex and mark which optional figures, appendix transfers and future-work proposals you accept. The condensed LaTeX is the thesis narrative; the appendix holds supporting methods. You do **not** need to perform every suggested analysis before using the chapter.
+
+**Revision on 29 November 2026:** The main LaTeX file was updated after feedback to foreground the scientific value of genomically inferred native retron pairing as **weak supervision**, and to compare its target with eCLIP- and structure-derived evidence. It now identifies the OpenCRISPR adaptation as a **pilot** on a genomic association corpus, not as training on the finalized curated database. Existing within-family, protein substitution, leave-one-family-out and matched-removal controls remain credited as completed work. The proposed future analyses seek to strengthen independence and biological interpretation rather than imply these previous controls were absent.
+
+### Decision boundary: what can be assumed from strong retron evidence?
+
+- Reliable RT and ncRNA annotations plus consistent genomic context may justify *high-confidence candidate native correspondence*; they are appropriate for probabilistic/weakly supervised learning if confidence flags and alternate interpretations remain accessible.
+- Productive RT-DNA synthesis is a reasonable biological working hypothesis for canonical retrons, **not a ground-truth label for every candidate**; direct recognition or binding is also not established by proximity alone.
+- Selectivity/orthogonality depends on outcomes of **alternative RT--RNA combinations** and cannot be deduced even if all six native pairs synthesize RT-DNA.
+- Relative to eCLIP or structures, retron genome mining offers a different combination of scale, model-specific biological context and annotation uncertainty. Avoid unsupported global rankings of dataset quality or using a context-free number for "all PDB protein--RNA complexes."
+
+### Reading the results and planning what to do next
+
+The main text retains short explanations of the additive decomposition, score-scale dependence, genomic retrieval and joint permutation calibration, followed by the conditional model's pretraining benefit, protein-substitution control, same/different-family and two-direction 2AFC results, and matched leave-one-family-out checks. Full method inventories, fold and seed comparisons, padding audits, auxiliary objectives and numerical sensitivity studies are in the appendix. No claim that these details are unimportant is implied by their location.
+
+**The central lesson is not that these analyses prove a novel architecture is needed.** They identify useful design and evaluation standards for a future retron-specific model: separate molecule-wide from partner-dependent effects; choose the learning label corresponding to the biological target; control family identity and homology; evaluate both conditional choice directions; and reserve direct functional specificity claims for measured assays. These may be achieved with adapted or new models.
+
+**Protein versus RNA weighting:** variance across six protein rows and six RNA columns describes variation in a *score matrix*, not internal parameter weights, causal modality importance or recognition strength. The RNA-choice/RT-choice asymmetry similarly does not assign biological importance to either molecule. If this becomes a research question, use controlled ablations and task-specific predictive performance, not a ratio of additive variance shares.
+
+The existing within-family choice comparison **already addresses broad family identity**; the proposed additional work is to examine residual within-family homology, correlated sequence composition and shared cassette history using the reconciled dataset, explicitly as *future work*. The six-system assay is a useful independent functional benchmark if completed, but 36 reactions are far too few to independently train a general-purpose deep learning activity predictor.
+
 ## What was inspected and what was not
 
 Read directly from the default branch of `Melissaurious/PhD_PROPOSAL_DOCUMENT_NOVEMEBER_CONDENSED_2`:
@@ -18,7 +41,7 @@ I deliberately **did not use `DL_CHAPTER_DRAFT.md`** to construct this version, 
 
 1. `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex` — a 477-line unified chapter; replaces the two old includes, not an additional include.
 2. `APPENDIX_DL_CORRESPONDENCE_SUPPORT_2026_11_29.tex` — supporting analyses, methods, sensitivity checks, old panel provenance, and proposed assay controls.
-3. `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib` — 15 new method/representation citations; metadata gaps are explicitly marked.
+3. `DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29.bib` — 18 new method/representation and evidence-source citations; metadata gaps are explicitly marked.
 4. This review and integration guide.
 
 The original files and `Thesis.tex` are unchanged.
@@ -111,7 +134,7 @@ To make a meaningful comparison, predefine the specific target and perform match
 
 ## Bibliography and verification notes
 
-The new bibliography addendum provides proposed citations for ESM-2, ProtTrans/ProtT5, DNABERT-2, RNA-FM, IPMiner, ZHMolGraph, CORAL, lncrnaPI, SeqMG-RPI, ProRB, RPcontact, RPFace, ViennaRNA, RNAforester and ProteinBERT. It preferentially records DOI/publisher links, with missing author names marked instead of guessed. The existing `ruffolo2025design` entry was already present and agrees with the Nature paper DOI 10.1038/s41586-025-09298-z. The six-system/YARA section's original citations to Inouye, Mestre, Khan and Buffington are already in the main bibliography.
+The bibliography addendum also cites primary eCLIP and PDB sources to clarify different evidence classes, and provides proposed citations for ESM-2, ProtTrans/ProtT5, DNABERT-2, RNA-FM, IPMiner, ZHMolGraph, CORAL, lncrnaPI, SeqMG-RPI, ProRB, RPcontact, RPFace, ViennaRNA, RNAforester and ProteinBERT. It preferentially records DOI/publisher links, with missing author names marked instead of guessed. The existing `ruffolo2025design` entry was already present and agrees with the Nature paper DOI 10.1038/s41586-025-09298-z. The six-system/YARA section's original citations to Inouye, Mestre, Khan and Buffington are already in the main bibliography.
 
 Before acceptance: (i) complete missing author lists; (ii) verify whether newer final versions supersede cited bioRxiv drafts; (iii) resolve which scientific publication corresponds to the `RPIPred` release (it must not be conflated with older `RPI-Pred`); (iv) reconcile CORAL and lncrnaPI exact released version/feature mapping; (v) check the Cxx1 transcript boundary (122 vs 142 nt in historical materials); and (vi) compile with all citations and source-figure paths resolved.
 
