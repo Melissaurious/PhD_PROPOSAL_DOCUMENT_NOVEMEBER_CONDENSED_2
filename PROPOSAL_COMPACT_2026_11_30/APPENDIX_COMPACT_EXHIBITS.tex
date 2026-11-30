@@ -1,0 +1,217 @@
+% PROPOSAL COMPACT EDITION | additional exhibits | 2026-11-30
+% These blocks were transferred verbatim from the indicated original files.
+% Their labels are preserved so that cross-references from compact main chapters resolve.
+% The originals and the repository's existing appendices remain unchanged.
+\chapter{Additional exhibits supporting the compact proposal}
+\label{appendix:compact-exhibits}
+
+\section{Discovery tool comparison and methodological workflow}
+
+% Original source: CONDENSE_INTRO_28_NOV.tex
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Comparison of retron discovery tools]{%
+Comparison of MyRT, DefenseFinder and PADLOC based on their
+retron-specific reference models, genomic-context requirements and
+classification outputs. Counts correspond to the database versions
+used in this study and refer to statistical profiles or system
+models rather than the number of sequences used for their
+construction.}
+\label{tab:tool_comparison}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+ & \textbf{MyRT} & \textbf{DefenseFinder} & \textbf{PADLOC} \\
+\midrule
+Version / database
+ & Bundled models
+ & v2.0.1 model set
+ & PADLOC-DB v2.0.0 \\
+\addlinespace
+Primary purpose
+ & Identification and classification of bacterial RTs
+ & Detection of antiviral defence systems
+ & Detection and subtyping of antiviral defence systems \\
+\addlinespace
+Retron classification models
+ & 1 retron RT family (RVT-Retrons)
+ & 16 retron subtypes
+ & 18 retron system models \\
+\addlinespace
+Retron-related protein HMMs
+ & 1 retron RT profile
+ & 15 RT and 24 accessory profiles
+ & 64 retron-associated protein profiles in total \\
+\addlinespace
+\textit{msr}--\textit{msd} covariance models
+ & None
+ & None
+ & 21 CMs in the reference panel, including outgroup models \\
+\addlinespace
+Genomic architecture
+ & No mandatory retron operon; neighbouring domains provide context
+ & Mandatory, accessory and forbidden components
+ & Core, secondary, neutral and prohibited components \\
+\addlinespace
+Neighbourhood constraints
+ & Up to 4 neighbouring genes (2 upstream, 2 downstream); $\leq 2$\,kb intergenic distance
+ & Model-specific MacSyFinder clustering rules
+ & Model-specific separation rules; \texttt{maximum\_separation: 1} in the retron models \\
+\addlinespace
+Classification / acceptance
+ & HMM-based RT classification; phylogenetic placement for ambiguous assignments
+ & Component quorum and genomic organisation requirements
+ & Minimum core/total component requirements and genomic organisation rules \\
+\addlinespace
+Prediction level
+ & Candidate retron RT
+ & Predicted retron system/subtype
+ & Predicted retron system/subtype, with optional ncRNA evidence \\
+\midrule
+\textbf{Output analysed in this thesis}
+ & \textbf{All RT families}
+ & \textbf{Retron systems}
+ & \textbf{Retron systems} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Original source: CONDENSE_INTRO_28_NOV.tex
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{general_workflow2}}
+    \caption[General retron discovery workflow]{Illustrative
+    workflow from protein-family detection through RNA and
+    genomic-context assessment. Model construction, manual
+    refinement and comparative RNA analysis are conditional
+    steps; computational recovery of a locus does not demonstrate
+    a functional RT--ncRNA pair.}
+    \label{fig:retron-workflow}
+\end{figure}
+
+\section{Counting-unit overview and model-dependent RNA geometry}
+
+% Original source: DATABASE_CHAPTER_FINAL_NON28_CONDENSED.tex
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F01_melissa_preferred_v01.png}
+\caption[Counting units for RT and retron-labelled predictions]{The
+whole RT collection and retron-labelled subset expressed as distinct
+observations, genomic loci, physical loci and exact protein sequences.
+The corresponding denominators are not interchangeable.}
+\label{fig:f01}
+\end{figure}
+
+
+% Original source: DATABASE_CHAPTER_FINAL_NON28_CONDENSED.tex
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.74\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/G1R2_cm_family_geometry_21models_v01.png}
+\caption[Model-dependent positions and orientations of candidate RNAs]{Genomic
+position and strand of 318,659 included RNA placements across the
+21-model descriptive library, measured relative to a selected
+RT-associated CDS. The two non-defence retron-like models are
+shown separately from the 19 retron models. Model-specific patterns
+may include alternative or nested matches and uncertain CDS anchors;
+they do not, by themselves, establish antisense retron RNAs.}
+\label{fig:g1r2}
+\end{figure}
+
+\section{Additional evolutionary correlation analysis}
+
+% Original source: TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures_task_c/drafts/figS_congruence_rank_v2}
+\caption[Rank-correlation version of the neighbour comparison]{\footnotesize
+\textbf{The comparison with a neighbouring protein on a rank scale.}
+Layout as in \cref{fig:taskc:m4-congruence}, with $\Delta\rho$, the
+difference between rank correlations. \textbf{(A)} Individual comparator
+groups; no per-group ranges were produced on this scale.
+\textbf{(B)} System-weighted means with 95\,\% bootstrap intervals over
+groups. On this scale 12 of 15 in-operon estimates are negative. All four
+exploratory groups are positive; as in \cref{fig:taskc:m4-congruence} they
+are too few and too heterogeneous to test whether operon position
+matters.}
+\label{fig:taskc:supp-rank}
+\end{figure}
+
+\section{Six-system diversity and protein--RNA model inventory}
+
+% Original source: RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{F3_molecular_diversity_revised_molecule_colours_amber.png}
+\caption{Molecular diversity of the six selected retrons: (a) RT
+sequence identity and alignment coverage, (b) RNA sequence comparison
+against composition-matched controls, and (c) similarity of
+RNAfold-predicted secondary structures against shuffled-and-refolded
+controls. These comparisons describe sequences and predictions,
+not RT--ncRNA compatibility.}
+\label{fig:6x6_similarity}
+\end{figure}
+
+
+% Original source: RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Method & Protein / RNA representation and fusion &
+Reported learning objective & Implementation examined / native output \\
+\midrule
+CORAL~\cite{dl_coral2026}
+ & Per-token ESM-2 / DNABERT-2; bidirectional cross-attention
+ & Binary cross-entropy plus masked-language-model objective
+ & Author checkpoint, epoch 9; logit and probability \\
+ZHMolGraph~\cite{dl_zhmolgraph2025}
+ & Pooled ProtT5 / RNA-FM; late concatenation
+ & Unsupervised graph representation and binary classification
+ & Author five-fold checkpoints, NPInter2 and RPI7317 arms; probability \\
+IPMiner~\cite{dl_ipminer2016}
+ & Conjoint-triad protein / RNA 4-mers; autoencoders and late fusion
+ & Reconstruction followed by pair classification
+ & Project retraining, RPI488, five seeds; probability \\
+RPIPred
+ & One-hot or ProteinBERT~\cite{dl_proteinbert2022} / one-hot RNA; cross-attention
+ & Categorical cross-entropy
+ & Released W1/W2 variants; two-class probability \\
+lncrnaPI~\cite{dl_lncrnapi2026}
+ & Composition or pretrained embeddings; feature-pipeline variants
+ & CNN classification; tree-based objective incompletely reported
+ & Three released feature variants; probability or CatBoost raw score \\
+SeqMG-RPI~\cite{dl_seqmg2025}
+ & ESM-2 protein contact graph / multiple RNA views; late fusion
+ & Training loss not specified in reviewed paper
+ & Project-trained ATH948 fold; probability and logit \\
+ProRB~\cite{dl_prorb2026}
+ & ESM-C / RNA-FM; joint interaction operators
+ & Representation alignment, masked-LM and affinity prediction
+ & Author checkpoint; predicted binding free energy \\
+\midrule
+RPcontact~\cite{dl_rpcontact2025}
+ & ESM-2 / ERNIE-RNA; positional cross-attention
+ & Position-resolved contact supervision
+ & Released model; contact map \\
+RPFace~\cite{dl_rpface2026}
+ & Gated protein / RNA views; bidirectional cross-attention
+ & Graded interface-target cross-entropy
+ & Released model; per-position interface profiles \\
+\bottomrule
+\end{tabularx}
+\caption{Methods applied to the six-retron panel, integrating the
+reported learning objective with the sequence representations and
+execution used in this study. The first seven contribute scalar
+pair-level readings; the last two yield position-resolved outputs.
+Author checkpoints and project-trained implementations are not
+equivalent reproductions. None of these outputs measures retron
+RT-DNA synthesis. Detailed release-specific and scoring notes are
+in Appendix~\ref{app:dl:methods}.}
+\label{tab:dl_method_summary_main}
+\end{table}
+
