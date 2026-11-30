@@ -67,7 +67,7 @@ The collection assembled for this work contains proteins drawn from retron loci
 across a large environmental and genomic sample. Three counting units are kept
 apart throughout, because conflating them is the commonest way to overstate a
 result. The first is the distinct protein sequence. The second is the
-redundancy group, formed by clustering at $30\%$ identity
+redundancy group, formed by clustering at $30\%$ identity with MMseqs2
 \cite{steinegger2017mmseqs2}, which collapses near-duplicates that would
 otherwise be counted as independent observations.
 The third is the published clade, which is a claim about evolutionary history.
@@ -110,7 +110,7 @@ because the source annotation assigned them a retron-system role. Excluded from 
 C2a & 1,342 & Profile hit \emph{below} the curated threshold\\
 C2b & 451   & No accepted hit, but aligns to the RT profile\\
 C2c & 1,058 & No profile evidence at all\\
-C4  & 339   & \textbf{No accepted hit, catalytic pair intact} --- the strongest divergence candidates\\
+C4  & 339   & No accepted hit, catalytic pair intact --- the strongest divergence candidates\\
 \bottomrule
 \end{tabularx}
 \caption[Sequence-recognition cohorts]{%
@@ -133,13 +133,13 @@ structures of distant relatives \cite{xiong1990,blocker2005}. Scored against
 \texttt{RVT\_1}, the accepted core of the collection carries that framework essentially without
 exception, and the catalytic residues occupy the homologous positions they
 occupy in characterized enzymes rather than merely appearing somewhere in the
-sequence. \textbf{For the accepted core, Q1 is settled: these proteins are
-reverse transcriptases.} That answer is firm, and it is also the end of what the catalytic framework can
+sequence. For the accepted core, Q1 is settled: these proteins are
+reverse transcriptases. That answer is firm, and it is also the end of what the catalytic framework can
 contribute. The same elements are shared with group~II intron maturases,
 diversity-generating retroelements and abortive-infection systems, all of them
 reverse transcriptases in unrelated systems. A protein can therefore carry the
-framework perfectly and belong to none of them, or to any. \textbf{The evidence
-that settles Q1 is by construction incapable of addressing Q2}, which is why
+framework perfectly and belong to none of them, or to any. The evidence
+that settles Q1 is by construction incapable of addressing Q2, which is why
 the rest of the chapter examines features the characterized retrons are
 supposed to possess and their relatives are not. Conservation across the core is also positional
 rather than uniform, which bears on any attempt to define a feature by
@@ -158,17 +158,16 @@ annotation pipeline does. Or one can ask whether the \emph{homologous position}
 --- the site that corresponds to the pattern in characterized enzymes --- is
 occupied by a residue of the right chemistry.
 
-The second question requires a common coordinate frame, and it is worth saying
-what that means, because the whole chapter depends on it. Every protein is
-aligned to the curated reverse transcriptase profile \texttt{RVT\_1}
-(\texttt{PF00078}) \cite{mistry2021pfam,eddy2011hmmer}, which has a fixed
-number of match states. A residue's profile position is then comparable across proteins of
-any length and with any pattern of insertions: position sixty-four refers to
-the same structural site whether the protein is three hundred residues long or
-six hundred. Without that frame one can only ask about strings, because there
-is no way to say which residue of one protein corresponds to which residue of
-another. With it, a feature can be defined by \emph{where} it sits rather than
-by \emph{how it reads}.
+The second question needs a common coordinate frame, and the whole chapter
+depends on it. Every protein is aligned with HMMER \cite{eddy2011hmmer} to the
+curated reverse transcriptase profile \texttt{RVT\_1} (\texttt{PF00078}) of
+Pfam \cite{mistry2021pfam}, which has a fixed number of match states. A
+residue's profile position is then comparable across proteins of any length and
+any pattern of insertions: state~64 is the same structural site in a
+three-hundred-residue protein and a six-hundred-residue one. Without that frame
+there is no way to say which residue of one protein corresponds to which of
+another, so only strings can be asked about; with it, a feature can be defined
+by \emph{where} it sits rather than \emph{how it reads}.
 
 Two features carry the argument, and both are named in the literature as
 strings. Region~X is the pentapeptide \texttt{NAxxH}, whose histidine is the
@@ -178,7 +177,7 @@ state~64. Region~Y is the triplet \texttt{VTG}, mapping to states 200--202.
 \paragraph{The two readings diverge, and the divergence is the result.}
 On the 65,924 proteins measurable both ways, the mapped region-X histidine is
 present in $0.9518$ of them and the literal \texttt{NAxxH} string in $0.6869$
---- a \textbf{paired difference of $0.2649$}. The discordance runs almost
+--- a paired difference of $0.2649$. The discordance runs almost
 entirely one way: 18,945 proteins carry the anchor without the string against
 1,482 the reverse. It is not an artefact of the coordinate frame, because where
 both readings fire they refer to the same residue in $96.76\%$ of cases. And it
@@ -186,9 +185,9 @@ is strongly conditional on lineage: across the thirteen retron types holding at
 least 500 proteins measurable both ways, the discordance ranges from $0.0063$ to
 $0.9962$. In some types the two readings agree almost perfectly; in others they
 disagree almost completely, the lineage having substituted a chemically
-equivalent residue at a position it still conserves. \textbf{A signature
+equivalent residue at a position it still conserves. A signature
 expressed as a string therefore fails systematically on the lineages that
-rewrote it, and reports those lineages as absences rather than substitutions.}
+rewrote it, and reports those lineages as absences rather than substitutions.
 This holds for every published retron feature definition and does not depend on
 retron biology.
 
@@ -196,9 +195,9 @@ retron biology.
 The complement of that result is what makes it consequential. A histidine
 occupies state~64 in 153 of 171 retron units ($0.89$) --- and also in 12 of 57
 diversity-generating retroelement units, 4 of 7 group~II intron units and 2 of
-3 units in one unclassified family. \textbf{The homologous position is shared
+3 units in one unclassified family. The homologous position is shared
 across reverse transcriptase families while the pentapeptide the literature
-uses to name it is not.} The feature the literature defines is thus not the
+uses to name it is not. The feature the literature defines is thus not the
 conserved site; it is a retron-specific \emph{spelling} of a site that every
 family conserves. That is the chapter's central sequence result, and it is
 visible only because the two readings were kept apart instead of being treated
@@ -256,8 +255,8 @@ instance. A feature present in a sixth of a type cannot define that type. Two
 published architectures are not recovered in native chains at effectively any
 rate, while the C-terminal region they should occupy is demonstrably present,
 with median extensions of 226 and 329 residues. Asking whether \emph{any} known
-domain annotates those extensions, by searching all 21,979 profiles of the
-library rather than the nominated handful, returns almost nothing, at rates
+domain annotates those extensions, by searching all 21,979 profiles of Pfam-A
+rather than the nominated handful, returns almost nothing, at rates
 indistinguishable from types that make no fusion claim. The extensions exist and
 are unannotated; whether they are the published domains in unrecognisable form
 cannot be decided from profile coordinates.
@@ -278,8 +277,8 @@ cases requires structure, which is the subject of the next section.
 
 The cohorts of \cref{tab:rtmol:cohorts} that a profile threshold rejects are the
 test of whether divergence or absence explains a missing hit. Each candidate is
-predicted \cite{lin2023esmfold}, then compared by structural alignment
-\cite{vankempen2024foldseek} and scored by template modelling score
+predicted with ESMFold \cite{lin2023esmfold}, searched against references with
+Foldseek \cite{vankempen2024foldseek} and scored by template modelling score
 \cite{zhang2004tmscore} against three reference sets kept separate and never
 merged: experimentally characterized RT folds across families \emph{including
 non-retron RTs}, so a generic RT fold is never returned as a retron assignment;
@@ -291,15 +290,16 @@ retron resolution reported as the informative outcome it is.
 
 \paragraph{A reproducibility gate, and what it licenses.}
 Because a cohort rate is meaningless if the instrument does not reproduce,
-agreement between two independent structure predictors on identical sequences
-is required before any cohort is scored, against a bar fixed in advance. A
+agreement between two independent predictors --- ESMFold and AlphaFold~3
+\cite{abramson2024af3} --- on identical sequences is required before any cohort
+is scored, against a bar fixed in advance. A
 first specification, set above the threshold at which the endpoint itself
 decides and so testing a finer agreement than any conclusion would consume,
 failed at 28 pairs; it is reported as a failure and was corrected prospectively
 rather than relaxed once the numbers were visible. On 104 pairs in a single
 computing environment the gate passes: 91 of 104 ($87.5\%$) clear the
-endpoint's own threshold, with a median of $0.80$. \textbf{The decisive qualification is that 28 of those 104 pairs fall
-below $0.70$.} What is established is agreement at the level of fold, not of
+endpoint's own threshold, with a median of $0.80$. The decisive qualification is that 28 of those 104 pairs fall
+below $0.70$. What is established is agreement at the level of fold, not of
 detailed geometry, and no claim resting on interdomain orientation or
 residue-level placement is supported anywhere in this chapter.
 
@@ -313,11 +313,10 @@ one-sided score cannot separate the two, and the consequence is not
 hypothetical: under candidate-side scoring alone, a 46-residue model reached
 $0.96$ against a 311-residue reference and $0.15$ on the same alignment read
 the other way, and with $60\%$ of candidates under 200 residues such geometry
-dominated the cohort. A length cut-off was rejected as a proxy for the same
-criterion, since it needs an arbitrary constant and still admits a 400-residue
-match to part of a 1,200-residue reference; the two-sided rule induces a length
-floor from geometry instead, and its attainability was verified in advance so
-that it could not manufacture a null.
+dominated the cohort. A length cut-off was rejected as a proxy: it needs an arbitrary constant and
+still admits a 400-residue match to part of a 1,200-residue reference. The
+two-sided rule induces a length floor from geometry instead, and its
+attainability was verified in advance so that it could not manufacture a null.
 
 The negative control is matched to the real comparison in
 candidate-to-reference length ratio, not only in fold: 62 unrelated-fold
@@ -327,13 +326,13 @@ earlier control length-matched to the \emph{candidates} cannot produce a
 fragment superposition at all, since within it candidate and reference are
 comparable in size, so it calibrates a threshold on a geometry the experiment
 never occupies --- and it does so while running exactly as specified.
-\textbf{A negative control must match the real comparison in the dimension that
-drives the score, not only in the property being tested.} The ratio-matched
+A negative control must match the real comparison in the dimension that
+drives the score, not only in the property being tested. The ratio-matched
 control shows the inflation directly in its own candidate-side scores, which a
 length-matched one is structurally unable to reveal.
 
-\textbf{Under the corrected measurement the rates fall by roughly a factor of
-three and remain substantial} (\cref{tab:rtmol:q1q2}). About half of the cohort
+Under the corrected measurement the rates fall by roughly a factor of
+three and remain substantial (\cref{tab:rtmol:q1q2}). About half of the cohort
 whose profile hit falls just below the curated threshold recovers an RT fold,
 and a third of the cohort defined by an intact catalytic site with no accepted
 hit. 173 of the 593 candidates that passed under the flawed criterion survive;
@@ -342,9 +341,9 @@ their median length is 321 residues, the size of a canonical retron RT, against
 admits candidates down to 154 residues where the matching reference is
 correspondingly short.
 
-The ordering across cohorts is itself a result. \textbf{A partial profile
+The ordering across cohorts is itself a result. A partial profile
 alignment is weaker evidence of structural RT identity than a conserved
-catalytic site} --- the cohort that aligns to the RT profile without an accepted
+catalytic site --- the cohort that aligns to the RT profile without an accepted
 hit recovers least of the four, below even the cohort with no profile evidence
 at all, while an intact catalytic pair recovers three times as often. That
 comparison is available only because the two were kept as separate cohorts
@@ -388,13 +387,14 @@ $77$--$94\%$ for all four and is superseded.}
 The published retron clades were defined on the characterized systems, so the
 question for a collection of this size is not whether those clades are correct
 but whether the material outside them attaches anywhere at all. Rather than
-build a tree of fifty thousand sequences, each redundancy group is placed onto
-the published topology \cite{toro2026}, with branch lengths re-optimised and
-the topology held fixed \cite{barbera2019epang,minh2020iqtree2}. This answers a narrower question
+build a tree of fifty thousand sequences, each redundancy group is placed with EPA-ng
+\cite{barbera2019epang} onto the published topology \cite{toro2026}, with
+branch lengths re-optimised under IQ-TREE \cite{minh2020iqtree2} and the
+topology itself held fixed. This answers a narrower question
 than a new phylogeny would, and answers it reliably.
 
-\textbf{8,794 of the 10,335 redundancy groups with no published reference
-($85.1\%$) receive a placement, standing for 28,783 proteins.} The material
+8,794 of the 10,335 redundancy groups with no published reference
+($85.1\%$) receive a placement, standing for 28,783 proteins. The material
 that annotation pipelines cannot assign is therefore not unplaceable: it
 attaches to the known tree. But it does not concentrate. Placements disperse
 across the published clades rather than forming a small number of novel
@@ -409,15 +409,15 @@ Two controls bound the reading. Placements whose attachment is too uncertain to
 assign are reported as abstentions rather than dropped, since dropping them
 would silently improve the rate. And a characterized \emph{non-retron} reverse
 transcriptase, placed as a negative, attaches to the framework with maximal
-confidence. \textbf{A confident placement is therefore evidence of position
-within the RT tree and not evidence of retron identity}, which is the same
+confidence. A confident placement is therefore evidence of position
+within the RT tree and not evidence of retron identity, which is the same
 distinction Q1 and Q2 draw throughout this chapter.
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=139.51mm,keepaspectratio]{figures_task_a/F46c_tierA_placement.pdf}
 \caption[Representative groups placed on the published framework]{%
 Representative redundancy groups attached to the published retron topology.
-\textbf{This is a placement onto a fixed published tree, not a new phylogeny};
+This is a placement onto a fixed published tree, not a new phylogeny;
 branch lengths are re-optimised and the topology is not inferred here.
 Representatives are drawn on the outer ring, filled where the group contains an
 exact match to a characterized reference and open where it does not;
@@ -450,9 +450,9 @@ to.
 
 Every line of evidence the enzyme can supply on its own has now been measured,
 and each is either shared with unrelated systems or present in a minority of
-the type it should define. \textbf{What has not been tested is the one feature
+the type it should define. What has not been tested is the one feature
 that is definitionally a retron's: the association between the reverse
-transcriptase and the non-coding RNA it reverse-transcribes.} No property of
+transcriptase and the non-coding RNA it reverse-transcribes. No property of
 the protein considered alone appears able to substitute for it, and that is the
 conclusion this chapter supports --- not that retron identity is
 unassignable, but that it is not assignable from the enzyme.
