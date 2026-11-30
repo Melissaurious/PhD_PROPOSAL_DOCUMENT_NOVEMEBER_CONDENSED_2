@@ -1,410 +1,597 @@
 % =============================================================================
-% TASK B — CONCISE THESIS-PROPOSAL RESULTS DRAFT | 29 November 2026
-% ACTIVE PROPOSAL CHAPTER in Thesis.tex; the old
-% ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex remains unchanged and excluded.
+% TASK B — RESULTS CHAPTER | restructured 30 November 2026
+% Base: GitHub 74acbfd (= origin/main chapter blob ab0789fc), the canonical file.
 %
-% This is a 3-Results-section, committee-facing scientific narrative, not
-% a full methods/producer report. The previous annotated storyboard remains
-% recoverable in Git history (commit 8aef5668f02f44c1b4d5996a07277c2085671e26).
+% THIS PASS: five results (not eight), per-block word targets, defects D1-D14.
+% No number was recomputed and no analysis was run. Every value is
+% source-reported and was re-verified against the registers, the 25-feature
+% evidence matrix or the primary producer tables during this pass.
 %
-% SOURCES: accepted Task B producer/writing/figure evidence, independent review
-% of 39 investigations, Phase-1 reconciliation, earlier REVIEW manuscript, and
-% the condensed introduction/database chapters. Numbers are SOURCE-REPORTED;
-% this drafting pass did not rerun the original experiments.
+% POSITIVE SPINE = ORDERING, NEVER STRENGTH. Each result leads with what was
+% found and then states what bounds it. No paragraph's evidential grade rises.
 %
-% SCIENTIFIC FREEZE CHECKS (not grounds for another broad audit):
-% - T5: distinguish 32/36 with at least one containing CM placement,
-%   30/36 unambiguous containing cases, 2 competing secondary placements,
-%   and four actual shortfalls (two retron-CM, two outgroup-CM).
-% - Some per-RNA feature counts use distinct EXACT-oriented sequences; models,
-%   hits, references, deposits and systems are DIFFERENT denominators.
-% - The RNA family consensus a1/a2 positions are not per-RNA nucleotide labels.
-% - Review candidate figures at proposal print size; figures here are DRAFT.
-% - Verify BibTeX keys and manuscript cross-references before final compilation.
+% MAIN EXHIBITS: F-1 (LANDSCAPE, included at width=200mm: at 145 mm its type
+%   fits only at 4.17 pt, at 200 mm it prints at the full design 7.60 pt) and T-5.
+% APPENDIX: T-4 (with the Frame column) + the methods table, plus the
+% branch-site rule and the TypeIIA2/TypeXIIIA_firmi adjudication as prose.
+% DROPPED 2026-11-30: F-3, F-6 (every deposit is a protein-bound
+% post-synthesis complex, so neither can speak to a precursor fold or
+% establish a cis a1/a2 duplex; together they cover 4 of 23,133 and their
+% defensible content is the structural passage's prose), F-4 and F-0.
+% The sole figure is F-1. See NOTES_F0_EXCLUSION.md for F-0.
 %
-% Do not alter any accepted RNA dataset, launch scientific computations or
-% portray the proposed feature-mapping extension below as completed Results.
+% FREEZE CHECKS (not grounds for another broad audit):
+% - Recognition partitions 175 EXACTLY: 89 retron-family + 17 outgroup-only
+%   (= 106 RECOVERED_BY_CM) + 40 NOT_MODELLED + 27 MISSED_DESPITE_A_MODEL +
+%   2 UNRESOLVED. The 40 must NEVER be counted as negatives.
+% - T5: 81 of 175 measured; 36 comparable; 32 containment denominator; 30
+%   unambiguous-single-projection; 2 competing secondary placements; 4 actual
+%   shortfalls (2 retron-CM 127/62 nt, 2 outgroup-CM 7/5 nt); 42 project, 39
+%   completely.
+% - Fold recovery has THREE unit medians: 83.93 deposit / 92.86 chain / 96.43
+%   system. PPV: 62.92 deposit, 60.55 chain. Never quote without the unit.
+% - F-6 holds TWO distinct zeros: engineered Eco1 (state control working) and
+%   Eco7 (underpowered, 2-3 observed pairs). Never conflate them.
+% - DROPPED DELIBERATELY: the held-out Rfam family denominator (sources say 80
+%   in one field and 81 in another and cannot fix it) and RF00170's
+%   60.4%/0-of-2000 figures (unsourced). Do not reinstate either.
+% - 67.77 in the registers is the NON-RETRON fold-recovery deposit median, NOT
+%   rung 2's 67.7% IR rate. Keep them apart.
+% - Verify BibTeX keys and cross-references before final compilation. Two
+%   footnoted primary sources (Se72, Eco8) still need bib entries.
 % =============================================================================
 
 \chapter{Molecular characterization of retron-associated non-coding RNAs}
 \label{tbfinal:chapter}
 
-Following the establishment of a traceable retron collection and the
-molecular characterization of its reverse transcriptases, we examined
-the candidate RNA components. We asked three linked questions:
-\emph{(i)} what molecular evidence can distinguish or support
-retron-associated ncRNAs beyond their existing family-model assignments;
-\emph{(ii)} which architectural landmarks can be located at nucleotide
-resolution, particularly the a1/a2 inverted repeat, RNA regions implicated
-in priming, and the DNA-template region; and \emph{(iii)} which predicted
-or comparative structural features are sufficiently interpretable to
-inform subsequent analyses of RT--RNA correspondence. The genomic mining
-workflow, database composition and candidate-locus quality assessment
-are described in the preceding chapter; here the emphasis is on
-\emph{molecular characterization and what was learned from the tests}.
+\section{The evidence ladder, and the unit everything is counted in}
+\label{tbfinal:sec:ladder}
 
-\section{Can retron-associated ncRNAs be characterized beyond existing family labels?}
-\label{tbfinal:sec:identity}
+Having characterized the collection's reverse transcriptases, we turn to
+the RNA component and two questions harder than they appear: \emph{can a candidate
+sequence be identified as a retron ncRNA?} and \emph{can the canonical
+msr--msd architecture be annotated on it?}
 
-Using the candidate RNA collection established in the database chapter,
-we tested whether molecular signatures and reference-grounded evidence
-could improve characterization beyond existing covariance-model (CM)
-family assignments. We compared candidate sequences with published RNA
-references, structural sequence features and independent representation
-methods. The family models provide homology and proposed pairing
-information, but their consensus positions are not automatically
-nucleotide-level annotations of each candidate RNA.
+One rule governs every claim here. The 23{,}133 exact RNA sequences were
+ascertained with a 21-model covariance-model (CM) library, so a CM match
+is homology evidence \emph{and} the instrument that defined the
+population; reusing it as independent confirmation would be circular. Five lines of evidence bear on identity, and they are
+not five interchangeable estimates of it. \textbf{Experimental
+correspondence} is independent: measured reverse-transcription templates
+map onto 39 of 23{,}133 molecules, and this is the only unqualified
+rung. Two lines are independent of the models but bounded: a
+\textbf{thermodynamic terminal-inverted-repeat criterion}, satisfied by
+81.3\% of published references and 67.7\% of 31{,}121 CM-derived spans
+against 9.6\% of 210{,}862 group-II-intron spans, but reaching an AUROC
+of only 0.6909 against real intergenic DNA and storing no coordinates;
+and a \textbf{learned sequence representation} whose retron-specificity
+is unresolved. \textbf{Comparative covariation} is not independent, its
+alignments having been built with the models under test, though one
+asymmetry survives that; and \textbf{family homology} is the instrument
+itself. The count is therefore one unqualified-independent rung, two
+independent-but-bounded, one circular retaining a single asymmetry, and
+one instrumental.
 
-We first asked whether features beyond the original CM call could
-support RNA recognition. A terminal inverted-repeat criterion was
-observed in 81.3\% of published retron RNA references, compared with
-9.6\% of examined group-II-intron RNA spans and 11.1\% of
-composition-preserving shuffled sequences; these comparison sets test
-both related RNA mechanisms and compositional explanations. This provides a useful
-\emph{presence-like} structural feature in the tested samples, but
-it did not accurately establish whole-RNA coordinates against
-genomic background. An external Rfam retron-msr model also showed
-markedly family-dependent recognition: 1,366 of 2,260
-\texttt{TypeIA\_IIAI} candidates, versus four of 286
-\texttt{TypeIIA3\_proteo} and none of 2,220
-\texttt{TypeIC1\_IC2} candidates. Its recognition of one lineage
-therefore cannot serve as a universal retron RNA marker. These
-comparisons are additional homology- or structure-associated evidence,
-not independent measurements of the complete RNA architecture
-\cite{mestre2020,kalvari2021rfam}.
+Every count is read against a redundant population: the 23{,}133 exact
+strings sit at 563{,}707 loci over 78{,}292 distinct RT proteins, 8{,}942
+(38.7\%) at more than one locus and 3{,}102 (13.4\%) as substrings of a
+longer accepted RNA. Per-locus counts are exposure, not evidence.
 
-We also evaluated whether a frozen RNA language-model representation
-could improve sequence discrimination where the retron CMs missed
-published reference RNAs. RiNALMo embeddings separated 68 such
-reference positives from 340 length- and GC-matched Rfam comparators
-(AUROC 0.8555); the AUROC fell to 0.7436 against 74 RNAs from
-RT-associated genomic windows processed through the same pipeline.
-Those latter labels cannot establish a clean biological negative
-comparison: all 74 also received retron-CM detections. In a separate
-low-prevalence molecule-disjoint ranking test, precision at 50\%
-recall was 0.0114, below the prespecified 0.10 target. Thus
-the representation contains a useful ranking signal in the examined
-comparisons but did not resolve the intended independent
-RNA-identity discrimination task. We retain these as a concise
-methodological outcome rather than a central molecular identity claim.
+\section{A model call is an operating point, not a property of the molecule}
+\label{tbfinal:sec:r1}
 
-Finally, the MINERVA genome-language-model exploration asked whether
-alternative candidate nomination could recover RNA elements missed
-by the existing models. Its recorded shortlist contained 168
-non-redundant candidate entities, including 146 without a match
-from the 21-model panel. However, the proposed novel families did
-not meet the prespecified comparative structural corroboration
-criterion (0 of 16 candidate families), and candidate recurrence
-alone did not justify adding new RNA annotations. This exploratory
-result is informative about discovery limitations; its detailed
-controls and candidate catalogue belong in supporting material.
+Handed the published sequence of each of 175 census references, the
+library recognises 89 with a retron-family model and a further 17 with a
+non-defence outgroup model only. The remaining 69 partition into 40
+whose declared subtype has no model in the library at all, 27 missed
+despite a model existing, and 2 with no declared type. That partition is
+the result: an absence of a call is an instrument state, and for the 40
+it is not even testable, so it can never be counted as a biological
+negative. Six references lose their hit on database size alone, and
+recognition falls from 89 to 81 at a 5.7\,Mb calibration --- the same
+molecules, a different operating point.
 
-Taken together, the identification experiments support
-\emph{family-dependent RNA recognition and localized structural
-signals}; they did not yield a broadly transferable molecular
-identity discriminator. We therefore proceeded to ask which specific
-nucleotide-level features could be anchored to experimentally
-studied retron molecules.
+The failure is substantially sensitivity and search space rather than
+absent homology. With filters off and a one-sequence search space, 13 of
+the 69 reach 20--49 bits against an existing model, against a median of
+89.2 bits for recognised references, and some alignments are clipped at
+the RT start codon because these RNAs lie that close to their reverse
+transcriptase. Recognition is also strongly lineage-dependent: an
+external Rfam retron-msr model recognises 1{,}366 of 2{,}260
+\texttt{TypeIA\_IIAI} candidates but four of 286
+\texttt{TypeIIA3\_proteo} and none of 2{,}220 \texttt{TypeIC1\_IC2}
+candidates, so recognition of one lineage is not a universal retron RNA
+marker \cite{kalvari2021rfam,mestre2020}. The seeds carry little
+information --- effective sequence numbers of 1.45, 1.96, 1.03 and 2.07
+for the four families tested later, describing the models' original seed
+content and \emph{not} the diversity or power of the evaluation
+alignments \cite{nawrocki2013infernal,payne2022padloc}.
 
-% PRESENTATION NOTE (not a new analysis): If needed, summarize CM/Rfam/IR,
-% RiNALMo and MINERVA as a four-row "question–test–finding–decision" table.
-% The existing F1_discrimination_vs_deployability.pdf is suited to the
-% Supplement, not the principal architectural argument of this chapter.
-% Full locus-level anomaly/strand statistics remain in the database chapter.
+\emph{Bound, and it is the decisive one.} Recognition and population
+membership are the same boundary: 94 of 95 references with an
+accepted-RNA counterpart are recognised, against 12 of 80 without one.
+This rung cannot validate itself.
 
-\section{Which molecular architectural features can be located on the RNA?}
-\label{tbfinal:sec:architecture}
+\section{A learned representation separates these molecules, but is not demonstrably retron-specific}
+\label{tbfinal:sec:r2}
 
-The conventional retron RNA contains regions termed msr and msd,
-flanked by complementary a1/a2 segments, with an RNA priming site
-associated with synthesis of the RT-derived DNA. Because retron
-systems vary in their initiation chemistry and mature product
-states, we treated these as features to investigate rather than
-assuming that every candidate follows one canonical arrangement
-\cite{mestre2020,wang2022cryoem}. We combined measured
-reverse-transcription products, published molecular structures,
-and explicit nucleotide-frame correspondence to determine what
-could actually be located on reference and candidate sequences.
+Against 340 length- and GC-matched Rfam comparators, a frozen RNA
+language-model representation separates 68 reference RNAs that the
+retron CMs fail to recognise, at an AUROC of 0.8555, while a
+length-and-GC ruler sits at chance (0.5103). That the ruler is dead at
+chance is the point: the separation is not a compositional artefact, and
+it is evidence about molecules the instrument cannot see at all.
 
-\paragraph{Measured template correspondence.}
-Among 175 published Khan reference entries, 81 carry a
-sequenced-product-derived reverse-transcription template interval.
-Of 36 references for which both the product interval and a CM placement
-can be compared, 32 have at least one model-detected interval
-containing the measured template; 30 have an unambiguous containing
-placement and two have competing secondary placements. Four
-references have an actual measured-template shortfall relative to
-their detected interval, including two retron-family-model and
-two non-defence-retron-model cases. The measured interval could be
-mapped with complete, unique nucleotide correspondence to 39
-distinct accepted RNA sequences. The product-derived interval
-specifies the nucleotides found in DNA; it does not determine the
-native RNA termini or the full extent of msd.
+The same representation was then run against a harder,
+provenance-matched negative set --- 74 RNAs drawn from RT-associated
+genomic windows and processed through the identical pipeline. AUROC
+falls to 0.7436 with the ruler at 0.6878, a margin of 0.056, and the
+difference from the Rfam comparison is 0.1119 with a confidence interval
+of 0.0355 to 0.1961, straddling the prespecified 0.05 decision gate. The
+result is formally \emph{unresolved}, not negative, and a
+boundary-jitter control on the positives changed AUROC by only 0.0298
+and passed its prespecified tolerance, which argues against small
+boundary perturbations explaining the drop.
 
-\paragraph{Observed structural landmarks.}
-For published Retron-Eco2 (Ec67) and Retron-Eco1 (Ec86)
-complexes, we compared the CM-proposed a1/a2 regions with
-base pairs read from experimentally deposited RNA coordinates.
-Three a1/a2 pairs were observed in Ec67 and six in Ec86,
-within the corresponding predicted windows. The accepted Ec67
-RNA sequence uses the same reference coordinate frame; the accepted
-Ec86 sequence has a one-nucleotide offset relative to the
-published RNA. The distinction matters because an exact
-family-coordinate label is not automatically an exact
-sequence-coordinate label.
+What the drop does and does not mean matters, because it is easy to
+misread. The 74 are 75\% RT-associated retroelement RNA --- 62 group II
+intron and 22 diversity-generating-retroelement RNAs --- so they are
+genuinely different molecule classes and a legitimate provenance
+control, not mislabelled retrons. The weakness is statistical power and
+a thin ruler margin, not label identity. But provenance-matching and
+biological difficulty were varied together, so the two effects cannot be
+separated with any data that exists.
 
-The branching-site evidence also differs by molecular state:
-the Ec67 structures model a covalent RNA--DNA 2$'$--5$'$
-junction at a guanosine, whereas Ec86 shows short noncovalent
-contacts to a candidate guanosine rather than a modelled covalent
-linkage in the examined structures. Deposited RNA:DNA hybrids
-also fall within the source-measured template intervals in four
-eligible reference cases, with exact nucleotide-boundary agreement
-in selected comparisons. These observations strengthen
-the source-level architectural interpretation for named systems,
-rather than proving a common architecture across retron families.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth,keepaspectratio]{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}
-\caption[Experimentally anchored retron RNA architecture]{
-\textbf{Experimentally anchored architecture in Ec67 and Ec86.}
-Comparison of proposed a1/a2 windows with observed RNA base pairs,
-source-mapped RT-DNA template positions and RNA--DNA structural
-contacts. Ec67's modelled covalent junction and Ec86's noncovalent
-contact represent different kinds of evidence. Molecular
-states and nucleotide coordinate offsets must be preserved.
-This is a selected reference comparison, not a population-wide
-annotation or a measurement of native transcript termini.
-This panel depicts the experimentally examined reference molecules and
-retains their distinct observation and coordinate categories.}
-\label{tbfinal:fig:architecture}
-\end{figure}
-
-\paragraph{How far can those landmarks be transferred?}
-This was the central annotation limitation uncovered by the
-project. Historical a1/a2 assignments across 346,455 annotation
-rows consisted of only 21 distinct family-level
-\emph{consensus-coordinate} patterns; they were not verified
-nucleotide positions separately mapped to each RNA molecule.
-Explicit alignment-based a1/a2 projections were examined in
-39 experimentally anchored references, but were not propagated
-as validated per-sequence structure labels across the accepted
-RNA inventory. No complete population-wide msr/msd coordinate
-partition was established. The unsuccessful attempt to transfer
-measured template coordinates through family-model consensus
-positions further illustrated the problem: median interval overlap
-was 0.9296 for model-coordinate transfer versus 0.8986 for a simple
-fractional-position baseline (paired test $p=0.076$), while
-leave-one-genus-out evaluation favored the baseline
-(0.8750 versus 0.8876). The predefined criterion was therefore
-not met, despite relatively high absolute overlap. This is
-a useful negative result: a plausible architecture-transfer
-procedure did not demonstrate improvement beyond position alone. Therefore, the experimentally informed
-architecture is a source of precise \emph{reference landmarks}
-and candidate hypotheses, rather than a completed annotation
-of every exact RNA sequence.
-
-The practical conclusion is that architecture can be described
-at several distinct levels: an experimentally observed feature
-in a named system; a sequence-coordinate feature transferred
-by a checked alignment; a family-model structural hypothesis;
-or a predicted fold with no independent molecular landmark.
-These levels must remain explicit when comparing systems and
-constructing RNA features for downstream research.
-
-% FIGURE/RESULTS DECISION: F3 is the main molecular figure.
-% The existing T5 reference containment source table provides 81/36/32/30/4
-% with the two ambiguous secondary placements explicitly documented.
-% Detailed per-reference positions, model classes and a1/a2 coordinates
-% belong in an appendix; no universal msr/msd call is asserted here.
-% Proposed NEW experiment (NOT RUN): family-aware consensus-column-to-exact
-% RNA-coordinate mapping with strand/gap/partial-hit/conflict checks;
-% positive exact-reference offsets, deliberately shifted negative offsets;
-% independent reference validation and ancestry-aware family coverage.
-% Report feature-specific eligibility and ABSTAIN counts, not invented
-% transcript/branch coordinates.
-
-\section{What structural evidence is available beyond a few molecular references?}
-\label{tbfinal:sec:structure}
-
-Experimental RNA architectures are available for only a small
-number of retron systems. We therefore tested whether predicted
-secondary structures remain stable to uncertain sequence
-boundaries, whether homologous RNAs show evolutionary evidence
-for paired regions, and how predictions correspond to observed
-structures where source-matched coordinates are available.
-
-First, an RNAfold extent-and-parameter perturbation analysis
-examined 1,086 candidate RNAs from three families, generating
-11,946 folds. The study varied the candidate RNA boundary
-and thermodynamic parameters, rather than treating the
-CM-matched interval as necessarily the complete precursor.
-Across the three sampled families, median base-pair retention under
-the reported $\pm50$-nt extent perturbation was 85.1\%, 77.6\% and
-91.1\%; retention under joint extent and thermodynamic-parameter
-changes was lower (54.9--74.5\%). Sequence de-redundancy and taxonomic
-reweighting were included as robustness checks for this sampled
-population. These results identify potentially useful
-\emph{prediction-stable} features, but cannot establish their
-accuracy or quantify stability in unsampled RNA families.
-
-Second, R-scape analyses tested comparative support for
-model-proposed secondary structures in four families,
-with explicit estimates of statistical power. In those
-diverse CM-guided alignments, observed significant
-covarying-pair counts were close to their estimated
-power-based expectations (30/30.4, 49/47.2, 42/40.8 and
-58/59.6, respectively). By contrast, tests on
-near-identical sequence clusters had insufficient
-power, so their lack of significant covariation was not
-interpreted as evidence against pairing. Two diverse
-families also produced significant candidate pairs
-outside the proposed consensus structure; these motivate
-structural hypotheses, but the alignments were themselves
-CM-guided. They are not yet an independent demonstration
-of additional helices or retron-specific RNA structure.
+\emph{Bound.} The positive class is fixed at 68 and the inventory was
+produced by the retron CM library, so no independently confirmed
+negative RNA class exists within it, and the alternative RT contexts
+available here hold too few independently characterized RNAs for the
+comparison. Retron-specificity is therefore not identifiable from the
+labels and controls used in these experiments; resolving it needs a
+separately sourced comparison set, not more draws from the same
+CM-ascertained inventory.
 
 \begin{landscape}
 \begin{figure}[H]
 \centering
-\includegraphics[width=200mm,keepaspectratio]{figures_task_b/drafts/F6_deposit_level_fold_recovery.pdf}
-\caption[Predicted RNA secondary structure and observed base pairs]{
-\textbf{Recovery of experimentally observed RNA base pairs by thermodynamic
-secondary-structure prediction.} Native-context retron structures are
-summarized at the deposit and biological-system levels; repeated chains
-within a deposited assembly are not independent systems. Retron-Eco1
-provides a within-system molecular-state comparison: in engineered
-filaments a2 is supplied as a separate oligonucleotide, so its
-intermolecular pairing cannot be recovered by a single-RNA fold.
-The available non-retron structures differ substantially in RNA
-length and assembly state and are shown only as descriptive context,
-not as a matched test of retron-specific prediction accuracy.}
-\label{tbfinal:fig:fold_vs_observed}
+\includegraphics[width=200mm,keepaspectratio]{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}
+\caption[Discrimination against matched comparators, and deployability]{
+\textbf{Discrimination is not deployability --- and the discrimination is
+not established as retron-specific.} Four panels, four counting units;
+panel titles on the figure carry the denominators only.
+\textbf{(a)} 68 CM-invisible references against 340 length- and
+GC-matched Rfam comparators, ruler at chance; intervals script-produced
+($n_{\text{boot}} = 2000$, stratified). \textbf{(b)} The same positives
+against 74 provenance-matched negatives --- 75\% group II intron and DGR
+RNA, a harder and legitimately different set, not a relabelled one.
+\textbf{(c)} The (a)--(b) difference against the prespecified 0.05 gate:
+the point estimate fires the gate while the interval straddles it, so the
+state is unresolved and underpowered, not ``specificity is broken''.
+\textbf{(d)} The molecule-disjoint TEST split at the measured prevalence
+1:698, where the pre-committed ablation criterion passes. Panels (a) and
+(b) are different negative sets, never a before-and-after; panel (a) is
+historical and conditional evidence, not independently validated. The panel-(b) and panel-(c) intervals are
+\emph{narrative-recorded} (4{,}000 resamples, $n_{\text{pos}} = 68$,
+$n_{\text{neg}} = 74$, no producing script), so the point estimates
+carry the claim.}
+\label{tbfinal:fig:discrimination}
 \end{figure}
 \end{landscape}
 
-Third, folding predictions were evaluated against observed
-intramolecular base pairs in 14 native-context structural
-deposits from six retron systems. The median observed-pair recovery
-was 83.93\% at the deposit unit and 96.43\% at the system unit;
-these are descriptive summaries of different nested units, not
-independent estimates of population accuracy. Agreement varied
-among systems and depended on the molecular assembly represented
-in the structure; repeated chains or deposits did not supply
-independent retron systems. In particular, an engineered
-Eco1 structure containing a separately supplied a2
-oligonucleotide tests an intermolecular state that cannot
-be recovered by folding one continuous RNA sequence.
-A reanalysis of published Eco1 mutation libraries found positive
-associations between predicted structure retention and RT-DNA abundance
-in two specific sublibraries (msd break/compensate: $n=84$,
-$\rho=0.471$; msr single-base: $n=174$, $\rho=0.187$).
-Other sublibraries showed contrasting effects, and variant readouts
-were subject to construct-specific confounding. These are
-within-one-system associations rather than proof of a general
-causal architecture or retron-specific folding behavior
-\cite{crawford2025}. These comparisons support a
-\emph{state- and system-dependent} use of structure predictions.
+\section{Given a locus the models localise; given a genome they do not rank}
+\label{tbfinal:sec:r3}
 
-\paragraph{Feature availability for downstream research.}
-We finally asked what molecular information could actually
-be attached to the exact candidate RNA sequences.
-Among the 23,133 sequences, existing assets include
-16,357 RNAfold predictions, 17,323 pooled
-RiNALMo embeddings and 10,549 region-level token embeddings.
-These assets address different questions: RNAfold provides a
-predicted pairing pattern, while RiNALMo supplies numerical
-features for sequence comparison and modelling. Their sequence
-coverage overlaps, and 5,662 exact RNAs have neither a fold
-nor an embedding. Neither asset type by itself provides
-experimentally mapped architecture coordinates. The accepted RNA collection
-currently contains no deposited-structure-derived feature
-annotations transferred onto its individual RNA records;
-only 39 exact sequences have source-mapped measured
-template intervals. Table~\ref{tbfinal:tab:features}
-separates the quantities relevant to molecular
-characterization and later native-partner analysis.
+Conditioned on a locus, model-based localisation works. Of 63
+localisation targets, 19 are recovered at a 2\% false-discovery
+threshold --- a 13.9-fold enrichment at $p = 9.0\times10^{-18}$ --- and
+18 of 60 survive removal of every training positive, so the result is
+not memorisation. This is the regime the next chapter operates in, and
+it is a positive result.
+
+Unconditioned, ranking fails. In a molecule-disjoint evaluation whose
+test half contained 177{,}349 extended RT-locus regions at a prevalence
+of approximately 1:698, precision at 50\% recall was 0.0114 against a
+prespecified 0.10 target. The pre-committed three-way ablation passed,
+so the binding constraint is prevalence, not representation quality. A
+genome-language-model exploration reached the same ceiling from the
+other side: of 168 shortlisted non-redundant entities, 146 without a
+match from the 21-model panel, none of the 16 proposed novel families
+met the prespecified comparative structural criterion --- a rule that
+also rejects most known families, so it is weak evidence about novelty.
+
+\emph{Bound.} The 354{,}240-region scan and the test-half evaluation are
+different denominators and must never be pooled. Taken together these
+two regimes close genome-scale discovery on two independent axes: these
+molecules are simultaneously too divergent for homology and too rare for
+discrimination.
+
+\section{The annotation is not the molecule}
+\label{tbfinal:sec:r4}
+
+The strongest evidence here is also the narrowest, and it is the only
+line that can convict a model-conditioned annotation of being wrong
+about a real molecule: of 175 published references, 81 carry a sequenced
+product-derived template interval \cite{khan2025}. For the 36 references where both the
+product interval and a CM placement can be compared, 32 have at least
+one model-detected interval containing the measured template --- the
+\emph{containment denominator} --- and 30 of those have a single
+unambiguous placement, the \emph{unambiguous-single-projection
+denominator}. The other two carry a competing secondary placement 7{,}426 and
+1{,}708\,bp away on the same contig --- a multiple-placement artefact,
+not a containment failure.
+
+Four placements fail containment, in two mechanistically distinct
+grades: two retron-family-model intervals miss 127 and 62\,nt of the
+measured product, while two non-defence-retron-model intervals overhang
+by 7 and 5\,nt. The larger shortfalls are real model-extent limitations; the two short
+overhangs warrant caution about coordinate frames and placement
+uncertainty. These four are the only hard evidence in the collection
+that a model-conditioned interval truncates a measured molecule.
+
+The landmarks do not transfer. Historical a1/a2 assignments spanning
+346{,}455 annotation rows reduce to 21 distinct family-level
+consensus-coordinate patterns --- family identity in disguise, not
+verified positions on each molecule. A pre-registered transfer test
+failed: projecting measured coordinates through family-model consensus
+positions gave a median interval overlap of 0.9296 against 0.8986 for a
+fractional-position baseline ($p = 0.076$), and leave-one-genus-out
+evaluation favoured the baseline (0.8750 versus 0.8876,
+$p = 0.1757$). The control is what makes that interpretable: a
+dinucleotide-shuffled transfer still reaches 0.5532 and does not
+collapse, so most of the apparent accuracy is length-and-position
+geometry. That is a failure to beat a baseline at $n = 29$ anchors, not
+proof that family alignments carry no coordinate information.
+
+Two zeros define what is left. The msr region has no coordinate for any
+of the 23{,}133 RNAs or any of the 175 references, and no accepted RNA or
+panel reference has a native transcript boundary in its own coordinate
+frame. Retron-Se72 has a mapped native 5$'$ end, but in a different
+serovar and strain, frame unreconciled, with no verified offset to the
+accepted population. These two zeros, not the containment statistics,
+justify the mapping study proposed below.
+
+\emph{Answer.} Of 25 catalogued architectural features
+(Table~\ref{tbfinal:tab:evidence}, appendix), exactly one is both an
+experimental measurement and attachable to an individual RNA: the
+measured RT-DNA template, on 39 of 23{,}133 molecules. Architecture here
+is a source of reference landmarks and testable hypotheses, not a
+completed annotation --- a property of the molecules, not a deficiency
+of the canonical model. Se72 initiates from a free RNA 3$'$-OH rather
+than the usual internal 2$'$-OH branch;\footnote{Pilousov\'a and Rychl\'ik (2011), \emph{Retron Se72
+utilizes a unique strategy of the self-priming initiation of reverse
+transcription}, \url{https://doi.org/10.1007/s00018-011-0671-0}.} Eco1 chemical probing was inconsistent with a proposed
+termination-region hairpin in the tested state \cite{palka2022}; and
+Eco8's cryo-EM structure resolves the processed msrRNA--msdDNA assembly,
+not a free precursor.\footnote{\emph{Structural basis of
+Retron--Eco8-mediated antiphage defense}, \emph{Nucleic Acids Research}
+54 (2026), gkag111, \url{https://doi.org/10.1093/nar/gkag111}.} Se72
+tests initiation chemistry while Eco1 and Eco8 constrain assay- and
+state-specific transfer --- not three equivalent demonstrations that the
+architecture is absent. Any scheme must therefore permit family-specific
+features, uncertainty and abstention; a proposed branch-position
+sequence rule is enriched but unusable as a caller, and is in the
+appendix.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}llcX@{}}
+\toprule
+\textbf{Ref.} & \textbf{Model class} & \textbf{Shortfall} &
+\textbf{What the gap is} \\
+\midrule
+888  & retron-family & 127\,nt & measured product extends beyond the
+detected extent \\
+376  & retron-family & 62\,nt  & as above \\
+1840 & non-defence   & 7\,nt   & marginal overhang; frame and placement
+uncertainty apply \\
+1914 & non-defence   & 5\,nt   & as above \\
+\bottomrule
+\end{tabularx}
+\caption[Measured template intervals against CM-detected extents]{
+\textbf{The four placements where a model-conditioned interval fails to
+contain a wet-lab-measured template.} Denominators: 81 of 175 references
+measured; 36 comparable; 32 containing (containment denominator), 30 of
+them unambiguous single projections; 4 fail, above. Two further
+references carry competing secondary placements 7{,}426 and 1{,}708\,bp
+away --- multiple-placement artefacts, excluded. The two grades must not
+be pooled: 127 and 62\,nt are model-extent shortfalls, 7 and 5\,nt
+marginal overhangs within coordinate-frame uncertainty. Measured
+intervals are sequenced-product-derived \cite{khan2025}, a lower bound
+on msd and never a transcript boundary; they project onto 42 accepted
+RNAs, 39 completely.}
+\label{tbfinal:tab:containment}
+\end{table}
+
+\paragraph{What the architecture looks like where it has been seen.}
+Only two of the 23{,}133 molecules are structurally testable at all, and
+in both the validation is compromised --- which is itself the finding,
+not a caveat on one. In Retron-Eco1 (Ec86) the a1/a2 pairs are observed
+\emph{in trans}, between the 81-nt msr entity and a separate 14-nt
+entity, so no \emph{cis} precursor duplex has been observed in any
+molecule. In Retron-Eco2 (Ec67) the canonical register appears in one of
+three deposited copies. And Ec67's confirmation is close to
+self-agreement --- its confirming model's build filename names Ec67 and
+its consensus length equals Ec67's published length --- leaving Ec86 as
+the one genuine structure-validated homology transfer. The branch
+evidence is two grades never pooled: a modelled covalent 2$'$--5$'$
+linkage at 1.44--1.49\,\AA{} in Ec67 only, three of six in an
+AlphaFold-conditioned deposit, against nonbonded contacts at
+3.16--3.34\,\AA{} in Ec86. Predicted folds recover observed pairs at
+median 83.93\% per deposit, 92.86\% per chain and 96.43\% per system ---
+three units, never interchangeable. One constraint generalises over all of
+it: every deposited retron structure is a protein-bound post-synthesis
+complex, so no deposit can validate a precursor fold, and the 4 molecules
+with any deposited structure are 4 of 23{,}133. That is why the
+per-molecule mapping work is proposed rather than replaced by more
+structures.
+
+\section{The consensus structures are covariation-supported and demonstrably incomplete}
+\label{tbfinal:sec:r5}
+
+R-scape tested the model-proposed structures in four families with
+explicit power estimates, and observed covarying-pair counts match
+power-based expectation closely --- 30 against 30.4, 49 against 47.2, 42
+against 40.8 and 58 against 59.6, with per-pair power at or above 0.5
+for 32 of 32, 49 of 51, 43 of 44 and 63 of 64 structure pairs. That is
+support \emph{at} the rate the evidence can deliver, not above it.
+
+The finding that survives the circularity objection is the other one.
+Two of the four families produced significant pairs \emph{outside} the
+proposed consensus --- 38 and 45 pairs, at positive predictive values of
+44.1\% and 56.3\%. Because the alignments are CM-built, circularity
+inflates pairs \emph{inside} the model's own consensus; a
+mononucleotide-shuffle-then-\texttt{cmalign} control returns 14--20
+significant pairs with \emph{zero} outside the proposed consensus. So
+the tested consensus structures are covariation-supported and
+demonstrably incomplete in two of four families, and the outside pairs
+are candidate helices the models do not encode. A boundary-robustness
+analysis supports reading them as structure rather than artefact:
+1{,}086 RNAs, 11{,}946 folds, median base-pair retention of 85.1\%,
+77.6\% and 91.1\% under a $\pm50$\,nt change of extent.
+
+\emph{Bounds, and they are substantial.} That shuffle control ran on
+\texttt{TypeXIIIA\_firmi} sequences in a separate four-null battery, and
+the shuffled set aligned badly --- median \texttt{cmalign} bits $-22$
+against $+70$, identity 12.4\% against 64.8\%. The claim it supports is
+therefore that a \emph{poorly aligned} set yields within-consensus pairs
+and none outside, not that circularity can never manufacture
+outside-consensus pairs. This experiment has no matched shuffle control of
+its own, and no depth-, diversity-, gap- and power-matched
+non-homologous control exists for it anywhere. Pairs outside a consensus
+are not verified helices, and robustness is unmeasured in the other 18
+families. Tests on near-identical clusters at 95.6--98.5\% identity had
+median per-pair power of zero, so their lack of significant covariation
+is uninformative and never read as evidence against pairing. An
+adjudication of two atypically placed populations, which demonstrates
+method rather than answering either question, is in the appendix.
+
+\section{Conclusions and implications for native RT--ncRNA correspondence}
+\label{tbfinal:sec:conclusions}
+
+Identity and architecture are both knowable here, but only in a graded,
+abstention-capable way, and this chapter's contribution is that grading
+together with the supervised floor it rests on --- not a detector and
+not an annotation. One finding underwrites all of it: absence of a CM
+call is an instrument state, not a biological finding, which licenses
+every abstention above. Taken together the five results describe a
+collection whose molecules are simultaneously too divergent for homology
+and too rare for discrimination, and whose architecture is measured on
+39 of 23{,}133 members.
+
+Each remaining gap is open for a stated reason: no clean negative class
+exists and the positive class is fixed at 68; the tested coordinate
+transfer did not beat a positional baseline and its shuffle control did
+not collapse; and the msr region and native transcript boundaries have
+never been measured for any molecule here. Three are not closable by
+further computation on these data.
+
+\emph{Handoff.} Representation is no longer the limiting asset;
+\emph{supervision is}. Of 23{,}133 exact sequences, 16{,}357 carry an
+RNAfold prediction and 17{,}323 a pooled language-model embedding, but
+that store's evaluation exposure is recorded as permanently exhausted
+for 16{,}351 and unregistered for 972, so it cannot be a held-out
+benchmark. Against that stand 39 measured labels and four validating
+observations. The next chapter may take a predicted fold, a
+representation it may not hold out, those 39 labels, and the fact that
+the models localise when handed a locus. It may not take a family label
+as evidence, any per-molecule architecture coordinate, or any inference
+from co-location to recognition. Projecting model alignment columns onto
+each exact RNA's coordinates --- with explicit strand, insertion and
+partial-coverage checks, validated against the mapped references, and
+reporting per-family coverage, ambiguity and abstention --- would raise
+that ceiling. It is proposed, not performed.
+% APPENDIX MATERIAL FOR THIS CHAPTER
+% T-4 and the methods table are the only appendix exhibits. F-3, F-6, F-4 and
+% F-0 are dropped entirely, not demoted (see the header).
+% TOOL VERSIONS MARKED [VERSION NOT RECORDED] ARE NOT AVAILABLE IN ANY REGISTER
+% OR PRODUCER TABLE INSPECTED. They are the author's to supply before the build.
+% =============================================================================
+
+\section*{Appendix: analyses, populations and controls}
+\addcontentsline{toc}{section}{Appendix: analyses, populations and controls}
+
+\begin{landscape}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{18mm}XXX>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}p{10mm}@{}}
+\toprule
+\textbf{Pair / analysis} & \textbf{Population and $n$} & \textbf{Tool and version} &
+\textbf{Control} & \textbf{Source table} & \textbf{Claim} \\
+\midrule
+1 Recognition &
+175 published references; 69 unrecognised re-searched &
+Infernal \texttt{cmsearch} \cite{nawrocki2013infernal} [VERSION NOT RECORDED];
+21-model library &
+Database-size ($-Z$) calibration; filters-off one-sequence search space &
+\texttt{p0b\_gold\_cmsearch\_} \texttt{calibration} & C-04 \\
+\addlinespace
+2 Rfam-matched discrimination &
+68 CM-invisible positives vs 340 length/GC-matched Rfam negatives &
+RiNALMo (frozen) [VERSION NOT RECORDED] &
+Length-and-GC ruler at chance (0.5103); all RT-associated Rfam families
+excluded by construction and verified absent &
+\texttt{exp5\_retron\_vs\_ncrna} & C-08 \\
+\addlinespace
+3 Provenance-matched specificity &
+68 positives vs 74 provenance-matched negatives &
+RiNALMo (frozen) [VERSION NOT RECORDED] &
+Same ruler (0.6878); boundary-jitter arm ($\Delta$ AUROC 0.0298) &
+\texttt{p5\_provenance} & C-08 \\
+\addlinespace
+4 Genome-scale ranking &
+354{,}240 regions scanned; 177{,}349 molecule-disjoint test half &
+[VERSION NOT RECORDED] &
+Pre-committed three-way ablation; chance baseline at 1:698 prevalence &
+\texttt{p5\_phase4\_detection} & C-20 \\
+\addlinespace
+5 Template containment &
+81 of 175 references with a measured template; 36 comparable &
+\texttt{cmsearch} placement vs sequenced product \cite{khan2025} &
+Two denominators reported; secondary placements separated &
+\texttt{T5\_T02\_reference\_} \texttt{level\_containment} & T-5 \\
+\addlinespace
+6 Landmark transfer &
+29 anchors in 6 families &
+[VERSION NOT RECORDED] &
+Fractional-position baseline; dinucleotide shuffle (IoU 0.5532, does
+not collapse); non-retron RNA negative (18/18); leave-one-genus-out &
+\texttt{B\_landmark\_transfer} & C-12 \\
+\addlinespace
+7 Covariation &
+4 families, 600 / 284 / 353 / 600 sequences &
+\texttt{cmalign} + R-scape [VERSION NOT RECORDED] &
+Per-pair power as pre-registered readout; CaCoFold refold;
+\emph{no matched non-homologous control exists} &
+\texttt{P07\_pilotB\_a1a2\_} \texttt{covariation} & C-15 \\
+\addlinespace
+8 Branch-site rule &
+35 anchored references &
+[VERSION NOT RECORDED] &
+500 per-molecule dinucleotide shuffles; a2-arm boundary as intended
+negative (fired) &
+\texttt{P05\_branch\_site} & C-19 \\
+\bottomrule
+\end{tabularx}
+\caption[Analyses, populations, tools and controls]{
+\textbf{Every analysis reported in this chapter, with its population,
+control and producing table.} Populations are not nested and must never
+be pooled: references, exact RNAs, spans, loci, deposits, chains and
+biological systems are seven different units. ``[VERSION NOT RECORDED]''
+means no register or producer table inspected records a version for that
+tool; those entries must be completed before the final build. Claim ids
+refer to the accepted claims register.}
+\label{tbfinal:tab:methods}
+\end{table}
+\end{landscape}
+
+
 
 \begin{table}[htbp]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}XrX@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{40mm}cX>{\raggedright\arraybackslash}p{16mm}c@{}}
 \toprule
-\textbf{Existing RNA-side asset or evidence} &
-\textbf{Exact RNAs} & \textbf{Interpretation} \\
+\textbf{Architectural feature} & \textbf{Grade} &
+\textbf{Coverage, and the comparator} & \textbf{Frame} & \textbf{Per-RNA} \\
 \midrule
-Oriented candidate nucleotide sequence & 23,133 &
-CM-ascertained interval, not known native transcript \\
-RNAfold prediction & 16,357 &
-Predicted secondary structure on an exact interval \\
-Pooled RiNALMo embedding & 17,323 &
-Per-sequence model input feature \\
-Region-level token embedding & 10,549 &
-Model feature from a different sequence extent \\
-% Combined "any fold or embedding" coverage omitted intentionally:
-% numerical sequence embeddings and predicted base pairs do not answer
-% the same scientific question; their union belongs in asset QA.
-Complete measured-template correspondence & 39 &
-Nucleotide-level transfer from a published product \\
-Deposited-structure-derived per-RNA annotation & 0 &
-Reference observations not yet assigned in the RNA release \\
-Per-RNA a1/a2 and msr/msd boundaries & -- &
-No accepted population-wide mapped coordinate release \\
+a1/a2 --- observed base pairs & E1 &
+2 molecules; 3 pairs in Ec67, 6 in Ec86 (inter-entity), read
+geometrically from deposited coordinates & deposit & no \\
+a1/a2 --- per-molecule positions & E2 &
+39 anchored references by explicit alignment; structurally confirmed in
+2 of 39 & reference & no \\
+a1/a2 --- family consensus window & E3 &
+all 16{,}197 retron-family RNAs; family-constant, so it is family
+identity in disguise & model & no \\
+a1/a2 --- terminal duplex by covariation & E3 &
+3 families, 2 aligners; the CM-free arm uses predicted structure, so it
+is not structure-free & alignment & no \\
+a1/a2 --- presence criterion (IR) & E4 &
+81.3\% of references and 67.7\% of candidate spans vs 9.6\% of 210{,}862
+group II intron spans & none & flag only \\
+Branching G --- covalent linkage & E1 &
+6 of 28 DNA 5$'$ ends, 1.44--1.49\,\AA{}, Ec67 only; 3 of 6 in an
+AlphaFold-conditioned deposit & deposit & no \\
+Branching G --- nonbonded contact & E1 &
+2 of 4 DNA 5$'$ ends, 3.16--3.34\,\AA{}, Ec86 only & deposit & no \\
+Branching G --- sequence rule & E4 &
+21 of 35 anchors (60.0\%, $p = 1.1\times10^{-5}$); 40\% are not G;
+a2-side negative control fired & reference & no \\
+\textbf{msd / RT-DNA template --- measured} & \textbf{E1} &
+\textbf{81 of 175 references; projects to 42 accepted RNAs, 39
+completely} & \textbf{reference} & \textbf{39} \\
+msd template --- transferred to homologues & E5 &
+route closed by its own pre-registered criterion; shuffle control does
+not collapse (0.5532) & model & no \\
+Observed RNA:DNA hybrid extent & E1 &
+4 of 175 references inside the measured template; 2 of 4 reproduce a
+boundary exactly & deposit & no \\
+msr region and the msr/msd boundary & E5 &
+0 of 23{,}133 RNAs and 0 of 175 references & --- & no \\
+Native transcript boundary & E5 &
+0 in frame for any accepted RNA or reference & --- & no \\
+CM-detected RNA extent & E4 &
+333{,}532 hits over 23{,}133 RNAs & model & definitional \\
 \bottomrule
 \end{tabularx}
-\caption[Available retron RNA molecular representations and measured labels]{
-\textbf{Molecular annotation and representation availability.}
-Denominator: 23,133 distinct exact oriented CM-extracted RNA sequences.
-Counts of different embedding and fold assets overlap and are
-reported by asset type rather than pooled. The 39 complete
-product-template correspondences are
-source-linked reference mappings, not 39 independent evolutionary
-systems. A family-consensus a1/a2 window is not a nucleotide-level
-annotation of each RNA molecule.}
-\label{tbfinal:tab:features}
+\caption[What can be annotated on a retron ncRNA, and on what evidence]{
+\textbf{Evidence for RNA architecture and actual per-sequence coverage.}
+Grades: E1 observed or measured, E2 homology-transferred through
+explicit alignment, E3 comparative, E4 predicted, E5 not measured or
+not assessable. ``Frame'' is the coordinate frame the feature is
+recorded in and is mandatory on every row --- a deposit frame and a
+model frame are not interchangeable. ``Per-RNA'' denotes release-ready
+individual RNA annotations, not a possible source-derived transfer; the
+39 reference-level a1/a2 projections were computed but not entered as
+per-RNA annotations in the accepted release. This abridges the source
+25-feature matrix and does not imply that any analysis was performed on
+all 23{,}133 RNAs. Exactly one row is both an experimental measurement
+and per-RNA assignable.}
+\label{tbfinal:tab:evidence}
 \end{table}
 
-\paragraph{Synthesis and planned extension.}
-These investigations identify a molecularly informative,
-but unevenly annotated, RNA collection: specific reference
-systems have experimentally observed structural features;
-some families show stable predicted pairings and comparative
-support; and many exact sequences have reusable numerical
-representations. What remains incomplete for the original
-Task B objective is a \emph{sequence-specific map of
-architectural features across eligible RNA families}.
-A focused subsequent study would project CM alignment
-columns to each exact RNA's coordinates, check strand,
-insertions and partial model coverage, distinguish alternative
-placements, and test feature locations against the
-experimentally mapped references wherever possible.
-Its primary outcomes would be family-specific feature
-coverage, agreement, ambiguity and explicit abstention,
-with genomic redundancy and evolutionary lineages handled
-according to the inference being made. Such annotations,
-if successfully validated and approved, could furnish
-interpretable RNA-side inputs for the next chapter's
-investigation of native RT--ncRNA correspondence. The
-present chapter does not presume that this proposed study
-has been executed.
+\subsection*{Appendix: the branch-site sequence rule}
+The nucleotide following the 3$'$ end of a1 is a guanosine at 21 of 35
+anchored references (60.0\%, binomial $p = 1.1\times10^{-5}$ against
+24.9\% expected), tested against 500 per-molecule dinucleotide shuffles.
+The enrichment is real and it is not usable as a caller. Its intended
+negative control is not clean: the same enrichment appears at the a2 arm
+boundary, where no branch exists, and survives Bonferroni correction
+over 22 tests --- so positional enrichment alone cannot localise a
+branch site. Forty per cent of anchors carry a non-G at the branch
+position. The rule is a hypothesis generator, not an annotation, and it
+answers neither of the chapter's two questions.
 
-% FIGURE SELECTION FOR AUTHOR REVIEW: F3 is a SOURCE-REFERENCE
-% illustration of Ec67/Ec86, not a population-level architecture
-% result. Its print labels are very small. Consider replacing its main
-% position with a T5 source-data-driven chart (81 measured references,
-% 36 comparable cases, 32 containing placements / 30 unambiguous /
-% 2 secondary placements / 4 shortfalls), with a small Ec67/Ec86
-% architectural inset and full F3 moved to supplement.
-% Such a NEW composite figure must not be claimed to exist or be
-% source-verified until generated and checked. F6 was previously
-% re-rendered to thesis dimensions and remains main-text evidence.
-% SUPPORTING MATERIAL: existing F1 (RiNALMo) and F4 (covariation/power),
-% full T5 reference cases, B03 boundary
-% perturbation and family tables, MINERVA controls/candidate list,
-% detailed CM-family models, full Eco1 sublibrary outcomes,
-% and source/annotation feature matrix.
-% SCIENTIFIC STATUS: NO new analysis was executed in writing this draft.
-% The proposed coordinate-mapping study is NOT approved or part of Results.
-% =============================================================================
+\subsection*{Appendix: adjudicating two atypically placed populations}
+Two populations sit in unusual genomic configurations and were
+adjudicated in opposite directions, which demonstrates that atypical
+placement is decidable rather than answering either question.
+\texttt{TypeIIA2}'s 2{,}385 opposite-strand calls resolve as an
+overlapping-prediction artefact: 2{,}373 overlap a same-strand call at
+the same locus, 1{,}891 nested, 2{,}367 of those weaker by a median of
+107.6 bits, and 97.3\% lying entirely inside the called RT interval ---
+a reverse-complement shadow of a stronger call, not a population.
+\texttt{TypeXIIIA\_firmi}'s candidates, predominantly opposite-strand
+and several kilobases from their anchor, instead carry conserved
+structure: 18 of 18 module pairs and 23 of 67 structure pairs covary in
+one population at a positive predictive value of 88.5\%, and 10 of 67 in
+a second against an expectation of only $4.7 \pm 1.9$. The strongest arm
+is a cross-model control --- \texttt{TypeXIIIB\_Ne144}, a different
+model with a different consensus length, seed and annotated structure,
+which scores these sequences at only 11.68 bits, nonetheless finds 33
+covarying pairs reconstructing 20 of the 23 and 16 of the 18 module
+pairs \emph{in register}, as an ordered ladder. A second arm uses
+mLocARNA, which does not use the original covariance model but does use
+predicted RNA structural information, so it is not a structure-free
+validation. Bounds: the 23 of 67 count sits below its own expectation of
+$32.8 \pm 3.0$ with the entire signal in one 18-pair module, and the
+corroborating population has per-pair power at or above 0.5 at none of
+its 67 pairs, so it can support but never refute. This supports a
+conserved atypical RNA structure and nothing more --- not that these
+elements are retron ncRNAs or RT-DNA templates. Their family identity
+and relationship to the adjacent RT remain unresolved.
