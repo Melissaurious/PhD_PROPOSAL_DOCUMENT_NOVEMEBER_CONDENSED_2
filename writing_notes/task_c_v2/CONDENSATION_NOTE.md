@@ -10,7 +10,7 @@ No new analysis.
 - RT versus neighbouring-protein comparison (central result), including partial correlations and the operon contrast.
 - MI ancestry controls, tree-based replication, matched-contrast and co-change tests, DCA feasibility.
 - Ec86 255-320 region lying outside the aligned core.
-- Figures 2 (congruence) and 3 (MI ladder), unchanged PDFs. One synthesis table.
+- Figure 3 (MI ladder), unchanged PDF; congruence figure rebuilt after review. One synthesis table.
 
 ## Condensed
 - Neighbouring-protein architecture: two examples in one paragraph.
@@ -30,7 +30,15 @@ No new analysis.
 - Cross-references to labels no longer present in the current thesis were removed or replaced.
 - MI "residual" is defined explicitly as 1 - (mean MI under reassignment / observed mean MI).
 
+## Revision after the congruence-figure review (2026-11-30)
+- Main figure: all 19 comparator groups plus two pooled estimates; no per-group significance.
+- New supplementary rank-scale figure.
+- Review section 8 text corrections applied. The old figure PDF is kept.
+- The review's section 5 also lists supplementary tables (all-eligible stratum, partial correlations,
+  slopes, per-arm distance statistics, neighbour-group table). These were not made.
+- P08 sha256 was taken from the producer export; the review's section 6 does not state it.
+- Layout: caption set in footnotesize; figures built at 145 x 148 mm so figure and caption fit one page.
+
 ## Layout
-Not compiled (no LaTeX on this machine). About 2,800 source words, two figures and one table:
-an estimated 11-13 pages, to be confirmed in Overleaf. To preview, swap the Task C include in
-`Thesis.tex` for the V2 file; never include both (shared labels). `Thesis.tex` is unchanged.
+Compiled in an isolated copy of main (taskb-tex, no network): 111 pages; this chapter occupies
+pages 58-69 (12 pages; main at afe293b). Remaining float and reference warnings are in other chapters.
