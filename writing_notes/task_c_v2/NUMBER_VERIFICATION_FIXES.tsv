@@ -1,0 +1,67 @@
+claim	source_value	expected_range	verdict	source	sha256_16
+groups at N2a	5	[5, 5]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+groups at N2b	5	[5, 5]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2a mean residual, min (text: 1 %)	0.010639	[0.01, 0.012]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2a mean residual, max (text: 5 %)	0.044672	[0.044, 0.046]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2b mean residual, min (text: 0.03 %)	0.000322	[0.00029, 0.00035]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2b mean residual, max (text: 0.11 %)	0.001131	[0.00105, 0.00115]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2a groups with mean-MI p at the permutation floor	5	[5, 5]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2b groups with mean-MI p at the permutation floor	3	[3, 3]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+permutation replicates at N2a/N2b	1	[1, 1]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+host-genus mean residual (text: 44 %)	0.442009	[0.43, 0.45]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+host-genus residual range, min (36 %)	0.355099	[0.35, 0.36]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+host-genus residual range, max (64 %)	0.639815	[0.63, 0.65]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2b mean residual (text: 0.07 %)	0.0007042	[0.0006, 0.0008]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+N2a mean residual (text: 2.6 %)	0.0259876	[0.025, 0.027]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+singleton fraction min % (N2c_valid_genus_R2_plus_icnp; text 6)	6	[6, 6]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+singleton fraction max % (N2c_valid_genus_R2_plus_icnp; text 19)	19	[19, 19]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+singleton fraction min % (N2a_rt_identity_080; text 14)	14	[14, 14]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+singleton fraction max % (N2a_rt_identity_080; text 31)	31	[31, 31]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+singleton fraction min % (N2b_rt_identity_095; text 25)	25	[25, 25]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+singleton fraction max % (N2b_rt_identity_095; text 54)	54	[54, 54]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+OutgroupA blocks at 95 % identity (rows 1,522)	1003	[1003, 1003]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+OutgroupA blocks at host genus	187	[187, 187]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv	24f75b19868e2c12
+groups with empty-genus count	5	[5, 5]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O06_group_members_v2.tsv	3fd4e27015445408
+members without a valid genus, min % of members (text: 6)	6	[6, 6]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O06_group_members_v2.tsv	3fd4e27015445408
+members without a valid genus, max % (text: 44)	44	[44, 44]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O06_group_members_v2.tsv	3fd4e27015445408
+group sizes, min rows (text 443)	443	[443, 443]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O06_group_members_v2.tsv	3fd4e27015445408
+group sizes, max rows (text 1,522)	1522	[1522, 1522]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O06_group_members_v2.tsv	3fd4e27015445408
+groups with Meff in O05	4	[4, 4]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+Meff(0.80) min (text 241)	241	[241, 241]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+Meff(0.80) max (text 550)	550	[550, 550]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+variable RT core columns min (161)	161	[161, 161]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+variable RT core columns max (170)	170	[170, 170]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+variable RNA consensus columns min (120)	120	[120, 120]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+variable RNA consensus columns max (215)	215	[215, 215]	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O05_pilot_selection.tsv	c2f47c7af440feb5
+planted coupling, all tips: rank of 17,472 pairs	1	[1, 1]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+planted coupling, 75 % of tips: rank	1	[1, 1]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+planted coupling, 50 % of tips: rank	8	[8, 8]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+planted coupling, 25 % of tips: rank	79	[79, 79]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+planted 75 %: familywise p	0	[0.0, 0.0]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+planted 50 %: familywise p	1	[1.0, 1.0]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+planted 25 %: familywise p	1	[1.0, 1.0]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+pairs tested in the planted-signal family	17472	[17472, 17472]	OK	TASK_C_evolution_2026-11-24/tables/E08_planted_signal.tsv	9ca4e762d8d6275b
+families in the site test	18	[18, 18]	OK	mi_pair_2026-11-19/tables/P12_site_test_summary.tsv	7e335cd40f4ea0a3
+families with a testable verdict	4	[4, 4]	OK	mi_pair_2026-11-19/tables/P12_site_test_summary.tsv	7e335cd40f4ea0a3
+families ABSENT_with_power	3	[3, 3]	OK	mi_pair_2026-11-19/tables/P12_site_test_summary.tsv	7e335cd40f4ea0a3
+Ec107-like matched pairs	135	[135, 135]	OK	mi_pair_2026-11-19/tables/P12_site_test_summary.tsv	7e335cd40f4ea0a3
+Ec107-like matched pairs within one genus	3	[3, 3]	OK	mi_pair_2026-11-19/tables/P12_site_test_summary.tsv	7e335cd40f4ea0a3
+274-design: full RNA minus length	0.0554	[0.0554, 0.0554]	OK	mi_pair_2026-11-19/tables/P10_ablation_contrasts.tsv	718210fab9feabd5
+274-design: full RNA minus 3-mer	0.0409	[0.0409, 0.0409]	OK	mi_pair_2026-11-19/tables/P10_ablation_contrasts.tsv	718210fab9feabd5
+1,520-design: length margin above full sequence (0.5768 vs 0.5538)	0.023	[0.0229, 0.0231]	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+neighbour-retrieval same-genus group arms	3	[3, 3]	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+... queries	52	[52, 52]	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+... RNA families	2	[2, 2]	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+V61 has interval columns (0 = none)	0	[0, 0]	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+informative comparisons	46	[46, 46]	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_EFFECTIVE_INDEPENDENT_COMPARISONS.tsv	08bfe5bc1334d17f
+one per exact RT	19	[19, 19]	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_EFFECTIVE_INDEPENDENT_COMPARISONS.tsv	08bfe5bc1334d17f
+one per 30 % RT cluster	12	[12, 12]	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_EFFECTIVE_INDEPENDENT_COMPARISONS.tsv	08bfe5bc1334d17f
+exact-RT arm excluding same-genus pairs	2	[2, 2]	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_EFFECTIVE_INDEPENDENT_COMPARISONS.tsv	08bfe5bc1334d17f
+RNA families in the tree-based analysis	3	[3, 3]	OK	TASK_C_evolution_2026-11-24/tables/E08_mi_null_summary.tsv	a886856cb29ffb2b
+... of which also among the five ladder groups	2	[2, 2]	OK	TASK_C_evolution_2026-11-24/tables/E08_mi_null_summary.tsv	a886856cb29ffb2b
+FINAL_HANDOFF states canonical 43,252	1	[1, 1]	OK	chapter_refinement_2026-11-17/FINAL_HANDOFF.md	069f6e16cea8d765
+FINAL_HANDOFF states full release 43,255	1	[1, 1]	OK	chapter_refinement_2026-11-17/FINAL_HANDOFF.md	069f6e16cea8d765
+c06 K_NN = 5 (line 72)	5	[5, 5]	OK	rt_ncrna_coevolution_2026-11-04/scripts/c06_retrieval.py	d9348f109c2f2a7e
+c06 same-genus candidates restricted to the query's genus (line 298)	1	[1, 1]	OK	rt_ncrna_coevolution_2026-11-04/scripts/c06_retrieval.py	d9348f109c2f2a7e
+c06 neighbours exclude RTs sharing a partner (line 304)	1	[1, 1]	OK	rt_ncrna_coevolution_2026-11-04/scripts/c06_retrieval.py	d9348f109c2f2a7e
+c06 random score is one uniform draw (line 337)	1	[1, 1]	OK	rt_ncrna_coevolution_2026-11-04/scripts/c06_retrieval.py	d9348f109c2f2a7e

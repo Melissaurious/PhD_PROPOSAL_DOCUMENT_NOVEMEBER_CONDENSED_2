@@ -1,0 +1,11 @@
+field	value
+figure	fig3_mi_null_ladder_v2
+width_mm	145.00
+height_mm	138.00
+built_utc	2026-11-30T09:38:53Z
+built_on_commit	fb63142
+plotting_script	figures_task_c/src/fig3_mi_null_ladder_v2.py
+plotting_script_sha256	1505f83bb8e05822ae612dd0429ba248ec81772b23a4c637d4603598ebbdc7a2
+new_computation	NONE - stored cells of the two tables only
+source::null_ladder	REVIEW/TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv sha256=2db424846119d44e4253add80716f5715b97e7120e6dda9327c439d6c3c02857
+source::block_structure	REVIEW/TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_block_structure.tsv sha256=24f75b19868e2c12fa1b0443a9a68d4000a214a2092b904f91b4da0b42bd13df
