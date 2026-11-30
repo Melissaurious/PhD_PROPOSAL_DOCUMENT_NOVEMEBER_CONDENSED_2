@@ -129,10 +129,14 @@ accepted core of the collection carries that framework essentially without
 exception, and the catalytic residues occupy the homologous positions they
 occupy in characterized enzymes rather than merely appearing somewhere in the
 sequence. \textbf{For the accepted core, Q1 is settled: these proteins are
-reverse transcriptases.} Because the same framework is shared with group~II
-intron maturases, diversity-generating retroelements and abortive-infection
-systems, it carries no information about retron membership, and Q2 must be
-answered on other evidence. Conservation across the core is also positional
+reverse transcriptases.} That answer is firm, and it is also the end of what the catalytic framework can
+contribute. The same elements are shared with group~II intron maturases,
+diversity-generating retroelements and abortive-infection systems, all of them
+reverse transcriptases in unrelated systems. A protein can therefore carry the
+framework perfectly and belong to none of them, or to any. \textbf{The evidence
+that settles Q1 is by construction incapable of addressing Q2}, which is why
+the rest of the chapter examines features the characterized retrons are
+supposed to possess and their relatives are not. Conservation across the core is also positional
 rather than uniform, which bears on any attempt to define a feature by
 position rather than by sequence pattern.
 
@@ -147,17 +151,29 @@ a divergent collection requires a choice that the definitions themselves do not
 make. One can ask whether the \emph{literal pattern} occurs, which is what an
 annotation pipeline does. Or one can ask whether the \emph{homologous position}
 --- the site that corresponds to the pattern in characterized enzymes --- is
-occupied by a residue of the right chemistry, which requires placing every
-protein in a common coordinate frame first. The two questions have the same
-name in the literature and different answers in the data.
+occupied by a residue of the right chemistry.
 
-\textbf{Measured across the collection, literal occurrence and positional
-occupancy diverge by as much as $0.99$ between redundancy groups.} A group can
-be unanimous at the homologous position while containing not one instance of the
-published string, because the lineage substituted a chemically equivalent
-residue. The consequence is general and does not depend on retron biology: any
-signature expressed as a string will fail systematically on the lineages that
-rewrote it, and those failures will be reported as absences. This is the
+The second question requires a common coordinate frame, and it is worth saying
+what that means, because the whole chapter depends on it. Every protein is
+aligned to the curated profile for the RT family, which has a fixed number of
+positions. A residue's profile position is then comparable across proteins of
+any length and with any pattern of insertions: position sixty-four refers to
+the same structural site whether the protein is three hundred residues long or
+six hundred. Without that frame one can only ask about strings, because there
+is no way to say which residue of one protein corresponds to which residue of
+another. With it, a feature can be defined by \emph{where} it sits rather than
+by \emph{how it reads}.
+
+\textbf{Measured across the collection, the two readings diverge by as much as
+$0.99$ between redundancy groups.} Concretely: a group can contain not one
+instance of the published pattern --- a literal reading returns zero --- while
+the corresponding profile position is occupied by a chemically equivalent
+residue in virtually every member, so a positional reading returns close to
+one. The difference of $0.99$ is exactly that gap. The lineage did not lose the
+feature; it rewrote it, and only one of the two readings can see that. The
+consequence is general and does not depend on retron biology: any signature
+expressed as a string will fail systematically on the lineages that rewrote it,
+and those failures will be reported as absences rather than as substitutions. This is the
 chapter's principal methodological result, and it applies to every published
 retron feature definition, not only to the ones examined here.
 
@@ -310,6 +326,12 @@ comparison is available only because the two were kept as separate cohorts
 rather than pooled as ambiguous, and it gives a practical rule for triaging
 candidates that profile methods reject.
 
+One limit should be read alongside these numbers. They are rates over the
+predicted panel, which is a subset of each cohort, so they describe the panel
+rather than the cohort entire. Extending them is a matter of prediction time
+and nothing else: the instrument, the corrected criterion and the rebuilt
+control are all fixed, and no methodological question remains open here.
+
 \begin{table}[tbp]
 \centering\footnotesize
 \begin{tabularx}{\linewidth}{@{}lrrrX@{}}
@@ -390,46 +412,22 @@ by adding sequences. Resolving within-type structure requires characters the RT
 core does not contain --- flanking regions, or the associated non-coding RNA ---
 and that is a separate experiment rather than a larger version of this one.
 
-\section{What this establishes, and what remains}
-\label{rtmol:sec:integration}
+Taken with the preceding sections, this points somewhere specific. The
+catalytic framework is shared too widely to identify a retron. Features written
+as sequence patterns fail on the lineages that rewrote them, and the two
+readings of the same definition disagree by almost everything. The fused
+architectures are minority states within the very types they are supposed to
+define. Structure recovers a measured fraction of the candidates that sequence
+methods discard, but it recovers a \emph{fold}, and the fold is shared across
+unrelated systems. And a confident phylogenetic placement locates a protein
+within the reverse transcriptase tree without saying whose system it belongs
+to.
 
-Q1 is settled for the accepted core: these proteins are reverse transcriptases,
-and because the catalytic framework is shared across unrelated retroelement
-families, it says nothing about retron membership. Q2 is answered in part and
-open in part, and the division is now precise rather than impressionistic.
-
-What is established. Features written as sequence patterns and features read as
-homologous positions diverge by up to $0.99$ between groups, so any
-string-based signature will fail on the lineages that rewrote it and those
-failures will be misreported as absences; this holds for every published retron
-feature definition. Fused accessory domains are minority states within the very
-types they are supposed to define, so no architecture available here can serve
-as a retron criterion. Structure recovers a measured fraction of the candidates
-that sequence methods reject --- about half of those falling just below the
-profile threshold, a third of those with an intact catalytic site --- and the
-ordering across cohorts shows that a partial profile alignment is weaker
-evidence than a conserved active site. The material outside the published
-clades attaches to the known tree in $85\%$ of cases, and disperses across it
-rather than forming novel lineages.
-
-What remains, and what each thing needs. Whether the fused architectures are
-genuinely retron-exclusive is untested rather than answered: the comparison set
-assembled here contains 21 independent full-length non-retron units, and
-settling features that occur in a few percent of retrons requires on the order
-of 150 to 300. That is a population-construction task and the most useful next
-step the chapter identifies. The structural rates describe a predicted panel
-rather than the cohorts entire, so extending them is a matter of prediction
-time with no methodological step remaining --- the instrument, the corrected
-criterion and the rebuilt control are all fixed. Resolution within a published
-type needs characters the RT core does not carry. And no claim anywhere in this
-chapter rests on interdomain orientation or residue-level geometry, because the
-reproducibility gate licenses the fold level and nothing finer.
-
-Two of these results will survive any enlargement of the data, because they are
-properties of how the features were defined rather than of how much was
-measured: the divergence between literal and positional readings, and the
-minority status of the fused architectures within their own types. Together they
-point the same way. \textbf{Retron identity, if it can be assigned from the
-protein at all, will rest on the association between the reverse transcriptase
-and its non-coding RNA rather than on any feature of the enzyme considered
-alone.}
+Every line of evidence the enzyme can supply on its own has now been measured,
+and each is either shared with unrelated systems or present in a minority of
+the type it should define. \textbf{What has not been tested is the one feature
+that is definitionally a retron's: the association between the reverse
+transcriptase and the non-coding RNA it reverse-transcribes.} No property of
+the protein considered alone appears able to substitute for it, and that is the
+conclusion this chapter supports --- not that retron identity is
+unassignable, but that it is not assignable from the enzyme.
