@@ -31,10 +31,15 @@
 A protein annotated as a retron reverse transcriptase carries two claims, and
 they can fail independently. The first is that it is a reverse transcriptase at
 all. The second is that it belongs to a retron rather than to one of the other
-mobile or defensive systems that encode the same enzyme. Public collections
-assert both on the strength of a system-level annotation inherited by every
-protein in a locus, so a protein can be labelled a retron RT because of its
-neighbours. This chapter separates the two questions and asks what evidence
+mobile or defensive systems that encode the same enzyme. Retrons have been known since the identification of
+multicopy single-stranded DNA and its associated reverse transcriptase
+\cite{lampson1989,inouye1999}, and the enzyme's non-coding RNA partner has been
+dissected to a binding fragment of 66 residues \cite{inouye2004}; the systems
+were later recognised as anti-phage defence modules and catalogued at scale
+\cite{mestre2020,toro2019}. Modern collections are built by annotation
+pipelines that assert both claims from a system-level call inherited by every
+protein in a locus \cite{payne2021padloc,tesson2024,sharifi2022}, so a protein
+can be labelled a retron RT because of its neighbours. This chapter separates the two questions and asks what evidence
 each one actually requires:
 
 \begin{description}
@@ -62,8 +67,9 @@ The collection assembled for this work contains proteins drawn from retron loci
 across a large environmental and genomic sample. Three counting units are kept
 apart throughout, because conflating them is the commonest way to overstate a
 result. The first is the distinct protein sequence. The second is the
-redundancy group, formed by clustering at $30\%$ identity, which collapses
-near-duplicates that would otherwise be counted as independent observations.
+redundancy group, formed by clustering at $30\%$ identity
+\cite{steinegger2017mmseqs2}, which collapses near-duplicates that would
+otherwise be counted as independent observations.
 The third is the published clade, which is a claim about evolutionary history.
 
 A redundancy group is not a lineage, and this is measured rather than assumed:
@@ -123,9 +129,8 @@ transcriptases and are removed before any rate is computed.}
 
 Reverse transcriptases are recognised by a small number of catalytic elements
 whose chemistry is understood and whose positions in the fold are known from
-structures of distant relatives \cite{xiong1990,blocker2005}. Scored against the
-curated profile for the RT family \cite{mistry2021pfam,eddy2011hmmer}, the
-accepted core of the collection carries that framework essentially without
+structures of distant relatives \cite{xiong1990,blocker2005}. Scored against
+\texttt{RVT\_1}, the accepted core of the collection carries that framework essentially without
 exception, and the catalytic residues occupy the homologous positions they
 occupy in characterized enzymes rather than merely appearing somewhere in the
 sequence. \textbf{For the accepted core, Q1 is settled: these proteins are
@@ -155,8 +160,9 @@ occupied by a residue of the right chemistry.
 
 The second question requires a common coordinate frame, and it is worth saying
 what that means, because the whole chapter depends on it. Every protein is
-aligned to the curated profile for the RT family, which has a fixed number of
-positions. A residue's profile position is then comparable across proteins of
+aligned to the curated reverse transcriptase profile \texttt{RVT\_1}
+(\texttt{PF00078}) \cite{mistry2021pfam,eddy2011hmmer}, which has a fixed
+number of match states. A residue's profile position is then comparable across proteins of
 any length and with any pattern of insertions: position sixty-four refers to
 the same structural site whether the protein is three hundred residues long or
 six hundred. Without that frame one can only ask about strings, because there
@@ -164,34 +170,61 @@ is no way to say which residue of one protein corresponds to which residue of
 another. With it, a feature can be defined by \emph{where} it sits rather than
 by \emph{how it reads}.
 
-\textbf{Measured across the collection, the two readings diverge by as much as
-$0.99$ between redundancy groups.} Concretely: a group can contain not one
-instance of the published pattern --- a literal reading returns zero --- while
-the corresponding profile position is occupied by a chemically equivalent
-residue in virtually every member, so a positional reading returns close to
-one. The difference of $0.99$ is exactly that gap. The lineage did not lose the
-feature; it rewrote it, and only one of the two readings can see that. The
-consequence is general and does not depend on retron biology: any signature
-expressed as a string will fail systematically on the lineages that rewrote it,
-and those failures will be reported as absences rather than as substitutions. This is the
-chapter's principal methodological result, and it applies to every published
-retron feature definition, not only to the ones examined here.
+Two features carry the argument, and both are named in the literature as
+strings. Region~X is the pentapeptide \texttt{NAxxH}, whose histidine is the
+catalytically relevant residue; its homologous position in the profile frame is
+state~64. Region~Y is the triplet \texttt{VTG}, mapping to states 200--202.
 
-\Cref{rtmol:fig:matrix} gives the presence and absence of each feature across
-retrons and the other reverse transcriptase families, under both readings.
-Two patterns in it carry the argument. High-prevalence features are decidable
-on a modest comparison set: the literal motif of one region occurs in $61\%$ of
-retron units, which is frequent enough that its enrichment relative to
-non-retron RTs is established beyond doubt by the comparator available here.
-Low-prevalence features are not. The comparator assembled for this chapter
-contains 21 independent full-length non-retron RT units; against retron rates
-of one to four units in roughly two hundred, the probability of observing zero
-occurrences in 21 comparator units by chance alone is between $0.65$ and
-$0.90$. Observing none therefore establishes nothing, and the honest statement
-is that those features are untested rather than retron-exclusive. Settling them
-needs on the order of 150 to 300 independent full-length non-retron units,
-which is a population-construction task rather than another search, and it is
-the clearest piece of future work the chapter identifies.
+\paragraph{The two readings diverge, and the divergence is the result.}
+On the 65,924 proteins measurable both ways, the mapped region-X histidine is
+present in $0.9518$ of them and the literal \texttt{NAxxH} string in $0.6869$
+--- a \textbf{paired difference of $0.2649$}. The discordance runs almost
+entirely one way: 18,945 proteins carry the anchor without the string against
+1,482 the reverse. It is not an artefact of the coordinate frame, because where
+both readings fire they refer to the same residue in $96.76\%$ of cases. And it
+is strongly conditional on lineage: across the thirteen retron types holding at
+least 500 proteins measurable both ways, the discordance ranges from $0.0063$ to
+$0.9962$. In some types the two readings agree almost perfectly; in others they
+disagree almost completely, the lineage having substituted a chemically
+equivalent residue at a position it still conserves. \textbf{A signature
+expressed as a string therefore fails systematically on the lineages that
+rewrote it, and reports those lineages as absences rather than substitutions.}
+This holds for every published retron feature definition and does not depend on
+retron biology.
+
+\paragraph{The shared position, and the named string that is not shared.}
+The complement of that result is what makes it consequential. A histidine
+occupies state~64 in 153 of 171 retron units ($0.89$) --- and also in 12 of 57
+diversity-generating retroelement units, 4 of 7 group~II intron units and 2 of
+3 units in one unclassified family. \textbf{The homologous position is shared
+across reverse transcriptase families while the pentapeptide the literature
+uses to name it is not.} The feature the literature defines is thus not the
+conserved site; it is a retron-specific \emph{spelling} of a site that every
+family conserves. That is the chapter's central sequence result, and it is
+visible only because the two readings were kept apart instead of being treated
+as one feature with two implementations.
+
+Region~Y does not discriminate at all. The literal \texttt{VTG} string occurs
+in 82 of 177 retron units ($0.46$) and in 3 of 7 group~II intron units
+($0.43$), which is indistinguishable, and its mapped anchor at states 200--202
+falls outside the regions where the alignment is reliable, leaving 104 retron
+units unassessable. It is reported as indicative and carries no weight in any
+conclusion here --- an instance of a published feature that does not survive
+measurement against a comparator.
+
+\Cref{rtmol:fig:matrix} gives presence and absence for every feature across
+retrons and the other reverse transcriptase families under both readings. The
+comparator assembled for it contains 21 independent full-length non-retron RT
+units, and its adequacy depends entirely on how common the feature is. For
+region~X at $0.61$ of retron units, the probability of observing zero
+occurrences in 21 independent non-retron units by chance is below $10^{-8}$, so
+this comparator settles the question. For features occurring in one to four
+units in roughly two hundred, that probability is between $0.65$ and $0.90$:
+observing none establishes nothing, and the honest statement is that those
+features are \emph{untested} rather than retron-exclusive. Settling them needs
+on the order of 150 to 300 independent full-length non-retron units, which is a
+population-construction task rather than another search, and it is the clearest
+piece of future work this chapter identifies.
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{figures_task_a/FigC_feature_matrix.pdf}
@@ -233,9 +266,11 @@ That limit is worth stating precisely, because it bounds what sequence evidence
 can do here. For one effector domain, the chains carrying it are too compact for
 the domain to sit beyond the RT core and still fit within the observed length,
 so profile coordinates cannot distinguish a fused accessory module from part of
-an extended reverse transcriptase fold. One family outside the nominated set
-separates more cleanly than any of them and shares no carrier with them; its
-functional identity is not established here and is not asserted. Deciding these
+an extended reverse transcriptase fold. One family outside the nominated set,
+\texttt{PF22561}, separates more cleanly than any of them --- in 257 of its 272
+assessable chains ($94.5\%$) --- and shares no carrier with them. Its
+functional identity is not established here and is not asserted; it is a
+computational candidate that the published architectures do not predict. Deciding these
 cases requires structure, which is the subject of the next section.
 
 \section{Structure recovers candidates that sequence methods discard}
@@ -243,7 +278,9 @@ cases requires structure, which is the subject of the next section.
 
 The cohorts of \cref{tab:rtmol:cohorts} that a profile threshold rejects are the
 test of whether divergence or absence explains a missing hit. Each candidate is
-predicted, then compared against three reference sets kept separate and never
+predicted \cite{lin2023esmfold}, then compared by structural alignment
+\cite{vankempen2024foldseek} and scored by template modelling score
+\cite{zhang2004tmscore} against three reference sets kept separate and never
 merged: experimentally characterized RT folds across families \emph{including
 non-retron RTs}, so a generic RT fold is never returned as a retron assignment;
 proteins of unrelated fold, as a negative control; and non-RT polymerase folds,
@@ -255,57 +292,45 @@ retron resolution reported as the informative outcome it is.
 \paragraph{A reproducibility gate, and what it licenses.}
 Because a cohort rate is meaningless if the instrument does not reproduce,
 agreement between two independent structure predictors on identical sequences
-was required before any cohort was scored, against a bar fixed in advance. The
-first attempt failed: 23 of 28 pairs cleared a per-pair threshold of $0.70$
-where 24 were required. Inspection showed the bar had been set above the
-threshold at which the endpoint itself decides, so it was testing a finer
-geometric agreement than any conclusion would consume --- a specification error,
-corrected prospectively and not by lowering the bar once the numbers were
-visible. Re-run on 104 pairs in a single computing environment, the gate passes:
-91 of 104 ($87.5\%$) clear the endpoint's own threshold, with a median of
-$0.80$. \textbf{The decisive qualification is that 28 of those 104 pairs fall
+is required before any cohort is scored, against a bar fixed in advance. A
+first specification, set above the threshold at which the endpoint itself
+decides and so testing a finer agreement than any conclusion would consume,
+failed at 28 pairs; it is reported as a failure and was corrected prospectively
+rather than relaxed once the numbers were visible. On 104 pairs in a single
+computing environment the gate passes: 91 of 104 ($87.5\%$) clear the
+endpoint's own threshold, with a median of $0.80$. \textbf{The decisive qualification is that 28 of those 104 pairs fall
 below $0.70$.} What is established is agreement at the level of fold, not of
 detailed geometry, and no claim resting on interdomain orientation or
 residue-level placement is supported anywhere in this chapter.
 
-\paragraph{An artifact in the endpoint, and why the control could not catch it.}
-Scoring normalised by the length of the \emph{candidate} was adopted so that a
-short domain inside a long chain would not be scored as a near miss. It carries
-a mirror failure: a short candidate superposed on part of a long reference
-scores near the ceiling. One passing model of 46 residues scored $0.96$ against
-a 311-residue reference, and $0.15$ when the same alignment was normalised the
-other way. The cohort is dominated by this geometry --- $60\%$ of passing
-proteins were under 200 residues --- so for most of them the rate measured
-whether a model superposes on \emph{part} of a real reverse transcriptase, which
-is not evidence of having its fold.
+\paragraph{The criterion, and why a one-sided score will not serve.}
+Resolution is scored as the \emph{smaller} of the two possible length
+normalisations, candidate-side and reference-side. The reason is that fold
+recovery is a claim of mutual correspondence --- the candidate has this fold,
+and this fold accounts for the candidate --- whereas a fragment superposed on
+part of a larger structure satisfies one direction and fails the other. A
+one-sided score cannot separate the two, and the consequence is not
+hypothetical: under candidate-side scoring alone, a 46-residue model reached
+$0.96$ against a 311-residue reference and $0.15$ on the same alignment read
+the other way, and with $60\%$ of candidates under 200 residues such geometry
+dominated the cohort. A length cut-off was rejected as a proxy for the same
+criterion, since it needs an arbitrary constant and still admits a 400-residue
+match to part of a 1,200-residue reference; the two-sided rule induces a length
+floor from geometry instead, and its attainability was verified in advance so
+that it could not manufacture a null.
 
-The negative control could not have detected this, and the reason generalises.
-It was built from proteins length-matched to the candidates, so within it
-candidate and reference are comparable in size and a fragment superposition
-cannot arise. The real comparison puts a median 180-residue candidate against
-full-length references. The threshold was therefore calibrated on a comparison
-geometry the experiment never occupies: the control ran exactly as specified and
-was blind to the failure mode by construction. \textbf{A negative control must
-match the real comparison in the dimension that drives the score, not only in
-the property being tested.}
-
-\paragraph{The corrected measurement.}
-Both faults were repaired in a specification fixed before anything was
-re-scored. The criterion became the \emph{smaller} of the two normalisations, on
-the reasoning that fold recovery is a claim of mutual correspondence --- the
-candidate has this fold, and this fold accounts for the candidate --- whereas
-fragment superposition is exactly the case where one direction holds and the
-other fails. A simple length cut-off was rejected as a proxy, since it
-needs an arbitrary constant and still admits a 400-residue match to part of a
-1,200-residue reference; the two-sided criterion induces a length floor from
-geometry instead, and its attainability was verified before use so that it
-could not manufacture a null.
-The negative control was rebuilt from 62 unrelated-fold crystal structures
-spanning 215 to 1,081 residues, matched to the real comparison in
-candidate-to-reference length ratio. None of its 42,904 comparisons reaches the
-threshold. That the diagnosis was right is visible in the new control's own
-one-sided scores, which retain the inflation the old control was structurally
-unable to show.
+The negative control is matched to the real comparison in
+candidate-to-reference length ratio, not only in fold: 62 unrelated-fold
+crystal structures spanning 215 to 1,081 residues, none of whose 42,904
+comparisons reaches the threshold. This matters more than it appears. An
+earlier control length-matched to the \emph{candidates} cannot produce a
+fragment superposition at all, since within it candidate and reference are
+comparable in size, so it calibrates a threshold on a geometry the experiment
+never occupies --- and it does so while running exactly as specified.
+\textbf{A negative control must match the real comparison in the dimension that
+drives the score, not only in the property being tested.} The ratio-matched
+control shows the inflation directly in its own candidate-side scores, which a
+length-matched one is structurally unable to reveal.
 
 \textbf{Under the corrected measurement the rates fall by roughly a factor of
 three and remain substantial} (\cref{tab:rtmol:q1q2}). About half of the cohort
@@ -364,8 +389,8 @@ The published retron clades were defined on the characterized systems, so the
 question for a collection of this size is not whether those clades are correct
 but whether the material outside them attaches anywhere at all. Rather than
 build a tree of fifty thousand sequences, each redundancy group is placed onto
-the published topology, with branch lengths re-optimised and the topology held
-fixed \cite{barbera2019epang,minh2020iqtree2}. This answers a narrower question
+the published topology \cite{toro2026}, with branch lengths re-optimised and
+the topology held fixed \cite{barbera2019epang,minh2020iqtree2}. This answers a narrower question
 than a new phylogeny would, and answers it reliably.
 
 \textbf{8,794 of the 10,335 redundancy groups with no published reference
