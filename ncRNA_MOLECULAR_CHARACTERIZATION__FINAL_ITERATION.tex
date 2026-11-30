@@ -119,7 +119,7 @@ This rung cannot validate itself.
 \label{tbfinal:sec:r2}
 
 Against 340 length- and GC-matched Rfam comparators, a frozen RNA
-language-model representation separates 68 reference RNAs that the
+language-model representation (RiNALMo) separates 68 reference RNAs that the
 retron CMs fail to recognise, at an AUROC of 0.8555, while a
 length-and-GC ruler sits at chance (0.5103). That the ruler is dead at
 chance is the point: the separation is not a compositional artefact, and
@@ -154,8 +154,7 @@ labels and controls used in these experiments; resolving it needs a
 separately sourced comparison set, not more draws from the same
 CM-ascertained inventory.
 
-\begin{landscape}
-\begin{figure}[H]
+\begin{sidewaysfigure}
 \centering
 \includegraphics[width=186mm,keepaspectratio]{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}
 \caption[Discrimination against matched comparators, and deployability]{
@@ -172,8 +171,7 @@ before-and-after; panel (a) is historical and conditional evidence, not
 independently validated. Interval provenance differs by panel and is
 given in Appendix~\ref{appendixNcRNA}.}
 \label{tbfinal:fig:discrimination}
-\end{figure}
-\end{landscape}
+\end{sidewaysfigure}
 
 \section{Given a locus the models localise; given a genome they do not rank}
 \label{tbfinal:sec:r3}
