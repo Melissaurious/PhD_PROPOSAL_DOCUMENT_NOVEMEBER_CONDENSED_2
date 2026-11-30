@@ -32,9 +32,14 @@
 %   system. PPV: 62.92 deposit, 60.55 chain. Never quote without the unit.
 % - F-6 holds TWO distinct zeros: engineered Eco1 (state control working) and
 %   Eco7 (underpowered, 2-3 observed pairs). Never conflate them.
-% - DROPPED DELIBERATELY: the held-out Rfam family denominator (sources say 80
-%   in one field and 81 in another and cannot fix it) and RF00170's
-%   60.4%/0-of-2000 figures (unsourced). Do not reinstate either.
+% - DROPPED DELIBERATELY, do not reinstate: (a) the held-out Rfam family
+%   denominator, because the sources say 80 in one field and 81 in another and
+%   cannot fix it; (b) TWO SPECIFIC RF00170 FIGURES ONLY -- the 60.4 %% match
+%   rate and the 0-of-2,000 outgroup control -- which are not in any register,
+%   producer table or Phase-1 file. The RF00170 LINEAGE-DEPENDENCE RESULT IS
+%   SOURCED AND MUST STAY: R1's 1,366 of 2,260 / 4 of 286 / 0 of 2,220 IS the
+%   external Rfam retron-msr model. Do not delete that sentence, and do not
+%   re-add the two unsourced numbers to it.
 % - 67.77 in the registers is the NON-RETRON fold-recovery deposit median, NOT
 %   rung 2's 67.7% IR rate. Keep them apart.
 % - Verify BibTeX keys and cross-references before final compilation. Two
@@ -68,9 +73,9 @@ and a \textbf{learned sequence representation} whose retron-specificity
 is unresolved. \textbf{Comparative covariation} is not independent, its
 alignments having been built with the models under test, though one
 asymmetry survives that; and \textbf{family homology} is the instrument
-itself. The count is therefore one unqualified-independent rung, two
-independent-but-bounded, one circular retaining a single asymmetry, and
-one instrumental.
+itself, so it cannot confirm its own call. The count is therefore one
+unqualified-independent rung, two independent-but-bounded, one circular
+retaining a single asymmetry, and one instrumental.
 
 Every count is read against a redundant population: the 23{,}133 exact
 strings sit at 563{,}707 loci over 78{,}292 distinct RT proteins, 8{,}942
@@ -101,11 +106,8 @@ external Rfam retron-msr model recognises 1{,}366 of 2{,}260
 \texttt{TypeIA\_IIAI} candidates but four of 286
 \texttt{TypeIIA3\_proteo} and none of 2{,}220 \texttt{TypeIC1\_IC2}
 candidates, so recognition of one lineage is not a universal retron RNA
-marker \cite{kalvari2021rfam,mestre2020}. The seeds carry little
-information --- effective sequence numbers of 1.45, 1.96, 1.03 and 2.07
-for the four families tested later, describing the models' original seed
-content and \emph{not} the diversity or power of the evaluation
-alignments \cite{nawrocki2013infernal,payne2022padloc}.
+marker \cite{kalvari2021rfam,mestre2020}. The models' seeds also carry little information
+\cite{nawrocki2013infernal,payne2022padloc}.
 
 \emph{Bound, and it is the decisive one.} Recognition and population
 membership are the same boundary: 94 of 95 references with an
@@ -346,12 +348,23 @@ mononucleotide-shuffle-then-\texttt{cmalign} control returns 14--20
 significant pairs with \emph{zero} outside the proposed consensus. So
 the tested consensus structures are covariation-supported and
 demonstrably incomplete in two of four families, and the outside pairs
-are candidate helices the models do not encode. A boundary-robustness
-analysis supports reading them as structure rather than artefact:
-1{,}086 RNAs, 11{,}946 folds, median base-pair retention of 85.1\%,
-77.6\% and 91.1\% under a $\pm50$\,nt change of extent.
+are candidate helices the models do not encode.
 
-\emph{Bounds, and they are substantial.} That shuffle control ran on
+A separate and smaller finding concerns the predictions rather than the
+covariation. Because a CM-matched interval is not necessarily the complete
+precursor, an extent-and-parameter perturbation folded 1{,}086 RNAs from
+three families --- 4.7\% of the population --- generating 11{,}946 folds;
+median base-pair retention under a $\pm50$\,nt change of extent was
+85.1\%, 77.6\% and 91.1\%, falling to 54.9--74.5\% under joint extent and
+thermodynamic-parameter change. A boundary-insensitive structural core
+therefore exists in the three sampled families and is unmeasured in the
+other 18. This is a property of the thermodynamic predictions on those
+1{,}086 molecules; it is not evidence about the covariation result above,
+which is a different analysis on different families and a different
+quantity.
+
+\emph{Bounds on the covariation result, and they are substantial.} That
+shuffle control ran on
 \texttt{TypeXIIIA\_firmi} sequences in a separate four-null battery, and
 the shuffled set aligned badly --- median \texttt{cmalign} bits $-22$
 against $+70$, identity 12.4\% against 64.8\%. The claim it supports is
@@ -370,15 +383,12 @@ method rather than answering either question, is in the appendix.
 \section{Conclusions and implications for native RT--ncRNA correspondence}
 \label{tbfinal:sec:conclusions}
 
-Identity and architecture are both knowable here, but only in a graded,
-abstention-capable way, and this chapter's contribution is that grading
-together with the supervised floor it rests on --- not a detector and
-not an annotation. One finding underwrites all of it: absence of a CM
-call is an instrument state, not a biological finding, which licenses
-every abstention above. Taken together the five results describe a
-collection whose molecules are simultaneously too divergent for homology
-and too rare for discrimination, and whose architecture is measured on
-39 of 23{,}133 members.
+This chapter's contribution is the grading itself, together with the
+supervised floor it rests on --- not a detector and not an annotation.
+Taken together the five results describe a collection whose molecules are
+simultaneously too divergent for homology and too rare for
+discrimination, and whose architecture is measured on 39 of 23{,}133
+members.
 
 Each remaining gap is open for a stated reason: no clean negative class
 exists and the positive class is fixed at 68; the tested coordinate
