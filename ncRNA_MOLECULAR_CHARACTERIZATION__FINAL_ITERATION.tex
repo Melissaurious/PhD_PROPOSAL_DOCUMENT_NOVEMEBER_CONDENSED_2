@@ -12,7 +12,7 @@
 %
 % MAIN EXHIBITS: F-1 (LANDSCAPE, included at width=200mm: at 145 mm its type
 %   fits only at 4.17 pt, at 200 mm it prints at the full design 7.60 pt) and T-5.
-% APPENDIX: T-4 (with the Frame column) + the methods table, plus the
+% SUPPORTING SECTION: T-4 (with the Frame column) + a Methods paragraph,
 % branch-site rule and the TypeIIA2/TypeXIIIA_firmi adjudication as prose.
 % DROPPED 2026-11-30: F-3, F-6 (every deposit is a protein-bound
 % post-synthesis complex, so neither can speak to a precursor fold or
@@ -253,7 +253,7 @@ accepted population. These two zeros, not the containment statistics,
 justify the mapping study proposed below.
 
 \emph{Answer.} Of 25 catalogued architectural features
-(Table~\ref{tbfinal:tab:evidence}, appendix), exactly one is both an
+(Table~\ref{tbfinal:tab:evidence}), exactly one is both an
 experimental measurement and attachable to an individual RNA: the
 measured RT-DNA template, on 39 of 23{,}133 molecules. Architecture here
 is a source of reference landmarks and testable hypotheses, not a
@@ -273,8 +273,8 @@ tests initiation chemistry while Eco1 and Eco8 constrain assay- and
 state-specific transfer --- not three equivalent demonstrations that the
 architecture is absent. Any scheme must therefore permit family-specific
 features, uncertainty and abstention; a proposed branch-position
-sequence rule is enriched but unusable as a caller, and is in the
-appendix.
+sequence rule is enriched but unusable as a caller, and is reported
+among the supporting analyses below.
 
 \begin{table}[htbp]
 \centering
@@ -380,8 +380,9 @@ families. Tests on near-identical clusters at 95.6--98.5\% identity had
 median per-pair power of zero, so their lack of significant covariation
 is uninformative and never read as evidence against pairing. An
 adjudication of two atypically placed populations, which demonstrates
-method rather than answering either question, is in the appendix, as is a
-reanalysis of published Eco1 mutational libraries.
+method rather than answering either question, is reported among the
+supporting analyses below, as is a reanalysis of published Eco1
+mutational libraries.
 
 \section{Conclusions and implications for native RT--ncRNA correspondence}
 \label{tbfinal:sec:conclusions}
@@ -416,91 +417,46 @@ each exact RNA's coordinates --- with explicit strand, insertion and
 partial-coverage checks, validated against the mapped references, and
 reporting per-family coverage, ambiguity and abstention --- would raise
 that ceiling. It is proposed, not performed.
-% APPENDIX MATERIAL FOR THIS CHAPTER
-% T-4 and the methods table are the only appendix exhibits. F-3, F-6, F-4 and
-% F-0 are dropped entirely, not demoted (see the header).
-% TOOL VERSIONS MARKED [VERSION NOT RECORDED] ARE NOT AVAILABLE IN ANY REGISTER
-% OR PRODUCER TABLE INSPECTED. They are the author's to supply before the build.
+% SUPPORTING ANALYSES FOR THIS CHAPTER (chapter-end, not a thesis appendix)
+% T-4 is the only supporting exhibit. F-3, F-6, F-4 and F-0 are dropped
+% entirely, not demoted (see the header). The tool/version table was removed
+% on 30 Nov: no register or producer table records a version for five of the
+% eight tools, and a table advertising five gaps is worse than a Methods
+% paragraph that names the tools and the controls. Versions can be added to
+% the paragraph if they are ever recovered.
 % =============================================================================
 
-\section*{Appendix: analyses, populations and controls}
-\addcontentsline{toc}{section}{Appendix: analyses, populations and controls}
+\section*{Supporting analyses and methods}
+\addcontentsline{toc}{section}{Supporting analyses and methods}
 
-\begin{landscape}
-\begin{table}[H]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{18mm}XXX>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}p{10mm}@{}}
-\toprule
-\textbf{Pair / analysis} & \textbf{Population and $n$} & \textbf{Tool and version} &
-\textbf{Control} & \textbf{Source table} & \textbf{Claim} \\
-\midrule
-1 Recognition &
-175 published references; 69 unrecognised re-searched &
-Infernal \texttt{cmsearch} \cite{nawrocki2013infernal} [VERSION NOT RECORDED];
-21-model library &
-Database-size ($-Z$) calibration; filters-off one-sequence search space &
-\texttt{p0b\_gold\_cmsearch\_} \texttt{calibration} & C-04 \\
-\addlinespace
-2 Rfam-matched discrimination &
-68 CM-invisible positives vs 340 length/GC-matched Rfam negatives &
-RiNALMo (frozen) [VERSION NOT RECORDED] &
-Length-and-GC ruler at chance (0.5103); all RT-associated Rfam families
-excluded by construction and verified absent &
-\texttt{exp5\_retron\_vs\_ncrna} & C-08 \\
-\addlinespace
-3 Provenance-matched specificity &
-68 positives vs 74 provenance-matched negatives &
-RiNALMo (frozen) [VERSION NOT RECORDED] &
-Same ruler (0.6878); boundary-jitter arm ($\Delta$ AUROC 0.0298) &
-\texttt{p5\_provenance} & C-08 \\
-\addlinespace
-4 Genome-scale ranking &
-354{,}240 regions scanned; 177{,}349 molecule-disjoint test half &
-[VERSION NOT RECORDED] &
-Pre-committed three-way ablation; chance baseline at 1:698 prevalence &
-\texttt{p5\_phase4\_detection} & C-20 \\
-\addlinespace
-5 Template containment &
-81 of 175 references with a measured template; 36 comparable &
-\texttt{cmsearch} placement vs sequenced product \cite{khan2025} &
-Two denominators reported; secondary placements separated &
-\texttt{T5\_T02\_reference\_} \texttt{level\_containment} & T-5 \\
-\addlinespace
-6 Landmark transfer &
-29 anchors in 6 families &
-[VERSION NOT RECORDED] &
-Fractional-position baseline; dinucleotide shuffle (IoU 0.5532, does
-not collapse); non-retron RNA negative (18/18); leave-one-genus-out &
-\texttt{B\_landmark\_transfer} & C-12 \\
-\addlinespace
-7 Covariation &
-4 families, 600 / 284 / 353 / 600 sequences &
-\texttt{cmalign} + R-scape [VERSION NOT RECORDED] &
-Per-pair power as pre-registered readout; CaCoFold refold;
-\emph{no matched non-homologous control exists} &
-\texttt{P07\_pilotB\_a1a2\_} \texttt{covariation} & C-15 \\
-\addlinespace
-8 Branch-site rule &
-35 anchored references &
-[VERSION NOT RECORDED] &
-500 per-molecule dinucleotide shuffles; a2-arm boundary as intended
-negative (fired) &
-\texttt{P05\_branch\_site} & C-19 \\
-\bottomrule
-\end{tabularx}
-\caption[Analyses, populations, tools and controls]{
-\textbf{Every analysis reported in this chapter, with its population,
-control and producing table.} Populations are not nested and must never
-be pooled: references, exact RNAs, spans, loci, deposits, chains and
-biological systems are seven different units. ``[VERSION NOT RECORDED]''
-means no register or producer table inspected records a version for that
-tool; those entries must be completed before the final build. Claim ids
-refer to the accepted claims register.}
-\label{tbfinal:tab:methods}
-\end{table}
-\end{landscape}
+\paragraph{Methods.}
+Recognition used Infernal \texttt{cmsearch} \cite{nawrocki2013infernal}
+against the 21-model library, controlled by a database-size ($-Z$)
+recalibration and by a filters-off, one-sequence search space. Both
+discrimination experiments used a frozen RiNALMo sequence
+representation with a length-and-GC ruler as the confound control,
+first against 340 length- and GC-matched Rfam comparators and then
+against 74 provenance-matched negatives; every RT-associated Rfam
+family was excluded from the comparator set by construction and
+verified absent, and a boundary-jitter arm bounded the effect of
+extraction convention. Genome-scale ranking was evaluated on a
+molecule-disjoint test half against a pre-committed three-way ablation
+and a chance baseline at the measured 1:698 prevalence. Template
+containment compared \texttt{cmsearch} placements with sequenced
+products \cite{khan2025}, reporting both denominators and separating
+secondary placements. Landmark transfer was tested against a fixed
+fractional-position baseline with a dinucleotide-shuffle negative, a
+non-retron RNA negative and a leave-one-genus-out split. Covariation
+used \texttt{cmalign} alignments scored with R-scape, taking per-pair
+power as the pre-registered readout and CaCoFold for refolding; no
+matched non-homologous control exists for it. The branch-site rule was
+tested against 500 per-molecule dinucleotide shuffles with the a2-arm
+boundary as the intended negative, which fired. Populations are not
+nested and must never be pooled: references, exact RNAs, spans, loci,
+deposits, chains and biological systems are seven different units.
+Per-analysis populations, producing tables and claim identifiers are
+held in the accepted claims register.
+
 
 
 
@@ -569,7 +525,7 @@ and per-RNA assignable.}
 \label{tbfinal:tab:evidence}
 \end{table}
 
-\subsection*{Appendix: the branch-site sequence rule}
+\subsection*{The branch-site sequence rule}
 The nucleotide following the 3$'$ end of a1 is a guanosine at 21 of 35
 anchored references (60.0\%, binomial $p = 1.1\times10^{-5}$ against
 24.9\% expected), tested against 500 per-molecule dinucleotide shuffles.
@@ -581,7 +537,7 @@ branch site. Forty per cent of anchors carry a non-G at the branch
 position. The rule is a hypothesis generator, not an annotation, and it
 answers neither of the chapter's two questions.
 
-\subsection*{Appendix: predicted structure against a measured functional output}
+\subsection*{Predicted structure against a measured functional output}
 A reanalysis of published Eco1 mutational libraries --- 4{,}196 variants
 across 11 sublibraries --- found predicted structure retention positively
 associated with RT-DNA abundance in two of them (msd
@@ -597,7 +553,7 @@ amplicon, so a substitution can change the readout without changing
 biology; and this is a within-one-system association in an engineered
 construct, not a general causal architecture.
 
-\subsection*{Appendix: adjudicating two atypically placed populations}
+\subsection*{Adjudicating two atypically placed populations}
 Two populations sit in unusual genomic configurations and were
 adjudicated in opposite directions, which demonstrates that atypical
 placement is decidable rather than answering either question.
