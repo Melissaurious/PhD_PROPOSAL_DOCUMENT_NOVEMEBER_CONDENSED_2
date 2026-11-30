@@ -182,3 +182,27 @@ index abc1d95..0daa2b1 100644
 -12 exact RNA matches, 10 with the assayed RT &
 +12 exact RNA matches, 10 with the assayed RT (of 43,255 combinations) &
 ```
+
+## Re-review edits (relative to 427dc55)
+```diff
+diff --git a/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex b/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
+index 0daa2b1..1a3ec70 100644
+--- a/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
++++ b/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
+@@ -95 +95 @@ These are two separate experiments, not bounds on one effect. In the second desi
+-The controls show that this signal cannot be read as partner-specific.
++In the larger design, the controls do not allow this signal to be read as partner-specific.
+@@ -228,0 +229 @@ does not by itself show that it is a retron component.
++{\emergencystretch=2em
+@@ -236 +237 @@ rather than found by an unbiased survey, and neither defines a new
+-retron class.
++retron class.\par}
+@@ -244,3 +245 @@ differed (13\,\%). The corresponding figure for pairs with identical
+-RNAs was 201 of 1,270 (16\,\%). The two sets are not matched controls,
+-and the few differing proteins were mostly general cellular functions
+-rather than plausible retron accessory factors. No excess change in
++RNAs was 201 of 1,270 (16\,\%). The two sets are not matched controls. No excess change in
+@@ -384 +383 @@ MI residual at most 44\,\% (host genus preserved), 0.07\,\% (RT identity
+-$\geq$ 95\,\% preserved); permutation floor reached &
++$\geq$ 95\,\% preserved); residual exceeds the null at $\geq$ 80\,\% identity in all five groups &
+```

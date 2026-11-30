@@ -1,4 +1,9 @@
-# Decisions pending (no text changed)
+# Decisions (D4 and D5 settled after re-review of 427dc55)
+
+- **D4:** keep the WGR--HEAT wording unchanged.
+- **D5:** the sentence "the few differing proteins were mostly general cellular functions rather than plausible retron accessory factors" was deleted as unsupported by the conflicting sources.
+
+The quotations and the table below are retained as the record.
 
 ## D4. "distant similarity to WGR--HEAT proteins" (chapter, section "What is conserved around the RT?")
 Source: `TASK_C_neighborhood_2026-11-24/targeted_v2/notes/TARGETED_NONPADLOC_ANNOTATION_FINDINGS.md` (modified 2026-11-25 00:36), which is later than the corrigendum the independent reviewer cited (`corrigendum_v1`, 2026-11-24 21:13).

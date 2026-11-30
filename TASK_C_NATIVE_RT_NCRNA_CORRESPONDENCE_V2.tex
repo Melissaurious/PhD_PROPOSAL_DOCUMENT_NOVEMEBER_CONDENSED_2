@@ -92,7 +92,7 @@ against 0.490 for a random-score check; no interval was computed for the validat
 the molecules were described gave 0.617 against 0.524 over 274 queries.
 These are two separate experiments, not bounds on one effect. In the second design, full RNA sequence ranked above both length (by 0.055 AUC) and 3-mer composition (by 0.041), the reverse of the order in the first, so the order of the controls is not stable between designs.
 
-The controls show that this signal cannot be read as partner-specific.
+In the larger design, the controls do not allow this signal to be read as partner-specific.
 Describing each candidate RNA only by its length gave an AUC of 0.577,
 and by its short-word (3-mer) composition 0.566, both at least as high as the full sequence. A score that ignored the RT altogether, ranking each RNA by
 how typical it was of its family, reached 0.532. Subtypes of RNA within a family differ systematically, and related RTs tend to occur with RNAs of the same
@@ -226,6 +226,7 @@ do conserved positions beside the RT hold homologous proteins, and do
 these change when the RNA changes? Recurrence of a protein beside the RT
 does not by itself show that it is a retron component.
 
+{\emergencystretch=2em
 Two recurrent arrangements illustrate the limit of this evidence. In a
 Type~XIII-associated arrangement, a large protein with distant
 similarity to WGR--HEAT proteins and a SWIM zinc-binding-domain protein
@@ -233,7 +234,7 @@ precede the RT in 928 distinct genomic windows, with an opposite-strand RNA call
 216 windows spanning only three genera, and 40\,\% of them carry one identical gene set, so it is near-clonal. Some of the domain families involved are nucleic-acid-binding in other systems (for example the NikA-like mobilisation-protein family, PF21983), but no function in retrons is inferred. Neither arrangement has demonstrated
 co-transcription or function, both were followed up as prior candidates
 rather than found by an unbiased survey, and neither defines a new
-retron class.
+retron class.\par}
 
 Natural RNA variation offered a second test. We compared genomic windows
 encoding the \emph{same exact RT} with different candidate RNAs, asking
@@ -241,9 +242,7 @@ whether any of 90 predefined neighbouring-protein families differed in
 presence or absence. Of 78 interpretable window pairs, 46 contained at
 least one of these families on either side, and only six of those 46
 differed (13\,\%). The corresponding figure for pairs with identical
-RNAs was 201 of 1,270 (16\,\%). The two sets are not matched controls,
-and the few differing proteins were mostly general cellular functions
-rather than plausible retron accessory factors. No excess change in
+RNAs was 201 of 1,270 (16\,\%). The two sets are not matched controls. No excess change in
 neighbouring content was detected with RNA change. After accounting for relatedness the independent comparisons fall to 19 at the exact-RT grain and 12 at the 30\,\%-identity RT-cluster grain, and to 2 when exact-RT comparisons exclude pairs from one genus; no outgroup
 establishes which state is ancestral, and 90 protein families do not
 describe a whole cassette. The test therefore cannot say whether new
@@ -381,7 +380,7 @@ Accessory function, direction of change, or power (12 RT lineages)\\
 \addlinespace
 Do positions co-vary beyond ancestry? &
 MI residual at most 44\,\% (host genus preserved), 0.07\,\% (RT identity
-$\geq$ 95\,\% preserved); permutation floor reached &
+$\geq$ 95\,\% preserved); residual exceeds the null at $\geq$ 80\,\% identity in all five groups &
 Dependence largely reproduced by close RT relatedness &
 Absence of contacts: low power, coupling in a minority of lineages, aligned RT core excludes the Ec86 binding fragment\\
 \addlinespace
