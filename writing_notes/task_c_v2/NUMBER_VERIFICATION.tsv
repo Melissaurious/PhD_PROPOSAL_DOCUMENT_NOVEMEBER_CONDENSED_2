@@ -1,0 +1,64 @@
+claim	source_value	chapter_value	verdict	source	sha256_16
+validated queries	1520	1520	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+as-shipped queries	2973	2973	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated random	0.49	0.49	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated knn_congruence	0.5538	0.5538	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated knn_length	0.5768	0.5768	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated knn_kmer	0.5661	0.5661	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated knn_gc	0.5242	0.5242	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated centroid	0.5315	0.5315	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+AUC validated taxonomy	0.5098	0.5098	OK	molecular_identity_2026-11-18/tables/V61_c06_same_genus_validated.tsv	5097d8c85afa4a00
+274-design queries	274	274	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+274-design families	7	7	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+274-design AUC	0.617272	0.6173	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+274-design random	0.523794	0.5238	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+274-design families with CI above 0.5	2	2	OK	mi_pair_2026-11-19/tables/P10_ablation_grid.tsv	678553376813b721
+in-operon groups	15	15	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon families	9	9	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon representatives	792	792	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon r RT-RNA	0.5965	0.5965	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon r neighbour-RNA	0.7067	0.7067	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon delta r	-0.1102	-0.1102	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon delta r lo	-0.1627	-0.1627	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon delta r hi	-0.0659	-0.0659	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon negative estimates	14	14	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon RT supported	0	0	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon neighbour supported	9	9	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon indistinguishable	6	6	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon partial RT given NB	0.0993	0.0993	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+in-operon partial NB given RT	0.5206	0.5206	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+one-per-family delta r	-0.0933	-0.0933	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+one-per-family groups	9	9	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+outside delta r	0.0584	0.0584	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+outside delta r lo	-0.009	-0.009	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+outside delta r hi	0.1525	0.1525	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+outside groups	4	4	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+slope on operon fraction	-0.2349	-0.2349	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+eligible groups	19	19	OK	mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv	6121b7c2f7ecc766
+neighbour retrieval same_genus queries	52	52	OK	mi_pair_2026-11-19/tables/P10_ablation_contrasts.tsv	718210fab9feabd5
+neighbour retrieval same_genus delta	-0.0817	-0.0817	OK	mi_pair_2026-11-19/tables/P10_ablation_contrasts.tsv	718210fab9feabd5
+neighbour retrieval family queries	1047	1047	OK	mi_pair_2026-11-19/tables/P10_ablation_contrasts.tsv	718210fab9feabd5
+neighbour retrieval family delta	-0.0121	-0.0121	OK	mi_pair_2026-11-19/tables/P10_ablation_contrasts.tsv	718210fab9feabd5
+MI residual mean N1_global_one_block	0.773967	0.774	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI groups N1_global_one_block	5	5	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI replicates N1_global_one_block	100	100	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI residual mean N2c_valid_genus_R2_plus_icnp	0.442009	0.442	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI groups N2c_valid_genus_R2_plus_icnp	5	5	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI replicates N2c_valid_genus_R2_plus_icnp	100	100	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI residual mean N2a_rt_identity_080	0.0259876	0.026	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI groups N2a_rt_identity_080	5	5	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI replicates N2a_rt_identity_080	100	100	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI residual mean N2b_rt_identity_095	0.0007042	0.0007	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI groups N2b_rt_identity_095	5	5	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+MI replicates N2b_rt_identity_095	100	100	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O09_null_ladder.tsv	2db424846119d44e
+tree analysis max global p	0.009	0.009	OK	TASK_C_evolution_2026-11-24/tables/E08_mi_null_summary.tsv	a886856cb29ffb2b
+tree analysis min clade p	0.187	0.187	OK	TASK_C_evolution_2026-11-24/tables/E08_mi_null_summary.tsv	a886856cb29ffb2b
+tree analysis max clade p	0.998	0.998	OK	TASK_C_evolution_2026-11-24/tables/E08_mi_null_summary.tsv	a886856cb29ffb2b
+RNA-variable window pairs	78	78	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_MATCHED_STRATUM_COMPARISON.tsv	5af1b861f73a5706
+informative pairs	46	46	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_MATCHED_STRATUM_COMPARISON.tsv	5af1b861f73a5706
+RNA-variable with difference	6	6	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_MATCHED_STRATUM_COMPARISON.tsv	5af1b861f73a5706
+RNA-identical informative	1270	1270	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_MATCHED_STRATUM_COMPARISON.tsv	5af1b861f73a5706
+RNA-identical with difference	201	201	OK	TASK_C_architecture_2026-11-24/g1g2_extension_v1/tables/G1_MATCHED_STRATUM_COMPARISON.tsv	5af1b861f73a5706
+exact combinations	43255	43255	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O01_redundancy_ladder.tsv	d335b503307cf4ab
+stringent combinations	6374	6374	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O01_redundancy_ladder.tsv	d335b503307cf4ab
+stringent RT 30% clusters	226	226	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O01_redundancy_ladder.tsv	d335b503307cf4ab
