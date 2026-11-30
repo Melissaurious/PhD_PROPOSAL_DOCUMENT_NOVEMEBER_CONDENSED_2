@@ -706,9 +706,81 @@ single high-scoring pair might appear to permit. The earlier failure at 28 pairs
 is not retroactively cleared --- both tests and both outcomes stand on the
 record --- and the computational environment was fixed by a declared rule on
 queue time alone, before any pair was scored, with the alternative-hardware
-comparison reported as not run. \pending{Q1 and Q2 cohort rates are in
-computation under the frozen criteria, the decoy arm fixing the Q1 threshold
-before any positive set is examined.}
+comparison reported as not run.
+
+\paragraph{The threshold was fixed from decoys, and the rates it produces are
+not interpretable as fold recovery.} The Q1 threshold was set from the
+unrelated-fold arm before any positive set was read: 42,904 comparisons gave a
+decoy 95th percentile of $0.4081$, so the frozen rule's maximum resolved to the
+$0.50$ convention, with $0.51\%$ of decoy pairs reaching it. The cohort rates
+that follow from it are reported in \cref{tab:rtmol:q1q2} because they are what
+the frozen specification produces. \textbf{They should not be read as rates of
+RT-fold recovery}, for a reason established after scoring and reported rather
+than corrected.
+
+Query-side normalisation was adopted to stop a short domain inside a long chain
+being scored as a near miss. It carries a mirror artifact: a \emph{short query}
+superposed on part of a long reference scores near the ceiling. One passing
+model of 46 residues scores $0.9617$ against a 311-residue experimental RT
+while the same alignment scores $0.1469$ target-side, and a query-coverage gate
+cannot catch this because a short query satisfies it trivially. The cohort is
+dominated by exactly this geometry: of 593 passing proteins, $60.2\%$ are under
+200 residues and $92.7\%$ have their deciding comparison diverging by at least
+$0.25$ between the two normalisations, nearly always in the direction that marks
+the query as a fragment of the reference. For most passers the frozen rate
+therefore measures whether a model superposes on \emph{part} of an experimental
+RT, which is not evidence that the protein has an RT fold.
+
+\textbf{The decoy calibration could not have caught this, and that is the
+transferable lesson.} The unrelated-fold arm is length-matched to the queries,
+so in it query and target are comparable in size and a fragment superposition
+cannot arise. The positive arm compares a median query of 180 residues against
+full-length reference chains. The threshold is thus calibrated on a comparison
+geometry the experiment does not occupy, which is a specification error in the
+control rather than in its execution --- the arm ran exactly as declared and
+was blind to the failure mode by construction. A decoy set must match the
+positive arm in the dimension that drives the score, not only in fold identity.
+Correcting this requires a two-sided criterion, in which a candidate must clear
+the threshold under both normalisations, or a length floor; either must be
+frozen in a successor specification, since both are now choices made with the
+rates in view. Sizing the effect post hoc at a 300-residue floor moves the
+first cohort from $93.6\%$ to $28.7\%$ and the second from $76.6\%$ to
+$2.1\%$ --- a diagnostic of the artifact's scale, and explicitly not a rate.
+Q2 is unaffected by the structural bound established above, being a margin
+between two whole-chain scores with no interdomain or residue-level component,
+but it inherits the same query-length exposure through its Q1 precondition.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrrrrX@{}}
+\toprule
+\textbf{Cohort} & \textbf{Clusters} & \textbf{Q1} & \textbf{Q2} &
+\textbf{Q2 abstain} & \textbf{Post-hoc 300\,aa floor (Q1)}\\
+\midrule
+C2a & 94  & 88 ($93.6\%$) & 61 ($64.9\%$) & 44 & 27 ($28.7\%$)\\
+C2b & 94  & 72 ($76.6\%$) & 46 ($48.9\%$) & 40 & 2 ($2.1\%$)\\
+C2c & 149 & 116 ($77.9\%$) & 81 ($54.4\%$) & 45 & 22 ($14.8\%$)\\
+C4  & 50  & 47 ($94.0\%$) & 37 ($74.0\%$) & 10 & 10 ($20.0\%$)\\
+\bottomrule
+\end{tabularx}
+\caption[Q1 and Q2 cohort rates under the frozen specification]{%
+\textbf{Rates under the frozen specification, which overstate fold recovery.}
+The counting unit is the 30\%-identity redundancy cluster under an any-member
+rule; no cohort falls below the declared interpretability floor of ten
+clusters, the smallest denominator being 50. \textbf{The Q1 column is inflated
+by a short-query artifact} and is not a rate of RT-fold recovery: query-side
+normalisation scores a short model superposed on part of a long reference near
+the ceiling, and $60.2\%$ of passers are under 200 residues. The final column
+sizes that effect and is a \emph{post-hoc diagnostic chosen with the rates in
+view}, never a result; a length floor or a two-sided criterion must be frozen
+prospectively before any corrected rate is quoted. The reference arm is 21
+retron and 41 non-retron chains, so a generic RT fold cannot be returned as a
+retron assignment; the non-RT polymerase arm is three RNA-dependent RNA
+polymerases, one viral RT and two DNA polymerases, so clearing it is largely
+clearing RNA-dependent RNA polymerase. \pending{No corrected Q1 rate exists;
+the successor specification is not yet frozen.}}
+\label{tab:rtmol:q1q2}
+\end{table}
 
 \paragraph{What the feasibility work established, and what it did not.}
 The earlier structural exercise calibrated this instrument; it did not
@@ -1070,13 +1142,14 @@ Re-run the six-profile panel including \texttt{Trypsin\_2}, \texttt{TIR},
 The constant is now derived (median 145, p90 250 over 19 chains); the
 architecture counts still use the superseded 106 and are upper bounds & hours\\
 \addlinespace
-\cref{rtmol:sec:rescue} & Q1 and Q2 cohort recovery rates & \textbf{The gate is
-cleared}: enlarged to 104 single-environment pairs and re-specified at the
-endpoint's own decision threshold, both declared before scoring, passing at
-$87.5\%$ and a median of $0.8019$. Rates are in computation, the decoy arm
-fixing the Q1 threshold before any positive set is examined. All other assets
-are built: 93 reference structures across three target sets, 764 models, 592
-error matrices & hours\\
+\cref{rtmol:sec:rescue} & A Q1 rate that measures fold recovery rather than
+fragment superposition & The reproducibility gate is cleared and the rates are
+computed (\cref{tab:rtmol:q1q2}), but query-side normalisation admits a short
+query superposed on part of a long reference, and the length-matched decoy arm
+could not calibrate against that geometry. Freeze a successor specification
+--- a two-sided criterion requiring both normalisations, or a length floor ---
+and a decoy arm matched to the positive arm in query-to-target length ratio,
+then re-score. All assets are built; no new prediction is needed & days\\
 \addlinespace
 \cref{rtmol:sec:tree} & Resolution of within-type structure &
 A purpose-built alignment of the RT core plus flanks, with its own model
