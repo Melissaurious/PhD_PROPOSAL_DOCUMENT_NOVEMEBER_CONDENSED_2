@@ -1,0 +1,411 @@
+% LATEST APPENDIX-ORGANIZED COMPACT MASTER | 2026-11-30 | V3
+% The current REVIEW_V2 master and all original TeX files remain intact.
+% Use this V3 root-level file as Main document in Overleaf to review appendix order.
+% Source-level cross-references are intentionally preserved and audited.
+
+% LATEST SYNCHRONIZED COMPACT MASTER | review V2 | 2026-11-30
+% This file points to the two scientifically updated compact copies.
+% It preserves the original Thesis.tex and the earlier compact master.
+% Select THIS root-level file as the main document in Overleaf.
+
+% NON-DESTRUCTIVE COMPACT PROPOSAL MASTER | 2026-11-30
+% Compile this file; original Thesis.tex and active source chapters remain unchanged.
+% Editorial format: A4, 12 pt, 1.5 baseline stretch, original margins, sentence-case headings, small captions.
+% A synthesis chapter and relocated-exhibit appendix are included for completeness.
+% The 70--73 page target is provisional until the PDF is compiled and counted.
+
+
+% Main Thesis File
+% Connects all thesis sections and compiles the complete document.
+
+\documentclass[onecolumn,12pt,a4paper]{report}
+
+\renewcommand{\baselinestretch}{1.5}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[cmex10]{amsmath}
+\usepackage{adjustbox}
+% \usepackage{arabtex}
+\usepackage{academicons}
+\usepackage{breakcites}
+\usepackage{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{graphics}
+\usepackage{latexsym,amsfonts}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{lscape}
+\usepackage{lipsum}
+\usepackage{multirow}
+\usepackage{pdfpages}
+\usepackage[figuresright]{rotating}
+\usepackage{sectsty}
+\usepackage{setspace}
+% \usepackage{subfigure} % legacy package unused by the active proposal chapters
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage{wrapfig}
+\usepackage{wasysym}
+\usepackage{xcolor}
+\usepackage{todonotes}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[utf8]{inputenc}
+\usepackage{ragged2e}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usepackage{threeparttable}
+\usepackage{siunitx}
+
+% Load hyperref near the end of the package list.
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    calc
+}
+
+% ============================================================
+% PAGE GEOMETRY
+% ============================================================
+
+\usepackage[
+    lmargin=40mm,
+    rmargin=25mm,
+    vmargin=25mm,
+    headsep=2.5mm
+]{geometry}
+
+% ============================================================
+% CUSTOM COMMANDS
+% ============================================================
+
+\def\KAUST {King Abdullah University of Science and Technology}
+\def\dg{$^\circ$}
+\def\2{$^2$}
+\def\3{$^3$}
+\def\-2{$^{-2}$}
+\def\-3{$^{-3}$}
+\def\-1{$^{-1}$}
+\def\h{W.m$^{-2}$K$^{-1}$}
+\def\hh{kJ.kg$^{-1}$}
+\def\hfg{kJ.kg$^{-1}$}
+\def\ss{kJ.kg$^{-1}$K$^{-1}$}
+\def\Q{W.m$^{-2}$}
+\def\mone {$^{-1}$}
+\def\mtwo {$^{-2}$}
+\def\um{$\mu m$}
+\def\kwhm{kWh.m$^{-3}$}
+\def\LMH{kg.m$^{-2}$h$^{-1}$}
+
+\newcommand{\Tab}{\hspace{2ex}}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand\bibname{\centering BIBLIOGRAPHY}
+
+\newcommand{\orcid}{
+    \includegraphics[width=8pt]{ORCID}
+}
+
+% ============================================================
+% HEADING FORMATTING
+% ============================================================
+
+\chapterfont{\fontsize{16}{19}\bfseries\selectfont}
+\sectionfont{\fontsize{13}{16}\bfseries\selectfont}
+\subsectionfont{\fontsize{12}{15}\bfseries\selectfont}
+\subsubsectionfont{\fontsize{12}{15}\itshape\selectfont}
+
+% ============================================================
+% HEADERS AND PAGE NUMBERS
+% ============================================================
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\fancyhead[C]{\thepage}
+
+\fancyheadoffset[L]{0.01mm}
+\renewcommand{\headrulewidth}{0pt}
+
+% Consistent compact typesetting for the committee-facing version.
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\captionsetup{skip=5pt}
+
+% Reduce space above chapter titles.
+\makeatletter
+\patchcmd{\@makechapterhead}{50\p@}{20pt}{}{}
+\patchcmd{\@makeschapterhead}{50\p@}{20pt}{}{}
+\makeatother
+
+% Page numbers at the top of new chapter pages.
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% ============================================================
+% GLOSSARIES AND NOMENCLATURE
+% ============================================================
+
+\usepackage{ifthen,xkeyval,xfor,amsgen}
+\usepackage[acronym,toc,nogroupskip]{glossaries}
+
+\newglossary[slg]{symbols}{syi}{sbl}{List of Symbols}
+
+\makeglossaries
+
+% Glossary definitions must be read in the preamble.
+\input{Lists}
+
+% Glossary generation commands:
+% makeindex -s Thesis.ist -t Thesis.alg -o Thesis.acr Thesis.acn
+% makeindex -s Thesis.ist -t Thesis.slg -o Thesis.syi Thesis.sbl
+% makeindex -s Thesis.ist -t Thesis.glg -o Thesis.gls Thesis.glo
+
+% ============================================================
+% BEGIN DOCUMENT
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+
+\thispagestyle{empty}
+\addvspace{5mm}
+
+\begin{center}
+
+\begin{doublespace}
+{\textbf{\large
+Discovery and Molecular Characterization of Retron Systems
+Using Computational and Artificial Intelligence Methods
+}}
+\end{doublespace}
+
+\vspace{10mm}
+
+{Thesis/Dissertation by}\\
+{Melissa Maria Rios Zertuche}
+
+\vspace{30mm}
+
+{In Partial Fulfillment of the Requirements}\\[12pt]
+{For the Degree of}\\[12pt]
+{Doctor of Philosophy}
+
+\vfill
+
+{King Abdullah University of Science and Technology}\\
+{Thuwal, Kingdom of Saudi Arabia}
+
+\vfill
+
+\begin{onehalfspace}
+
+{\copyright Month, Year}\\
+Melissa Maria Rios Zertuche\\
+All rights reserved\\
+
+\orcid{}
+\small
+\href{https://orcid.org/0009-0000-6367-2005}{
+https://orcid.org/0009-0000-6367-2005
+}\\
+
+\end{onehalfspace}
+
+\end{center}
+
+\newpage
+
+% ============================================================
+% FRONT MATTER
+% ============================================================
+
+\chaptertitlefont{\fontsize{16}{19}\bfseries\selectfont\centering}
+
+% \include{Abstract}
+
+% \include{Acknowledgment}
+
+\begin{onehalfspacing}
+
+\tableofcontents
+
+\cleardoublepage
+
+% List of abbreviations
+\printglossary[
+    type=\acronymtype,
+    style=long3col,
+    title=\centerline{LIST OF ABBREVIATIONS},
+    toctitle=List of Abbreviations,
+    nonumberlist=true
+]
+
+% List of symbols
+\printglossary[
+    type=symbols,
+    style=long3col,
+    title=\centerline{LIST OF SYMBOLS},
+    toctitle=List of Symbols,
+    nonumberlist=true
+]
+
+% List of figures
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\renewcommand*\listfigurename{LIST OF FIGURES}
+\listoffigures
+
+% List of tables
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\renewcommand*\listtablename{LIST OF TABLES}
+\listoftables
+
+\end{onehalfspacing}
+
+% ============================================================
+% THESIS CHAPTERS
+% ============================================================
+
+\chaptertitlefont{\fontsize{16}{19}\bfseries\selectfont}
+
+% ------------------------------------------------------------
+% PREVIOUS BACKGROUND SECTIONS
+% Retained for reference, not compiled.
+% ------------------------------------------------------------
+
+% \include{I.3_RETRON_BACKGROUND}
+% \include{I.Origin_of_retron_data}
+% \include{I_TRADITIONAL_METHODS}
+
+
+\include{PROPOSAL_COMPACT_2026_11_30/01_BACKGROUND_COMPACT_V3}
+
+
+% \include{CONDENSED_BACKGROUND_THEORY}
+
+
+% ------------------------------------------------------------
+% DATABASE AND MOLECULAR CHARACTERIZATION
+% ------------------------------------------------------------
+
+\include{PROPOSAL_COMPACT_2026_11_30/02_DATABASE_COMPACT}
+% \include{RT_MOLECULAR_CHARACTERIZATION} 
+\include{PROPOSAL_COMPACT_2026_11_30/03_RT_CHARACTERIZATION_COMPACT}
+
+% \include{ncRNA_MOLECULAR_CHARACTERIZATION__FINAL_ITERATION}
+% \include{ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW}
+
+\include{PROPOSAL_COMPACT_2026_11_30/04_NCRNA_CHARACTERIZATION_COMPACT_V2}
+
+\include{PROPOSAL_COMPACT_2026_11_30/05_NATIVE_CORRESPONDENCE_COMPACT_V3}
+
+
+\include{PROPOSAL_COMPACT_2026_11_30/06_MODELLING_COMPACT_V3}
+
+
+% \include{YARA_6x6_refined}
+% \include{NOVEMBER_25_DL_PART}
+
+
+
+\include{PROPOSAL_COMPACT_2026_11_30/07_SYNTHESIS_AND_NEXT_STEPS_PROPOSED}
+
+% ============================================================
+% REFERENCES
+% ============================================================
+
+\begin{onehalfspacing}
+
+\renewcommand*\bibname{\centerline{REFERENCES}}
+
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+
+\newcommand{\BIBdecl}{
+    \setlength{\itemsep}{0pt}
+}
+
+\bibliographystyle{IEEEtran}
+% Cleaned copy removes duplicate BibTeX keys; References.bib stays unchanged.
+% Verify provisional/legacy reference metadata before final submission.
+\bibliography{References_CLEANED_2026_11_29,DL_BIBLIOGRAPHY_CANDIDATES_2026_11_29}
+
+\end{onehalfspacing}
+
+% ============================================================
+% APPENDICES
+% ============================================================
+
+\appendix
+
+\newpage
+
+\begingroup
+
+% Retain normal \clearpage behavior so appendix floats cannot
+% drift into later chapter topics. Each \include starts on a new page.
+
+\begin{center}
+
+\vspace*{2\baselineskip}
+
+{\textbf{\large APPENDICES}}
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendices}
+
+\end{center}
+
+% Appendices are ordered to match the scientific chapters of this proposal.
+% A: Background; B: Database; C: RNA; D: native correspondence; E: modelling.
+% Task A (RT characterization) has no separate supporting appendix in this edition.
+% Previous source appendices and transferred exhibits are conserved in these five files.
+\include{PROPOSAL_COMPACT_2026_11_30/APPENDICES_ORDERED_V3/APPENDIX_A_BACKGROUND_V3}
+\include{PROPOSAL_COMPACT_2026_11_30/APPENDICES_ORDERED_V3/APPENDIX_B_DATABASE_V3}
+\include{PROPOSAL_COMPACT_2026_11_30/APPENDICES_ORDERED_V3/APPENDIX_C_NCRNA_V3}
+\include{PROPOSAL_COMPACT_2026_11_30/APPENDICES_ORDERED_V3/APPENDIX_D_CORRESPONDENCE_V3}
+\include{PROPOSAL_COMPACT_2026_11_30/APPENDICES_ORDERED_V3/APPENDIX_E_MODELLING_V3}
+% \include{Papers} % Empty legacy appendix, inactive in this editorial version.
+
+\endgroup
+
+% ============================================================
+% END DOCUMENT
+% ============================================================
+
+\end{document}
