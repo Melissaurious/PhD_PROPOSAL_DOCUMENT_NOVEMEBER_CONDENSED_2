@@ -31,3 +31,9 @@ Eight producing tables were also byte-identical to their handoff copies.
 3. The handoff status file gives 68 queries / 4 groups for the same-genus neighbour retrieval; the
    producing table gives 52 / 3, which the chapter uses.
 4. "Five of 18 testable" includes one family (Type V) whose matching then failed.
+
+## Update 2026-11-30 (review-fix round)
+- **43,255 vs 43,252:** resolved as a definition difference (full release vs canonical set; `FINAL_HANDOFF.md` §2). Chapter now states both.
+- **Ec86 255-320:** checked against the abstract of Inouye et al. 2004 by the independent reviewer (`TASK_C_V2_FINAL_REVIEW_AMENDMENTS.md` §3); sentence replaced with that text. I did not read the paper myself.
+- **52 vs 68 queries:** chapter now says 52 queries in three groups from two RNA families (`P10_ablation_grid.tsv`); the cause of the earlier 68 remains undocumented.
+- **Open, no text change:** D4 (HEAT wording) and D5 (annotation status of differing groups); see `DECISIONS_PENDING.md`.
