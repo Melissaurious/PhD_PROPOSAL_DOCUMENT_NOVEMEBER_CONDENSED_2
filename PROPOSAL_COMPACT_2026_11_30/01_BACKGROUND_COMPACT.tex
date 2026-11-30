@@ -1,0 +1,326 @@
+% PROPOSAL COMPACT EDITION | 2026-11-30
+% Original: CONDENSE_INTRO_28_NOV.tex; original unchanged.
+% Selected supporting exhibits transferred to APPENDIX_COMPACT_EXHIBITS.tex.
+
+% ======================================================================
+% CONDENSED_BACKGROUND_THEORY_NEW_STORY.tex
+% New, standalone chapter draft -- 28 November 2026
+% ======================================================================
+% PURPOSE
+%   A concise biological background that leads to one central question:
+%   what determines functional compatibility and specificity between
+%   retron reverse transcriptases and their associated ncRNAs?
+%
+% INTEGRATION
+%   This file is a proposed replacement for CONDENSED_BACKGROUND_THEORY.tex.
+%   DO NOT \include it simultaneously with that file or the three original
+%   source sections, because their section/figure/table labels overlap:
+%     I.3_RETRON_BACKGROUND.tex
+%     I.Origin_of_retron_data.tex
+%     I_TRADITIONAL_METHODS.tex
+%   Review and then replace the corresponding \include in Thesis.tex.
+%
+% EVIDENCE AND SCOPE
+%   A predicted retron RT is not proof of a functional retron system.
+%   Genomic proximity is not binding; native correspondence is not
+%   biochemical specificity; RT-DNA synthesis is not defence or editing.
+%   Cell-free testing and design are described as proposed, not completed.
+%   The Mestre figure and tool comparison are retained from the draft.
+%   Confirm figure reuse rights, image accuracy and bibliography keys.
+%
+% PACKAGES/ASSETS USED BY THE EXISTING THESIS
+%   graphicx (\includegraphics, \resizebox); booktabs (\toprule etc.)
+%   Images: retron_architecture.png; MESTRE_tree_and_retron_operons.png
+%   Workflow source: general_workflow2.tex
+%   Existing citation keys are reused throughout. Confirm that
+%   toro2026, buffington2025, khan2025, nakamura2025 are in the .bib.
+% ======================================================================
+
+\chapter{Retrons: biological background and research rationale}
+\label{chapter1}
+
+\section{Retrons as specialized reverse-transcriptase--RNA systems}
+\label{subsec:retron_mechanism}
+\label{sec:retron-background}
+
+Retrons were first described through the unusual multicopy
+single-stranded DNA (msDNA) molecules observed in
+\textit{Myxococcus xanthus} \cite{yee1984}. Their defining
+biosynthetic module comprises a reverse transcriptase (RT) and an
+associated non-coding RNA (ncRNA). Unlike conventional reverse
+transcription that requires an external primer, a canonical retron
+ncRNA supplies both the RNA template and an internal priming site.
+Reverse transcription initiates at the $2'$-hydroxyl group of a
+branching guanosine, producing a distinctive RNA--DNA product,
+referred to here as \emph{RT-DNA} \cite{lampson1989,simon2019}.
+This self-priming mechanism makes the RT--ncRNA relationship
+central to the function of the system. The detailed catalytic
+features of the RT and the diverse architectures of its ncRNA
+are considered separately in the molecular-characterization chapters.
+
+Many characterized retrons function in bacterial antiphage defence.
+In these systems, the RT--ncRNA module occurs alongside an accessory
+protein or an effector domain fused to the RT; the associated
+components can mediate responses that restrict phage propagation
+\cite{mestre2020,millman2020,gao2020,bobonis2022}. Neither a
+particular effector architecture nor antiphage activity should be
+assumed for every predicted retron locus. Moreover, production of
+RT-DNA and activation of a defence response are distinct outcomes.
+Throughout this thesis, \emph{locus} denotes a genomic association
+of candidate components; \emph{operon} is reserved for a
+co-transcribed unit when that organization is supported.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{retron_architecture.png}
+    \caption[Representative retron organization]{Representative genomic
+    organization and self-priming ncRNA--RT module. The RT produces
+    an RNA--DNA product from the structured ncRNA, whereas the
+    identity and genomic arrangement of accessory components vary.
+    The illustration is schematic rather than a universal retron
+    architecture.}
+    \label{fig:retron_architecture}
+\end{figure}
+
+Retrons have also been repurposed as sources of intracellular,
+programmable DNA for applications including genome editing and
+molecular recording \cite{sharon2018,farzadfard2014scribe,khan2025}.
+These applications motivate the search for systems that produce
+RT-DNA efficiently and for combinations that can function without
+unwanted cross-activity. Their application, however, does not by
+itself explain how an RT recognizes and productively uses an ncRNA.
+Representative applications are summarized separately in
+Table~\ref{tab:retron_biotechnological_applications} in the appendix.
+
+\section{Retron diversity and annotation gaps}
+\label{sec:current-classification}
+
+The known diversity of retrons was shaped largely by computational
+surveys of prokaryotic RTs \cite{toro2014,toro2019}. Using 1,912
+retron or retron-like RT sequences from an earlier collection and
+16 additional experimentally characterized RTs, Mestre et al.
+\cite{mestre2020} constructed a phylogenetic framework of 1,928
+RT sequences. Their study identified 11 well-supported RT clades
+and 13 retron system types defined by the organization of associated
+proteins or fused domains (Figure~\ref{fig:mestre-tree}). Only six
+of the 11 RT clades contained a previously experimentally
+characterized representative at that time. These counts describe
+protein references and classification groups, not 1,928
+experimentally validated functional systems.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{MESTRE_tree_and_retron_operons.png}
+    \caption[Evolutionary and architectural diversity of retrons]{
+    (A) The 11 retron/retron-like RT clades in the reference
+    phylogeny of Mestre et al. (B) Representative architectures
+    of the 13 system types, defined by associated proteins or
+    RT-fused domains. RT clades and system types capture different
+    aspects of diversity. Adapted from Mestre et al. \cite{mestre2020};
+    check image attribution and reuse requirements before submission.}
+    \label{fig:mestre-tree}
+\end{figure}
+
+The same analysis recovered characteristic \textit{msr}--\textit{msd}
+ncRNA consensus structures for eight of the 11 clades, leaving
+other lineages without a confidently recovered canonical structure
+\cite{mestre2020}. This does not establish that those lineages
+lack an ncRNA: models trained on known RNA families may fail when
+primary sequences or structural architectures are divergent.
+Mestre et al. also investigated neighbouring protein-coding genes
+and RT-fused domains, identifying 71 associated protein subclusters.
+Together with the ncRNA analyses, these findings supported a broadly
+tripartite and modular organization comprising an RT, an ncRNA and
+an associated protein or fused domain. Comparisons of the evolutionary
+histories of these components showed correlations consistent with
+coordinated evolution, although shared ancestry and linked-gene
+inheritance remain possible explanations. The methods, selection
+criteria and evidentiary scope of these analyses are summarized in
+Appendix~\ref{appendixB}, Table~\ref{tab:mestre-methodology}.
+
+More recent surveys have expanded the repertoire of candidate
+systems and illustrated the same annotation problem. For example,
+Toro et al. \cite{toro2026} investigated retron diversity in
+metagenomic genomes and combined profile-based classification
+with further RNA searches in divergent lineages. Novel candidate
+RNAs could be proposed where established reference models had
+limited coverage. Consequently, neither a missing RNA-model hit
+nor the absence of a familiar genomic architecture is sufficient
+evidence that a predicted RT lacks a retron-associated RNA.
+The growing sequence repertoire therefore creates an opportunity
+for comparative analysis, while also demanding careful assessment
+of the identity and confidence of each component.
+
+\section{Computational and experimental evidence for retron systems}
+\label{sec:traditional-retron-discovery}
+
+Computational retron discovery typically combines homology searches
+for RTs and associated proteins with genomic-neighbourhood analysis
+and structured-RNA detection. Protein profile hidden Markov models
+(HMMs) can identify RT homologues, whereas RNA covariance models
+(CMs) search for evidence of conserved RNA sequence and secondary
+structure \cite{eddy2011hmmer,nawrocki2013infernal}. MyRT
+primarily classifies RT families; DefenseFinder and PADLOC
+identify candidate defence-related systems using model-specific
+component and genomic-context rules, while PADLOC also supports
+retron ncRNA searches \cite{sharifi2022,tesson2024,payne2021padloc,payne2022padloc}.
+The comparison in Appendix Table~\ref{tab:tool_comparison} explains why
+an RT-family assignment, a system prediction and an ncRNA match
+represent distinct forms of computational evidence. Because their
+reference resources overlap, agreement among tools is not
+independent experimental validation.
+
+% Original detailed tool comparison is retained for continuity with
+% the previously condensed chapter. Model inventories and parameters
+% must be checked against the exact installed database releases.
+
+% Exhibit tab:tool_comparison retained in APPENDIX_COMPACT_EXHIBITS.tex.
+
+
+The general discovery logic is illustrated in
+Appendix Figure~\ref{fig:retron-workflow}. Importantly, use of a CM does
+not guarantee that the relevant RNA family has been represented,
+and a positive match does not demonstrate ncRNA expression or
+RT-DNA production. Experimental and genome-guided surveys have
+sometimes needed manual RNA inspection or direct product detection
+to resolve unusual or incompletely annotated systems
+\cite{nakamura2025,khan2025,buffington2025}.
+
+% REVIEW BEFORE FINAL INCLUSION: The source general_workflow2.tex
+% should not imply that (i) every search requires de novo CM building,
+% (ii) R-scape is universally applicable, (iii) every RNA is intergenic,
+% or (iv) every predicted locus becomes a validated complete operon.
+
+% Exhibit fig:retron-workflow retained in APPENDIX_COMPACT_EXHIBITS.tex.
+
+
+Experimental studies support the feasibility of using such
+predictions to prioritize candidates for testing. Khan et al.
+\cite{khan2025} characterized RT-DNA production across previously
+untested systems and observed substantial variation in detectable
+product under the conditions examined. Buffington et al.
+\cite{buffington2025} expanded retron discovery and assessed
+retron-based genome-editing activity, including experiments pairing
+RTs with cognate and noncognate ncRNAs. Some combinations showed
+cross-activity, whereas others were more selective. These
+cross-combination results were measured through a cellular
+\emph{genome-editing readout}, however, not direct binding or a
+standalone biochemical comparison of RT-DNA synthesis. Editing
+also depends on RNA and protein expression, donor availability
+and cellular repair processes. The studies therefore provide
+important motivation for studying compatibility, without
+resolving its molecular determinants or establishing universal
+orthogonality among naturally associated pairs.
+
+\section{From native correspondence to functional specificity}
+\label{sec:retron-compatibility-gap}
+
+Retrons offer an unusual opportunity to study protein--RNA
+relationships. A putative \emph{native} RT--ncRNA pair can often
+be nominated from genomic context, and productive reverse
+transcription has a measurable molecular output. Nevertheless,
+several different claims must be distinguished. \emph{Genomic
+association} means that two candidate components are found in a
+linked locus; \emph{native correspondence} denotes the inferred
+partner relationship in that system. Neither establishes direct
+binding or RT-DNA production. \emph{Functional compatibility}
+means that a particular RT--ncRNA combination produces the
+specified biochemical product under defined conditions.
+\emph{Specificity} and \emph{orthogonality} require quantitative
+comparison with noncognate combinations and cannot be inferred
+from natural correspondence alone.
+
+Two obstacles consequently remain. First, our understanding of
+retron molecular identity is uneven: conserved RT features,
+RNA folds and candidate loci can be predicted, but annotations
+are incomplete or uncertain across divergent lineages. Second,
+the relationship between evolutionary correspondence and
+functional compatibility is unresolved. Shared ancestry,
+linked-cassette inheritance, phylogenetic relatedness and
+homology-based prediction can all make native pairs resemble
+each other without revealing which sequence or structural
+features are responsible for productive RNA use. Conversely,
+functional cross-reactivity shows why naturally associated
+partners should not automatically be treated as uniquely
+compatible. A larger dataset is valuable only insofar as it
+contains reliable, sufficiently diverse and appropriately
+independent biological observations.
+
+\section{Research question, objectives and outlook}
+\label{sec:retron-thesis-rationale}
+
+The overarching question of this project is: \emph{Which
+molecular features govern productive compatibility between
+retron RTs and ncRNAs, and to what extent can these features
+be inferred from their naturally associated sequences and
+evolutionary context?} The working hypothesis is that
+naturally associated RTs and ncRNAs contain complementary
+molecular and evolutionary information that may help recover
+native partner correspondence and prioritize testable
+hypotheses about functional compatibility. It does not assume
+that every predicted pair is active or that genomic
+correspondence implies exclusive recognition.
+
+The research follows five connected stages:
+\begin{enumerate}
+    \item \textbf{Establish candidate molecular populations.}
+    Integrate retron discovery evidence into traceable resources
+    of exact RT sequences, candidate ncRNAs and genomic loci,
+    preserving distinct counting units, uncertainty and
+    sequence redundancy.
+
+    \item \textbf{Characterize retron RTs.}
+    Examine catalytic motifs, evolutionary relationships,
+    sequence variation, protein domains and available or
+    predicted structures; compare with appropriately selected
+    non-retron RTs to assess which features are informative
+    for retron molecular identity.
+
+    \item \textbf{Characterize retron ncRNAs.}
+    Examine sequence families, candidate structural features
+    and comparative evidence for RNA architecture, while
+    reporting the limits of computational annotation.
+
+    \item \textbf{Investigate native RT--ncRNA correspondence.}
+    Test whether molecular features recover associated pairs
+    beyond simple sequence similarity, taxonomic signals
+    and phylogenetic or genomic-cassette confounding.
+
+    \item \textbf{Investigate functional compatibility and specificity.}
+    In prospective experiments, compare selected cognate and
+    noncognate pairs by measuring RT-DNA production under
+    defined cell-free conditions, with appropriate positive,
+    negative and assay-performance controls.
+\end{enumerate}
+
+The intended contribution is thus not merely to increase the
+number of candidate retrons but to connect systematic curation
+and component-level molecular characterization to a controlled
+investigation of native partnerships. Computational evidence
+can prioritize experiments and reduce the scale of empirical
+screening; it cannot replace direct measurement of productive
+compatibility. Over the longer term, experimentally informed
+models could support prediction, optimization and ultimately
+generative design of RT--ncRNA combinations with limited
+cross-activity, including for diagnostic applications in which
+multiple retron modules must operate with minimal interference. These
+are prospective engineering goals rather than outcomes already
+established by the candidate datasets alone.
+
+% ======================================================================
+% EDITORIAL TRANSFER NOTES -- not part of the typeset chapter
+% ======================================================================
+% TASK A: RT0--RT7 details, X/Y regions, catalytic architecture,
+%   PDB/AF3/ESMFold comparison and Ec86 structure/contact discussion.
+% TASK B: detailed msr/msd structures, a1/a2, branching-G positioning,
+%   RNAfold, covariation tests and predicted vs deposited structures.
+% DATABASE METHODS/APPENDIX: full MyRT/DefenseFinder/PADLOC version
+%   matrix, model counts, search thresholds and discovery algorithms.
+% APPENDIX: full Mestre classification and methodology tables.
+% MODELING CHAPTER: eCLIP/other interaction datasets, protein--RNA
+%   complexes, negative-label challenges and leakage-resistant splits.
+% EXPERIMENTAL CHAPTER: cell-free expression, product identity/quantity,
+%   cognate--noncognate matrices, replicates and all controls.
+% NOTE: The current workflow figure must be visually verified against
+%   the stated limitations; this text cannot itself correct the graphic.
+% ======================================================================
