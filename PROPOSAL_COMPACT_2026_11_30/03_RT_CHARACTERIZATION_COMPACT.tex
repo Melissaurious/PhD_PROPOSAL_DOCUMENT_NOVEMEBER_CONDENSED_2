@@ -50,11 +50,9 @@ The obstacle is that the features the literature defines were established on a
 handful of characterized systems. Ec86, Ec67 and a small number of relatives
 supply the motifs, the domain architectures and the clade boundaries that
 annotation pipelines apply to tens of thousands of sequences. Those reference
-systems cover about $2\%$ of the population examined here. Any method anchored
-to them inherits that coverage, and the failures it produces are
-indistinguishable from biological absence: a protein that does not match the
-reference may be a different kind of protein, or the same kind of protein
-written differently. Separating those two explanations is the methodological
+systems cover about $2\%$ of the population examined here. Reference-anchored methods can therefore miss divergent but
+related proteins: absence of a profile hit cannot by itself
+resolve biological identity. Separating those two explanations is the methodological
 problem the chapter addresses, and the approach throughout is to use the
 distribution of the data itself as the frame of reference rather than the
 reference set.
@@ -187,8 +185,8 @@ disagree almost completely, the lineage having substituted a chemically
 equivalent residue at a position it still conserves. A signature
 expressed as a string therefore fails systematically on the lineages that
 rewrote it, and reports those lineages as absences rather than substitutions.
-This holds for every published retron feature definition and does not depend on
-retron biology.
+This illustrates a general limitation of literal-motif annotation;
+its extent for other features must be evaluated separately.
 
 \paragraph{Conserved positions are not retron-exclusive.}
 The complement of that result is what makes it consequential. A histidine
@@ -196,9 +194,9 @@ occupies state~64 in 153 of 171 retron units ($0.89$) --- and also in 12 of 57
 diversity-generating retroelement units, 4 of 7 group~II intron units and 2 of
 3 units in one unclassified family. The homologous position is shared
 across reverse transcriptase families while the pentapeptide the literature
-uses to name it is not. The feature the literature defines is thus not the
-conserved site; it is a retron-specific \emph{spelling} of a site that every
-family conserves. That is the chapter's central sequence result, and it is
+uses to name it is not. The named pentapeptide is thus a lineage-sensitive spelling
+of a homologous position also occupied by histidine in sampled
+non-retron RTs; neither reading alone is a universal retron discriminator. That is the chapter's central sequence result, and it is
 visible only because the two readings were kept apart instead of being treated
 as one feature with two implementations.
 
@@ -252,7 +250,8 @@ on both counts.
 Where the published architectures are recovered at all, they are present in a
 minority of the chains of the type that is supposed to carry them --- a
 nucleotide-binding effector domain in $17.0\%$ of its type's chains, for
-instance. A feature present in a sixth of a type cannot define that type. Two
+instance. A feature this infrequent cannot be treated as a necessary
+marker for all members of that labelled type. Two
 published architectures are not recovered in native chains at effectively any
 rate, while the C-terminal region they should occupy is demonstrably present,
 with median extensions of 226 and 329 residues. Asking whether \emph{any} known
