@@ -1,0 +1,436 @@
+% PROPOSAL COMPACT EDITION | 2026-11-30
+% Original: RT_MOLECULAR_CHARACTERIZATION_V2.tex; original unchanged.
+% Preserved cohorts, motif controls, structural recovery and phylogenetic evidence.
+% Softened universal identity claims and abbreviated structural calibration history.
+
+% =====================================================================================
+%  RT MOLECULAR CHARACTERIZATION  --  condensed for the proposal committee
+%
+%  INTEGRATION: include this INSTEAD OF RT_MOLECULAR_CHARACTERIZATION.tex, never both.
+%  They share \label{ch:rtmol}.  Thesis.tex line ~300 already does this.
+%
+%  Figures used (both present in figures_task_a/):
+%    FigC_feature_matrix.pdf     feature presence/absence      145.01mm wide
+%    F46c_tierA_placement.pdf    placement on the framework    139.51mm wide
+%
+%  MOVED TO SUPPORTING MATERIAL in this version, all recoverable from
+%  RT_MOLECULAR_CHARACTERIZATION_V2_COPY.tex:
+%    - FA2c_rt_core.pdf        the RT-core conservation figure.  It costs exactly
+%      one page and its message is already a sentence in \cref{rtmol:sec:cat}.
+%      To restore it, re-insert the figure block before that section's last
+%      sentence; nothing else refers to it.
+%    - FA6a_clade_readouts.pdf the per-clade readout panel
+%    - the literature feature inventory table, the architecture table, and the
+%      register of pending results
+%
+%  No placeholder markers remain.  Every number below is measured.  Limitations
+%  are stated in the running text rather than flagged.
+% =====================================================================================
+
+\chapter{Molecular characterization of retron reverse transcriptases}
+\label{ch:rtmol}
+
+\section{Distinguishing RT-family identity from retron identity}
+\label{rtmol:sec:aims}
+
+A protein labelled as a retron reverse transcriptase (RT) carries two
+separable predictions: it contains an RT enzyme, and that enzyme
+belongs to a retron system rather than another RT-encoding element.
+Many modern pipelines propagate system-level labels to proteins
+\cite{payne2021padloc,tesson2024,sharifi2022}; consequently, genomic
+context can contribute to the annotation without independently
+establishing protein identity. This chapter evaluates:
+
+\begin{description}
+\item[Q1] Does the protein carry a reverse-transcriptase core?
+\item[Q2] Which features distinguish retron RTs from other RT families?
+\end{description}
+
+The obstacle is that the features the literature defines were established on a
+handful of characterized systems. Ec86, Ec67 and a small number of relatives
+supply the motifs, the domain architectures and the clade boundaries that
+annotation pipelines apply to tens of thousands of sequences. Those reference
+systems cover about $2\%$ of the population examined here. Any method anchored
+to them inherits that coverage, and the failures it produces are
+indistinguishable from biological absence: a protein that does not match the
+reference may be a different kind of protein, or the same kind of protein
+written differently. Separating those two explanations is the methodological
+problem the chapter addresses, and the approach throughout is to use the
+distribution of the data itself as the frame of reference rather than the
+reference set.
+
+\section{Protein population and counting units}
+\label{rtmol:sec:pop}
+
+The collection assembled for this work contains proteins drawn from retron loci
+across a large environmental and genomic sample. Three counting units are kept
+apart throughout, because conflating them is the commonest way to overstate a
+result. The first is the distinct protein sequence. The second is the
+redundancy group, formed by clustering at $30\%$ identity with MMseqs2
+\cite{steinegger2017mmseqs2}, which collapses near-duplicates that would
+otherwise be counted as independent observations.
+The third is the published clade, which is a claim about evolutionary history.
+
+A redundancy group is not a lineage, and this is measured rather than assumed:
+of the 160 redundancy groups that carry a published clade label, twelve contain
+proteins assigned to \emph{different} published clades and one spans five. Every
+rate reported below therefore carries its own denominator, and group-level
+values are given beside protein-level ones wherever the two could diverge.
+
+Record integrity was assessed before any biological reading. Back-translation against the parent
+nucleotide record succeeds for $95.9\%$ of the collection, the dominant failure
+being fragmentation rather than frameshift damage, and a further 1,291 proteins
+carry an in-frame stop that disqualifies them from structure prediction but not
+from sequence measurement. These flags are carried as strata rather than used
+as a filter,
+for a quantitative reason: restricting to the model-ready subset would retain
+most proteins but only 1,824 of 5,598 redundancy groups, and 3,617 of the 4,428
+groups in the full view contain no model-ready protein at all. The material a
+confidence filter removes is predominantly \emph{different} sequence groups
+rather than degraded copies of retained ones, so filtering would discard
+precisely the diversity this chapter exists to describe.
+
+Sequence-based RT recognition partitions the collection into the mutually
+exclusive cohorts of \cref{tab:rtmol:cohorts}. The four small cohorts are the
+recovery target: proteins a curated profile threshold does not accept, but
+which may still be reverse transcriptases.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+\textbf{Cohort} & \textbf{$n$} & \textbf{Definition and role}\\
+\midrule
+C1  & 52,109 & Accepted RT core. The population for \cref{rtmol:sec:cat,rtmol:sec:features}\\
+C3  & 20,294 & Fragment or integrity failure. Excluded from positional claims; not an RT-negative\\
+X   & 2,699  & Accessory phosphoribosyltransferases --- a different enzyme family, present
+because the source annotation assigned them a retron-system role. Excluded from every RT denominator\\
+\midrule
+C2a & 1,342 & Profile hit \emph{below} the curated threshold\\
+C2b & 451   & No accepted hit, but aligns to the RT profile\\
+C2c & 1,058 & No profile evidence at all\\
+C4  & 339   & No accepted hit, catalytic pair intact --- the strongest divergence candidates\\
+\bottomrule
+\end{tabularx}
+\caption[Sequence-recognition cohorts]{%
+The cohorts partition the collection exactly and are never mixed. A missing
+profile hit is not evidence that a protein is not an RT: C2a--C2c and C4 are
+\emph{candidates}, and they are the recovery panel of \cref{rtmol:sec:rescue}.
+Cohort X shows why a system-level annotation is not a protein-level one ---
+phosphoribosyltransferases are accessory components of several published retron
+types \cite{mestre2020} and inherit the system label, but they are not reverse
+transcriptases and are removed before any rate is computed.}
+\label{tab:rtmol:cohorts}
+\end{table}
+
+\section{Catalytic framework and RT-family identity}
+\label{rtmol:sec:cat}
+
+Reverse transcriptases are recognised by a small number of catalytic elements
+whose chemistry is understood and whose positions in the fold are known from
+structures of distant relatives \cite{xiong1990,blocker2005}. Scored against
+\texttt{RVT\_1}, the accepted core of the collection carries that framework essentially without
+exception, and the catalytic residues occupy the homologous positions they
+occupy in characterized enzymes rather than merely appearing somewhere in the
+sequence. For the accepted core, sequence correspondence strongly supports
+RT-family identity, although catalytic activity is not measured directly.
+That finding does not establish retron-specific identity. The same elements are shared with group~II intron maturases,
+diversity-generating retroelements and abortive-infection systems, all of them
+reverse transcriptases in unrelated systems. A protein can therefore carry the
+framework perfectly and belong to none of them, or to any. The evidence
+that settles Q1 is by construction incapable of addressing Q2, which is why
+the rest of the chapter examines features the characterized retrons are
+supposed to possess and their relatives are not. Conservation across the core is also positional
+rather than uniform, which bears on any attempt to define a feature by
+position rather than by sequence pattern.
+
+
+
+\section{Sequence-pattern versus position-aware motif evidence}
+\label{rtmol:sec:features}
+
+Published retron features are written as short sequence patterns: a particular
+residue pair, a conserved triplet, a named motif. Applying such a definition to
+a divergent collection requires a choice that the definitions themselves do not
+make. One can ask whether the \emph{literal pattern} occurs, which is what an
+annotation pipeline does. Or one can ask whether the \emph{homologous position}
+--- the site that corresponds to the pattern in characterized enzymes --- is
+occupied by a residue of the right chemistry.
+
+The second question needs a common coordinate frame, and the whole chapter
+depends on it. Every protein is aligned with HMMER \cite{eddy2011hmmer} to the
+curated reverse transcriptase profile \texttt{RVT\_1} (\texttt{PF00078}) of
+Pfam \cite{mistry2021pfam}, which has a fixed number of match states. A
+residue's profile position is then comparable across proteins of any length and
+any pattern of insertions: state~64 is the same structural site in a
+three-hundred-residue protein and a six-hundred-residue one. Without that frame
+there is no way to say which residue of one protein corresponds to which of
+another, so only strings can be asked about; with it, a feature can be defined
+by \emph{where} it sits rather than \emph{how it reads}.
+
+Two features carry the argument, and both are named in the literature as
+strings. Region~X is the pentapeptide \texttt{NAxxH}, whose histidine is the
+catalytically relevant residue; its homologous position in the profile frame is
+state~64. Region~Y is the triplet \texttt{VTG}, mapping to states 200--202.
+
+\paragraph{Sequence motifs and homologous positions diverge.}
+On the 65,924 proteins measurable both ways, the mapped region-X histidine is
+present in $0.9518$ of them and the literal \texttt{NAxxH} string in $0.6869$
+--- a paired difference of $0.2649$. The discordance runs almost
+entirely one way: 18,945 proteins carry the anchor without the string against
+1,482 the reverse. It is not an artefact of the coordinate frame, because where
+both readings fire they refer to the same residue in $96.76\%$ of cases. And it
+is strongly conditional on lineage: across the thirteen retron types holding at
+least 500 proteins measurable both ways, the discordance ranges from $0.0063$ to
+$0.9962$. In some types the two readings agree almost perfectly; in others they
+disagree almost completely, the lineage having substituted a chemically
+equivalent residue at a position it still conserves. A signature
+expressed as a string therefore fails systematically on the lineages that
+rewrote it, and reports those lineages as absences rather than substitutions.
+This holds for every published retron feature definition and does not depend on
+retron biology.
+
+\paragraph{Conserved positions are not retron-exclusive.}
+The complement of that result is what makes it consequential. A histidine
+occupies state~64 in 153 of 171 retron units ($0.89$) --- and also in 12 of 57
+diversity-generating retroelement units, 4 of 7 group~II intron units and 2 of
+3 units in one unclassified family. The homologous position is shared
+across reverse transcriptase families while the pentapeptide the literature
+uses to name it is not. The feature the literature defines is thus not the
+conserved site; it is a retron-specific \emph{spelling} of a site that every
+family conserves. That is the chapter's central sequence result, and it is
+visible only because the two readings were kept apart instead of being treated
+as one feature with two implementations.
+
+Region~Y does not discriminate at all. The literal \texttt{VTG} string occurs
+in 82 of 177 retron units ($0.46$) and in 3 of 7 group~II intron units
+($0.43$), which is indistinguishable, and its mapped anchor at states 200--202
+falls outside the regions where the alignment is reliable, leaving 104 retron
+units unassessable. It is reported as indicative and carries no weight in any
+conclusion here --- an instance of a published feature that does not survive
+measurement against a comparator.
+
+\Cref{rtmol:fig:matrix} gives presence and absence for every feature across
+retrons and the other reverse transcriptase families under both readings. The comparator contains 21 full-length non-retron RT units.
+For a feature present in 61\% of retron units, observing no
+detections in 21 genuinely independent comparator units would be
+unlikely under a matched-frequency binomial model ($p<10^{-8}$).
+This supports discrimination within the sampled comparator, not
+a universal proof of retron exclusivity.
+
+For features occurring in one to four
+units in roughly two hundred, that probability is between $0.65$ and $0.90$:
+observing none establishes nothing, and the honest statement is that those
+features are \emph{untested} rather than retron-exclusive. Settling them needs
+on the order of 150 to 300 independent full-length non-retron units, which is a
+population-construction task rather than another search, and it is the clearest
+piece of future work this chapter identifies.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\textwidth]{figures_task_a/FigC_feature_matrix.pdf}
+\caption[Literature-defined features across reverse transcriptase families]{%
+Presence and absence of each literature-defined feature in retrons and in other
+reverse transcriptase families, counted in redundancy groups. Cells that cannot
+be assessed are distinguished from cells assessed as absent, and features whose
+comparison set is too small to decide are marked as underpowered rather than
+reported as negative. The upper block is decidable on the present comparator;
+the lower block is not, and its apparent exclusivity is a consequence of
+comparator size.}
+\label{rtmol:fig:matrix}
+\end{figure}
+
+\section{Fused domains and unresolved extensions}
+\label{rtmol:sec:arch}
+
+Several published retron types are defined partly by an accessory domain fused
+to the reverse transcriptase, and such a fusion would be strong evidence for Q2
+if it were both frequent within its type and absent outside retrons. Searching
+the full protein rather than the RT core, and using the complete profile library
+rather than only the domains the literature nominates, gives a different picture
+on both counts.
+
+Where the published architectures are recovered at all, they are present in a
+minority of the chains of the type that is supposed to carry them --- a
+nucleotide-binding effector domain in $17.0\%$ of its type's chains, for
+instance. A feature present in a sixth of a type cannot define that type. Two
+published architectures are not recovered in native chains at effectively any
+rate, while the C-terminal region they should occupy is demonstrably present,
+with median extensions of 226 and 329 residues. Asking whether \emph{any} known
+domain annotates those extensions, by searching all 21,979 profiles of Pfam-A
+rather than the nominated handful, returns almost nothing, at rates
+indistinguishable from types that make no fusion claim. The extensions exist and
+are unannotated; whether they are the published domains in unrecognisable form
+cannot be decided from profile coordinates.
+
+That limit is worth stating precisely, because it bounds what sequence evidence
+can do here. For one effector domain, the chains carrying it are too compact for
+the domain to sit beyond the RT core and still fit within the observed length,
+so profile coordinates cannot distinguish a fused accessory module from part of
+an extended reverse transcriptase fold. One family outside the nominated set,
+\texttt{PF22561}, separates more cleanly than any of them --- in 257 of its 272
+assessable chains ($94.5\%$) --- and shares no carrier with them. Its
+functional identity is not established here and is not asserted; it is a
+computational candidate that the published architectures do not predict. Deciding these
+cases requires structure, which is the subject of the next section.
+
+\section{Structure-based recovery of divergent RT candidates}
+\label{rtmol:sec:rescue}
+
+The cohorts of \cref{tab:rtmol:cohorts} that a profile threshold rejects are the
+test of whether divergence or absence explains a missing hit. Each candidate is
+predicted with ESMFold \cite{lin2023esmfold}, searched against references with
+Foldseek \cite{vankempen2024foldseek} and scored by template modelling score
+\cite{zhang2004tmscore} against three reference sets kept separate and never
+merged: experimentally characterized RT folds across families \emph{including
+non-retron RTs}, so a generic RT fold is never returned as a retron assignment;
+proteins of unrelated fold, as a negative control; and non-RT polymerase folds,
+as a near-miss control. Q1 resolution means an RT-like fold recovered above a
+threshold calibrated on the negative control. Q2 resolution means the closest
+reference is a retron's by a margin, with recovery of generic RT homology and no
+retron resolution reported as the informative outcome it is.
+
+\paragraph{Fold-level reproducibility.}
+We checked agreement between ESMFold and AlphaFold~3
+\cite{abramson2024af3} on identical sequences. An initial,
+overly stringent specification failed on 28 pairs. Under a
+subsequently endpoint-calibrated fold criterion evaluated in one
+computing environment, 91 of 104 pairs (87.5\%) passed (median
+agreement 0.80); 28 were below 0.70. These checks license broad
+fold comparison, not claims about detailed interdomain orientation
+or residue contacts.
+
+\paragraph{Length-aware structural matching.}
+Resolution uses the smaller of candidate- and reference-normalised
+template-modelling scores, requiring both structures to account
+for a substantial fraction of each other. A 46-residue fragment
+scored 0.96 against a 311-residue reference in one direction and
+0.15 in the other. Length matching controls only to candidates
+could not expose this asymmetry. The corrected negative control
+matched candidate-to-reference length ratios, using 62 unrelated-fold
+structures spanning 215--1,081 residues; none of 42,904 comparisons
+passed. This prevents fragment similarity from being mistaken
+for recovery of a whole RT fold without an arbitrary length cutoff.
+
+Under the corrected measurement the rates fall by roughly a factor of
+three and remain substantial (\cref{tab:rtmol:q1q2}). About half of the cohort
+whose profile hit falls just below the curated threshold recovers an RT fold,
+and a third of the cohort defined by an intact catalytic site with no accepted
+hit. 173 of the 593 candidates that passed under the flawed criterion survive;
+their median length is 321 residues, the size of a canonical retron RT, against
+138 residues for those lost. The criterion is not a disguised length filter: it
+admits candidates down to 154 residues where the matching reference is
+correspondingly short.
+
+The ordering across cohorts is itself a result. A partial profile
+alignment is weaker evidence of structural RT identity than a conserved
+catalytic site --- the cohort that aligns to the RT profile without an accepted
+hit recovers least of the four, below even the cohort with no profile evidence
+at all, while an intact catalytic pair recovers three times as often. That
+comparison is available only because the two were kept as separate cohorts
+rather than pooled as ambiguous, and it gives a practical rule for triaging
+candidates that profile methods reject.
+
+One limit should be read alongside these numbers. They are rates over the
+predicted panel, which is a subset of each cohort, so they describe the panel
+rather than the cohort entire. Extending them is a matter of prediction time
+and nothing else: the instrument, the corrected criterion and the rebuilt
+control are all fixed, and no methodological question remains open here.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrrrX@{}}
+\toprule
+\textbf{Cohort} & \textbf{Groups} & \textbf{Q1} & \textbf{Q2} &
+\textbf{Reading}\\
+\midrule
+C2a & 94  & $47.9\%$ & $37.2\%$ & Hit just below threshold; about half are RTs\\
+C4  & 50  & $34.0\%$ & $26.0\%$ & Catalytic site intact; a third are RTs\\
+C2c & 149 & $14.8\%$ & $11.4\%$ & No profile evidence at all\\
+C2b & 94  & $11.7\%$ & $4.3\%$  & Partial profile alignment --- the weakest cohort\\
+\bottomrule
+\end{tabularx}
+\caption[Structural resolution of candidates rejected by sequence methods]{%
+Q1 and Q2 resolution for the four candidate cohorts, counted in $30\%$-identity
+redundancy groups; no cohort falls below the interpretability floor of ten
+groups. Rates are for the predicted panel, which is a subset of each cohort, so
+they describe the panel rather than the cohort entire. The reference arm
+contains 21 retron and 41 non-retron chains, so a generic RT fold cannot be
+returned as a retron assignment. Cohorts are ordered by resolution rate to make
+the comparison in the text legible; the earlier one-sided criterion returned
+$77$--$94\%$ for all four and is superseded.}
+\label{tab:rtmol:q1q2}
+\end{table}
+
+\section{Phylogenetic placement and its limits}
+\label{rtmol:sec:tree}
+
+The published retron clades were defined on the characterized systems, so the
+question for a collection of this size is not whether those clades are correct
+but whether the material outside them attaches anywhere at all. Rather than
+build a tree of fifty thousand sequences, each redundancy group is placed with EPA-ng
+\cite{barbera2019epang} onto the published topology \cite{toro2026}, with
+branch lengths re-optimised under IQ-TREE \cite{minh2020iqtree2} and the
+topology itself held fixed. This answers a narrower question
+than a new phylogeny would, and answers it reliably.
+
+8,794 of the 10,335 redundancy groups with no published reference
+($85.1\%$) receive a placement, standing for 28,783 proteins. The material
+that annotation pipelines cannot assign is therefore not unplaceable: it
+attaches to the known tree. But it does not concentrate. Placements disperse
+across the published clades rather than forming a small number of novel
+lineages, and the groups containing an exact match to a characterized reference
+are distributed differently from those without one. Reference coverage of the
+framework is uneven --- 1,814 of the 1,928 published tips are usable, and
+per-clade coverage varies enough that the contrast between anchored and
+unanchored groups is uninterpretable for the sparsest clades, which are marked
+as such in \cref{rtmol:fig:placement} rather than reported.
+
+Two controls bound the reading. Placements whose attachment is too uncertain to
+assign are reported as abstentions rather than dropped, since dropping them
+would silently improve the rate. And a characterized \emph{non-retron} reverse
+transcriptase, placed as a negative, attaches to the framework with maximal
+confidence. A confident placement is therefore evidence of position
+within the RT tree and not evidence of retron identity, which is the same
+distinction Q1 and Q2 draw throughout this chapter.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=139.51mm,keepaspectratio]{figures_task_a/F46c_tierA_placement.pdf}
+\caption[Representative groups placed on the published framework]{%
+Representative redundancy groups attached to the published retron topology.
+This is a placement onto a fixed published tree, not a new phylogeny;
+branch lengths are re-optimised and the topology is not inferred here.
+Representatives are drawn on the outer ring, filled where the group contains an
+exact match to a characterized reference and open where it does not;
+abstentions are pinned outside the scale so that an unplaceable group cannot be
+read as a confident one. Clades with too few usable reference tips to support
+the anchored-against-unanchored comparison are marked. A redundancy group is
+not a lineage.}
+\label{rtmol:fig:placement}
+\end{figure}
+
+A complementary attempt to resolve structure \emph{within} a single published
+type, by building a tree from the type's own sequences rather than placing them,
+returns a clear negative: the RT core does not carry enough variable sites to
+resolve relationships at that depth, and support values collapse accordingly.
+This is a character limit rather than a sampling limit, so it would not be fixed
+by adding sequences. Resolving within-type structure requires characters the RT
+core does not contain --- flanking regions, or the associated non-coding RNA ---
+and that is a separate experiment rather than a larger version of this one.
+
+Together, these analyses distinguish what protein-only evidence can
+and cannot show. Conserved catalytic positions support RT-family
+identity, while literal motif patterns vary across retron lineages.
+Some reported fusion architectures are uncommon within their
+assigned types, predicted folds recover a subset of profile-rejected
+candidates, and placement on a fixed published topology is not
+a retron-specific test.
+
+Within the sampled populations and comparators, the sequence,
+domain, fold and phylogenetic features examined here do not
+provide sufficiently reliable retron-specific assignment when
+used in isolation. The limited non-retron reference sample and
+unresolved fusion architectures preclude concluding that no
+additional protein-only discriminators exist. Combining RT
+evidence with candidate RNA and genomic context is therefore
+the next justified step; biochemical confirmation remains
+a distinct experimental question.
