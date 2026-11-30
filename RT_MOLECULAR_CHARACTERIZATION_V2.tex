@@ -666,8 +666,49 @@ instrument demonstrably does reproduce --- which is a specification error made
 before any score existed. Correcting it is legitimate only prospectively: with
 the numbers in view, lowering the bar is precisely the move that
 pre-registration exists to prevent, so the bar stands and the failure is
-reported. \pending{Q1 and Q2 cohort rates are not computed, pending a
-re-specified gate at adequate size.}
+reported.
+
+\paragraph{The gate re-run at adequate size passes, and bounds what may be
+claimed from it.} The gate was therefore re-specified prospectively and re-run
+on an enlarged set, with composition and criteria frozen before any pair was
+scored. Enlargement required 80 new predictions, of which 76 verified; the four
+failures share one deterministic cause, in that the predictor omits positions
+carrying an ambiguous residue code, and the length deficit equals the
+ambiguous-residue count in every case. Their exclusion therefore turns on a
+property of the input knowable before a single model existed, not on any score.
+The 28 original pairs were re-predicted rather than reused: they had been
+generated under an unconstrained hardware request with no numerical pins, so
+they were internally heterogeneous across hardware, and pooling them would have
+placed that heterogeneity inside the statistic of a reproducibility gate at
+precisely the point where pooling is what clears the size target. The two sets
+are disjoint, giving \textbf{104 pairs in a single environment under identical
+numerical settings}. One component of the criterion was re-specified --- the
+per-pair threshold from $0.70$ to $0.50$, on the argument above that a gate must
+not sit above the decision threshold of the endpoint it gates --- while the
+required proportion and the median were left at their original values, because
+lowering either could not be justified without reference to the scores already
+seen.
+
+\textbf{Both components pass: 91 of 104 pairs ($87.5\%$) at or above $0.50$
+against a required $85\%$, and a median of $0.8019$ against a required
+$0.80$.} The margins are narrow and are stated as such: the median clears by
+$0.0019$, which at this sample size is the width of a single pair near the
+centre of the distribution. The decisive qualification is that
+\textbf{28 of the 104 pairs fall below $0.70$}, so the enlarged gate would also
+have failed under the original per-pair value, and what has been established is
+agreement at the level of fold rather than of detailed geometry. Scores span
+$0.2726$ to $0.9828$ with a tenth percentile of $0.4534$; the secondary
+measures agree, at a median local-distance difference test of $0.842$ and a
+median deviation of $2.362$~\AA. This licenses the fold-level endpoint and
+nothing finer: no interdomain orientation, no residue-level placement and no
+claim resting on geometric detail is supported anywhere downstream, whatever a
+single high-scoring pair might appear to permit. The earlier failure at 28 pairs
+is not retroactively cleared --- both tests and both outcomes stand on the
+record --- and the computational environment was fixed by a declared rule on
+queue time alone, before any pair was scored, with the alternative-hardware
+comparison reported as not run. \pending{Q1 and Q2 cohort rates are in
+computation under the frozen criteria, the decoy arm fixing the Q1 threshold
+before any positive set is examined.}
 
 \paragraph{What the feasibility work established, and what it did not.}
 The earlier structural exercise calibrated this instrument; it did not
@@ -1029,11 +1070,13 @@ Re-run the six-profile panel including \texttt{Trypsin\_2}, \texttt{TIR},
 The constant is now derived (median 145, p90 250 over 19 chains); the
 architecture counts still use the superseded 106 and are upper bounds & hours\\
 \addlinespace
-\cref{rtmol:sec:rescue} & Q1 and Q2 recovery, currently gated &
-Enlarge the both-predictor agreement set beyond 28 and re-specify the gate at
-the endpoint's own decision threshold, both declared before scoring. All other
-assets are built: 93 reference structures across three target sets, 764 models,
-592 error matrices & days\\
+\cref{rtmol:sec:rescue} & Q1 and Q2 cohort recovery rates & \textbf{The gate is
+cleared}: enlarged to 104 single-environment pairs and re-specified at the
+endpoint's own decision threshold, both declared before scoring, passing at
+$87.5\%$ and a median of $0.8019$. Rates are in computation, the decoy arm
+fixing the Q1 threshold before any positive set is examined. All other assets
+are built: 93 reference structures across three target sets, 764 models, 592
+error matrices & hours\\
 \addlinespace
 \cref{rtmol:sec:tree} & Resolution of within-type structure &
 A purpose-built alignment of the RT core plus flanks, with its own model
