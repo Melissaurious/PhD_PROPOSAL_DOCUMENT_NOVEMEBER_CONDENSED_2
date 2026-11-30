@@ -1,0 +1,401 @@
+% PROPOSAL COMPACT V2 | 2026-11-30
+% Scientific source: TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex (blob 1a3ec70d06b4822c604a4c513d16358a169f5a65). Original unchanged.
+% Retains corrected representative-pair retrieval, power, calibrated MI nulls,
+% Ec86 recognition evidence and the updated fig3_mi_null_ladder_v2.
+% Shortens the introduction, architecture examples and ancillary tests.
+% Source supplementary rank figure is in APPENDIX_COMPACT_EXHIBITS.tex.
+
+% Native retron RT--ncRNA correspondence, concise version (V2), 2026-11-30.
+% Condensed from the independently reviewed chapter on branch
+% task-c/native-correspondence-review-2026-11-25 (commit 1b2d6cc).
+% No new analysis. Do not \include together with
+% TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE.tex: the two share labels.
+
+\chapter{Genomic and evolutionary evidence for native retron RT--ncRNA correspondence}
+\label{ch:taskc-native}
+
+Candidate retron reverse transcriptases (RTs) and non-coding RNAs
+(ncRNAs) can occur at the same genomic locus without proving that the
+molecules bind or synthesize RT-DNA together. Here \emph{native
+correspondence} denotes an inferred genomic partner relationship,
+not biochemical compatibility. Related RTs may accompany related
+RNAs because the molecules recognize one another, because the
+cassette shares evolutionary history, or both. We tested
+cluster-based RNA retrieval, RT--RNA evolutionary congruence
+against neighbouring proteins, changes in genomic context
+with RNA identity, and position-wise covariation after
+controlling for ancestry. None of these analyses directly
+measures binding, RT-DNA synthesis, specificity or orthogonality.
+
+\section{Study population and correspondence evidence}
+\label{sec:taskc:observed}
+
+Both molecular identities are predictions, characterised in the
+preceding chapters (\cref{rt-mining-characterization,ch:rtmol,tbfinal:chapter}).
+Two limitations carry directly into correspondence analysis. First, the
+protein used to anchor a locus is not always the RT: in some merged
+type~III annotations it is an accessory phosphoribosyltransferase, and
+such a protein cannot stand in for a polymerase in a sequence
+comparison. Second, candidate RNAs were identified mainly with
+covariance models, which score conserved sequence and secondary
+structure together \cite{nawrocki2013infernal,mestre2020}. A match
+indicates homology to a reference RNA family. It does not establish
+transcription, processed ends, RT binding or DNA synthesis.
+
+The full release contains 43{,}255 exact combinations of a
+protein anchor and candidate RNA; the canonical set
+used in \cref{rt-mining-characterization} contains
+43{,}252. Neither is a catalogue of experimentally
+validated retron
+systems: 9,306 combinations involve outgroup RNA models and 1,285 are
+anchored on an accessory phosphoribosyltransferase. Combinations are
+also far from independent. The 6,374 combinations selected for the
+most demanding sequence comparisons fall into only 226 groups of RTs
+sharing at least 30\,\% amino-acid identity.
+
+Experimentally studied retrons provide a limited point of reference
+\cite{khan2025,buffington2025}. Twelve published ncRNA sequences match
+candidate RNAs exactly, and for ten of these the assayed RT sequence is
+also found with that RNA. This is exact sequence correspondence to
+assayed material, not a test of the genomic combinations, and ten out
+of 43,255 cannot calibrate the rest. Detection also has a known gap:
+among 169 published Khan-panel ncRNAs located in genomes, 70 had no
+covariance-model call at the corresponding RT. A missing call is
+therefore not evidence that an RNA is absent.
+
+\section{RT-sequence retrieval of cluster-associated RNAs}
+\label{sec:taskc:retrieval}
+
+If an RT's sequence carries information about its RNA, it should help
+pick the RNA associated with it out of a line-up. Each query paired a
+representative RT, from a cluster of RTs sharing at least 50\,\%
+identity, with a representative RNA, from a cluster sharing at least
+80\,\% identity, found with members of that RT cluster; for most queries
+these two representatives were not themselves observed together. The
+line-up contained that RNA and \emph{decoy} RNAs of the same
+covariance-model family and the same host genus that were not partners of
+the query RT. The decoys were real candidate retron RNAs, not shuffled
+sequences, so the task was harder than telling a retron RNA from
+arbitrary sequence. Candidates were ranked by a vote of the query's five
+closest RT relatives, excluding relatives that share a partner with the
+query: each candidate was scored by how close it lay to the RNAs that
+accompany those relatives. Performance is expressed as the area under the
+receiver-operating characteristic curve (AUC), the probability that the
+associated RNA is ranked above a decoy: 0.5 is chance. Restricting decoys
+to one genus limits broad taxonomic differences but does not hold RT
+ancestry or cassette history constant.
+
+The association was detectable but modest. Over 1,520 queries with
+validated host genus, ranking by full RNA sequence gave an AUC of 0.554
+against 0.490 for a random-score check; no interval was computed for the validated set. A second design that varied how
+the molecules were described gave 0.617 against 0.524 over 274 queries.
+These are two separate experiments, not bounds on one effect. In the second design, full RNA sequence ranked above both length (by 0.055 AUC) and 3-mer composition (by 0.041), the reverse of the order in the first, so the order of the controls is not stable between designs.
+
+In the larger design, the controls do not allow this signal to be read as partner-specific.
+Describing each candidate RNA only by its length gave an AUC of 0.577,
+and by its short-word (3-mer) composition 0.566, both at least as high as the full sequence. A score that ignored the RT altogether, ranking each RNA by
+how typical it was of its family, reached 0.532. Subtypes of RNA within a family differ systematically, and related RTs tend to occur with RNAs of the same
+kind; the experiment does not show that a particular RT sequence
+specifies a particular RNA. It also does not show that the RT
+contributes nothing, because these scores are alternative ways of
+ranking and their margins cannot be added or subtracted.
+
+Validating the genus labels mattered greatly. Many queries
+had recorded a placeholder such as \emph{uncultured} as their genus, so
+their ``same-genus'' decoys were not controlled at all. Removing them
+(2,973 queries reduced to 1,520) lowered the full-sequence margin by
+about 45\,\% and moved it from first to third among the six informative
+scores. Results also varied among RNA families: in the 274-query design
+only two of seven families (Type~I-A/II-A1 and Type~I-B2) had intervals
+excluding chance.
+
+An exploratory analysis with pretrained protein and RNA language models,
+performed on a separately assembled population that has not been matched
+to the one used here, reached a compatible view: representations of
+partners were related mainly through retron type. It is mentioned only
+as historical context and cannot serve as confirmation, because its
+data were exhausted by the exploration itself.
+
+\section{Shared-inheritance controls for RT--RNA coevolution}
+\label{sec:taskc:congruence}
+
+Genes inherited together accumulate sequence differences in parallel
+even if their products never interact. The informative question is
+therefore not whether the RT and RNA evolve in a correlated way, but
+whether they do so \emph{more than another protein sharing the same
+genomic history}. We used recurrent homologous proteins encoded near the
+RT as comparators. For each comparator group, RT, RNA and neighbouring
+protein were taken from the same set of representative systems, aligned,
+and converted into pairwise sequence distances (proportion of differing
+aligned positions). The correlation between
+two distance sets measures how well two molecules' histories agree. The
+difference
+\[
+\Delta r = r(\mathrm{RT},\mathrm{RNA}) -
+           r(\mathrm{neighbour},\mathrm{RNA})
+\]
+is positive if the RT tracks the RNA more closely and negative if the
+neighbour does. A neighbour is a comparator with linked history, not a
+proven non-interacting control, since it could itself take part in
+retron biology.
+
+The neighbouring protein tracked the RNA at least as closely as the RT
+(\cref{fig:taskc:m4-congruence}). The principal comparison used 15
+groups whose neighbours were predicted to share the RT's operon,
+covering nine RNA families and 792 representative systems. Mean
+correlation with the RNA was 0.597 for the RT and 0.707 for the
+neighbour ($\Delta r=-0.110$; 95\,\% interval $-0.163$ to $-0.066$).
+Fourteen of the 15 point estimates were negative
+(median $-0.082$; $-0.084$ without the two most extreme groups, 12 of 13
+negative). Keeping one comparator group per RNA
+family, drawn from all 19 eligible groups, gave the same direction
+($\Delta r=-0.093$).
+
+Partial correlations restate this contrast. Accounting for the neighbour
+reduced the mean RT--RNA correlation from 0.597 to 0.099, whereas
+accounting for the RT reduced the mean neighbour--RNA correlation only
+from 0.707 to 0.521. This follows from the neighbour's higher correlation
+with the RNA together with its high correlation with the RT, and would
+equally arise if RT distances were the noisier record of shared history.
+It is therefore not separate support, and the small residual cannot be
+interpreted as coadaptation.
+
+In four exploratory groups whose neighbours lie mostly outside the
+predicted operon, $\Delta r$ was near zero or positive; these groups are
+too few and too heterogeneous to test the operon prediction.
+
+A retrieval test also favoured the neighbour: when a neighbouring protein replaced the RT
+as the query, it ranked the cluster-associated RNA at least as well as the RT
+did, both with same-genus decoys (52 queries in three groups from two RNA families; RT minus neighbour AUC
+$-0.082$) and with the larger same-family decoy set (1,047 queries;
+$-0.012$).
+
+These results indicate that shared cassette or lineage history is a
+substantial source of the observed RT--RNA correspondence. They do not
+separate vertical inheritance from horizontal transfer of the cassette,
+or RT lineage from cassette history, and they do not exclude
+interaction-specific constraints too weak or too local to be seen with
+whole-sequence distances.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures_task_c/drafts/fig2_congruence_comparator_v2}
+\caption[RT--RNA correspondence compared with a neighbouring protein]{\footnotesize
+\textbf{The RT agrees with the ncRNA's evolutionary history no more
+closely than a co-inherited neighbouring protein does.} If RT--ncRNA
+sequence covariation reflected molecular coadaptation, the RT's history
+should agree with the RNA's more closely than the history of another
+protein inherited with the same locus. For each comparator group, the RT,
+ncRNA and a recurrent neighbouring protein were taken from the same
+representative systems, and pairwise distances (proportion of differing
+aligned positions) were computed for each molecule. $\Delta r$ is the
+correlation between RT and RNA distances minus that between neighbour and
+RNA distances; negative values mean the neighbour agrees with the RNA at
+least as well as the RT.
+\textbf{(A)} All 19 comparator groups that passed the divergence
+criteria, labelled by RNA family and neighbour group. Bars show the range
+of $\Delta r$ over random 70\,\% subsets of systems; this is a descriptive
+measure of stability, not a confidence interval. Fifteen groups have
+neighbours predicted to lie in the RT's operon ($\geq 80$\,\% of systems;
+9 RNA families, 792 systems); 14 of their 15 estimates are negative. Four
+groups with neighbours mostly outside the operon are shown for
+completeness; they are too few and too heterogeneous to test whether
+operon position matters.
+\textbf{(B)} Mean $\Delta r$ weighted by number of systems, with 95\,\%
+bootstrap intervals over groups, for the in-operon groups and for one
+group per RNA family (the largest of each family among all 19, not a
+subset of the in-operon set). Rank correlations give the same result
+(\cref{fig:taskc:supp-rank}). Operon membership is predicted, not
+measured. The neighbour is a linked-history comparator, not a
+demonstrated non-interacting protein, and molecules evolving at different
+rates record shared history with different precision. Whole-sequence
+distances therefore neither establish how the cassette was inherited nor
+exclude interaction-specific constraints at a small number of RT or RNA
+positions.}
+\label{fig:taskc:m4-congruence}
+\end{figure}
+
+\section{Conserved genomic neighbourhoods and RNA variation}
+\label{sec:taskc:neighbourhood}
+
+Gene positions are described in the database chapter
+(\cref{subsec:rt-genomic-organization}), and domains fused to the RT in
+the RT chapter (\cref{rtmol:sec:arch}). The question here is narrower:
+do conserved positions beside the RT hold homologous proteins, and do
+these change when the RNA changes? Recurrence of a protein beside the RT
+does not by itself show that it is a retron component.
+
+Two preselected recurring arrangements illustrate these limitations.
+In a Type~XIII-associated configuration, a WGR--HEAT-like
+protein and a SWIM-domain protein precede the RT in 928
+genomic windows; an opposite-strand RNA-model call
+has an unresolved relationship to that RT. A Type~V
+four-gene interval occurs in 216 windows from only
+three genera, with an identical gene set in 40\%
+of cases, consistent with strong near-clonal
+redundancy. Some neighbouring proteins have
+domain homology to nucleic-acid-binding families
+elsewhere, including NikA-like mobilisation protein
+PF21983, but neither transcription nor retron
+function has been demonstrated. These are not
+unbiased discoveries of new system classes.
+
+Natural RNA variation offered a second test. We compared genomic windows
+encoding the \emph{same exact RT} with different candidate RNAs, asking
+whether any of 90 predefined neighbouring-protein families differed in
+presence or absence. Of 78 interpretable window pairs, 46 contained at
+least one of these families on either side, and only six of those 46
+differed (13\,\%). The corresponding figure for pairs with identical
+RNAs was 201 of 1,270 (16\,\%). The two sets are not matched controls. No excess change in
+neighbouring content was detected with RNA change. After accounting for relatedness the independent comparisons fall to 19 at the exact-RT grain and 12 at the 30\,\%-identity RT-cluster grain, and to 2 when exact-RT comparisons exclude pairs from one genus; no outgroup
+establishes which state is ancestral, and 90 protein families do not
+describe a whole cassette. The test therefore cannot say whether new
+RNAs require new accessory proteins.
+
+\section{Position-wise coadaptation tests and phylogenetic controls}
+\label{sec:taskc:mi}
+
+Whole-sequence comparisons can miss constraints confined to a few
+contacting positions. \emph{Mutual information} (MI) measures how much
+knowing the amino acid at one RT alignment position reduces uncertainty
+about the nucleotide at one RNA position. Dependence can arise from a
+functional constraint, but also from ancestry: relatives inherit both
+the same amino acid and the same nucleotide. The test is therefore
+whether observed dependence exceeds what relatedness would produce.
+
+To estimate that, RNAs were reassigned among RTs while preserving a chosen relationship; the preserved groups were single-linkage components at the stated identity, and for the host-genus rung members without a valid genus formed one block. We report the \emph{residual}: the fraction of the
+observed mean MI that these reassignments do not reproduce. RT sequences
+were aligned over 191 conserved positions of the retron RT profile, and
+each RNA family to its covariance-model consensus. Five groups were examined, one of them an outgroup. They contained 443--1,522 systems each; the effective number of independent sequences (at 80\,\% identity) was 241--550 in the four groups for which it was computed, and 161--170 RT-core positions and 120--215 RNA consensus positions varied.
+
+Preserving host genus left a mean residual of 44\,\% (range
+36--64\,\% across groups); this is an upper bound, because members without
+a valid genus (6--44\,\% of members, by group) were shuffled together as
+one block. Preserving groups of RTs with at least 80\,\% identity left
+2.6\,\%, and groups with at least 95\,\% identity 0.07\,\%
+(\cref{fig:taskc:mi-ladder}). The apparent dependence is largely
+reproduced when RNAs are reassigned only among close RT relatives,
+although at that level many systems have no relative to exchange with
+(25--54\,\% of systems at 95\,\% identity). A separate analysis of three RNA families (two of them among the five groups above), which reassigned RNAs according to
+RT tree structure rather than identity thresholds, agreed: the strongest
+position pair exceeded unrestricted reassignment in all three, but not
+reassignment within clades. The identity analysis used 100 replicates
+per setting, so very small probabilities cannot be resolved.
+Reassignment among identical genomic windows (not shown) was largely
+uninformative, because most systems have a unique window and there is
+nothing to exchange.
+
+Complementary tests were underpowered for fine-scale coadaptation.
+Comparing related RTs associated with different RNAs gave
+testable evidence in only four of 18 family groups:
+three had no candidate positions, and the fourth
+was confounded by host lineage. RT-tree reconstructions
+found no excess coordinated substitutions among
+75 highest-MI pairs or 1,000 sampled pairs but
+cannot detect RNA changes on branches lacking
+RT changes. Direct-coupling analysis was not fitted
+because effective sequence diversity was inadequate
+(even the most favourable outgroup required roughly
+31 parameters per independent sequence).
+
+These residuals are small but not zero: with RNAs reassigned among RTs of at least 80\,\% identity, 1--5\,\% of the mean dependence remained and exceeded every replicate in all five groups; at 95\,\% identity, 0.03--0.11\,\% remained, exceeding every replicate in three groups. They are unexplained, not evidence of coupling. In a planted-signal test on one family (Type~I-C1/I-C2), a coupling carried by all or 75\,\% of systems was recovered (rank 1 of 17,472 pairs), but one carried by 50\,\% or 25\,\% was not (ranks 8 and 79; $p=1.0$ against a clade-preserving null), so coupling confined to a minority of lineages would not have been detected. Controls
+that preserve very close relatives also remove any coupling confined to
+them. More fundamentally, the aligned RT core omits regions that may
+matter for recognition. A purified C-terminal thumb-domain fragment of the \emph{Escherichia coli}
+Ec86 RT (residues 255--320) binds the recognition stem-loop of its own
+ncRNA, and the corresponding fragment of another retron RT binds its own
+stem-loop but not Ec86's \cite{inouye2004}. This region lies entirely
+outside the 191 positions compared, so these tests could not examine the
+part of the RT with direct evidence of partner discrimination.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures_task_c/drafts/fig3_mi_null_ladder_v2}
+\caption[Mutual information and preserved relationships]{\footnotesize
+\textbf{Apparent amino-acid--nucleotide dependence is largely reproduced by
+reassignment among close RT relatives.} \textbf{(a)} Each point is the
+residual: the fraction of the observed mean mutual information not
+reproduced when RNAs are reassigned while one relationship is preserved
+(RT: RT sequence identity). A low value means the preserved relationship
+reproduces most of the dependence. RT-identity groups are single-linkage
+components at the stated identity; members without a valid host genus
+formed one block, so the host-genus residual is an upper bound.
+\textbf{(b)} The percentage of systems that sit alone in their block at
+each preserved relationship: these cannot be moved, so the more there are,
+the more of the dependence a reassignment leaves in place. Preserving close
+relatives can also absorb genuine coupling among them.}
+\label{fig:taskc:mi-ladder}
+\end{figure}
+
+\section{Interpretation and limits of native correspondence}
+\label{sec:taskc:discussion}
+
+\Cref{tab:taskc:synthesis} summarises the evidence. Candidate RT and RNA
+molecules can be placed together with explicit, bounded identity
+uncertainty. Across the collection, related RTs occur with related RNAs.
+The clearest explanation supported here is shared history: a
+neighbouring protein follows the RNA's evolution at least as well as the
+RT, and positional dependence is largely reproduced when RNAs are reassigned only among close RT relatives. The two results use different methods, but
+overlap in the families studied and are not independent replications.
+
+This does not mean that native pairs lack specific recognition. An RT
+and RNA can be transmitted as one cassette and still depend on precise
+contacts for DNA synthesis. The present data are limited in the number
+of independent sequence contrasts and in the molecular regions that
+could be aligned. A genomically co-observed pair should therefore be
+treated as a well-motivated candidate, not as a demonstrated cognate
+pair, and genomic data cannot justify calling any other combination
+orthogonal. Resolving compatibility requires measuring RT--DNA
+production for native and non-native combinations under defined
+conditions. The computational models examined next
+(\cref{chap:nov25_dl}) should be read with the same distinction between
+recovering genomic correspondence and predicting biochemical activity.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption[Evidence for native RT--ncRNA correspondence]{Principal
+analyses, observations and the limit of each conclusion.}
+\label{tab:taskc:synthesis}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{0.23\linewidth}
+>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Observation} & \textbf{Supported} &
+\textbf{Not established}\\
+\midrule
+Does RT sequence rank the cluster-associated RNA among same-family, same-genus decoys? &
+AUC 0.554 (random-score check 0.490; no interval; 1,520 queries); RNA length alone 0.577 &
+Association above a random-score check &
+Partner specificity or recognition; the order of the controls differs between the two designs\\
+\addlinespace
+Does the RT follow RNA evolution more closely than a neighbour? &
+$r=0.597$ (RT) against 0.707 (neighbour); 14 of 15 estimates negative &
+Substantial linked-history contribution &
+Vertical versus horizontal inheritance; absence of coadaptation\\
+\addlinespace
+Do neighbouring proteins change with the RNA? &
+6 of 46 informative RNA-variable pairs differ, against 201 of 1,270
+RNA-identical pairs &
+No excess change detected &
+Accessory function, direction of change, or power (12 RT lineages)\\
+\addlinespace
+Do positions co-vary beyond ancestry? &
+MI residual at most 44\,\% (host genus preserved), 0.07\,\% (RT identity
+$\geq$ 95\,\% preserved); residual exceeds the null at $\geq$ 80\,\% identity in all five groups &
+Dependence largely reproduced by close RT relatedness &
+Absence of contacts: low power, coupling in a minority of lineages, aligned RT core excludes the Ec86 binding fragment\\
+\addlinespace
+Do published systems anchor the candidates? &
+12 exact RNA matches, 10 with the assayed RT (of 43,255 combinations) &
+Sequence correspondence &
+Activity of genomic combinations\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% COMPACT V2: supplementary rank-correlation figure retained
+% in APPENDIX_COMPACT_EXHIBITS.tex with its original label.
+
