@@ -1,0 +1,359 @@
+% APPENDIX REORGANIZATION V3 | 2026-11-30
+% Source content assembled from Appendix_A.tex, Appendix_B.tex
+% and the retained comparison/workflow exhibits. Originals are untouched.
+% The tables/figures preserve all former labels for compatibility.
+\chapter{Background: applications, retron classification and discovery methods}
+\label{appendix:background-support}
+
+This appendix collects supplementary context for
+\cref{chapter1}: representative biotechnological applications,
+the methodological basis of the published Mestre
+classification and details of retron discovery tools.
+
+\section{Selected biotechnological applications}
+\label{appendixA}
+
+% Appendix A -- Biotechnological applications retained from the thesis.
+
+
+
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Selected biotechnological applications of retron systems.}
+\label{tab:retron_biotechnological_applications}
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{0.17\textwidth}
+    >{\raggedright\arraybackslash}p{0.20\textwidth}
+    X
+    >{\centering\arraybackslash}p{0.08\textwidth}
+}
+\toprule
+\textbf{Area of Application} &
+\textbf{Application Name} &
+\textbf{Description} &
+\textbf{Ref.} \\
+\midrule
+
+\multirow{2}{*}{%
+    \parbox{0.17\textwidth}{\raggedright\textbf{Precise Genome\\ Engineering}}
+}
+&
+\textbf{CRISPEY}
+(\textit{Cas9-Retron Parallel Editing})
+&
+Couples \textit{in situ} retron-mediated ssDNA production with CRISPR-Cas9 to introduce precise genomic modifications. A chimeric guide RNA incorporates the retron ncRNA into the sgRNA scaffold, physically linking Cas9 targeting with the retron editing template. Following Cas9-mediated double-strand break formation, the retron RT generates msDNA donors that serve as templates for homology-directed repair. This enables \textbf{programmable and parallel introduction of precise genetic variants} and supports pooled genetic perturbation.
+&
+\cite{farzadfard2021, sharon2018}
+\\
+\cline{2-4}
+&
+\textbf{REGES}
+(\textit{Retron-mediated Multiplex Genome Editing System})
+&
+Uses retron RTs to continuously generate ssDNA editing templates for targeted genomic modification. REGES enables \textbf{multiplex genome editing} at multiple genomic loci, with reported efficiencies of approximately \textbf{100\%, 85 $\pm$ 3\%, 69 $\pm$ 14\%, and 25 $\pm$ 14\%} for one-, two-, three-, and four-locus editing, respectively. The system can generate pooled and barcoded variant libraries with degenerate RBS sequences to tune gene expression and can be coupled with mutagenic processes for \textbf{continuous \textit{in vivo} protein evolution}.
+&
+\cite{zhao2022reges}
+\\
+\midrule
+
+\multirow{2}{*}{%
+    \parbox{0.17\textwidth}{\raggedright\textbf{Recording of\\ Molecular Events}}
+}
+&
+\textbf{SCRIBE / HiSCRIBE}
+(\textit{Synthetic Cellular Recorders Integrating Biological Events})
+&
+Converts transient cellular or environmental signals into \textbf{persistent DNA records}. Retrons are placed under inducible promoters and co-expressed with recombination machinery, enabling signal-dependent production and integration of retron-derived ssDNA into defined genomic loci through homologous recombination. Accumulation of DNA-writing events provides a record reflecting the \textbf{magnitude and duration of the input signal}. HiSCRIBE improves recording efficiency through host-genome engineering, achieving \textbf{$>$99\% editing efficiency} and enabling highly efficient, near-universal DNA writing.
+&
+\cite{farzadfard2014scribe, farzadfard2021hiscribe}
+\\
+\cline{2-4}
+&
+\textbf{Retro-Cascorder}
+&
+Uses engineered retron RNA barcodes as molecular ``receipts'' for recording the \textbf{temporal order of gene-expression events}. Retron RTs reverse-transcribe the barcodes into DNA, which is subsequently captured and integrated into CRISPR arrays by the \textbf{Cas1--Cas2 adaptation machinery}. Multiple barcoded retron ncRNAs can be placed under different promoters, allowing distinct transcriptional events to be recorded in the same cell. Sequencing the resulting CRISPR arrays enables reconstruction of the \textbf{order and history of cellular events}.
+&
+\cite{bhattarai2022retrocascorder}
+\\
+\midrule
+
+\textbf{Biosensing and Cellular Control}
+&
+\textbf{QuART}
+&
+Uses retron-mediated reverse transcription to quantitatively measure \textbf{functional mRNA delivery \textit{in vivo}}. Barcoded mRNAs encode a retron RT and its corresponding RNA template; successful cytosolic delivery and translation produce stable cDNA barcodes that serve as a molecular readout of productive intracellular delivery. Demonstrated \textit{in vitro} and in mice, QuART distinguishes \textbf{functional cytosolic delivery from nanoparticle biodistribution} and enables multiplexed evaluation of lipid nanoparticle formulations.
+&
+\cite{wang2025quart}
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+% \begin{table}[H]
+% \centering
+% \scriptsize
+% \setlength{\tabcolsep}{4pt}
+% \renewcommand{\arraystretch}{1.25}
+% \caption{Selected biotechnological applications of retron systems.}
+% \label{tab:retron_biotechnological_applications}
+% \begin{tabularx}{\textwidth}{
+%     >{\raggedright\arraybackslash}p{0.17\textwidth}
+%     >{\raggedright\arraybackslash}p{0.20\textwidth}
+%     X
+%     >{\centering\arraybackslash}p{0.08\textwidth}
+% }
+% \toprule
+% \textbf{Area of Application} &
+% \textbf{Application Name} &
+% \textbf{Description} &
+% \textbf{Ref.} \\
+% \midrule
+
+% \multirow{2}{*}{%
+%     \parbox{0.17\textwidth}{\raggedright\textbf{Precise Genome\\ Engineering}}
+% }
+% &
+% \textbf{CRISPEY}
+% (\textit{Cas9-Retron Parallel Editing})
+% &
+% Links retron-derived ssDNA donor production with CRISPR-Cas9 targeting for precise, pooled genome editing.
+% &
+% \cite{farzadfard2021, sharon2018}
+% \\
+% \cline{2-4}
+% &
+% \textbf{REGES}
+% (\textit{Retron-mediated Multiplex Genome Editing System})
+% &
+% Uses retron-generated ssDNA templates for multiplex genome editing and pooled sequence-variant libraries; efficiency decreases as more loci are targeted.
+% &
+% \cite{zhao2022reges}
+% \\
+% \midrule
+
+% \multirow{2}{*}{%
+%     \parbox{0.17\textwidth}{\raggedright\textbf{Recording of\\ Molecular Events}}
+% }
+% &
+% \textbf{SCRIBE / HiSCRIBE}
+% (\textit{Synthetic Cellular Recorders Integrating Biological Events})
+% &
+% Encodes cellular signals as persistent DNA edits through regulated retron-derived ssDNA production and recombination; HiSCRIBE improves recording efficiency.
+% &
+% \cite{farzadfard2014scribe, farzadfard2021hiscribe}
+% \\
+% \cline{2-4}
+% &
+% \textbf{Retro-Cascorder}
+% &
+% Converts inducible retron RNA barcodes into DNA acquired by Cas1--Cas2, enabling reconstruction of the order of cellular events.
+% &
+% \cite{bhattarai2022retrocascorder}
+% \\
+% \midrule
+
+% \textbf{Biosensing and Cellular Control}
+% &
+% \textbf{QuART}
+% &
+% Uses RT-derived cDNA barcodes as a readout of productive intracellular mRNA delivery, distinct from nanoparticle biodistribution.
+% &
+% \cite{wang2025quart}
+% \\
+
+% \bottomrule
+% \end{tabularx}
+% \end{table}
+
+\section{Methods underlying the Mestre classification}
+\label{appendixB}
+% Appendix B: Mestre methodology as reported in I.Origin_of_retron_data.tex.
+% The longtable format permits multipage typesetting while retaining
+% all four analytical rows and the original study parameters.
+% Original source contains a clade-coverage cross-reference to an
+% unprovided table; the appendix replaces it with descriptive wording.
+
+
+Table~\ref{tab:mestre-methodology} summarises the four
+analyses underlying the retron classification of
+Mestre et al.~\cite{mestre2020}, discussed in
+Section~\ref{sec:current-classification}.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.27\linewidth}p{0.28\linewidth}p{0.24\linewidth}@{}}
+\caption[Methodological framework of Mestre et al.]{Methodological
+framework used by Mestre et al.\ \cite{mestre2020} to establish
+the retron classification. Parameters are given where explicitly
+stated; \textit{n.s.}\ indicates not stated by the authors.}
+\label{tab:mestre-methodology}\\
+\toprule
+\textbf{Analysis} & \textbf{Methods and tools} &
+\textbf{Key parameters and criteria} & \textbf{Main result}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Analysis} & \textbf{Methods and tools} &
+\textbf{Key parameters and criteria} & \textbf{Main result}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{(a) RT phylogeny} &
+Alignment of the conserved RT0--RT7 regions (MAFFT, mode \textit{n.s.}\ for this analysis), model
+selection with ModelFinder, maximum-likelihood inference with IQ-TREE v1.6.12.\textsuperscript{a} &
+1{,}912 retron/retron-like RTs plus 16 experimentally validated retrons (1{,}928 tips). LG+F+R10
+(lowest BIC of 546 models). Support from 1{,}000 UFBoot and 1{,}000 SH-aLRT replicates; nodes
+deemed well supported when both exceed 85\,\%. No alignment trimming reported. &
+\textbf{11 well-supported clades}, with the 16 validated retrons distributed across 6 of them.
+Clade delimitation followed from node support rather than an explicit algorithmic rule. \\
+\addlinespace
+ 
+\textbf{(b) ncRNA (\textit{msr}--\textit{msd})} &
+A seeded route used CMfinder v0.4.1 on validated transcripts to build covariance models
+(Infernal), searched around the RT loci. Where seeds were unavailable, candidates were identified
+by manual secondary-structure inspection (RNAfold), aligned with MAFFT Q-INS-i, and iteratively
+refined. Structural signal was tested with R-scape. &
+Search radius around the RT \textit{n.s.} In the unseeded route, the stopping criterion for
+iterative refinement was \textit{n.s.}, and R-scape statistical power was not reported. The a1/a2
+hybridisation region was trimmed during alignment. &
+Confident consensus structures for \textbf{8 of the 11 RT clades}; none for clades 4--6; types
+VIII and XI lack a recognisable canonical ncRNA module. Clade-level detail is reported in \cite{mestre2020}. \\
+\addlinespace
+ 
+\textbf{(c) Third component} &
+ORFs flanking each RT were clustered with MMseqs2 (connected-component clustering followed by
+iterative cascaded profile searches to convergence) and tested for non-random association across
+the RT phylogeny using the custom \textit{phyvalue} statistic. Surviving associations were
+manually curated and reannotated with MAFFT and HMMER, then functionally characterised by
+remote-homology and structure-based prediction.\textsuperscript{b} &
+ORFs of 30--3{,}000\,aa within $\pm$30\,kb of each RT; 62{,}277 clusters (5{,}413 with $>$5
+members). \textit{phyvalue}: bandwidth 50, step 1, cutoff $=$ mean $+$ 4\,SD over 10{,}000
+permutations, ratio $\geq$\,2; clusters split at runs of $>$10 sub-threshold positions. A further
+filter required $<$60\,\% RT identity between associated systems. Positive controls: Cas2 at
+CRISPR-associated RTs, Avd at DGRs. Negative control: group II introns, which passed the
+\textit{phyvalue} filter at 94.56\,\% and were then eliminated by the identity filter. Number of
+subclusters removed during manual curation \textit{n.s.} &
+Candidates reduced from \textbf{131} to \textbf{71 associated protein subclusters}, supporting the
+definition of \textbf{13 retron system types} (with subtypes and variants). Associated components
+are not confined to single RT clades, indicating substantial modularity. \\
+\addlinespace
+ 
+\textbf{(d) Co-evolution} &
+Independent phylogenies for the RT, ncRNA and associated protein (MAFFT FFT-NS-i or Q-INS-i;
+IQ-TREE) compared by cophenetic-distance correlation (R 3.6, \texttt{dendextend}). Host
+evolutionary history represented by a 16S rRNA phylogeny (SILVA). &
+Restricted to types with $\geq$\,20 representatives; IQ-TREE under default settings with 1{,}000
+bootstrap replicates. No null model, confidence interval or significance estimate reported for the
+correlations. &
+RT--protein correlations generally strong, RT--ncRNA strong but somewhat weaker, correlation with
+the host 16S phylogeny generally weak or absent --- type XIII the exception
+($\approx$\,0.78). The authors interpret this as \textit{suggesting} coordinated evolution of the
+components beyond shared host ancestry. \\
+\end{longtable}
+
+\noindent\textsuperscript{a} FastTree (WAG; 20 rate categories)
+was the exploratory-tree default, whereas the principal RT
+and co-evolution phylogenies were built using IQ-TREE.
+
+\noindent\textsuperscript{b} Remote-homology and structural
+comparisons also used HHpred, HHblits, InterPro, Pfam, SMART,
+RaptorX, Phyre2, I-TASSER, trRosetta, DALI and PDBeFold.
+\endgroup
+
+\section{Comparison of retron discovery tools}
+\label{appendix:background-tools}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Comparison of retron discovery tools]{%
+Comparison of MyRT, DefenseFinder and PADLOC based on their
+retron-specific reference models, genomic-context requirements and
+classification outputs. Counts correspond to the database versions
+used in this study and refer to statistical profiles or system
+models rather than the number of sequences used for their
+construction.}
+\label{tab:tool_comparison}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+ & \textbf{MyRT} & \textbf{DefenseFinder} & \textbf{PADLOC} \\
+\midrule
+Version / database
+ & Bundled models
+ & v2.0.1 model set
+ & PADLOC-DB v2.0.0 \\
+\addlinespace
+Primary purpose
+ & Identification and classification of bacterial RTs
+ & Detection of antiviral defence systems
+ & Detection and subtyping of antiviral defence systems \\
+\addlinespace
+Retron classification models
+ & 1 retron RT family (RVT-Retrons)
+ & 16 retron subtypes
+ & 18 retron system models \\
+\addlinespace
+Retron-related protein HMMs
+ & 1 retron RT profile
+ & 15 RT and 24 accessory profiles
+ & 64 retron-associated protein profiles in total \\
+\addlinespace
+\textit{msr}--\textit{msd} covariance models
+ & None
+ & None
+ & 21 CMs in the reference panel, including outgroup models \\
+\addlinespace
+Genomic architecture
+ & No mandatory retron operon; neighbouring domains provide context
+ & Mandatory, accessory and forbidden components
+ & Core, secondary, neutral and prohibited components \\
+\addlinespace
+Neighbourhood constraints
+ & Up to 4 neighbouring genes (2 upstream, 2 downstream); $\leq 2$\,kb intergenic distance
+ & Model-specific MacSyFinder clustering rules
+ & Model-specific separation rules; \texttt{maximum\_separation: 1} in the retron models \\
+\addlinespace
+Classification / acceptance
+ & HMM-based RT classification; phylogenetic placement for ambiguous assignments
+ & Component quorum and genomic organisation requirements
+ & Minimum core/total component requirements and genomic organisation rules \\
+\addlinespace
+Prediction level
+ & Candidate retron RT
+ & Predicted retron system/subtype
+ & Predicted retron system/subtype, with optional ncRNA evidence \\
+\midrule
+\textbf{Output analysed in this thesis}
+ & \textbf{All RT families}
+ & \textbf{Retron systems}
+ & \textbf{Retron systems} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Illustrative discovery workflow}
+\label{appendix:background-workflow}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{general_workflow2}}
+    \caption[General retron discovery workflow]{Illustrative
+    workflow from protein-family detection through RNA and
+    genomic-context assessment. Model construction, manual
+    refinement and comparative RNA analysis are conditional
+    steps; computational recovery of a locus does not demonstrate
+    a functional RT--ncRNA pair.}
+    \label{fig:retron-workflow}
+\end{figure}
