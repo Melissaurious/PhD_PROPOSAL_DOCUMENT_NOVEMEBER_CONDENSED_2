@@ -1,0 +1,345 @@
+% Condensed scientific supplement to
+% RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex.
+% Preserves the numerical controls needed to interpret the main findings.
+% Full historical analyses remain in NOVEMBER_25_DL_PART.tex and
+% YARA_6x6_refined.tex; no upstream producer results were rerun here.
+
+\chapter{RT--ncRNA modelling: evaluation controls and assay design}
+\label{appendix:dl-correspondence}
+
+This appendix supports \cref{chap:nov25_dl} with the
+six-system comparison, the reported objectives of
+executed methods, score-decomposition controls,
+conditional-model evaluation provenance and the
+minimum experimental validation framework.
+
+\section{Six-system panel: comparison controls}
+\label{app:dl:panel}
+
+The full six-system summary is in Table~\ref{tab:system_summary}.
+Global RT alignments gave 27.6--35.9\% identity (mean 31.0\%);
+raw RNA identities were 45.0--54.5\%. Each RNA pair was
+compared against 1,000 dinucleotide-preserving shuffles;
+none of the 15 pairs showed significant positive sequence
+similarity after multiple-testing correction.
+RNAfold and RNAforester comparisons against shuffled-and-refolded
+controls gave the strongest predicted-structure comparison for
+Tsp1--Eas1 ($z=2.98$, Holm-adjusted $p=0.030$)
+\cite{dl_viennarna2011,dl_rnaforester2003}.
+These results do not establish functional interchangeability.
+
+% Methods retained from original source for reproduction:
+% Protein: Biopython PairwiseAligner/BLOSUM62, gap -11/-1.
+% RNA: +2/-1, gap -5/-2; RNAfold 2.6.0 at 37 C;
+% RNAforester 2.0.1, sequence contribution disabled.
+% Reconcile the historical Cxx1 RNA boundaries (122 vs 142 nt).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{F3_molecular_diversity_revised_molecule_colours_amber.png}
+\caption{Molecular diversity of the six selected retrons: (a) RT
+sequence identity and alignment coverage, (b) RNA sequence comparison
+against composition-matched controls, and (c) similarity of
+RNAfold-predicted secondary structures against shuffled-and-refolded
+controls. These comparisons describe sequences and predictions,
+not RT--ncRNA compatibility.}
+\label{fig:6x6_similarity}
+\end{figure}
+
+\section{Method versions and scoring conventions}
+\label{app:dl:methods}
+
+Table~\ref{tab:dl_method_summary_main} summarises the
+nine executed implementations and their reported objectives.
+Seven methods produced scalar pair readings: 13 distinct
+ranking views and 18 native numerical readings.
+These comprise four ZHMolGraph arms, three lncrnaPI
+feature variants and two RPIPred variants, with additional
+native numerical scales for CORAL, the three lncrnaPI
+variants and SeqMG-RPI. Monotone re-expressions
+of one score matrix are not independent predictions.
+
+IPMiner was project-retrained on RPI488 using five seeds;
+SeqMG-RPI was project-trained on one ATH948 fold.
+Other checkpoints or released variants may differ in
+training data, feature preprocessing or score scale.
+Probabilities, logits, CatBoost scores and ProRB
+free energies must not be numerically averaged.
+The published training targets are not direct labels of
+retron RT-DNA synthesis.
+
+% Bibliography TODO: identify the exact publication associated with
+% the executed RPIPred W1/W2 release before adding its primary cite.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Method & Protein / RNA representation and fusion &
+Reported learning objective & Implementation examined / native output \\
+\midrule
+CORAL~\cite{dl_coral2026}
+ & Per-token ESM-2 / DNABERT-2; bidirectional cross-attention
+ & Binary cross-entropy plus masked-language-model objective
+ & Author checkpoint, epoch 9; logit and probability \\
+ZHMolGraph~\cite{dl_zhmolgraph2025}
+ & Pooled ProtT5 / RNA-FM; late concatenation
+ & Unsupervised graph representation and binary classification
+ & Author five-fold checkpoints, NPInter2 and RPI7317 arms; probability \\
+IPMiner~\cite{dl_ipminer2016}
+ & Conjoint-triad protein / RNA 4-mers; autoencoders and late fusion
+ & Reconstruction followed by pair classification
+ & Project retraining, RPI488, five seeds; probability \\
+RPIPred
+ & One-hot or ProteinBERT~\cite{dl_proteinbert2022} / one-hot RNA; cross-attention
+ & Categorical cross-entropy
+ & Released W1/W2 variants; two-class probability \\
+lncrnaPI~\cite{dl_lncrnapi2026}
+ & Composition or pretrained embeddings; feature-pipeline variants
+ & CNN classification; tree-based objective incompletely reported
+ & Three released feature variants; probability or CatBoost raw score \\
+SeqMG-RPI~\cite{dl_seqmg2025}
+ & ESM-2 protein contact graph / multiple RNA views; late fusion
+ & Training loss not specified in reviewed paper
+ & Project-trained ATH948 fold; probability and logit \\
+ProRB~\cite{dl_prorb2026}
+ & ESM-C / RNA-FM; joint interaction operators
+ & Representation alignment, masked-LM and affinity prediction
+ & Author checkpoint; predicted binding free energy \\
+\midrule
+RPcontact~\cite{dl_rpcontact2025}
+ & ESM-2 / ERNIE-RNA; positional cross-attention
+ & Position-resolved contact supervision
+ & Released model; contact map \\
+RPFace~\cite{dl_rpface2026}
+ & Gated protein / RNA views; bidirectional cross-attention
+ & Graded interface-target cross-entropy
+ & Released model; per-position interface profiles \\
+\bottomrule
+\end{tabularx}
+\caption{Methods applied to the six-retron panel, integrating the
+reported learning objective with the sequence representations and
+execution used in this study. The first seven contribute scalar
+pair-level readings; the last two yield position-resolved outputs.
+Author checkpoints and project-trained implementations are not
+equivalent reproductions. None of these outputs measures retron
+RT-DNA synthesis. Detailed release-specific and scoring notes are
+in Appendix~\ref{app:dl:methods}.}
+\label{tab:dl_method_summary_main}
+\end{table}
+
+\section{Score decomposition and genomic-pair controls}
+\label{app:dl:scoring}
+
+For the complete $6\times6$ matrix
+$M_{ij}=\mu+r_i+c_j+e_{ij}$, the unadjusted
+sums of squares are
+\begin{equation}
+SS_{\rm RT}=6\sum_i r_i^2,\quad
+SS_{\rm RNA}=6\sum_j c_j^2,\quad
+SS_{\rm pair}=\sum_{ij}e_{ij}^2.
+\end{equation}
+These quantify variation of model outputs, not the
+learned importance of either molecule. The residual
+has 25 of 35 degrees of freedom, so even independent
+unstructured scores can have a large residual share.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ZHMolGraph arm & RT (\%) & ncRNA (\%) & Pair (\%) \\
+\midrule
+NPInter2, recovered normalization & 17.6 & 74.6 & 7.8 \\
+NPInter2, shipped normalization & 4.8 & 92.0 & 3.3 \\
+RPI7317, recovered normalization & 26.0 & 14.4 & 59.6 \\
+RPI7317, shipped normalization & 69.5 & 24.3 & 6.3 \\
+\bottomrule
+\end{tabular}
+\caption{Variance shares for each ZHMolGraph arm's
+mean matrix over five author-released fold checkpoints.
+These are score components, not modality weights;
+decomposition after averaging is not identical to averaging
+per-fold decompositions.}
+\label{tab:dl_zhmolgraph_components}
+\end{table}
+
+For one arm, the apparent pair share changed from
+59.6\% on probability scale to 6.7\% on logit scale,
+without changing within-row rankings. Rank reversals
+offer a complementary monotone-scale-invariant
+diagnostic, but cannot establish correct recognition.
+
+In an exactly additive matrix all six RTs rank RNAs
+in the same order: genomic Recall@1 is $1/6$ and
+MRR is $H_6/6$. Every one-to-one RNA assignment
+has an identical total score. Thus the assignment
+test cancels RT and RNA marginals, although
+nonlinear score transformations can still alter ranks.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Compared views & Best genomic rank & Relabellings at least as good & Exact $p$ \\
+\midrule
+13 primary views & 8 & 96/720 & 0.1333 \\
+18 native readings & 8 & 117/720 & 0.1625 \\
+12 probability readings & 8 & 88/720 & 0.1222 \\
+6 non-probability readings & 29 & 163/720 & 0.2264 \\
+\bottomrule
+\end{tabular}
+\caption{Joint ncRNA-label relabelling over all
+720 assignments; the same relabelling was applied
+to every compared view. An individual assignment
+rank is not itself a $p$-value. The test assumes
+exchangeability of RNA labels.}
+\label{tab:dl_joint_relabelling}
+\end{table}
+
+% Upstream receipts: additive_decomposition.json,
+% ASSIGNMENT_NULL.tsv, sr12_joint_relabelling_test.tsv.
+% Reproduce statistics from full-precision scores.
+
+\section{Checkpoint variation and representation checks}
+\label{app:dl:implementation}
+
+In IPMiner, SeqMG-RPI, RPIPred and ZHMolGraph,
+the separate molecular encoders were partner-invariant
+by architecture or at the checked numerical precision.
+Any pair dependence of these representations therefore
+entered at or after fusion. This does not mean their
+final outputs lacked pair effects.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ZHMolGraph arm & RT marginal & RNA marginal & All cells & Pair residuals \\
+\midrule
+NPInter2 recovered & 0.60 & 0.47 & 0.53 & 0.17 \\
+NPInter2 shipped & 0.73 & 0.60 & 0.61 & 0.06 \\
+RPI7317 recovered & 0.73 & 0.20 & 0.63 & 0.22 \\
+RPI7317 shipped & 0.87 & 0.07 & 0.29 & 0.02 \\
+\bottomrule
+\end{tabular}
+\caption{Median Kendall rank correlation among
+five author fold checkpoints, computed across
+their ten pairwise comparisons for each arm.
+Fold variation is distinct from seed or
+feature-variant variation.}
+\label{tab:dl_zhmolgraph_stability}
+\end{table}
+
+Padding audits found substantial attention mass on
+padded positions in the released RPIPred W1
+(60.3--78.6\% under real-protein-row averaging)
+and ProRB (37.5--61.5\% across the recorded directions).
+These are implementation-specific observations;
+attention mass does not verify molecular contacts
+or explain score rankings causally.
+
+\section{Conditional model: evaluation provenance and controls}
+\label{app:dl:conditional}
+
+The adapted guide-RNA model of Ruffolo et al.\
+\cite{ruffolo2025design} used a frozen ESM-2 t6/8M
+protein encoder, a cross-attentive RNA decoder,
+and 705,930 trainable parameters excluding the encoder.
+Loss was the mean negative log-likelihood per
+unmasked RNA token.
+
+The pilot corpus contained 12,720 genomic records,
+11,528 distinct RTs, 10,471 distinct RNA sequences,
+and 11,671 distinct RT--RNA sequence pairs.
+The 3,521 genomic groups were split
+10,180/1,272/1,268 across train/validation/test,
+but 16 test records duplicated exact training pairs.
+The 400-locus 2AFC evaluation reused loci across
+139,172 different-family and 20,336 same-family
+ordered comparisons (the latter excludes 92
+byte-identical-ncRNA comparisons). Moreover, 19.5\%
+of test rows have a same-family neighbour with
+sequence containment at least 0.9 within the test set.
+Neither seeds nor pairwise comparisons are
+independent biological replicates.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Family withheld & Held-out-family LOCO & Group-matched control \\
+\midrule
+TypeIB1 & $0.6017\pm0.0217$ & $0.7419\pm0.0084$ \\
+TypeIIIA3 & $0.5363\pm0.0274$ & $0.6115\pm0.0185$ \\
+TypeIV & $0.5020\pm0.0380$ & $0.7136\pm0.0348$ \\
+TypeXIII\_Mx65 & $0.6474\pm0.0161$ & $0.7391\pm0.0241$ \\
+\bottomrule
+\end{tabular}
+\caption{Same-family RT-choice for four held-out-family
+experiments (LOCO in the producer artefacts), compared
+with controls removing the same number of training
+\emph{groups}, not necessarily the same number of
+training rows. The evaluation family remained
+represented in each control. Mean $\pm$ SD reflects
+three model initialisations for one removal draw per
+main arm, not independent sampling uncertainty.
+Within each family the two arms share evaluation loci.}
+\label{tab:dl_conditional_lofo_app}
+\label{tab:dl_conditional_lofo}
+\end{table}
+
+The group-matched removals matched 63, 95, 48 and 64
+training groups, respectively, but not training-row counts:
+for TypeIB1, 454 rows were removed in the LOCO arm
+versus 285 in the group-matched arm. TypeXIII\_Mx65's
+group-matched draw retained 282 of 315 family rows
+after removing 33 within-family rows.
+An additional TypeIB1 \emph{row-matched} control,
+not available for the other families, gave
+RT-choice $0.7113\pm0.0260$ and involved three
+independent removal draws. It is distinct from
+the group-matched TypeIB1 value $0.7419\pm0.0084$.
+The \texttt{rand\_TypeIV\_s2} checkpoint has a
+flagged unexplained validation-loss outlier and
+should be included in audit reports, not treated
+as an independent population-level replicate.
+The per-family evaluations use different matrices
+(114$^2$, 82$^2$, 78$^2$, 73$^2$): their scores
+must not be directly subtracted from the
+400-locus in-domain evaluation.
+
+A 128-target protein-substitution control gave
+mean RNA NLL 1.2115 for the genomic RT,
+1.2727 for within-family substitutes, 1.5550
+for different-family RTs, 1.4129 for non-retron
+RTs and 1.7316 for unrelated non-RT proteins.
+Zeroed protein representations gave 2.7599;
+this off-distribution manipulation is not a
+biologically validated negative control.
+
+Two auxiliary training explorations were
+inconclusive: an RNA dot-bracket objective
+changed pooled RT-choice by $-0.0010$ in the
+reported configuration, while one contrastive
+recipe altered several training choices and
+reduced RT-choice from 0.9532 to 0.9072.
+They cannot establish that RNA structure or
+contrastive learning is intrinsically unhelpful.
+
+\section{Experimental activity labels: minimum controls}
+\label{app:dl:assay}
+
+A future $6\times6$ RT-DNA readout needs independent
+replicates, cognate positives, no-RT/no-RNA controls,
+template-carryover checks and appropriate confirmation
+of product identity, RNA integrity and protein recovery.
+A catalytically inactive RT provides an additional
+control where feasible. Unmeasured combinations are
+not functional negatives; comparisons of alternative
+product yields, not genomic pairing alone, are needed
+to assess selectivity and orthogonality
+\cite{buffington2025,khan2025}.
