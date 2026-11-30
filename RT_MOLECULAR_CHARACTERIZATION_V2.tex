@@ -688,6 +688,27 @@ from it; whether to make any orientation claim is therefore a scientific
 decision rather than an asset limitation, and none is made here. A model
 confidence score remains a measure of confidence and not of accuracy.
 
+\paragraph{Ambiguous residues gap the models, and position-anchored readouts
+must index accordingly.} The structure predictor omits positions carrying an
+ambiguous residue code rather than modelling them, so a predicted model of such
+a sequence is shorter than its input by exactly the count of those positions.
+Verification across 108 predictions confirmed this as the sole cause of every
+length discrepancy observed, with the deficit equal to the ambiguous-residue
+count in each case and the sequence self-checks passing. The resulting numbering
+is \textbf{gapped and not shifted}: retained residues keep the numbering of the
+registered sequence, and only the omitted positions are absent. Any readout that
+maps a structural observation onto a profile coordinate is therefore valid
+provided it indexes by author residue number, and silently wrong if it indexes
+by offset into the model --- the same error that, uncorrected, returned a
+coverage of $0.789$ for the TOPRIM recovery above in place of its true 213 of
+213. Exposure in the structural panel is \textbf{14 of 764 proteins
+($1.8\%$)} across 11 redundancy clusters, none of them among the 28 proteins
+carrying predictions from both predictors, and the superposition-based endpoints
+are unaffected because they align geometry rather than index positions. The
+affected proteins are retained with author-number indexing rather than
+excluded, since exclusion on a property of the prediction method would remove
+sequences for a reason unrelated to the biology under test.
+
 % =====================================================================================
 \section{Investigation V: evolutionary placement}
 \label{rtmol:sec:tree}
