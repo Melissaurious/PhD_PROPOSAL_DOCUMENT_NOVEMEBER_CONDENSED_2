@@ -1,0 +1,14 @@
+panel	population	arm	direction	design	mean	sd	n_seeds	what_the_sd_is	n_comparisons	per_seed
+a	in_domain_400_loci	different_family	fix_ncRNA_choose_RT		0.9839	0.0013	5	initialisation spread, five model seeds	139172	0.9838;0.9837;0.9836;0.9825;0.9861
+a	in_domain_400_loci	different_family	fix_RT_choose_ncRNA		0.9304	0.0069	5	initialisation spread, five model seeds	139172	0.9327;0.9183;0.9344;0.9348;0.932
+a	in_domain_400_loci	same_family	fix_ncRNA_choose_RT		0.8081	0.0139	5	initialisation spread, five model seeds	20336	0.8201;0.7997;0.8029;0.8252;0.7927
+a	in_domain_400_loci	same_family	fix_RT_choose_ncRNA		0.6035	0.0067	5	initialisation spread, five model seeds	20336	0.6113;0.6001;0.5963;0.61;0.5998
+b	heldout_family:TypeIB1	loco	fix_ncRNA_choose_RT	n_test_rows=114;rows_removed=454;groups_removed=63;family_rows_left_in_train=0	0.6017	0.0217	3	initialisation spread, one removal draw	12996	0.6242;0.581;0.6
+b	heldout_family:TypeIB1	rand	fix_ncRNA_choose_RT	n_test_rows=114;rows_removed=285;groups_removed=63;family_rows_left_in_train=454	0.7419	0.0084	3	initialisation spread, one removal draw	12996	0.7505;0.7416;0.7337
+b	heldout_family:TypeIB1	rowmatch	fix_ncRNA_choose_RT	TypeIB1 only; three INDEPENDENT removal draws	0.7113	0.026	3	spread across independent removal draws	12996	0.7383;0.7092;0.6864
+b	heldout_family:TypeIIIA3	loco	fix_ncRNA_choose_RT	n_test_rows=82;rows_removed=331;groups_removed=95;family_rows_left_in_train=0	0.5363	0.0274	3	initialisation spread, one removal draw	6724	0.5443;0.5588;0.5057
+b	heldout_family:TypeIIIA3	rand	fix_ncRNA_choose_RT	n_test_rows=82;rows_removed=428;groups_removed=95;family_rows_left_in_train=331	0.6115	0.0185	3	initialisation spread, one removal draw	6724	0.6112;0.5931;0.63
+b	heldout_family:TypeIV	loco	fix_ncRNA_choose_RT	n_test_rows=78;rows_removed=315;groups_removed=48;family_rows_left_in_train=0	0.502	0.038	3	initialisation spread, one removal draw	6084	0.4613;0.5364;0.5082
+b	heldout_family:TypeIV	rand	fix_ncRNA_choose_RT	n_test_rows=78;rows_removed=187;groups_removed=48;family_rows_left_in_train=315	0.7136	0.0348	3	initialisation spread, one removal draw	6084	0.7513;0.707;0.6827
+b	heldout_family:TypeXIII_Mx65	loco	fix_ncRNA_choose_RT	n_test_rows=73;rows_removed=315;groups_removed=64;family_rows_left_in_train=0	0.6474	0.0161	3	initialisation spread, one removal draw	5329	0.652;0.6294;0.6607
+b	heldout_family:TypeXIII_Mx65	rand	fix_ncRNA_choose_RT	n_test_rows=73;rows_removed=314;groups_removed=64;family_rows_left_in_train=282	0.7391	0.0241	3	initialisation spread, one removal draw	5329	0.7192;0.7659;0.7321

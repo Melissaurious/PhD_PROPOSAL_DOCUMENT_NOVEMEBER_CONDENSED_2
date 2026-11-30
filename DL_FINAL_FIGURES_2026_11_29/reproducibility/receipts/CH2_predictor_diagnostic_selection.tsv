@@ -1,0 +1,5 @@
+rank	view_id	method	arm	decomposed_scale	scale_is_native	ss_pct_RT	ss_pct_ncRNA	max_main_effect_ss_pct	ss_pct_pair_specific	recall_at_1_rt_to_ncrna_full	selected
+1	A01L	CORAL	author-trained coral-epoch-9, PRE-SOFTMAX class contrast	logit	1	10.681772341626305	83.2797852622069	83.2797852622069	6.038442396166801	0.16666666666666666	YES
+2	A15	ProRB	affinity head, author checkpoint (HF ymaaaa/ProRB)	kcal_per_mol	1	77.71167547859265	22.187647515513493	77.71167547859265	0.10067700589385245	0.16666666666666666	
+3	A12R	lncrnaPI	DACC + ESM-2 t30, 928 features (main), NATIVE RawFormulaVal (pre-sigmoid)	catboost_raw_logodds	1	50.53978031025744	36.747912389794095	50.53978031025744	12.712307299948455	0.5	
+4	A09	RPIPred	W2 ProteinBERT encoding	probability	1	12.04494767458555	26.551029003123624	26.551029003123624	61.40402332229083	0.3333333333333333	
