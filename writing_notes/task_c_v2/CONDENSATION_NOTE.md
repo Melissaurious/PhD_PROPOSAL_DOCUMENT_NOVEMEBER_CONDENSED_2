@@ -40,5 +40,5 @@ No new analysis.
 - Layout: caption set in footnotesize; figures built at 145 x 148 mm so figure and caption fit one page.
 
 ## Layout
-Compiled in an isolated copy of main (taskb-tex, no network): 113 pages; this chapter occupies
-pages 60-71 (12 pages). Remaining float and reference warnings are in other chapters.
+Compiled in an isolated copy of main (taskb-tex, no network): 111 pages; this chapter occupies
+pages 58-69 (12 pages; main at afe293b). Remaining float and reference warnings are in other chapters.

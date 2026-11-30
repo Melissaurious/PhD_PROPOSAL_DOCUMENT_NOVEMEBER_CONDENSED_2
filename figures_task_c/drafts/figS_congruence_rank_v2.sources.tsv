@@ -2,10 +2,10 @@ field	value
 figure	figS_congruence_rank_v2
 width_mm	145.00
 height_mm	148.00
-built_utc	2026-11-30T08:11:30Z
-built_on_commit	b7fa68d
+built_utc	2026-11-30T08:26:09Z
+built_on_commit	9893aaa
 plotting_script	figures_task_c/src/fig2_congruence_comparator_v2.py
-plotting_script_sha256	6bbcd0cbfc965ba3832b335c2cbec2785147ead629d9e138cd7b2aa78522bfae
+plotting_script_sha256	0530395b9185adbc8f1728d307a558bd938d7510501b6488e6645cd66fdf3017
 new_computation	NONE - stored values of the two tables only
 source::per_group	REVIEW/mi_pair_2026-11-19/tables/P08_triangulation.tsv sha256=7226098db0acc4aa20c71ef7b149703e0502dd46548f993c5e41467f03ee7119
 source::stratum_meta	REVIEW/mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv sha256=6121b7c2f7ecc766e0c077a977324524ca411266dc54ef8682497dc307ba31a1

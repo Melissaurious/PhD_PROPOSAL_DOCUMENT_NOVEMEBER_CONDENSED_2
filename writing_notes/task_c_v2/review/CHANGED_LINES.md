@@ -115,3 +115,43 @@ index 2695716..62660b2 100644
 +\label{fig:taskc:supp-rank}
 +\end{figure}
 ```
+
+## Fixes after re-review of 9893aaa (relative to 9893aaa)
+```diff
+diff --git a/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex b/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
+index 62660b2..abc1d95 100644
+--- a/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
++++ b/TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex
+@@ -148,2 +148,3 @@ neighbour ($\Delta r=-0.110$; 95\,\% interval $-0.163$ to $-0.066$).
+-Fourteen of the 15 point estimates were negative, and both the median
+-group and the mean without the two most extreme groups agree. Keeping one comparator group per RNA
++Fourteen of the 15 point estimates were negative
++(median $-0.082$; $-0.084$ without the two most extreme groups, 12 of 13
++negative). Keeping one comparator group per RNA
+@@ -164,2 +165,3 @@ predicted operon, $\Delta r$ was near zero or positive; these groups are
+-too few and too heterogeneous to test the operon prediction. A retrieval
+-test pointed the same way: when a neighbouring protein replaced the RT
++too few and too heterogeneous to test the operon prediction.
++
++A retrieval test also favoured the neighbour: when a neighbouring protein replaced the RT
+@@ -206 +208 @@ subset of the in-operon set). Rank correlations give the same result
+-(Fig.~\ref{fig:taskc:supp-rank}). Operon membership is predicted, not
++(\cref{fig:taskc:supp-rank}). Operon membership is predicted, not
+@@ -399 +401 @@ Activity of genomic combinations\\
+-Layout as in Fig.~\ref{fig:taskc:m4-congruence}, with $\Delta\rho$, the
++Layout as in \cref{fig:taskc:m4-congruence}, with $\Delta\rho$, the
+@@ -403 +405,4 @@ groups; no per-group ranges were produced on this scale.
+-groups.}
++groups. On this scale 12 of 15 in-operon estimates are negative. All four
++exploratory groups are positive; as in \cref{fig:taskc:m4-congruence} they
++are too few and too heterogeneous to test whether operon position
++matters.}
+diff --git a/figures_task_c/src/fig2_congruence_comparator_v2.py b/figures_task_c/src/fig2_congruence_comparator_v2.py
+index a3aa101..572a769 100644
+--- a/figures_task_c/src/fig2_congruence_comparator_v2.py
++++ b/figures_task_c/src/fig2_congruence_comparator_v2.py
+@@ -76 +76,2 @@ def build(stem, key, rank):
+-                    ha="left", va="center", fontsize=9.0, fontweight="bold")
++                    ha="left", va="center", fontsize=9.0, fontweight="bold",
++                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))
+```

@@ -62,3 +62,10 @@ RNA-identical with difference	201	201	OK	TASK_C_architecture_2026-11-24/g1g2_ext
 exact combinations	43255	43255	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O01_redundancy_ladder.tsv	d335b503307cf4ab
 stringent combinations	6374	6374	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O01_redundancy_ladder.tsv	d335b503307cf4ab
 stringent RT 30% clusters	226	226	OK	TASK_C_evolution_2026-11-24/observed_pair_v1/tables/O01_redundancy_ladder.tsv	d335b503307cf4ab
+in-operon median delta r	-0.082	-0.082	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa
+weighted delta r without two most extreme groups	-0.0837067	-0.0837	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa
+groups in that trimmed set	13	13	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa
+negative in that trimmed set	12	12	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa
+in-operon negative delta rho	12	12	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa
+exploratory groups	4	4	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa
+exploratory positive delta rho	4	4	OK	mi_pair_2026-11-19/tables/P08_triangulation.tsv	7226098db0acc4aa

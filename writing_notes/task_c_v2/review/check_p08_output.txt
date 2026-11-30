@@ -1,0 +1,87 @@
+rows 60  tested 22  eligible 19
+
+== frac_in_operon of eligible groups (gap check 0.60-0.83)
+  0.036  Ec107_like        grp_3a49c49de5n=  28  scope=other
+  0.138  TypeIC1_IC2       grp_01ad3a1719n=  29  scope=other
+  0.207  Ec107_like        grp_3b84b5a471n=  53  scope=other
+  0.517  TypeIA_IIAI       grp_9b2d2c6bf5n=  29  scope=in_operon
+  0.833  TypeIIIA1         grp_87b043ce83n=  30  scope=in_operon
+  0.865  TypeXIIIB_Ne144   grp_cf5cd508cfn=  52  scope=in_operon
+  0.885  TypeIIIA3         grp_0d24ad0a7bn=  96  scope=in_operon
+  0.921  TypeIA_IIAI       grp_a723c84154n=  38  scope=in_operon
+  0.959  TypeIIIA2         grp_bf9ebbd322n=  49  scope=in_operon
+  0.960  TypeIB2           grp_00ca3356dan=  75  scope=in_operon
+  0.968  TypeIC1_IC2       grp_5e571aac37n=  62  scope=in_operon
+  0.969  TypeIC1_IC2       grp_ea0fd77dd8n=  32  scope=in_operon
+  0.970  Ec107_like        grp_e923de949en=  33  scope=in_operon
+  0.973  Ec107_like        grp_8934928ea3n= 111  scope=in_operon
+  0.979  TypeIB1           grp_296aee96aen=  48  scope=in_operon
+  1.000  Ec107_like        grp_6a0a36f2f9n=  38  scope=in_operon
+  1.000  TypeIA_IIAI       grp_bd75556febn=  56  scope=in_operon
+  1.000  TypeIA_IIAI       grp_43257b228fn=  44  scope=in_operon
+  1.000  TypeIA_IIAI       grp_12a77c300en=  28  scope=in_operon
+
+== IN-OPERON (sorted by delta_r): 15 groups, 9 families, 792 tips
+family	group	n_tips	r_RT_RNA	r_NB_RNA	delta_r	delta_r_sub_lo	delta_r_sub_hi	delta_rho	verdict	mean_d_RT	sd_d_RT	mean_d_RNA	sd_d_RNA	mean_d_NB	sd_d_NB	rt_aln_cols	nc_aln_cols	nb_aln_cols	r_RT_NB
+TypeIC1_IC2	grp_ea0fd77dd8	32	0.3144	0.8265	-0.512	-0.7163	-0.3591	-0.2766	NEIGHBOUR_EXCEEDS_RT	0.4863	0.0893	0.4533	0.1092	0.6276	0.1384	178	130	445	0.5162
+Ec107_like	grp_e923de949e	33	0.4685	0.7727	-0.3042	-0.4842	-0.0026	-0.2231	NEIGHBOUR_EXCEEDS_RT	0.5462	0.1478	0.4959	0.1611	0.5458	0.171	196	184	161	0.5504
+TypeIIIA3	grp_0d24ad0a7b	96	0.4315	0.6142	-0.1826	-0.2465	-0.1011	-0.164	NEIGHBOUR_EXCEEDS_RT	0.5961	0.0655	0.5651	0.0713	0.7168	0.0786	379	258	411	0.6944
+TypeIB2	grp_00ca3356da	75	0.6716	0.7979	-0.1263	-0.1718	-0.0868	-0.2051	NEIGHBOUR_EXCEEDS_RT	0.6106	0.095	0.4812	0.0925	0.581	0.0976	361	170	740	0.8336
+Ec107_like	grp_6a0a36f2f9	38	0.8283	0.9316	-0.1032	-0.1812	0.0158	-0.0208	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.4981	0.1749	0.4722	0.1887	0.516	0.1748	203	185	353	0.8527
+TypeXIIIB_Ne144	grp_cf5cd508cf	52	0.3978	0.4881	-0.0904	-0.2008	0.0595	-0.0165	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.5448	0.1006	0.5196	0.0879	0.506	0.0976	486	223	547	0.4191
+TypeIA_IIAI	grp_12a77c300e	28	0.6128	0.6994	-0.0867	-0.1713	-0.0154	-0.2676	NEIGHBOUR_EXCEEDS_RT	0.6173	0.091	0.5525	0.1147	0.7122	0.1257	302	153	302	0.8291
+TypeIA_IIAI	grp_43257b228f	44	0.5358	0.6178	-0.082	-0.1401	-0.0256	-0.0981	NEIGHBOUR_EXCEEDS_RT	0.5958	0.0549	0.5446	0.0702	0.7336	0.0663	308	157	310	0.7338
+TypeIIIA2	grp_bf9ebbd322	49	0.5023	0.5826	-0.0803	-0.1744	-0.0006	-0.0708	NEIGHBOUR_EXCEEDS_RT	0.5916	0.0667	0.565	0.0781	0.7001	0.0757	341	210	278	0.7008
+TypeIA_IIAI	grp_bd75556feb	56	0.7996	0.8787	-0.0791	-0.1066	-0.0552	-0.1169	NEIGHBOUR_EXCEEDS_RT	0.5545	0.1424	0.4831	0.1487	0.6777	0.1869	293	158	317	0.9356
+Ec107_like	grp_8934928ea3	111	0.8781	0.956	-0.0778	-0.1223	-0.0345	-0.0434	NEIGHBOUR_EXCEEDS_RT	0.4779	0.2267	0.4988	0.2075	0.5	0.1986	230	170	313	0.9149
+TypeIIIA1	grp_87b043ce83	30	0.5008	0.559	-0.0581	-0.1494	0.1059	0.0102	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.5835	0.0547	0.5843	0.0752	0.7253	0.0567	340	139	282	0.5954
+TypeIB1	grp_296aee96ae	48	0.438	0.4792	-0.0412	-0.1235	0.0339	-0.0574	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.6145	0.0704	0.4758	0.0921	0.5966	0.083	316	151	444	0.8133
+TypeIC1_IC2	grp_5e571aac37	62	0.6863	0.7117	-0.0254	-0.099	0.0539	0.0204	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.582	0.1089	0.4603	0.1005	0.5769	0.1205	320	130	170	0.6478
+TypeIA_IIAI	grp_a723c84154	38	0.4414	0.3599	0.0816	-0.0453	0.1734	0.1379	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.5588	0.1009	0.4055	0.1078	0.679	0.1262	310	152	543	0.7654
+
+== OUTSIDE / MIXED: 4 groups, 3 families, 139 tips
+family	group	n_tips	r_RT_RNA	r_NB_RNA	delta_r	delta_r_sub_lo	delta_r_sub_hi	delta_rho	verdict	mean_d_RT	sd_d_RT	mean_d_RNA	sd_d_RNA	mean_d_NB	sd_d_NB	rt_aln_cols	nc_aln_cols	nb_aln_cols	r_RT_NB
+Ec107_like	grp_3b84b5a471	53	0.9385	0.946	-0.0075	-0.019	0.0046	0.0795	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.3737	0.2596	0.398	0.2739	0.4499	0.3165	268	159	219	0.9758
+Ec107_like	grp_3a49c49de5	28	0.8599	0.8715	-0.0117	-0.0186	0.0185	0.0336	INDISTINGUISHABLE_FROM_CO_INHERITANCE	0.1186	0.208	0.1044	0.2075	0.1299	0.2325	258	159	620	0.993
+TypeIA_IIAI	grp_9b2d2c6bf5	29	0.8355	0.7358	0.0997	0.0224	0.1819	0.1164	RT_EXCEEDS_NEIGHBOUR	0.4632	0.2159	0.354	0.1595	0.5005	0.2312	187	158	229	0.8782
+TypeIC1_IC2	grp_01ad3a1719	29	0.6222	0.417	0.2052	0.1248	0.3196	0.4504	RT_EXCEEDS_NEIGHBOUR	0.5778	0.101	0.5005	0.0953	0.6532	0.1223	536	130	246	0.728
+
+== verdict vs subsample interval (in-operon + outside)
+  mismatches: 0
+
+== digitised panel (b) vs P08 (in-operon, sorted)
+  max abs difference: 0.0005
+
+== robustness of the in-operon summary (descriptive, no resampling)
+  median delta_r -0.0820; unweighted mean -0.1178
+  weighted mean without two most negative groups: -0.0837 (12/13 negative)
+
+== intervals widened by sqrt(f/(1-f)) for f=0.7 (finite-sampling illustration only)
+  TypeIC1_IC2     grp_ea0fd77dd8-0.512 [-0.716,-0.359] -> [-0.824,-0.278] excl0  (NEIGHBOUR_EX)
+  Ec107_like      grp_e923de949e-0.304 [-0.484,-0.003] -> [-0.579,+0.157] incl0  (NEIGHBOUR_EX)
+  TypeIIIA3       grp_0d24ad0a7b-0.183 [-0.246,-0.101] -> [-0.280,-0.058] excl0  (NEIGHBOUR_EX)
+  TypeIB2         grp_00ca3356da-0.126 [-0.172,-0.087] -> [-0.196,-0.066] excl0  (NEIGHBOUR_EX)
+  Ec107_like      grp_6a0a36f2f9-0.103 [-0.181,+0.016] -> [-0.222,+0.079] incl0  (INDISTINGUIS)
+  TypeXIIIB_Ne144 grp_cf5cd508cf-0.090 [-0.201,+0.059] -> [-0.259,+0.139] incl0  (INDISTINGUIS)
+  TypeIA_IIAI     grp_12a77c300e-0.087 [-0.171,-0.015] -> [-0.216,+0.022] incl0  (NEIGHBOUR_EX)
+  TypeIA_IIAI     grp_43257b228f-0.082 [-0.140,-0.026] -> [-0.171,+0.004] incl0  (NEIGHBOUR_EX)
+  TypeIIIA2       grp_bf9ebbd322-0.080 [-0.174,-0.001] -> [-0.224,+0.041] incl0  (NEIGHBOUR_EX)
+  TypeIA_IIAI     grp_bd75556feb-0.079 [-0.107,-0.055] -> [-0.121,-0.043] excl0  (NEIGHBOUR_EX)
+  Ec107_like      grp_8934928ea3-0.078 [-0.122,-0.035] -> [-0.146,-0.012] excl0  (NEIGHBOUR_EX)
+  TypeIIIA1       grp_87b043ce83-0.058 [-0.149,+0.106] -> [-0.198,+0.192] incl0  (INDISTINGUIS)
+  TypeIB1         grp_296aee96ae-0.041 [-0.123,+0.034] -> [-0.167,+0.074] incl0  (INDISTINGUIS)
+  TypeIC1_IC2     grp_5e571aac37-0.025 [-0.099,+0.054] -> [-0.138,+0.096] incl0  (INDISTINGUIS)
+  TypeIA_IIAI     grp_a723c84154+0.082 [-0.045,+0.173] -> [-0.112,+0.222] incl0  (INDISTINGUIS)
+  neighbour-supported groups still excluding 0: 5
+
+== candidate RT overlap between groups of the same family (P06 members; final tips not recorded)
+  Ec107_like      grp_6a0a36f2f9 vs grp_8934928ea3: 0 shared of 38 / 111 candidates
+  Ec107_like      grp_6a0a36f2f9 vs grp_e923de949e: 0 shared of 38 / 33 candidates
+  Ec107_like      grp_8934928ea3 vs grp_e923de949e: 1 shared of 111 / 33 candidates
+  TypeIA_IIAI     grp_12a77c300e vs grp_43257b228f: 0 shared of 28 / 44 candidates
+  TypeIA_IIAI     grp_12a77c300e vs grp_a723c84154: 1 shared of 28 / 38 candidates
+  TypeIA_IIAI     grp_12a77c300e vs grp_bd75556feb: 0 shared of 28 / 56 candidates
+  TypeIA_IIAI     grp_43257b228f vs grp_a723c84154: 0 shared of 44 / 38 candidates
+  TypeIA_IIAI     grp_43257b228f vs grp_bd75556feb: 0 shared of 44 / 56 candidates
+  TypeIA_IIAI     grp_a723c84154 vs grp_bd75556feb: 0 shared of 38 / 56 candidates
+  TypeIC1_IC2     grp_5e571aac37 vs grp_ea0fd77dd8: 1 shared of 62 / 32 candidates

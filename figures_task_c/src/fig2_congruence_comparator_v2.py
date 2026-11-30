@@ -73,7 +73,8 @@ def build(stem, key, rank):
                         ha="right", va="center", fontsize=9.0, color=INK2)
     for yy, txt in headers:
         ax.annotate(txt, (0.015, yy), xycoords=blend(fig.transFigure, ax.transData),
-                    ha="left", va="center", fontsize=9.0, fontweight="bold")
+                    ha="left", va="center", fontsize=9.0, fontweight="bold",
+                    bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))
     for x, txt in ((1.13, "systems"), (1.37, "% in\noperon")):
         ax.annotate(txt, (x, 0.55), xycoords=("axes fraction", "data"), ha="right",
                     va="center", fontsize=9.0, color=MUTED, linespacing=1.0)

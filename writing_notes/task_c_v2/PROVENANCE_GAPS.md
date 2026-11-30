@@ -1,7 +1,7 @@
 # Provenance record
 
 ## Checked against producing tables
-63 checks, 0 mismatches (`NUMBER_VERIFICATION.tsv`; paths relative to the research REVIEW/ directory).
+70 checks, 0 mismatches (`NUMBER_VERIFICATION.tsv`; paths relative to the research REVIEW/ directory).
 Eight producing tables were also byte-identical to their handoff copies.
 
 ## Taken from producer or review notes, not re-derived from a table in this pass
