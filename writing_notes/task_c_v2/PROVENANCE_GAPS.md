@@ -25,7 +25,9 @@ Eight producing tables were also byte-identical to their handoff copies.
 1. The database chapter's final table does not give the 43,255 exact combinations used here (it gives
    326,662 linked observations). An earlier canonical-retron count of exact combinations was 43,252.
    The populations have not been reconciled in this pass.
-2. Figure 2 panel (b): the explanatory text overlaps data points. Reused unchanged.
+2. Resolved 2026-11-30: the three-panel Figure 2 was replaced after independent review
+   (`review/TASK_C_V2_FIG2_CONGRUENCE_REVIEW.md`). The 0/9/6 support verdicts and the outside-operon
+   mean checked in `NUMBER_VERIFICATION.tsv` are no longer quoted in the chapter.
 3. The handoff status file gives 68 queries / 4 groups for the same-genus neighbour retrieval; the
    producing table gives 52 / 3, which the chapter uses.
 4. "Five of 18 testable" includes one family (Type V) whose matching then failed.

@@ -1,0 +1,30 @@
+field	value
+figure	figS_congruence_rank_v2
+width_mm	145.00
+height_mm	148.00
+built_utc	2026-11-30T08:11:30Z
+built_on_commit	b7fa68d
+plotting_script	figures_task_c/src/fig2_congruence_comparator_v2.py
+plotting_script_sha256	6bbcd0cbfc965ba3832b335c2cbec2785147ead629d9e138cd7b2aa78522bfae
+new_computation	NONE - stored values of the two tables only
+source::per_group	REVIEW/mi_pair_2026-11-19/tables/P08_triangulation.tsv sha256=7226098db0acc4aa20c71ef7b149703e0502dd46548f993c5e41467f03ee7119
+source::stratum_meta	REVIEW/mi_pair_2026-11-19/tables/P09_triangulation_meta.tsv sha256=6121b7c2f7ecc766e0c077a977324524ca411266dc54ef8682497dc307ba31a1
+row::grp_ea0fd77dd8	Type I-C1/I-C2; in-operon
+row::grp_12a77c300e	Type I-A/II-A1; in-operon
+row::grp_e923de949e	Ec107-like; in-operon
+row::grp_00ca3356da	Type I-B2; in-operon
+row::grp_0d24ad0a7b	Type III-A3; in-operon
+row::grp_bd75556feb	Type I-A/II-A1; in-operon
+row::grp_43257b228f	Type I-A/II-A1; in-operon
+row::grp_bf9ebbd322	Type III-A2; in-operon
+row::grp_296aee96ae	Type I-B1; in-operon
+row::grp_8934928ea3	Ec107-like; in-operon
+row::grp_6a0a36f2f9	Ec107-like; in-operon
+row::grp_cf5cd508cf	Type XIII-B; in-operon
+row::grp_87b043ce83	Type III-A1; in-operon
+row::grp_5e571aac37	Type I-C1/I-C2; in-operon
+row::grp_a723c84154	Type I-A/II-A1; in-operon
+row::grp_3a49c49de5	Ec107-like; mostly outside
+row::grp_3b84b5a471	Ec107-like; mostly outside
+row::grp_9b2d2c6bf5	Type I-A/II-A1; mostly outside
+row::grp_01ad3a1719	Type I-C1/I-C2; mostly outside
