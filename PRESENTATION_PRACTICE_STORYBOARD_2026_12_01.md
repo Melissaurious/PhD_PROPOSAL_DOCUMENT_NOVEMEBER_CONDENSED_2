@@ -1,6 +1,6 @@
 # PhD proposal — first-practice presentation storyboard
 
-**1 December 2026 — editorial draft, not slides.** This is a rapid build guide based on the full study guide, the externally supplied PROPOSAL_TALK_PLAN_v2.md and the existing scientific chapters. The committee's actual time allocation is not known. A 15-slide route is proposed; for a short practice, combine or move slides 4, 10 and 14 to backup.
+**1 December 2026 — editorial draft, not slides.** This is a rapid build guide based on the full study guide, the externally supplied PROPOSAL_TALK_PLAN_v2.md and the existing scientific chapters. The committee's actual time allocation is not known. A 15-slide route is proposed; for a short practice, combine or move slides 4, 10 and 13 to backup. **Do not remove slide 14: the proposed functional experiment is central to the proposal.**
 
 **One-sentence research story:** We want to understand and predict which retron RT–ncRNA combinations productively make RT-DNA. Mining supplies candidate native associations, molecular analysis suggests determinants and uncertainties, evolutionary controls distinguish lineage history from partner information, models probe correspondence, and experiments must establish productive compatibility and cross-reactivity.
 
