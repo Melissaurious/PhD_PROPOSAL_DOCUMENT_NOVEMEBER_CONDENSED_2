@@ -14,6 +14,20 @@ Random-score check & 0.490\\\bottomrule
 \end{tabular}
 \end{center}
 
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.75cm,every node/.style={font=\scriptsize}]
+\foreach \y/\name/\v in {3/{RNA length}/0.577,2/{3-mer RNA}/0.566,1/{Full RNA sequence}/0.554,0/{Random-score check}/0.490} {
+  \node[anchor=east] at (3.25,\y+0.30) {\name};
+  \fill[teal!50] (3.42,\y) rectangle ({3.42+6*\v},\y+0.55);
+  \node[anchor=west] at ({3.58+6*\v},\y+0.27) {\v};
+}
+\draw[gray,dashed] ({3.42+6*0.5},-0.3)--({3.42+6*0.5},4.0);
+\node[font=\tiny,anchor=west] at ({3.48+6*0.5},3.88) {AUC 0.5 reference};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{AUC on 1,520 valid-genus queries; these are genomic-association rankings, not functional interaction labels.}}\par
+
 \textbf{Layout:} Four bars and a 0.5 reference line, labelled 1,520 valid-genus queries, same-CM-family and same-host-genus RNA decoys.
 
 \textbf{What to say:}
@@ -35,6 +49,12 @@ After characterizing the RT and RNA separately, I asked whether the RT sequence 
 Mean distance correlation & 0.597 & 0.707 & $-0.110$\\\bottomrule
 \end{tabular}
 \end{center}
+
+\par\medskip
+\begin{center}
+\includegraphics[width=0.96\linewidth,height=0.35\textheight,keepaspectratio]{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}
+\end{center}
+\noindent{\footnotesize\emph{Existing Task C figure: RT--RNA evolutionary congruence compared with a linked neighbouring protein. The neighbour is a shared-history comparator, not a verified non-binder.}}\par
 
 \textbf{Layout:} A simple [neighbour CDS][RT][ncRNA] genomic cassette and the source \texttt{\detokenize{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}}. Circle the comparison, not just either correlation.
 
@@ -58,6 +78,12 @@ RT groups at 80\% identity & 2.6\%\\
 RT groups at 95\% identity & 0.07\%\\\bottomrule
 \end{tabular}
 \end{center}
+
+\par\medskip
+\begin{center}
+\includegraphics[width=0.96\linewidth,height=0.35\textheight,keepaspectratio]{figures_task_c/drafts/fig3_mi_null_ladder_v2.pdf}
+\end{center}
+\noindent{\footnotesize\emph{Existing Task C figure: mean MI dependence after increasingly ancestry-preserving RNA relabellings. Restricted nulls also reduce effective power.}}\par
 
 \textbf{Layout:} Use the source MI null-ladder figure \texttt{\detokenize{figures_task_c/drafts/fig3_mi_null_ladder_v2.pdf}}. Add a protein-domain ruler showing 191 aligned RT core positions tested and the experimentally implicated Ec86 255--320 binding-associated fragment omitted.
 
