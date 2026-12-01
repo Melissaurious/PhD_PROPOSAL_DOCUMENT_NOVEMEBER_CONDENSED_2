@@ -1,0 +1,48 @@
+# Retron RT--ncRNA compatibility — PhD proposal presentation study guide
+
+**Latest reading entry point in Overleaf:** \`PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex\` (repository root).
+
+This is a **standalone 10-chapter study document**, not a slide deck and not a replacement for the thesis. It is designed for detailed preparation before selecting the scientific results and visuals that belong in a committee-facing proposal presentation. It has approximately 15,000 words of LaTeX study content, plus references.
+
+## How to read
+
+1. Synchronize/pull the GitHub repository into your Overleaf project.
+2. In Overleaf project Settings, choose \`PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex\` as **Main document**.
+3. Recompile and read the resulting guide PDF.
+4. To return to the edited proposal, set Main document back to \`Thesis_PROPOSAL_COMPACT_REVIEW_V3.tex\`. To return to the original thesis, choose \`Thesis.tex\`.
+
+No original chapter, appendix, or previous main document was overwritten. The new file includes only this study guide and its bibliography. It uses the two existing cleaned thesis BibTeX files and \`STUDY_GUIDE_REFERENCES.bib\`.
+
+## Chapter map
+
+1. Research argument, evidence hierarchy, hypotheses and outcomes.
+2. Retron biological mechanism; published cross-reactivity; experiment/data distinction; language analogy matrices.
+3. Mining and resource construction; HMMs/CMs; unit ladder, provenance and dataset discrepancies.
+4. RT molecular characterization: Q1/Q2, region X mapped motif, fusion/structure/phylogeny controls.
+5. ncRNA characterization: reference coverage, CM operating point, boundaries, RNAfold, covariation, barcode-design priors.
+6. Native correspondence: retrieval AUC, neighbouring-protein control, MI and lineage-preserving nulls, power and omitted RT regions.
+7. Study I: representations, additive score effects, 6x6 retrieval, Recall@1/MRR and assignment-test mathematics.
+8. Study II: conditional likelihood, teacher-forced NLL, 2AFC, group holdouts and generalization.
+9. Functional endpoint, assay controls, selectivity/orthogonality, experimental panel, collaborative contributions and 30-month milestone plan.
+10. Defense preparation, vocabulary, question/answer practice, visual evidence inventory, literature and unresolved evidence checks.
+
+Each chapter ends with **Evidence boundary**, **What to master**, **Visual evidence to consider** and a **Transition**. These are planning notes, not draft slides.
+
+## Important scientific status constraints
+
+- Genomic association is not direct binding, RT-DNA production or orthogonality.
+- The two language-analogy tables illustrate classification difficulty; they are not real data. Their off-diagonal alternatives remain unknown, not functional negatives.
+- The six-system experimental full cross-pair matrix is proposed, not documented as completed by the thesis.
+- The internal barcode workflow code, performance thresholds and actual laboratory product measurements have not been verified from accessible files. Descriptions of that workflow are explicitly conceptual.
+- No single definitive final model-ready, functionally validated RT--ncRNA pair count is asserted. Chapter populations have different selection rules; the historic 30,924-pair set was already used for modelling, so it is not an untouched confirmatory split.
+- Literature claims are attributed using existing thesis bibliography entries and two additional checked journal citations. Published Mva1/Efe1 cross-use comes from a cell-based editing reporter, not direct purified binding tests.
+
+## Source basis and limitations
+
+This guide was drafted against the original six chapters on GitHub, the original November 2026 proposal notes, the project dataset catalogue/register, and external papers including Mestre et al., the Ec86 thumb binding study, Crawford et al. on Eco1 ncRNA variants, Buffington et al. on cross-reactivity, Ruffolo et al. on OpenCRISPR, Horlacher et al. on protein--RNA benchmark bias and Han/Shipman on Detectrons.
+
+**Validation performed:** All ten modules and the main file are present on GitHub; all source-level \`\\cite{}\` keys, internal equation/reference labels, environment delimiters and brace balances were checked. **A complete Overleaf PDF build, table wrapping and printed page count remain unverified.** The study is a scientific preparation document, not an independently audited new experimental result.
+
+## Later presentation planning
+
+After reading, reduce each study section to: question, purpose, one key result, its main control, what was learned, and the next decision. Choose visual material only after deciding what the committee must understand. Do not turn every method, parameter or bibliography item into a slide.
