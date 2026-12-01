@@ -1,3 +1,18 @@
+# One Overleaf Main document for the complete presentation guide
+
+**Recommended for studying everything in one PDF:** set `PRESENTATION_STUDY_GUIDE_MAIN_PRACTICE_V2.tex` as the Overleaf Main document.
+
+That main now includes **all 31 current and historical study-guide modules** in three explicitly marked parts, with a front-page reader map explaining what to study versus project:
+
+- **Part I — Current reviewed slides and speaking explanations:** 15/18-slide selection maps, committee review, retron mechanism and hypotheses, database, RT, ncRNA, native correspondence, DL Studies I/II, proposed RT-DNA experimental matrix, synthesis.
+- **Part II — Scientific reference:** the original ten detailed explanatory chapters, in biological order, for methods, rationale, exact evidence boundaries, experimental design and committee questions.
+- **Part III — Historical alternatives:** prior practice notes, older ready-to-present scripts, expanded workbook and original talk plans. These are preserved for reference, **not** automatically added to the projected talk.
+
+All content is pulled into the same compiled document through existing `\include{...}` modules. **No thesis source chapters or original script modules were overwritten by this change.** `PRESENTATION_REFINED_SLIDES_MAIN_2026_12_01.tex` remains an optional **shorter PDF** containing only the reviewed slides and their scripts. Both are report-class study documents, not final Beamer slides.
+
+**Overleaf:** Pull/sync GitHub, choose Practice V2 in Menu → Main document, then compile and use the table of contents to navigate. This is a much longer compilation than the focused guide; final rendering has not been verified in Overleaf.
+
+---
 # Current presentation guide — consolidated reading order (1 December 2026)
 
 **Use [`PRESENTATION_REFINED_SLIDES_MAIN_2026_12_01.tex`](../PRESENTATION_REFINED_SLIDES_MAIN_2026_12_01.tex) as the Overleaf Main document for slide refinement and study.**
