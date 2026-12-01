@@ -27,6 +27,37 @@ Retrons are a useful example of a protein--RNA relationship in which the relevan
 \end{quote}
 \textbf{Key distinction:} The canonical msr/msd, a1/a2 and branching-G architecture is a useful reference model, but is not proven identical in all candidate retrons. Cite the published biology in \cite{simon2019,mestre2020,buffington2025}.
 
+\section*{OPEN-1M (CORE) -- How does a retron produce RNA-linked DNA?}
+\textbf{Slide title:} \emph{Retron RTs use structured RNA as a primer and template to generate RT-DNA.}
+
+\textbf{Slide visual:} Show three distinct molecular states: the candidate precursor RNA, the priming and reverse-transcription reaction, and the resulting RNA--DNA product. Label the canonical \emph{msr} and \emph{msd} elements, the a1/a2 complementary region and the branching guanosine. Use a genuine published mechanism drawing if one is available and properly attributed; the teaching diagram below is a simplification, \emph{not} an experimentally resolved nucleotide structure.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize}]
+\node[draw,rounded corners,fill=teal!10,text width=2.9cm,align=center] (a) at (1.6,0.8)
+{\textbf{Structured ncRNA precursor}\\msr: priming/structure\\msd: template\\a1/a2: complementary elements};
+\node[draw,rounded corners,fill=blue!10,text width=2.6cm,align=center] (b) at (5.1,0.8)
+{\textbf{RT-dependent synthesis}\\Priming G, internal $2'$-OH in canonical examples\\RT copies msd template};
+\node[draw,rounded corners,fill=orange!12,text width=2.5cm,align=center] (c) at (8.45,0.8)
+{\textbf{RT-DNA product}\\RNA-linked DNA\\Characteristic $2'$--$5'$ branch};
+\draw[->,thick] (a.east)--(b.west);
+\draw[->,thick] (b.east)--(c.west);
+\node[font=\tiny,align=center,text width=9.5cm] at (4.9,-0.44)
+{Conceptual canonical mechanism; physical RNA precursor boundaries and product structures differ across systems and molecular states.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{What to say:}
+\begin{quote}
+Before discussing sequence features, I want to show what the retron molecules must actually do. In a canonical retron, the non-coding RNA provides both structural elements for recognition and sequence that the RT uses as a template. The architecture is traditionally described by the msr and msd regions, complementary a1 and a2 elements, and an important priming guanosine. In well-characterized canonical systems, DNA synthesis begins at the internal guanosine's $2'$-hydroxyl, producing a distinctive branched RNA--DNA product through a $2'$--$5'$ linkage.
+
+This makes RNA boundaries and secondary structure biologically important: a covariance-model match may locate part of an RNA family without telling us the complete transcribed precursor or which nucleotides are required for initiation. The final processed RT--RNA--DNA complex is also not necessarily the conformation of the initial precursor. Our question is not simply whether a protein and RNA are located together, but whether that particular RNA can support productive DNA synthesis by that RT.
+\end{quote}
+
+\textbf{Evidence boundary:} The canonical internal-branching-G mechanism is not universal. For example, a published Se72 system initiates using a free RNA $3'$-hydroxyl instead. Thus do not draw this illustration as a validated common structure for every divergent candidate \cite{mestre2020,buffington2025,pilousova2011}.
+
+\textbf{Bridge:} Published examples of cross-use then motivate why sequence similarity and natural association do not automatically confer biochemical specificity.
+
 \section*{OPEN-2 (CORE) -- Why does RNA partner choice matter?}
 \textbf{Slide title:} \emph{Natural pairing and functional selectivity are not the same question.}
 
