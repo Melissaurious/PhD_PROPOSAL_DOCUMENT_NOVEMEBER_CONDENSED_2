@@ -44,3 +44,52 @@ We checked our RNA search against published retron systems rather than assuming 
 \end{quote}
 
 \textbf{Visual:} Stacked reference-recovery bar with separate segments for missing-model and available-but-missed. \textbf{Boundary:} Counts are from the selected reference census, not an estimate of all environmental retron RNA prevalence.
+
+
+\section*{RNA-3 (CORE). Is a learned RNA representation retron-specific?}
+\textbf{Title:} RNA embedding discrimination changes when the comparator becomes biologically relevant.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+68 CM-invisible reference RNAs against & RiNALMo AUROC & Length/GC AUROC\\\midrule
+340 length/GC-matched Rfam RNAs & 0.8555 & 0.5103\\
+74 matched non-retron RT-associated RNAs & 0.7436 & 0.6878\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Layout:} A paired-bar comparison with the more biologically relevant RT-associated comparator highlighted. Crop panels from \texttt{\detokenize{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}}.
+
+\textbf{What to say:}
+\begin{quote}
+Because the CMs miss known retron RNAs, I asked whether a pretrained RNA representation captures signals beyond the CM's limited family coverage. A frozen RiNALMo representation separated sixty-eight CM-invisible references from matched Rfam RNAs with AUROC 0.856, whereas length and GC alone were near chance. But I also evaluated a harder comparison: other non-retron RNAs located near RTs and processed using the same pipeline. There the AUROC fell to 0.744 and simple composition became predictive. The 74 difficult alternatives were selected from a larger pool of 112, so these two sample sizes must not be conflated. The result indicates useful representation information, but retron-specificity was not established by the available controls.
+\end{quote}
+\textbf{Scientific consequence:} Which negative population is used determines the meaning of an RNA classifier's apparent accuracy.
+
+\section*{RNA-4 (CORE). Is the molecular architecture actually known?}
+\textbf{Title:} CM alignment intervals and predicted RNA folds are not native precursor boundaries.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}p{0.30\textwidth}X@{}}\toprule
+Question & Result & Correct inference\\\midrule
+Does a CM interval contain a measured template? & 32/36 assessable reference placements & Four failures, including two substantial template shortfalls\\
+Can model coordinates reliably transfer RNA landmarks? & Did not beat positional baseline in tested reference mapping & No general per-molecule msr/msd coordinate map\\
+Does the consensus fold exhaust supported pairing? & 38 and 45 outside-consensus significant pairs in two families & Candidate missing helices, not confirmed physical structure\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Layout:} Use an original four-track diagram rather than a dense supplementary plot: \emph{full RNA precursor} above \emph{CM interval}, above \emph{experimentally mapped RT-DNA template}, above \emph{predicted paired regions}. Use arrows to illustrate that these extents need not match. As a supporting figure, crop a relevant reference-architecture panel if its provenance and labels are checked.
+
+\textbf{What to say:}
+\begin{quote}
+Finding an RNA family does not give us the complete biochemical molecule. I distinguished the annotated CM interval, the actual transcribed precursor, predicted RNA secondary structure and the experimentally mapped RT-DNA template. Of thirty-six references where product and CM placements could be compared, thirty-two contained the mapped template, while four did not. Attempts to transfer complete molecular landmarks through CM consensus coordinates did not convincingly outperform simple positional baselines. We also examined evolutionary covariation: some families had significant position pairs outside the proposed consensus, which are hypotheses about additional structure, not confirmed helices. This matters for our models because a cropped CM segment may omit recognition or processing features, and for barcoding because engineering the wrong part of an RNA may disrupt activity.
+\end{quote}
+\textbf{Boundary:} Predicted folding, covariation and product-template containment are distinct analyses. The source does not supply verified native transcript boundaries for this exact RNA population.
+
+\section*{Optional deployment note for questions}
+Locus-conditioned RNA localization found 19/63 targets at 2\% false discovery rate, but genome-scale precision at 50\% recall was 0.0114 at approximately 1:698 prevalence. A useful representation near a nominated RT is not automatically a reliable stand-alone genome discovery tool.
+
+\section*{Spoken Task B conclusion}
+\begin{quote}
+Task B produced usable RNA representations and comparative molecular evidence, while showing that detection coverage and individual RNA boundaries are incompletely resolved. Before interpreting RT--RNA correspondence or generating engineered sequences, we need to distinguish what the RNA family model predicts from what has been directly observed.
+\end{quote}
+\textbf{Recommended main slides:} RNA-1, RNA-2, RNA-3 and RNA-4; combine RNA-1+RNA-2 if your talk is short. 
