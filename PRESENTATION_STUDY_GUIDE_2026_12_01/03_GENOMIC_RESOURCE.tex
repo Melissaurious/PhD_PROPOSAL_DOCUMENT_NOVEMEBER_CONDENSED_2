@@ -1,0 +1,63 @@
+\chapter{Genome mining, annotation confidence and the final molecular resource}
+\label{guide:resource}
+\section{What was the biological problem?}
+The goal was to obtain a sufficiently broad and traceable collection to compare the molecular properties of retron-associated RT proteins, their ncRNAs and the context in which they occur. No single published database or detector fully represents the known diversity, and many bacterial/archaeal genomes are deposited repeatedly or incompletely. A mined record is a candidate observation. It is not necessarily an independent genome, a unique biological system or a functional RT--RNA interaction.
+
+The workflow follows a conventional logic: genomic sequence $\rightarrow$ prediction of coding regions $\rightarrow$ RT-family recognition $\rightarrow$ defence-system annotation $\rightarrow$ structured RNA searches $\rightarrow$ retention and reconciliation of genomic intervals. Your combined procedure uses MyRT, PADLOC, DefenseFinder and Infernal, with Prodigal and fallback ORF calling, and preserves approximately $\pm10$\,kb around the selected anchors. It also retains non-retron RT families for control comparisons and other local CDSs for later genomic interpretation. Thus the method is an integration of established instruments, not a claim to have invented the biological detection principles \cite{mestre2020,nawrocki2013infernal,payne2021padloc,payne2022padloc}.
+
+\section{HMM and covariance-model fundamentals}
+A profile hidden Markov model (HMM) summarizes a multiple sequence alignment through position-specific residue probabilities and insertion/deletion states. A model score is evidence that a sequence resembles the training family under the scoring assumptions. Protein HMM thresholds affect false positives and false negatives; a missing call may reflect sequence divergence, length, truncation, a model's reference scope or the chosen threshold. \emph{A Pfam RT hit is not an observed polymerase reaction.}
+
+An RNA covariance model (CM) extends family-level statistical modelling by scoring consensus secondary-structure pairing states as well as sequence features. A CM may locate a homologous RNA interval, but the search-alignment boundaries are not guaranteed to equal the transcript, precursor, processed product or functional recognition region. Searching with models built from already known retrons introduces ascertainment dependence: a second call from the same model lineage cannot be treated as independent validation.
+
+The three discovery systems do not measure identical entities. MyRT emphasizes RT sequence family; PADLOC and DefenseFinder additionally integrate defence-system models and local gene arrangements; Infernal RNA matches depend on the supplied CM library. Their agreement can be useful for annotation auditing, but models share data and biological priors. A two- or three-tool consensus is therefore not a biochemical validation and cannot be interpreted by multiplying independent evidence probabilities without showing independence.
+
+\section{The counting unit is part of the scientific method}
+The research register and database chapter use distinct levels. Counts below deliberately retain their respective definitions:
+\begin{longtable}{@{}p{0.35\linewidth}rp{0.36\linewidth}@{}}
+\toprule
+Population & Count & Suitable question\\ \midrule \endhead
+All ingested corpus records & 3,358,182 & Discovery coverage and source composition, including RNA-anchored records\\
+RT-anchored records & 3,059,700 & Observation inventory; not independent organisms\\
+Distinct genomic loci (all RT labels) & 2,847,312 & Locus-level context before physical-copy reconciliation\\
+Physical loci (all RT labels) & 2,475,684 & Physical-genomic occurrence analysis\\
+Exact RT amino-acid sequences & 501,561 & Protein molecular characterization without duplicate sequences\\
+Retron-labelled exact RTs & 78,287 & Retron-labelled protein population; family assignment computational\\
+Retron-labelled physical loci & 563,701 & Genomic arrangement within a declared retron-labelled subset\\
+Historical exact RT--RNA pairs & 30,924 & Exploratory exact-pair geometry; previously exposed to model work\\
+\bottomrule
+\end{longtable}
+These are neither a single hierarchical sample of experimentally proven retrons nor one universal denominator. The source database chapter also distinguishes 326,662 linked observations and 314,588 association systems. The latest Task C defines 43,255 exact protein-anchor/RNA combinations in its full release, versus 43,252 in a canonical selection; those are different processing definitions. Task B's 23,133 exact CM-derived RNA sequences also belong to a chapter-specific inventory, while a separate historical oriented catalogue contains 16,458 exact RNA sequences. These numbers should \emph{not} be silently reconciled by selecting the most attractive figure. The governing question is which input file, filters, orientation rule, anchor type, CM class, sequence identity and counting unit generated each.
+
+\section{Why multiple levels of deduplication were necessary}
+Imagine RT amino-acid sequence $P$ occurring in ten genomes. For sequence chemistry, it is one exact RT, whereas for context or taxonomy it can contribute multiple genomic occurrences. A duplicated RefSeq/GenBank assembly can count the same physical locus twice if the accession provenance is not reconciled. One locus may also have several nearby CM placements, including opposite-strand, overlapping or alternative-model hits; collapsing them to the closest hit can delete genuine candidates.
+
+The effective sample size for a downstream inference depends on relatedness even after exact deduplication. Two different RT sequences differing at one residue are not independent evolutionary observations. The appropriate unit may be an exact sequence, physical locus, similarity group, genomic cassette, family or connected component of the RT--RNA graph. State which was used and which uncertainties remain.
+
+A common error is to call the number of candidate \emph{pairs} the number of independent examples. In the historical 30,924-pair resource, the research register identifies sequence-sharing graph structure and prior exposure to model development. The register explicitly excludes its reuse as an untouched confirmatory pairing holdout. A future confirmatory evaluation requires newly reserved data or prospectively defined independent experiments, not another random split of that previously used resource.
+
+\section{Uneven deposition can produce apparent biological enrichment}
+A species with many surveillance isolates contributes more records without necessarily possessing greater molecular diversity. Therefore report both the record distribution and exact-sequence or locus distribution. The database work showed strong deposition concentration in retron-labelled subsets. This is biologically relevant to training: a model evaluated on a random row split may see close relatives of nearly every test example in training. A taxonomic distribution figure is useful only if linked to this specific methodological risk.
+
+\section{Genomic architecture is evidence, not a hard exclusion rule}
+An RNA far from the selected RT, on the opposite strand or overlapping another feature deserves scrutiny. These configurations may reflect annotation errors, an alternative locus assignment, type-specific biology, transcribed antisense regions, nested CM models or genuine noncanonical organization. No single distance cutoff or shortest-distance choice defines the biology for all families.
+
+The curated RNA search layer retains multiple included hits and separately records borderline hits, model family, direction, distance and coordinate overlap. In one family, a strong recurrent long-distance placement peak reflects a large number of deposited occurrences of a limited set of RT sequences; it should not be treated as thousands of independent biological solutions. The most convincing follow-up combines reference examples, exact accession/strand checks, gene context and sequence recurrence with experimentally observed RNA extents. The simple rule is: \emph{unusual geometry is a flag for evidence inspection, not proof of either activity or artifact.}
+
+\section{What your final downstream datasets ought to be}
+Present the completed resource as a \emph{set of linked populations}, not one high-confidence universal retron count:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Protein-level:} exact RT sequences with catalytic alignment states, lengths, domains, structural predictions, family and evidence flags.
+\item \textbf{RNA-level:} oriented RNA sequences with CM model/score, observed versus inferred boundaries, predicted structural features and reference overlap.
+\item \textbf{Genomic-association level:} each nominated RT--RNA placement together with physical locus, strand, distance, intervening CDS, alternative hits, recurrence and dependence-group identifiers.
+\item \textbf{Functional level (emerging):} an independent table of actually measured RT--RNA outcomes, assay conditions, replicates and product identities. Unknown is distinct from nondetection.
+\end{enumerate}
+Do not claim a final number of model-ready validated pairs before the contemporary exact-pair export is crosswalked against the accepted database and chapter-specific populations. A useful final table must define inclusion flags, excluded families, RNA orientation, pair deduplication and how ambiguous multiple hits are represented.
+
+\section{How this chapter changes the later research}
+The pipeline solves the scarcity of \emph{candidate sequences and genomic context}, but not the scarcity of biochemical activity labels. It also creates a natural distribution of broad and close evolutionary comparisons, but only if relatedness and label ascertainment are retained for modelling. Protein and RNA features should be attached to these resources rather than deleting all candidates for which one annotation is missing. The model can then be trained on a declared evidence tier and evaluated on independently reserved groups.
+
+\guidestatus{The numerical populations come from the original database chapter and the research dataset register and have not been rederived here. The 43,255/43,252 Task C discrepancy is a documented full-release/canonical-set distinction; other crosswalks remain open.}
+\guidefocus{Difference between source record, unique exact protein, physical locus, CM hit, association record and exact pair; HMM and CM principles; lack of independence between tools; missing calls and taxonomic deposition bias.}
+\guidevisual{One workflow; F01 counting-unit ladder; compact three-method agreement/discordance chart; one ambiguous genomic interval; a small final-resource table that labels each counting unit and evidence grade.}
+\guidetransition{Once the population is defined, the protein and RNA need separate molecular characterization before any claim about their native partnership.}
