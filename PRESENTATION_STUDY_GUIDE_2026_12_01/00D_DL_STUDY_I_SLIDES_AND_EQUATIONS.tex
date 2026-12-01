@@ -1,0 +1,123 @@
+
+\chapter*{Deep-learning slides I: why evaluate predictors this way?}
+\addcontentsline{toc}{chapter}{Detailed DL Study I slides and equations}
+\label{guide:dl-studyi-slides}
+
+\noindent\textbf{Presentation purpose.} Your scientific contribution is not merely running nine protein--RNA tools. You investigated whether their outputs on a retron panel actually distinguish a specific genomic RT--RNA association, or whether apparently promising scores arise from single-molecule preferences, score scaling, checkpoint selection or weak evaluation labels. The primary source is the condensed original modelling chapter; the ten study-guide chapters following this workbook retain the full conceptual explanation.
+
+\section*{DL1. What do published protein--RNA methods actually predict?}
+\noindent\textbf{Slide claim:} Interaction classification, affinity prediction, interface prediction and conditional RNA generation output different quantities; none directly measures retron RT-DNA production.
+
+\noindent\textbf{Why this comparison was necessary.} CLIP-derived experiments report binding-associated RNA sites, in-vitro selection and affinity assays report other properties, and structural datasets characterize particular complexes. Your genomic resource instead nominates naturally associated molecules. Published scores and accuracies cannot be compared across different tasks without defining each model's training label, sampling negatives and scale. Alternative RT--RNA combinations are not verified inactive, so swapping native partners can create \emph{statistical contrasts} but not true biochemical negatives.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.26\textwidth}p{0.29\textwidth}X@{}}\toprule
+Task & Typical output & What it cannot establish on retrons\\\midrule
+Interaction classification & Logit/probability & Productive RT-DNA synthesis\\
+Affinity prediction & Energy or binding estimate & Catalysis and orthogonality\\
+Interface/contact prediction & Position-resolved matrix & Confirmed physical contacts from prediction alone\\
+Conditional generation & RNA likelihood given RT & Biochemical activity\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Visual.} Keep this table compact; explain negative sampling aloud. \textbf{Focus to master.} What each positive and negative class means in its source task; why label mismatch matters more than model architecture.
+
+\section*{DL2. Why choose a six-by-six factorial panel?}
+\noindent\textbf{Slide claim:} Holding one RT fixed while swapping RNAs, and vice versa, separates general molecule preferences from combination-specific score patterns.
+
+\noindent\textbf{Why this experiment was designed.} Your panel contains Kva1, Kva2, Tsp1, Ebu1, Eas1 and Cxx1, with reported RT pairwise identity 27.6--35.9\%. It was deliberately a small exploratory transfer probe, not a representative evolutionary population. The six nominated genomic associations define an outlined diagonal. Scoring all 36 combinations is necessary to observe both row and column behavior. The 30 off-diagonal pairs have \emph{unknown RT-DNA function}. No score heatmap should label them nonfunctional or call the diagonal experimentally validated.
+
+\noindent\textbf{Actual method inventory.} Seven method families produced scalar readings: CORAL, ZHMolGraph, IPMiner, RPIPred, lncrnaPI, SeqMG-RPI and ProRB. RPcontact and RPFace produced position-resolved outputs not directly comparable with scalar interaction scores. Method variants generated 13 distinct ranking views and 18 native numerical readings. Some runs used author checkpoints, others project retraining. Released views and model seeds are not independent biological replicates.
+
+\noindent\textbf{Visual.} A six-by-six score grid marked as computational; annotate six nominated genomic associations and 30 unknown-activity alternatives. \textbf{Focus to master.} Why a complete factorial design is more informative than reporting only six diagonal scores.
+
+\section*{DL3. Representations versus fusion versus training objective}
+\noindent\textbf{Slide claim:} A model may encode protein and RNA independently or use cross-attention, but neither architecture choice guarantees it learns physical recognition.
+
+\noindent\textbf{Explain aloud.} Representations include amino-acid/nucleotide tokens, physicochemical descriptors, motifs and domains, secondary-structure predictions and pretrained embeddings such as ESM-2 or RNA-FM. Late fusion combines independently encoded molecules after pooling; cross-attention permits token representations to depend on a proposed partner. A model's training objective remains a separate decision: class, binding-like quantity, positional contact or next-token sequence likelihood. For scaled dot-product attention,
+\begin{equation}
+\mathrm{Attention}(Q,K,V)=
+\operatorname{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}\right)V.
+\end{equation}
+It describes information mixing, not confirmed residue--nucleotide contacts. In partner-swapping audits of stored representations, several methods' per-molecule encodings did not change when the opposite molecule changed; their pair effects could first arise downstream of fusion. That does not make late fusion intrinsically incapable of recognizing interactions.
+
+\noindent\textbf{Visual.} Two simple boxes contrasting pooled encoders + fusion and position-level cross-attention. Equation is optional backup. \textbf{Focus to master.} What enters the model, what combines information, what target it predicts, and where confounds can arise.
+
+\section*{DL4. Why decompose every score matrix into main and pair effects?}
+\noindent\textbf{Slide title:} \emph{A high pair score can be a generally high RNA score}
+
+\noindent\textbf{Recommended slide equation:}
+\begin{equation}
+M_{ij}=\mu+r_i+c_j+e_{ij}.
+\label{eq:guide:expanded-additive}
+\end{equation}
+\noindent\textbf{Explain each term.} $M_{ij}$ is model score for RT $i$ and RNA $j$; $\mu$ is the overall average; $r_i$ the RT-wide tendency; $c_j$ the RNA-wide tendency; and $e_{ij}$ the residual specific to the combination on \emph{that numerical scale}. On a balanced grid:
+\[
+\mu=\frac1{mn}\sum_{i,j}M_{ij},\quad
+r_i=\overline M_{i\cdot}-\mu,\quad
+c_j=\overline M_{\cdot j}-\mu,\quad
+e_{ij}=M_{ij}-\mu-r_i-c_j.
+\]
+\noindent\textbf{Why this analysis was necessary.} If a model scores RNA B highly with every RT, that may produce an impressive-looking score matrix but no RT-specific choice. A model cannot be credited with molecular recognition until an appropriate control asks whether its partner-dependent information exceeds molecule-only effects.
+
+\noindent\textbf{Reported findings.} On the original numerical scales, 14 of 18 readings assigned most score variance to RT or RNA main effects. The illustrative CORAL view in Figure 1 has RNA share 83.3\%, RT share 10.7\% and pair residual 6.0\%. This is one selected illustrative view, not an average across methods. In a ZHMolGraph arm the apparent pair share was 59.6\% on probability scale but 6.7\% after converting the same predictions to logits. The conversion
+\[
+p=\frac1{1+e^{-z}},\qquad z=\log\!\frac{p}{1-p}
+\]
+changes variance partition while preserving within-view ranks. So neither the residual magnitude nor attention weight by itself proves biochemical interaction.
+
+\noindent\textbf{Visual (verified).} \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure1_StudyI_predictor_diagnostic.pdf}}. Crop its first panel to show the score matrix and marginal bars. \textbf{Focus to master.} What the decomposition tests, what scale sensitivity means, and why rank diagnostics follow.
+
+\section*{DL5. Why use Recall@1, MRR and an additive reference?}
+\noindent\textbf{Slide title:} \emph{The same RNA preference for every RT can still give nonzero retrieval}
+
+\noindent\textbf{Recommended equations:}
+\begin{equation}
+\operatorname{Recall@1}=\frac1m\sum_i\mathbf1\{\operatorname{rank}_i(R_i)=1\},
+\quad
+\operatorname{MRR}=\frac1m\sum_i\frac1{\operatorname{rank}_i(R_i)}.
+\label{eq:guide:expanded-mrr}
+\end{equation}
+\noindent\textbf{Worked 3-by-3 illustration (hypothetical, not your model data):}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & RNA A & RNA B & RNA C\\\midrule
+RT A & 0.3 & \textbf{0.9} & 0.1\\
+RT B & 0.3 & \textbf{0.9} & 0.1\\
+RT C & 0.3 & \textbf{0.9} & 0.1\\\bottomrule
+\end{tabular}
+\end{center}
+If the nominated genomic associations are A--A, B--B, C--C, this model makes no RT-specific distinction at all but correctly ranks RNA B first for RT B. Thus Recall@1 $=1/3$. For a balanced six-by-six one-to-one nominated diagonal under exactly identical RNA rankings, every cognate occupies one of ranks 1--6:
+\begin{equation}
+\operatorname{Recall@1}=\frac16=0.1667,\qquad
+\operatorname{MRR}=\frac16\sum_{k=1}^6\frac1k=0.4083.
+\end{equation}
+These are exact \emph{additive-score reference values for the particular design}, not universal random baselines. Your experiment found eight of 13 ranking views at the Recall@1 reference, and seven views gave all six RTs the same top RNA. The result is explanatory: apparently nonzero retrieval can arise without partner specificity.
+
+\noindent\textbf{Visual.} Put the toy matrix beside the source Figure 1 retrieval panel with a reference line at 1/6. \textbf{Focus to master.} Why ranking is more invariant to score transform than sum-of-squares; why this does not label off-diagonals biologically inactive.
+
+\section*{DL6. Why enumerate all 720 pair assignments?}
+\noindent\textbf{Slide title:} \emph{Is the genomic matching unusually good after controlling molecule effects and view selection?}
+
+\noindent\textbf{Equation:}
+\begin{equation}
+T(\pi)=\sum_{i=1}^{6}M_{i,\pi(i)},
+\qquad |S_6|=6!=720.
+\label{eq:guide:expanded-assignment}
+\end{equation}
+\noindent\textbf{Why the one-to-one test was designed.} Every assignment uses each RT and each RNA once. RT-wide and RNA-wide additive contributions therefore sum to the same total across assignments, so assignment differences depend on residual pair pattern rather than general molecule preference. This is a statistical control, \emph{not} an assumption that one RT must be biochemically exclusive to one RNA.
+
+\noindent\textbf{What was observed.} No examined model view placed the nominated diagonal at rank 1. One lncrnaPI variant ranked it 8 out of 720 on probability scale, but 29 out of 720 on its raw-score scale. A rank of 8 is \emph{not} a $p$-value of 8/720. Because 13 views were searched, one joint RNA-label relabelling was applied simultaneously to them. Ninety-six of 720 relabellings produced a best rank at least as favorable: $96/720=0.1333$. This did not supply robust selection-adjusted evidence of partner-specific genomic recovery in the examined inventory.
+
+\noindent\textbf{Visual.} Six-by-six scores $\rightarrow$ 720 assignments $\rightarrow$ find genomic rank $\rightarrow$ joint relabelling across all views. Include small caption distinguishing \emph{rank 8/720} from \emph{tail proportion 96/720}.
+
+\noindent\textbf{Focus to master.} Why additive effects cancel, what the null comparison is, why score scale matters, and why selecting a good result from several views must be accounted for.
+
+\section*{Study I: conclusion and next decision}
+\begin{quote}
+We did not obtain stable evidence that the tested generic models selectively recover retron genomic partners on this small panel. Instead, the evaluations revealed how molecule-wide preferences, output scale and model-view selection can imitate pair-specific information. Future models need these baselines, followed by independent functional RT-DNA outcomes.
+\end{quote}
+Do not say the original methods fail all protein--RNA tasks, or that all off-diagonal combinations are non-functional. Their outputs measure different objectives, on different scales.
+
+\guidestatus{All numerical model values are from the original Study I thesis chapter. The 3-by-3 matrix is a labelled hypothetical teaching example; the six-by-six panel concerns genomic partner labels and unmeasured functional alternatives.}
+\guidefocus{Explain why each evaluation followed from the previous one: task mismatch leads to factorial scoring; factorial scoring permits additive decomposition; scale sensitivity motivates ranking; additive ranking motivates permutation assignments; selecting across views motivates joint-label calibration.}
+\guidevisual{Source Figure 1, the hypothetical 3-by-3 constant-column matrix, and a concise 720-assignment process schematic.}
