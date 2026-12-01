@@ -1,0 +1,15 @@
+\chapter*{Refined deep learning Study II: what conditional RNA modelling learned}
+\addcontentsline{toc}{chapter}{Refined DL Study II slides and speaking notes}
+
+\section*{DL-6 (CORE): Why conditional RNA generation?}
+\textbf{Title:} Learn naturally associated RNAs without assuming untested combinations are inactive.
+\begin{equation}
+p_\theta(R\mid P)=\prod_{t=1}^{L}p_\theta(r_t\mid r_{<t},P).
+\end{equation}
+
+\textbf{Layout:} RT protein $\rightarrow$ frozen ESM-2 encoder $\rightarrow$ cross-attention RNA decoder $\rightarrow$ next nucleotide. Label: genomic association learning, not functional RT-DNA prediction.
+
+\textbf{What to say:}
+\begin{quote}
+Study I revealed the limits of generic interaction scores. But there is another issue: our natural retron pairs are candidate associations, while the functional status of alternative combinations is largely unmeasured. Training a binary interaction classifier on all swapped alternatives as inactive would introduce unsupported labels. We instead adapted a protein-conditioned RNA generation approach related to OpenCRISPR. Given an RT sequence, the model learns the RNA sequence observed in its genomic context. This lets us study correspondence without declaring the alternatives inactive. It is still a model of RNA sequence likelihood, not a model of biochemical RT-DNA production.
+\end{quote}
