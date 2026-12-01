@@ -1,3 +1,19 @@
+# Expanded presentation workbook update — 1 December 2026
+
+**Use the existing main file:** `PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex`.
+
+It now begins with **three new detailed expansion chapters**, before the earlier concise 16-slide workbook and before all ten unchanged scientific study chapters:
+
+- `00C_EXPANDED_TALK_FLOW_AND_DATABASE.tex`: expanded **29-slot** presentation flow; editable professor language/RT-pair analogy; four fully explained database slides (mining pipeline, units and redundancy, tool concordance/RNA recovery, genomic architecture/downstream data).
+- `00D_DL_STUDY_I_SLIDES_AND_EQUATIONS.tex`: six deeper DL Study I sections, covering why each evaluation was designed, full-factorial model grid, representations and fusion, additive score model, Recall@1/MRR, and all 720 assignments plus selection correction.
+- `00E_DL_STUDY_II_AND_FUNCTIONAL_LINK.tex`: four deeper DL Study II sections (conditional objective/NLL, RT conditioning and pretraining, same-family 2AFC, family exclusion), with a synthesis and explicit link to functional assay design.
+
+These are **proposed slide contents and speaker explanations, not completed slides**. Show only the equations and figures that help your audience; use the remaining derivations as speaker preparation or backup. The older 16-slide route is a compressed alternative, not a conflicting scientific version.
+
+Source-level audit after integration found **no missing references, citation keys, duplicate labels, unbalanced checked environments, or missing repository figure paths**. Full Overleaf PDF rendering and layout remain to be checked locally.
+
+---
+
 # Practice presentation workbook now integrated
 
 **Updated main document:** `PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex` now opens with two **Presentation workbook** chapters: proposed slides 1–16, exact suggested slide wording, expanded speaker explanations, scientific emphasis, literature/evidence limitations, existing verified figure locations, the professor's language analogy as an editable TikZ schematic, and a blank RT–RNA functional matrix. **All ten original scientific study chapters remain included, unchanged and in their original order after the workbook.** No original thesis chapter or original thesis master was edited.
