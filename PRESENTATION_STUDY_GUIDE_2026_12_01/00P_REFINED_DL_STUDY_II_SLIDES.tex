@@ -84,3 +84,15 @@ Study I revealed how generic interaction predictions can be dominated by individ
 \textbf{Functional-visual specification:} A blank RT-by-RNA matrix, with nominated native cells outlined, all 36 outcomes unmeasured in this presentation guide, and a side strip listing positive intended controls, no-RT/no-RNA controls, verified product identity, detection limits and replicates. Do not create a fictitious activity heatmap.
 
 \textbf{Preferred DL main slides:} DL-1 through DL-8, with DL-9 as optional. If shorter, merge DL-1+DL-2 and DL-4+DL-5 but keep the additive-score control and within-family RNA-choice result.
+
+
+\section*{How to explain the conditional-model experiment as a testable change of question}
+\textbf{One-minute rehearsal version:}
+\begin{quote}
+Study I revealed problems in interpreting generic interaction scores. But our training data also lack measured inactive RT--RNA combinations, so calling all unobserved swaps negative would be unjustified. I therefore examined a conditional sequence-learning objective: given an RT, estimate the RNA sequences found with similar proteins in nature.
+
+The first controls asked whether pretraining helped and whether the protein actually influenced RNA sequence likelihood. It did: fine-tuning reduced validation NLL, and replacing a natural RT with an unrelated-family RT made the observed RNA less probable. But that could be explained by broad family identity. To test resolution, we compared native genomic associations with alternatives from the same family. Discriminating the RNA partner was much weaker than in the between-family comparison. When families were withheld from training, performance was also reduced, although the controls did not completely match training exposure.
+
+The result is encouraging evidence that a protein-conditioned model learns something about natural RT--RNA correspondence, but not proof of fine biochemical recognition or RT-DNA production. The next necessary step is to combine stronger molecular features and phylogeny-aware controls with a measured functional activity panel.
+\end{quote}
+\textbf{If asked why use NLL:} It evaluates how probable an observed sequence is under the fitted conditional distribution; it is not a binding or catalysis measurement. The source RNA is often a CM-defined segment rather than a verified full-length functional precursor.
