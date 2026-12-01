@@ -1,0 +1,122 @@
+\chapter{Defense preparation: what to learn, what to verify and what to show}
+\label{guide:defense}
+\section{A layered study strategy}
+This guide intentionally contains more material than should appear in a PhD proposal presentation. The full preparation has three layers:
+\begin{description}[style=nextline]
+\item[Core spoken narrative.] The biological goal, retron mechanism, scarcity and uncertainty of molecular labels, resource construction, molecular features, evolutionary confounding, model evaluation and a functional validation plan.
+\item[Methodological mastery.] The statistical meaning of HMM/CM evidence, motifs and homologous states, sequence/structure comparison, phylogenetic dependence, covariation, additive score decomposition, conditional likelihood and assay controls. These are not all separate presentation sections.
+\item[Backup and unresolved provenance.] Full datasets, processing thresholds, reference accession lists, detailed method versions, extended figures, model checkpoints, pending crosswalks and original analysis registers. These must be accessible for questions but should not overwhelm the argument.
+\end{description}
+The correct selection principle is not whether an analysis was time-consuming; it is whether the evidence answers the stated question, changes the next research decision, or addresses an expected alternative explanation.
+
+\section{A question-led visual inventory}
+This is a \emph{visual design brief}, not a slide storyboard. Reuse existing assets only after checking the source data, captions and readability.
+\begin{longtable}{@{}p{0.20\linewidth}p{0.38\linewidth}p{0.33\linewidth}@{}}
+\toprule
+Scientific question & Desired visual & Evidence source or construction\\ \midrule \endhead
+What happens in a retron? & One operon/RT/ncRNA/branching-G/RT-DNA mechanism with precursor versus mature product clearly differentiated & New teaching schematic; verify against canonical literature\\
+Why study compatibility? & Published cross-use matrix with measured phenotype and selected examples & Buffington et al., with the original editing readout specified\\
+Why is large-scale mining not enough? & Integrated pipeline and units ladder & Database chapter; F01 and workflow diagram\\
+Why aren't annotations proof? & Tool overlap and a locus with alternative RNA calls & Database chapter; model concordance and genomic geometry\\
+What does RT molecular analysis add? & Mapped vs literal region-X motif, retron/non-retron comparison and one structure example & Task A feature matrix and structural assets\\
+Why are RNA boundaries uncertain? & CM interval versus precursor versus observed mature RNA; evidence coverage & Task B architecture and F-1 figure\\
+Is RT--RNA correspondence specific? & Neighbour-versus-RT evolutionary comparison & Revised Task C congruence figure\\
+What does MI add? & Null ladder including fraction of immobile/singleton blocks & Updated Task C MI figure\\
+Can generic models rank partners? & Six-by-six score matrix with RT/RNA main effects and diagonal labels & Original Study I diagnostic\\
+What does conditional learning show? & Protein encoder to RNA decoder; within-/between-family retrieval, leave-family-out controls & Original Study II results figure\\
+What measures function? & Planned activity matrix, verified controls, product readout & New experimental plan; do not fill with invented outcomes\\
+What will happen next? & 30-month phase-gated roadmap & Proposed milestones, dependent on assay feasibility\\ \bottomrule
+\end{longtable}
+If space is limited, the professor's language analogy can be conveyed in one conceptual matrix immediately before the actual retron cross-reactivity motivation. It should not compete with the real biological results. A clear family-only failure example is often more effective than a literal multilingual diagram.
+
+\section{The ten most likely committee questions}
+\paragraph{1. What is your main biological endpoint?}
+Productive RT-DNA formation from defined RT--RNA combinations, with future selectivity and orthogonality measured by cross-pair comparison. Native genomic correspondence is an enabling computational target, not the final function label.
+
+\paragraph{2. Why is retron diversity useful compared with standard protein--RNA datasets?}
+Retron loci provide scalable candidate associations, related molecular systems and an experimentally accessible DNA synthesis output. Experimental eCLIP, SELEX/RNAcompete and structures provide distinct, sometimes stronger forms of evidence. The benefit is \emph{task relevance and evolutionary range}, not a blanket assertion that more data are better or functional.
+
+\paragraph{3. Why isn't the RT family label enough?}
+Generic RT catalytic and fold signatures occur in other RT families. Retron-specific identity requires additional context and, ultimately, functional evidence. Protein-only discriminators need balanced independent negatives and adequate detection power.
+
+\paragraph{4. Why can't you use every CM match as a known retron RNA?}
+The CM reference family defines the mined population. Its score reflects model homology at a chosen search operating point, while many experimentally supported RNAs have incomplete reference coverage. Boundaries can omit relevant precursor segments.
+
+\paragraph{5. Why does genomic co-location not verify compatibility?}
+It is an observation about genomic organization. Transcription, RNA processing, physical recognition, catalysis and molecular assembly remain separate questions. The candidate might also have ambiguous coordinates or alternative RNA placements.
+
+\paragraph{6. Why isn't correlated RT--RNA evolution evidence of specific molecular coadaptation?}
+Shared cassette ancestry produces correlated divergence in neighbouring genes. The neighbour-comparator and lineage-preserving null experiments reveal this alternative. Restricted nulls have limited power and exclude some plausible recognition regions.
+
+\paragraph{7. Why do your generic-model results matter if they did not identify a winner?}
+They detect score confounding. Several models prefer particular molecules regardless of their partner, making naive retrieval misleading. The result defines necessary evaluation controls for a real retron-specific predictor.
+
+\paragraph{8. Why use conditional generation?}
+It learns observed RNA sequences given RTs without assigning untested alternatives inactive labels. But conditional sequence likelihood is not binding affinity or RT-DNA output. Same-family and family-held-out evaluation remain difficult.
+
+\paragraph{9. What would convince you a new model has learned functional determinants?}
+Better predictions on a prospectively measured, independently held-out functional panel than simple molecular and phylogenetic baselines, ideally supported by successful, interpretable feature perturbations. An attention map or a single excellent AUROC does not suffice.
+
+\paragraph{10. What is your own contribution?}
+Resource and evidence design, molecular characterization, biologically grounded controls, interpretation of modelling outputs, candidate prioritization and prospective experimental-question design, alongside collaborators specializing in architecture and laboratory execution. Support this statement using a documented task and decision log.
+
+\section{Critical terminology to be able to explain}
+\begin{longtable}{@{}p{0.23\linewidth}p{0.66\linewidth}@{}}
+\toprule Term & One-sentence meaning and limitation\\ \midrule \endhead
+Homology & Descent from a common ancestor; not identical function or specificity\\
+Orthology/paralogy & Evolutionary relationship involving speciation/duplication; not measured interaction by itself\\
+Operon & Coordinated transcriptional unit, often predicted from organization rather than measured\\
+HMM state & Alignment coordinate representing a homologous residue position with uncertainty\\
+Covariance model & Statistical RNA-family representation combining sequence and consensus pair structure\\
+E-value & Expected number of equally strong or stronger chance matches in a specified search space\\
+Sensitivity & Fraction of designated positives detected; depends on the reference and measurement definition\\
+Precision/PPV & Fraction of selected predictions that are true under a specific labelled evaluation set\\
+AUC & Pairwise ranking performance of labelled positives versus designated alternatives\\
+Covariation & Dependence between substitutions; phylogeny and reference alignment can also create it\\
+MI & Information-theoretic statistical dependence; not proof of direct residue--nucleotide contact\\
+TM-score & Global protein fold similarity score; not proof of catalysis or partner specificity\\
+Negative sampling & Constructing evaluation/training alternatives; unmeasured alternatives are not inherently biological negatives\\
+Data leakage & Shared examples or close biological relatives that undermine the intended independence of evaluation\\
+Embedding & Learned numeric feature vector; representation quality is task-dependent\\
+Cross-attention & Neural mechanism for condition-dependent token mixing; not experimentally established contacts\\
+NLL & Model's surprise at the observed sequence; not an activity or affinity unit\\
+2AFC & Fraction of matched two-candidate comparisons favoring the designated positive association\\
+Orthogonality & Defined absence of unacceptable functional cross-use while intended reactions work\\
+Limit of detection & Smallest signal reliably distinguished from background under specified assay conditions\\
+\bottomrule
+\end{longtable}
+
+\section{Reading route outside your thesis}
+The following sources strengthen specific arguments; they should be read for the exact figure, unit, experimental endpoint and limitations rather than as generic citations.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Mestre et al.\ (2020)} \cite{mestre2020}: retron classification and genomic accessory context. Learn how computational type definitions were constructed.
+\item \textbf{Retron biology/review (2019)}: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6868368/}. Learn classical Eco1/Ec73 msr recognition experiments and limitations of their generality.
+\item \textbf{Inouye et al.\ (2004)} \cite{inouye2004}: direct Ec86/Ec73 binding-fragment evidence. Distinguish the physical-binding $K_D$ from RT-DNA production.
+\item \textbf{Khan et al.\ experimental census} \cite{khan2025}: read selection, measured RT-DNA and editing outputs, and the difference between a published system and a measured producer.
+\item \textbf{Khan/Shipman retron mutational study} \cite{study_khan_variants2025}: study P2/P3/P4 perturbations, restoration of complementarity and which readout was measured.
+\item \textbf{Buffington et al.\ (online 2025, journal volume 2026)} \cite{buffington2025}: focus on the native/non-native RT--RNA RFP editing matrix and cases of unexpectedly broad cross-use.
+\item \textbf{Ruffolo et al.\ (2025)} \cite{ruffolo2025design}: distinguish Cas protein generation, guide-RNA conditional modelling and the validation actually performed.
+\item \textbf{Protein--RNA benchmark (2023)} \cite{study_rbp_benchmark2023}: learn why negative-class sampling and experimental biases change reported predictive performance.
+\item \textbf{Detectrons (2026)} \cite{han2026detectrons}: a contemporary example of RNA-triggered retron DNA barcoding, relevant but not equivalent to Yara's diagnostic design.
+\end{enumerate}
+The DOI and published endpoint matter more than the citation's year shorthand. The source bibliography may label the Buffington work 2025 because it appeared online in 2025, while its Nature Biotechnology journal volume is 2026.
+
+\section{What must be checked before the final presentation script}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Barcode workflow.} Obtain the actual code, versions, input/output files, filtering criteria, the candidate register and Yara's measurements; distinguish computational screening success from functional production.
+\item \textbf{Laboratory assay status.} Record precisely which controls, RT preparations, RNA constructs and RT-DNA readouts have been completed versus proposed. Do not call the full 6-by-6 matrix measured unless all intended outcomes exist.
+\item \textbf{Final molecular pair source.} Reconcile chapter-specific, historical, exploratory and prospective populations before displaying a definitive total or calling any portion untouched validation data.
+\item \textbf{Model contributions.} Specify which analyses and scientific controls were designed, coded, reviewed and experimentally tested by each collaborator; avoid invented ownership claims.
+\item \textbf{Application orthogonality.} Agree with Yara whether RT--RNA cross-use, barcode overlap, input selectivity or multiplexed output interference is the primary engineering requirement.
+\item \textbf{Paper figure permissions.} Use properly attributed original or newly redrawn conceptual schematics; do not automatically reproduce published panels in a publicly distributed thesis without checking permissions.
+\item \textbf{Presentation logistics.} The committee's time limit, number of required project milestones and thesis format determine later slide selection. This study guide deliberately leaves them undecided.
+\end{enumerate}
+
+\section{Proposed narrative rehearsal}
+Practice a five-minute version that avoids acronyms: \emph{Retrons are RT--RNA molecular systems that produce DNA. We want to know what makes a particular RT and RNA work together and eventually use those rules to select compatible or selective combinations. Published experiments show unexpected cross-use, so sequence divergence alone is not sufficient. My first contribution has been building and auditing a broad candidate resource and identifying which features can reliably be assigned to its proteins and RNAs. I then examined whether native correspondence contains a signal beyond shared evolutionary history and whether existing protein--RNA models recover it; these investigations exposed confounding that a new model must control. The next decisive experiment is a controlled functional matrix and targeted tests of candidate molecular determinants, in collaboration with the laboratory and modelling specialists.}
+
+Then rehearse the technical version: explain the exact unit of each result, its positive and alternative controls, the relevant equation, the inference limit and how it affects the next experiment.
+
+\guidestatus{The reading list contains literature and author-side research documents. Specific barcode code, assay outputs, independent prospective pair data and collaborator attribution are unresolved verification tasks, not hidden assumptions.}
+\guidefocus{Be able to explain any equation you show without reading it verbatim. Know the numerator/denominator and independence unit for every result. Define what result would change your scientific plan.}
+\guidevisual{One final evidence matrix mapping each project question to an existing figure, source data, control and a required next measurement. Do not build a slide deck until this matrix and the actual laboratory status are agreed.}
