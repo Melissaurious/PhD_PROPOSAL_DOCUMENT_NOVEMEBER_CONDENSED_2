@@ -47,3 +47,54 @@ Alternative RT of different family & 1.5550\\\bottomrule
 We performed two simple but important checks. First we asked whether the pretrained RNA model gave a better starting point than training the same architecture from scratch. It achieved lower validation negative log-likelihood. Second, we held an RNA fixed and changed the protein supplied to the decoder. The RNA was assigned the highest likelihood with its nominated native RT, somewhat lower likelihood with an alternative RT from the same family, and still lower likelihood with an RT from a different family. Thus the learned RNA distribution responds to the protein input. But the effect may reflect retron family identity and genomic ancestry, not specific biochemical recognition. The model-seed variability shown here is not an independent biological confidence interval.
 \end{quote}
 \noindent\textbf{Visual:} Two compact NLL comparisons. Label the vertical axis RNA sequence NLL, not binding score.
+
+
+\section*{DL9. Does the model recover finer within-family associations?}
+\noindent\textbf{Slide title:} \emph{Between-family correspondence is easier than selecting the RNA within one family}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Alternative comparison & RT-choice 2AFC & RNA-choice 2AFC\\\midrule
+Different retron family & $0.9839\pm0.0013$ & $0.9304\pm0.0069$\\
+Same retron family & $0.8081\pm0.0139$ & $0.6035\pm0.0067$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Meaning of the metric:} Two-alternative forced choice (2AFC) asks whether a nominated genomic association receives more favorable conditional RNA likelihood than one alternative. In RNA-choice we fix the RT and compare candidate RNAs; in RT-choice we fix the RNA and vary RT conditioning inputs. The model remains $p(R\mid P)$ in both directions. The balanced two-way reference is 0.5.
+\noindent\textbf{Speaker script:}
+\begin{quote}
+The native RNA may receive high likelihood simply because the model recognizes broad retron family differences. So our next question was how fine the learned correspondence is. We evaluated the native association against alternatives from different retron families and then against the more difficult alternatives from the same family. We also separated RNA-choice, where we fix the protein, from RT-choice, where we fix the RNA. Different-family discrimination was strong, but within-family RNA choice fell to about sixty percent, relatively close to the fifty-percent two-alternative reference. This shows that broad family correspondence is easier to learn than fine associations. It still does not prove that the remaining signal represents physical recognition, because close relatives may share genomic and compositional features.
+\end{quote}
+\noindent\textbf{Population:} Source evaluation uses 400 held-out loci with many reused candidate comparisons. The $\pm$ terms are variation across model initializations, not independent biological intervals.
+\noindent\textbf{Visual:} \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure2_StudyII_conditional_correspondence.pdf}}, highlighting RNA-choice different- versus same-family values.
+\noindent\textbf{What to master:} why the two choice directions differ; why same-family controls are harder but not fully phylogeny controlled; difference between retrieval accuracy and functional compatibility.
+
+\section*{DL10. Can conditional learning generalize to families absent from training?}
+\noindent\textbf{Slide title:} \emph{Withholding retron families reduces association retrieval under imperfectly matched controls}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lc@{}}\toprule
+Condition across four family tests & Within-family RT-choice 2AFC range\\\midrule
+Target family excluded from training & 0.5020--0.6474\\
+Training-group removal controls & 0.6115--0.7419\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+Strong retrieval for familiar retron families does not guarantee that the model has learned general rules for new families. We therefore withheld whole retron families from model training and assessed association retrieval. Performance declined compared with controls in which training groups were removed while the target family's representation was generally retained. However, the controls matched the number of genomic groups, not always the number of training rows, and one control also removed examples from the evaluated family. Therefore this is evidence that transfer is difficult in the present pilot, but not a clean isolation of family novelty as the cause. A stronger experiment would match training exposure and reserve truly independent lineages before model selection.
+\end{quote}
+\noindent\textbf{Visual:} the family-holdout comparison in Study II Figure 2. \textbf{What to master:} phylogeny-aware splits, training-row/group matching and how repeated examples affect independence.
+
+\section*{Study II conclusion and next experiment}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}p{0.33\textwidth}X@{}}\toprule
+Question & Evidence from completed DL analyses & Next decision\\\midrule
+Are published predictor scores pair-specific? & Large molecule-wide effects; limited robust native recovery & Better baselines and controlled labels\\
+Can conditional modelling use RT input? & NLL changes with supplied RT and fine-tuning & Test contribution beyond family and sequence history\\
+Can it discriminate close partners? & Weaker same-family RNA choice & Improved RNA boundaries and ancestry-aware evaluation\\
+Does it predict productive RT-DNA? & Not measured by either modelling study & Functional cross-pair measurements and prospective validation\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+Taken together, these studies do not demonstrate a functional compatibility model yet. Study I showed why generic model scores and retrieval can be misleading without molecule-only and selection-aware controls. Study II showed that conditional RNA modelling can learn protein-dependent genomic relationships, but that broad family discrimination is easier than close correspondence and independent family transfer. The scientific response is not automatically to use a more complex architecture. We need better molecular annotations from Tasks A and B, evolution-aware evaluation informed by Task C, and ultimately measured RT-DNA production for native and alternative combinations. That gives us a functional target against which model-guided design can be assessed.
+\end{quote}
+\noindent\textbf{Suggested last visual:} A three-stage roadmap: Molecular feature confidence $\rightarrow$ valid correspondence controls $\rightarrow$ measured RT-DNA compatibility. Use the separate study-guide functional chapter for assay design, product identity, detection limits and controls.
+\guidestatus{All numerical outcomes in this section refer to source-defined genomic sequence-modelling evaluations, not measured RT-DNA production or binding.}
