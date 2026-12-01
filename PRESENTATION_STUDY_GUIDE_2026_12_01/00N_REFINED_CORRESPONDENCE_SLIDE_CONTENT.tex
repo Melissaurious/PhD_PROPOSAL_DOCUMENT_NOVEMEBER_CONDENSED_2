@@ -1,0 +1,23 @@
+\chapter*{Refined native RT--ncRNA correspondence slides}
+\addcontentsline{toc}{chapter}{Refined native correspondence slides}
+
+\section*{C-1 (CORE): Can RT sequence recover its associated RNA?}
+\textbf{Slide title:} Native RNA retrieval is modest; simple RNA properties are competitive.
+
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}\toprule
+Valid-genus retrieval criterion & AUC\\\midrule
+Full RNA sequence & 0.554\\
+RNA length only & 0.577\\
+RNA 3-mer composition & 0.566\\
+Random-score check & 0.490\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Layout:} Four bars and a 0.5 reference line, labelled 1,520 valid-genus queries, same-CM-family and same-host-genus RNA decoys.
+
+\textbf{What to say:}
+\begin{quote}
+After characterizing the RT and RNA separately, I asked whether the RT sequence helps retrieve the RNA found with it in nature. Instead of using arbitrary random RNAs, we compared real candidate RNAs from the same covariance-model family and host genus. Evidence from related RTs was used to rank the candidates. The full RNA sequence produced an AUC of 0.554 in the larger valid-genus evaluation, but RNA length alone gave 0.577. This is a modest association signal that cannot be attributed specifically to RT-dependent recognition. It motivated a stronger control asking whether shared evolutionary history could explain the apparent correspondence.
+\end{quote}
+\textbf{Do not claim:} These decoys are functionally inactive; or that the separate 274-query AUC 0.617 is a confidence bound for this analysis.
