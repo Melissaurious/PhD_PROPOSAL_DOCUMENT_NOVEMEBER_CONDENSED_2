@@ -1,3 +1,19 @@
+# New: ready-to-present characterization and DL speaking scripts
+
+**Fastest option for current slide creation:** set Overleaf Main document to \`PRESENTATION_SCRIPTS_ONLY_MAIN_2026_12_01.tex\`. It compiles **only** the five new ready-to-present sections, with explicit slide wording, figures, tables, and scripts:
+
+1. \`00F_READY_SLIDES_RT_WITH_SCRIPT.tex\`
+2. \`00G_READY_SLIDES_NCRNA_WITH_SCRIPT.tex\`
+3. \`00H_READY_SLIDES_CORRESPONDENCE_WITH_SCRIPT.tex\`
+4. \`00I_READY_SLIDES_DL_STUDY_I_WITH_SCRIPT.tex\`
+5. \`00J_READY_SLIDES_DL_STUDY_II_WITH_SCRIPT.tex\`
+
+**Complete original main:** \`PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex\` also includes these five modules at the beginning, then retains all previously created presentation workbooks and all ten original deep scientific chapters. Nothing was removed.
+
+A source-level check found all nine referred-to existing figures in the repository and matched LaTeX environment delimiters inside all five new modules. The final Overleaf rendering remains to be checked locally.
+
+---
+
 # Expanded presentation workbook update — 1 December 2026
 
 **Use the existing main file:** `PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex`.
