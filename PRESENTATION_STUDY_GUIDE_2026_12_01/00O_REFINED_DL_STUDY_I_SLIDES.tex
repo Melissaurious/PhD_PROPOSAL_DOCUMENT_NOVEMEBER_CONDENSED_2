@@ -1,0 +1,22 @@
+\chapter*{Refined deep learning Study I slides: model scores and partner preference}
+\addcontentsline{toc}{chapter}{Refined DL Study I slides}
+
+\section*{DL-1 (CORE): Do existing interaction models answer the retron question?}
+\textbf{Title:} Protein--RNA predictors learn different outputs, none measuring RT-DNA production.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.26\textwidth}p{0.36\textwidth}X@{}}\toprule
+Output & Methods & Main limitation\\\midrule
+Pair classification score & CORAL, ZHMolGraph, IPMiner, RPIPred, lncrnaPI, SeqMG-RPI & Reflects source training labels\\
+Binding-related scalar & ProRB & Binding prediction is not catalytic production\\
+Contact/interface positions & RPcontact, RPFace & Hypothesized positions, not measured contacts\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Layout:} Three-row table plus a single-line conclusion: interaction score is not measured RT-DNA activity.
+
+\textbf{What to say:}
+\begin{quote}
+We evaluated published protein--RNA models because they might provide useful information about retron partners. But before comparing predictions we had to distinguish the tasks they were trained for. Some classify interactions, another predicts binding-related quantities, and others predict possible contact positions. None directly measures productive retron reverse transcription. I therefore investigated how their outputs behave on a common retron panel rather than treating their published performance as proof they can predict biochemical compatibility.
+\end{quote}
+\textbf{Method inventory:} Seven scalar-output families plus two positional-output models; 13 ranking views and 18 numerical readings after implementation variants. Do not call those independent biological replicates.
