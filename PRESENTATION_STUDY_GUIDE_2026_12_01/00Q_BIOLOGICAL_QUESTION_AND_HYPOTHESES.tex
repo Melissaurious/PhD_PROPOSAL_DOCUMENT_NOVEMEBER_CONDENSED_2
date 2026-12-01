@@ -1,0 +1,83 @@
+\chapter*{Opening: biological question and three hypotheses}
+\addcontentsline{toc}{chapter}{Opening: biological question and hypotheses}
+
+\noindent\textbf{How this chapter fits:} Begin with the biological outcome, then the distinction between natural association and function, then the three hypotheses. This is the \emph{opening narrative}; use the full biology chapter \texttt{02\_BIOLOGY\_AND\_ANALOGY.tex} as backup only. In the oral talk, spend more time on the question than on definitions.
+
+\section*{OPEN-1 (CORE) -- What is the retron molecular problem?}
+\textbf{Slide title:} \emph{Which retron RT--ncRNA combinations productively make DNA?}
+
+\textbf{On-slide text:} A retron reverse transcriptase (RT) uses a specialized ncRNA to generate an RT-DNA product. Natural genomic association suggests candidate partnerships, but does not directly measure RNA recognition, DNA production or selective cross-use.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[draw,rounded corners,fill=blue!12,text width=2.2cm,align=center] (p) at (1.4,1.1) {Reverse\\transcriptase};
+\node[draw,rounded corners,fill=teal!12,text width=2.2cm,align=center] (r) at (1.4,-0.3) {Candidate\\ncRNA};
+\node[draw,rounded corners,fill=orange!14,text width=3cm,align=center] (c) at (5.0,0.4) {Productive molecular\\reaction?};
+\node[draw,rounded corners,fill=green!11,text width=2.3cm,align=center] (y) at (8.9,0.4) {Measured\\intended RT-DNA};
+\draw[->,thick] (p.east) -- (c.north west);
+\draw[->,thick] (r.east) -- (c.south west);
+\draw[->,thick] (c.east) -- (y.west);
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Conceptual functional hypothesis, not a result or an already measured RT-DNA matrix.}}
+
+\textbf{Speaker explanation:}
+\begin{quote}
+Retrons are a useful example of a protein--RNA relationship in which the relevant outcome is not just a physical interaction. In canonical retrons, an RT uses an associated non-coding RNA as part of the reverse-transcription mechanism to produce a distinctive DNA product. The molecule has structured regions involved in priming and template use; many systems also include accessory defence components. For our project, the measurable biological endpoint is the correct RT-DNA product from a defined RT and RNA combination. This is important because a genomic match, an apparent RNA-binding signal and productive DNA synthesis are different biological statements.
+\end{quote}
+\textbf{Key distinction:} The canonical msr/msd, a1/a2 and branching-G architecture is a useful reference model, but is not proven identical in all candidate retrons. Cite the published biology in \cite{simon2019,mestre2020,buffington2025}.
+
+\section*{OPEN-2 (CORE) -- Why does RNA partner choice matter?}
+\textbf{Slide title:} \emph{Natural pairing and functional selectivity are not the same question.}
+
+\textbf{On-slide content:} In published cellular gene-editing tests, Mva1 showed cross-use of alternative retron RNAs even at relatively low RT sequence identity, while Efe1 was more selective in the tested panel \cite{buffington2025}. These are \emph{published gene-editing outcomes}, not our own purified biochemical matrix.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lcc@{}}\toprule
+\textbf{Conceptual RT-by-RNA matrix} & RNA A & RNA B\\\midrule
+RT A (native associated with A) & Native association & Functional cross-use unknown\\
+RT B (native associated with B) & Functional cross-use unknown & Native association\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Speaker explanation:}
+\begin{quote}
+A common intuitive assumption is that very different RT sequences will not function with the same RNA, or that naturally paired sequences are exclusive partners. Published experiments show why we cannot make this assumption. Mva1 displayed appreciable cross-use in a cell-based editing assay despite low global RT sequence identity, while another system, Efe1, was more selective in the tested panel. These examples do not define a universal relation between identity and compatibility. They motivate our question: what molecular features, rather than only global sequence similarity, determine whether an RT can productively use a particular RNA?
+\end{quote}
+\textbf{Boundary:} Activity of the off-diagonal combinations in \emph{your} proposed experimental panel is not measured by genomic association.
+
+\section*{OPEN-3 (CORE) -- Research question and hypotheses}
+\textbf{Slide title:} \emph{From molecular identity to native correspondence and functional compatibility.}
+
+\textbf{On-slide wording:}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.14\linewidth}X@{}}\toprule
+\textbf{Hypothesis} & \textbf{Research statement}\\\midrule
+H1: Identity & Retron RTs and ncRNAs carry conserved and variable molecular signatures that can help distinguish them from related non-retron molecules.\\
+H2: Correspondence & Natural RT--ncRNA associations may contain information about partner correspondence beyond broad family identity and shared inheritance.\\
+H3: Function & Molecular features of RT and RNA can influence productive RT-DNA synthesis and, when measured outcomes become available, may improve compatibility prediction.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Speaker explanation:}
+\begin{quote}
+Our hypothesis is that naturally associated retron RTs and ncRNAs contain molecular information that can help explain their correspondence, and eventually allow us to predict productive combinations when functional measurements are available. We split that into three questions. First, can we characterize molecular signatures of the RT and RNA components? Second, do these molecules contain signals of partner correspondence beyond simple ancestry or family labels? Third, can those features be related to productive DNA synthesis to predict and eventually design compatible and selective pairs? These are sequential questions, not three results already proven: molecular characterization is ongoing, partner-specific evolutionary evidence remains unresolved, and functional prediction requires direct assay labels.
+\end{quote}
+
+\textbf{Transition to the database:} To test molecular and pairing hypotheses systematically, we first needed a broad, traceable resource that separates exact sequences from repeated genomic occurrences.
+
+\section*{OPEN-4 (OPTIONAL) -- Why genomic associations instead of a standard protein--RNA dataset?}
+\textbf{Title:} \emph{Different datasets answer different molecular questions.}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.29\linewidth}p{0.32\linewidth}X@{}}\toprule
+\textbf{Evidence source} & \textbf{Typical observation} & \textbf{Not directly measured}\\\midrule
+RNA-SELEX / RNAcompete & In-vitro enrichment or preference & Retrons' productive RT-DNA\\
+eCLIP & Cellular protein-associated RNA regions & Catalytic compatibility\\
+PDB structures & Selected molecular conformations & Large-scale partner activity matrix\\
+Genomic RT--ncRNA data & Candidate co-observed native components & Direct binding or productive reverse transcription\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Speaker explanation:}
+\begin{quote}
+Experimental protein--RNA datasets can provide stronger evidence of binding or a particular molecular state than genomic co-location, but their experimental targets and labels are not necessarily retron RT-DNA production. Genome mining gives us many biologically plausible native associations, while sacrificing direct biochemical labels. This is a useful resource for learning \emph{correspondence}, provided the ancestral and family structure are controlled; it is not a larger experimentally verified functional interaction dataset.
+\end{quote}
