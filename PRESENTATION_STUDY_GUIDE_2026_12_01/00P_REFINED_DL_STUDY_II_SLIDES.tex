@@ -13,3 +13,29 @@ p_\theta(R\mid P)=\prod_{t=1}^{L}p_\theta(r_t\mid r_{<t},P).
 \begin{quote}
 Study I revealed the limits of generic interaction scores. But there is another issue: our natural retron pairs are candidate associations, while the functional status of alternative combinations is largely unmeasured. Training a binary interaction classifier on all swapped alternatives as inactive would introduce unsupported labels. We instead adapted a protein-conditioned RNA generation approach related to OpenCRISPR. Given an RT sequence, the model learns the RNA sequence observed in its genomic context. This lets us study correspondence without declaring the alternatives inactive. It is still a model of RNA sequence likelihood, not a model of biochemical RT-DNA production.
 \end{quote}
+
+
+\section*{DL-7 (CORE): Is the protein input informative?}
+\textbf{Title:} RNA sequence likelihood changes when its conditioning RT is replaced.
+
+\begin{equation}
+\mathrm{NLL}_{\rm token}(P,R)=
+-\frac1L\sum_{t=1}^{L}\log p_\theta(r_t\mid r_{<t},P).
+\end{equation}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lr@{}}\toprule
+Comparison & RNA NLL, lower better\\\midrule
+Pretrained fine-tuning / from-scratch & $1.1761$ / $1.2577$\\\midrule
+Observed genomic RT & 1.2115\\
+Same-family substitute RT & 1.2727\\
+Different-family substitute RT & 1.5550\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Layout:} Two minimal comparisons: pretrained versus scratch (validation NLL), and fixed RNA with different RT inputs (substitution NLL). Label the two experiments distinctly; their NLL estimates come from different evaluations.
+
+\textbf{What to say:}
+\begin{quote}
+Before interpreting the model as learning correspondence, we needed to confirm that it learned a sequence-modeling task and used the protein conditioning input. Pretraining improved the validation likelihood compared with the same model trained from scratch. We then held an RNA fixed and supplied its nominated RT, an alternative RT from the same family, or an alternative from another family. The RNA was assigned progressively lower likelihood for the substitutions. This means the decoder responds to its protein input, but the signal could reflect retron family identity or ancestry rather than a physical recognition mechanism. Lower NLL means a more probable sequence, not greater binding or RT-DNA yield.
+\end{quote}
+\textbf{Evidence boundary:} This pilot used 12,720 genomic association records, split by 3,521 genomic groups. A later audit found 16 exact training-pair duplicates in 1,268 test records. Differences across training seeds do not represent independent biological replicates.
