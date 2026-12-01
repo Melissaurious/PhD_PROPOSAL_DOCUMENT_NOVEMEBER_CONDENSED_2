@@ -1,0 +1,111 @@
+
+\chapter*{Build these slides now: Task B -- molecular characterization of retron ncRNAs}
+\addcontentsline{toc}{chapter}{Ready-to-use ncRNA characterization slides and scripts}
+\label{guide:ready-rna}
+\noindent\textbf{Opening question:} Can we identify a retron RNA beyond the model used to discover it, and can we annotate molecular features relevant to reverse transcription? Use four main slides and retain the additional detail as backup. Values and results come from the exact Task B source chapter, not from new analyses.
+
+\section*{RNA1. A CM hit is family-homology evidence, not independent retron validation}
+\noindent\textbf{Suggested slide title:} \emph{What evidence supports the identity of a retron ncRNA?}
+
+\noindent\textbf{Suggested slide claim:}
+\begin{quote}
+Because covariance models selected the RNA candidate population, their own matches cannot independently validate retron RNA identity or functional precursor architecture.
+\end{quote}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.33\textwidth}X@{}}\toprule
+Evidence & What it supports & Remaining uncertainty\\\midrule
+Measured RT-DNA template & Experimental product-template correspondence & Only a small reference subset\\
+Covariance-model call & Sequence plus consensus RNA-structure family homology & Search-model ancestry and incomplete precursor boundaries\\
+Predicted fold / covariation & Plausible pairing; evolutionary constraint & Predicted or alignment-dependent rather than measured structure\\
+RNA sequence embedding & Molecular representation for classifiers & Family, length and background confounding\\
+RT genomic neighbourhood & Candidate natural context & Not direct RNA binding or RT-DNA output\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+Unlike a protein's conserved catalytic domain, retron RNA identity is challenging to verify from an individual sequence. Our Task B collection comprises 23,133 distinct RNA sequences obtained through covariance-model searches. These statistical models combine RNA sequence homology with proposed consensus pairing. But because they are also the instruments that defined the collection, another CM score cannot be treated as independent confirmation. I therefore organized the evidence from experimentally mapped reverse-transcription templates, comparative structure, learned representations and genomic context. Only 39 of the 23,133 candidate molecules have the direct measured-product template correspondence used in our audit. The chapter therefore grades evidence, rather than claiming that all predicted ncRNAs are experimentally confirmed.
+\end{quote}
+\noindent\textbf{Visual:} An evidence ladder (product mapping, evolutionary/structure clues, CM call and genomic context). \textbf{Understand:} a CM-derived RNA interval is not automatically the entire transcribed precursor.
+
+\section*{RNA2. Why are published retron RNAs not always detected?}
+\noindent\textbf{Suggested title:} \emph{Reference-model coverage and search thresholds limit RNA detection}
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Outcome on 175 published ncRNAs & Count\\\midrule
+Retron-family CM hit & 89\\
+Outgroup model only & 17\\
+No model for published subtype & 40\\
+Model available but no qualifying hit & 27\\
+Subtype unresolved & 2\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+To estimate the reach of our RNA models, we tested the available library against 175 published retron RNAs. Eighty-nine were recovered by retron-family models, seventeen only by separate outgroup models, and sixty-nine had no such hit. That last category has different explanations: forty lacked a subtype model in the library, twenty-seven were missed despite model availability, and two had unresolved subtype labels. We also examined the search operating point: the same known references lost qualifying hits under a larger search-space calibration. So a negative CM call describes the reference model and threshold, not biological absence of an RNA. This is why strict CM-only filters can exclude interesting natural systems.
+\end{quote}
+\noindent\textbf{What you learned:} Model non-detection has multiple causes; it is not a validated negative interaction label. \textbf{Visual:} one stacked bar with the five categories. \textbf{Understand:} E-value, search-space size and missing family profiles.
+
+\section*{RNA3. Does a pretrained RNA model provide broader sequence evidence?}
+\noindent\textbf{Suggested title:} \emph{RNA embeddings discriminate reference candidates, but the comparator matters}
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Comparator for 68 reference positives & RiNALMo AUROC & Length/GC baseline\\\midrule
+340 length/GC-matched Rfam RNAs & 0.8555 & 0.5103\\
+74 provenance-matched RT-associated RNAs & 0.7436 & 0.6878\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+We asked whether a frozen RNA language-model representation could help recognize retron RNAs that our covariance-model search did not detect. Against matched Rfam RNAs it achieved an AUROC of 0.8555, whereas length and GC alone were close to chance. This suggests information beyond those simple composition features. However, against a more relevant comparison involving other RNAs recovered from RT-associated genomic windows through the same workflow, AUROC fell to 0.7436, and composition became informative as well. Our stronger-control advantage was not conclusively established under the prespecified decision criterion. So the representation is useful, but the evidence does not demonstrate a universal retron-specific RNA signature.
+\end{quote}
+\noindent\textbf{Why test both?} A classifier can learn differences between selected datasets that are not retron biology. The 74 RNAs are a matched selection from a larger pool of 112, not a new 112-negative evaluation. \textbf{Visual:} \texttt{\detokenize{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}} with two comparator bars. \textbf{Understand:} AUROC refers to a specified positive/negative construction.
+
+\section*{RNA4. Can an RNA model localize a candidate versus find it genome-wide?}
+\noindent\textbf{Suggested title:} \emph{Locus-conditioned localization and genome-scale discovery are different tasks}
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.30\textwidth}X@{}}\toprule
+Evaluation & Result & Meaning\\\midrule
+Known-locus search & 19/63 targets at 2\% FDR & Enrichment when an RT locus is provided\\
+Genome-scale ranking & Precision 0.0114 at 50\% recall, target 0.10 & Background prevalence limits broad discovery\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+We next asked whether the representation could be used as a discovery tool. If a retron RT locus is already given, finding its RNA in a short local window is relatively constrained, and our analysis recovered nineteen of sixty-three reference localization targets at the defined false-discovery threshold. But finding a candidate across all genomic windows is a very different task. With roughly one true candidate among 698 background windows, precision was only about one percent at 50 percent recall, well below our target. That taught us to distinguish the scientific use of a representation from its deployability: it may help investigate a nominated retron locus without being a reliable stand-alone genome-scale detector.
+\end{quote}
+\noindent\textbf{Visual:} two search-space diagrams: known locus versus genome-wide windows; use the deployability panel of F1. \textbf{Understand:} prevalence, precision and the difference between association ranking and genome-wide detection. \textbf{Optional:} merge with RNA3 if your talk is short.
+
+\section*{RNA5. Do the candidate RNAs have resolved molecular architecture?}
+\noindent\textbf{Suggested title:} \emph{The CM interval is not the complete functional precursor}
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}p{0.30\textwidth}X@{}}\toprule
+Question & Evidence in Task B & Interpretation\\\midrule
+Does the CM include experimentally observed template? & 32 of 36 assessable placements contained the mapped template & Most assessed cases contain it; four did not\\
+Does the consensus capture all paired positions? & Covariation evaluated in four RNA families & Two families had significant pairs outside proposed consensus\\
+Are all precursor boundaries resolved? & Experimental mapping limited to selected references & Most individual candidate extents remain uncertain\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+We also asked whether the predicted RNA interval is actually the molecule that functions with the RT. Four objects must be distinguished: the transcribed precursor, the CM-aligned interval, a predicted RNA secondary structure and the mature RNA--DNA complex. We compared the CM intervals with experimentally mapped RT-DNA templates where possible. Among thirty-six assessable placements, thirty-two contained the mapped product-derived template, while four did not, including two substantial model-extent shortfalls. Separately, R-scape analysis supported parts of published consensus structures but found significant covariation outside the consensus in two families. So computational detection can capture real family signals while still missing important architecture. This matters for both conditional modelling of RNA sequences and the design of engineered barcode constructs.
+\end{quote}
+\noindent\textbf{Relevant covariation detail for questions:} Four model-family tests observed 30, 49, 42 and 58 covarying-pair counts against expected 30.4, 47.2, 40.8 and 59.6. In two families 38 and 45 significant pairs were found outside the current consensus; alignment/model dependence remains a limitation.
+\noindent\textbf{Visual:} \texttt{\detokenize{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}}; backup \texttt{\detokenize{figures_task_b/drafts/F4_covariation_vs_power.pdf}}. \textbf{Understand:} precursor vs CM vs mature product, covariation and power, why predicted RNAfold minimum energy is not activity.
+
+\section*{Optional application: did RNA knowledge inform barcode design?}
+\noindent\textbf{Slide claim:} Structure- and sequence-aware priors can prioritize candidate RNA cargo placements, but predicted fold retention is not a measured productive reaction.
+\noindent\textbf{Script:}
+\begin{quote}
+We can translate molecular RNA information into a candidate-engineering workflow: select a retron scaffold and cargo region, generate barcode variants, inspect predicted pairing and competing structures, prioritize sequences, and then measure RT-DNA production for the selected candidates. This would connect our characterization to the laboratory's needs. I will label the implemented screening and any laboratory validation separately, rather than treating computational selection as proven biochemical success.
+\end{quote}
+\noindent\textbf{Visual:} one real annotated candidate scaffold if the code and constructs are available; otherwise a conceptual selection funnel. Do not invent laboratory outcomes.
+
+\section*{Task B take-home and transition}
+\begin{quote}
+We obtained broad sequence and structural representations for candidate retron RNAs, while identifying where reference coverage, transcript boundaries and evolutionary power limit molecular interpretation. The key downstream question is now whether the RT and RNA contain correspondence information that is more than the history of their inherited genomic cassette.
+\end{quote}
+\noindent\textbf{Short version:} RNA1+RNA2, RNA3+RNA4, RNA5. \guidestatus{Numerical findings are drawn from the exact Task B chapter; they support evidence-grading and model-evaluation decisions, not direct functional interaction labels.}
