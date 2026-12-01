@@ -1,0 +1,81 @@
+\chapter{Characterizing retron ncRNAs: identity, boundaries and structural evidence}
+\label{guide:rna}
+\section{What the RNA chapter was designed to answer}
+The retron ncRNA is more than a nucleotide string. In canonical systems it contributes priming, an RNA template for reverse transcription, structural elements for RT recognition and regulatory or context-dependent features \cite{inouye2004,study_khan_variants2025}. The chapter therefore asks two linked questions: (i) what evidence makes a detected RNA plausibly retron-associated, independently of the model that selected it, and (ii) which molecular features can be located on individual candidates with adequate confidence?
+
+The source Task B population contains 23,133 exact RNA sequences selected by a 21-model covariance-model (CM) library. The fact that every sequence passed a retron CM means \emph{CM matching defines inclusion}; it cannot be reused as an independent test that the candidate truly is a retron RNA. This is the basic circularity objection underlying the entire chapter.
+
+\section{What is a CM call and why does its operating point matter?}
+A CM is built from a structured sequence alignment: conserved nucleotides and paired positions receive statistical weights, and sequences are aligned to the profile. The output includes a score, estimated significance and placement coordinates. An interval can be a homologous core shorter than the biologically transcribed precursor, and sensitivity varies with model length, family representation, search-space calibration, thresholds and sequence truncation.
+
+For example, the original chapter reports 175 published reference sequences: 89 recognized by a retron-family CM, 17 by a separate outgroup model only, and 69 without either kind of reference hit. Of those 69, 40 have no corresponding declared-subtype model in the library, 27 are missed despite model availability and 2 lack a declared subtype. The 40 missing-model cases are not false negatives in a conventional sensitivity calculation for a deployed model covering them: the reference family is absent.
+
+The same RNA may change call status when the database-size parameter and significance threshold change. A CM non-detection is a statement about the instrument at an operating point, not a proof of biological absence. To defend this analysis, explain E-values as an expected-count calculation under a defined search space, rather than a probability that an RNA is biologically functional.
+
+\section{What independent RNA evidence would look like}
+A useful evidence hierarchy is:
+\begin{description}[style=nextline]
+\item[Experimentally determined reverse-transcription products.] Map product coordinates to the candidate template, identify the priming relationship and check which RNA bases are actually used. This is more independent of the CM than another homology search.
+\item[Structural observations.] Use deposited, experimentally resolved states, remembering that mature RT--RNA--DNA complexes need not show the precursor RNA.
+\item[Comparative covariation.] Examine whether substitutions support proposed base pairing across sufficiently diverse homologs, with model and alignment dependence explicitly controlled.
+\item[Secondary-structure prediction.] Use RNAfold or learned structure estimates as hypotheses and representations, not direct experimental measurements.
+\item[Genomic context.] A candidate near a likely RT is biologically motivated but can reflect shared ancestry, unrelated RNA loci or annotation artifacts.
+\end{description}
+These forms of evidence do not have equal weight and are often correlated.
+
+\section{Why a learned RNA embedding can discriminate without proving retron identity}
+The RNA chapter compares a frozen pretrained sequence representation with matched alternative RNA populations. A representation can encode length, composition, homologous family, conserved structure or motifs. Therefore a classifier's ability to separate candidate retron RNAs from generic Rfam RNAs may reflect differences unrelated to retron-specific biological function.
+
+The provenance-matched comparison is more demanding: 74 length- and GC-matched negative RNAs were drawn from a pool of 112 unique non-retron RT-anchored ncRNAs representing 17 families, found using the same extraction logic. The broader pool contains 62 group II intron and 22 DGR RNAs (84/112, 75\%); \emph{the subclass composition of the selected 74 is not separately recorded}. Do not repeat the earlier erroneous claim that 62+22=74. More importantly, provenance matching and biological class difficulty changed together, and the positive sample is small. Thus a lower classification score is not a clean estimate of how one particular confound affected performance.
+
+An RNA-language-model embedding may be useful for clustering or triage even when it lacks demonstrated retron specificity. Different endpoints demand different validation: representation availability, discrimination against relevant controls, genome-scale deployability and prediction of RT-DNA output.
+
+\section{Localization is not genome-scale discovery}
+A candidate RNA model might correctly localize an RNA \emph{after being told which RT locus to inspect}, yet fail to rank candidate RNAs against the enormous genomic background without such conditioning. This is an analogue of the difference between classifying two hand-selected alternatives and finding an item in an entire genome.
+
+A prevalence of approximately 1:698 in one Task B genome-scale experiment means a naive ranking system sees hundreds of background windows per candidate. Even a respectable AUROC need not imply high precision at the low deployment prevalence. By Bayes' rule,
+\begin{equation}
+\operatorname{PPV}=
+\frac{\operatorname{Se}\,\pi}
+{\operatorname{Se}\,\pi+(1-\operatorname{Sp})(1-\pi)},
+\end{equation}
+where $\pi$ is prevalence, $\operatorname{Se}$ sensitivity and $\operatorname{Sp}$ specificity. When $\pi$ is very small, apparently minor false-positive rates can dominate the selected set. The practical implication is to report precision--recall or an appropriate top-$k$ measure alongside AUROC and to distinguish locus-conditioned from genome-scale tasks.
+
+\section{The four RNA objects that must be separated}
+A source of confusion in your notes is describing every RNA sequence as though it were the same object:
+\begin{enumerate}[leftmargin=*]
+\item The genetically encoded precursor that may be transcribed and processed.
+\item The CM-aligned interval that matched a reference model; often only part of the precursor.
+\item A predicted folded structure obtained from a specific input extent, salt/temperature model and folding method.
+\item An experimental mature RNA--DNA/protein complex whose processing state may no longer reflect the precursor.
+\end{enumerate}
+These objects can overlap but are not identical. For example, a cryo-EM structure of a mature ribonucleoprotein assembly cannot by itself prove which base pairs formed in a free precursor prior to reverse transcription.
+
+Published Eco1 and Ec67 structures and mutational work help anchor particular architectures; they do not automatically transfer every a1/a2 or stem coordinate to all 23,133 candidate RNA sequences. The original Task B chapter emphasizes that only limited measured templates and deposited structures are available relative to the population (39 mapped experimental reverse-transcription templates and four molecules with any deposited structure in the stated audit).
+
+\section{Why covariance and statistical power are not optional details}
+Covariation asks whether nucleotide substitutions at two alignment columns are coordinated in a pattern compatible with base pairing. If a helix's pair changes from AU to GC across adequately independent homologs while retaining complementarity, that may support structural conservation. However, phylogenetic relatedness, biased sampling and reference-guided alignment can create dependence. A model that already encodes a helix may make within-consensus support more likely to be recovered by its own alignment method.
+
+The RNA chapter's R-scape analysis includes four families with explicit per-pair power estimates. In two, significant covarying pairs were also detected outside the proposed CM consensus. Those are useful \emph{candidate} additional helices, not independently validated bonds. The available shuffle controls are not matched for every source of alignment and phylogenetic bias, so avoid claiming the consensus has been experimentally disproven. The stronger conclusion is that some covariance-supported RNA relationships may not be represented by the current consensus.
+
+A complete negative conclusion would require adequate statistical power. If closely related sequences differ at almost no informative positions, absence of significant covariation cannot distinguish lack of structural selection from lack of independent substitutions.
+
+\section{RNAfold, stability and barcode engineering}
+RNAfold predicts a thermodynamic secondary structure for a supplied RNA string under a particular model. A lower minimum free energy is not a universal measure of biological functionality: sequence length, composition, competing folds, cotranscriptional folding, tertiary contacts, protein binding and assay conditions matter.
+
+The relevant barcoding question is \emph{whether insertion of cargo at a chosen location preserves the scaffold and function}. One useful computational comparison holds the scaffold constant and compares wild type and engineered candidates on: preserved expected pairing states, base-pair probabilities, competing folds, exposed priming and recognition regions, sequence composition and barcode distinguishability. Predictions must be followed by product measurements to establish function.
+
+The Eco1 mutational study demonstrates that P2 and P4 can tolerate some changes while P3 and the priming-G neighborhood can be constrained; broken complementarity is rescued in some but not all positions \cite{study_khan_variants2025}. This motivates sequence- and region-specific candidate design, not a universal instruction to insert arbitrarily anywhere in msd.
+
+\section{Representation availability and exposure}
+The original chapter records 16,357 RNAfold predictions and 17,323 pooled language-model embeddings over the 23,133 RNA population, with 5,662 having neither representation. Counts are availability descriptors, not accuracy measures. An existing embedding cache may already have been used to develop or compare models; reusing those sequences as untouched prospective evaluation without a new independent split is not valid.
+
+A proposed final feature registry should include: RNA sequence and orientation, original CM family/score, aligned and expanded extents, candidate branching G, msr/msd boundary confidence, a1/a2 prediction source, predicted structures with provenance, embedding availability, comparative covariation power and experimentally observed product mapping. Missing values should remain missing with reason flags rather than fabricated consensus coordinates.
+
+\section{What this chapter changes}
+The RNA chapter explains why a molecularly meaningful dataset cannot simply be a FASTA of all CM intervals. A candidate RNA is a useful unit for comparative analysis, but its boundary and architecture might be uncertain. For modelling, test what changes when the full inferred precursor, the CM core and feature-mapped regions are used as targets. Keep family/length controls and sequence-independent holdouts. For engineering, apply experimentally grounded constraints but verify RT-DNA output.
+
+\guidestatus{The 23,133 population, 175-reference decomposition, 74/112 negative distinction, 39 product mappings and representation counts are source-reported. Structure predictions and covariation outside a consensus do not by themselves demonstrate functional precursor structures. The in-house barcode workflow remains to be verified from code and measurements.}
+\guidefocus{CM versus precursor boundaries; E-value and database size; classifier discrimination versus deployment precision; covariance, power and alignment circularity; why predicted MFE is not activity; engineering constraints from the Eco1 mutational literature.}
+\guidevisual{F-1 discrimination/deployability; one four-stage precursor-to-mature-complex diagram; an experimentally annotated Ec86/Ec67 RNA versus a CM call; a simple evidence-coverage bar; a real barcode example once documented.}
+\guidetransition{With RT and RNA features better described, ask whether the relationship between them is informative beyond shared genomic and evolutionary inheritance.}
