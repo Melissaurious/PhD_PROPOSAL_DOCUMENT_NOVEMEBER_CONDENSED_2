@@ -93,3 +93,15 @@ To control molecule-wide preferences more directly, we evaluated all seven hundr
 \begin{quote}
 This study did not simply search for a winning network. It established that some interaction-model scores are dominated by individual molecules, and that apparent native partner retrieval can be explained by simple baselines and model selection. We therefore investigated a different training objective that could use native genomic associations without inventing functional negative pairs.
 \end{quote}
+
+
+\section*{How to explain Study I as a coherent sequence of controls}
+\textbf{One-minute rehearsal version:}
+\begin{quote}
+I started by asking whether existing protein--RNA models could provide useful predictions for retron partners. The challenge is that these models were trained for different interaction-related endpoints, while our biological endpoint is RT-DNA production. I therefore used a common six-by-six RT--RNA panel and scored all combinations, rather than just the six native genomic pairs.
+
+The first analysis decomposed variation into RT effects, RNA effects and pair residuals. Many models mainly reflected general preferences for particular proteins or RNAs. A model can also retrieve a native RNA by chance under a trivial common ranking, so I evaluated ranking performance against an exact additive reference. Several views sat precisely on that reference. Finally, comparing all 720 one-to-one assignments removed the purely additive molecule effects. Although one view ranked the genomic assignment favourably, the signal was not compelling after accounting for the selection of the best model view.
+
+The conclusion is not that these tools fail at their original tasks. It is that their outputs did not demonstrate reliable retron partner specificity under the controls we used, and their scores cannot be treated as RT-DNA activity measurements.
+\end{quote}
+\textbf{If asked what is the best scientific contribution:} The controls themselves: a complete factorial design, scale-aware score decomposition, additive retrieval baseline and model-selection-aware assignment test.
