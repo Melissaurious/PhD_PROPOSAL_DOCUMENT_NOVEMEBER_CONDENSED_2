@@ -21,3 +21,27 @@ Random-score check & 0.490\\\bottomrule
 After characterizing the RT and RNA separately, I asked whether the RT sequence helps retrieve the RNA found with it in nature. Instead of using arbitrary random RNAs, we compared real candidate RNAs from the same covariance-model family and host genus. Evidence from related RTs was used to rank the candidates. The full RNA sequence produced an AUC of 0.554 in the larger valid-genus evaluation, but RNA length alone gave 0.577. This is a modest association signal that cannot be attributed specifically to RT-dependent recognition. It motivated a stronger control asking whether shared evolutionary history could explain the apparent correspondence.
 \end{quote}
 \textbf{Do not claim:} These decoys are functionally inactive; or that the separate 274-query AUC 0.617 is a confidence bound for this analysis.
+
+
+\section*{C-2 (CORE): Is evolutionary correspondence more than co-inheritance?}
+\textbf{Title:} A co-inherited neighbour tracks RNA evolution better than the RT.
+
+\begin{equation}
+\Delta r=r(D_{\rm RT},D_{\rm RNA})-r(D_{\rm neighbour},D_{\rm RNA}).
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+15 matched comparator groups (792 systems) & RT--RNA & Neighbour--RNA & Difference\\\midrule
+Mean distance correlation & 0.597 & 0.707 & $-0.110$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Layout:} A simple [neighbour CDS][RT][ncRNA] genomic cassette and the source \texttt{\detokenize{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}}. Circle the comparison, not just either correlation.
+
+\textbf{What to say:}
+\begin{quote}
+Two molecules that are inherited together can accumulate correlated sequence changes even if this is not a signal of specific molecular recognition. So I compared the RT--RNA evolutionary relationship to the RNA's relationship with a nearby protein that shares the cassette history. We aligned each molecular component within matched systems, calculated pairwise sequence distances and compared their correlations. Across fifteen predicted-operon groups and 792 representative systems, the neighbour tracked the RNA more closely on average: 0.707 versus 0.597 for the RT. The mean difference was minus 0.110, with a reported interval excluding zero. The neighbour could itself play a biological role, so it is not a biochemical nonbinding control. The result tells us that shared genomic history is a substantial explanation that correspondence models must control.
+\end{quote}
+\textbf{Defensible extra number:} Fourteen of fifteen group point estimates had a negative RT-minus-neighbour difference (reported 95\% interval $-0.163$ to $-0.066$).
+
+\textbf{Takeaway:} Whole-sequence co-divergence alone does not isolate an RT--RNA recognition mechanism.
