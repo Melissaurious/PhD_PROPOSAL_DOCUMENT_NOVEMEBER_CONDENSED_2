@@ -46,23 +46,48 @@ Therefore we examined conservation of the published motifs and homologous amino-
 \textbf{One-line take-home for the bottom of the slide:} \emph{Conservation supports RT identity; retron-specific recognition needs additional comparative and functional evidence.}
 
 
-\section*{RT-2 (CORE) -- Why test literal motifs against homologous coordinates?}
-\textbf{Title:} \emph{Published motif strings can miss conservation at aligned molecular positions.}
+\section*{RT-2 (CORE) -- Are historical retron signatures conserved across a divergent population?}
+\textbf{Slide title:} \emph{Homologous molecular positions can be conserved even when literal sequence motifs vary.}
 
+\textbf{On-slide numerical result:}
 \begin{center}\small
-\begin{tabular}{@{}lcc@{}}\toprule
-Region-X signature on the same assessable proteins & $n$ & Positive\\\midrule
-Histidine at RVT\_1 profile position 64 & 65,924 & 95.18\%\\
-Literal NAxxH pentapeptide & 65,924 & 68.69\%\\\bottomrule
+\begin{tabular}{@{}lrc@{}}\toprule
+\textbf{Region-X criterion (same assessable proteins)} & $n$ & \textbf{Observed}\\\midrule
+Histidine at \texttt{RVT\_1} profile state 64 & 65,924 & 95.18\%\\
+Exact sequence \texttt{NAxxH} & 65,924 & 68.69\%\\
+\bottomrule
 \end{tabular}
 \end{center}
-\textbf{Visual to build:} Three short aligned example sequences with a single vertical histidine column marked; not a fabricated biological alignment. Use the source \texttt{\detokenize{figures_task_a/FigC_feature_matrix.pdf}} and crop the region-X result, or redraw as a two-bar percentage plot. A full RT feature heat map belongs in backup.
 
-\textbf{What to say:}
+\textbf{Slide question:} Does the molecular feature disappear when the \emph{motif string} disappears, or did the protein simply evolve different flanking residues?
+
+\textbf{Visual:} A real aligned sequence snippet with one highlighted H profile column and variable flanking positions, plus two percentage bars. Crop an informative panel from \texttt{\detokenize{figures_task_a/FigC_feature_matrix.pdf}} or draw a schematic and explicitly mark it conceptual; do not fabricate observed amino-acid rows.
+
+\textbf{What to say -- expanded script:}
 \begin{quote}
-I asked whether retron signatures described as short amino-acid strings remain usable across a broad, divergent population. A literal sequence scan and a homologous-position scan are not equivalent: the surrounding residues may change while the same profile position retains the relevant amino-acid chemistry. Among 65,924 assessable RT proteins, the histidine aligned to the region-X anchor was present in about 95 percent, whereas the exact NAxxH string appeared in about 69 percent. This tells us that a position-aware representation recovers information missed by a literal word search. It does not prove that this histidine determines RNA specificity or uniquely identifies retrons, because related non-retron RTs can also carry it.
+One of the most useful analyses tested how we define a published molecular feature. In the literature, region X is described by the NAxxH motif. If we search every protein for that exact five-residue pattern, we are testing whether the surrounding amino-acid string is identical to the reference motif. But this is not quite the same as testing whether the functionally interesting position has been conserved.
+
+We therefore put the sequences in a common coordinate system by aligning them to the reverse-transcriptase RVT-1 profile. That gives us corresponding profile positions even when proteins differ in length or have insertions and deletions. We compared the two definitions on exactly the same 65,924 assessable proteins: the aligned histidine was detected in 95.18 percent, whereas the literal NAxxH pentapeptide was detected in 68.69 percent.
+
+The implication is not simply that one test is better. They measure different things. The literal pattern reflects conservation of a short string; the mapped histidine reflects conservation at a homologous molecular position. Furthermore, histidine at the same RT profile state is found in other RT families. So it does not independently prove that a protein is a retron, much less that it recognizes one particular RNA. The practical lesson is to keep protein alignment coordinates and biochemical residue properties when building molecular features, rather than using only binary motif presence.
 \end{quote}
-\textbf{Takeaway:} Better molecular coordinates can improve features; uniqueness requires independent contrasts.
+
+\textbf{Optional Region-Y comparison for the same or next slide:}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}p{0.32\textwidth}X@{}}\toprule
+\textbf{Y-region feature} & \textbf{Source result (independent groups)} & \textbf{Scientific reading}\\\midrule
+Literal \texttt{VTG} & 82/177 retron groups; 3/7 group-II-intron groups & Not a convincing retron discriminator in the tested comparison\\
+Mapped triplet (states 200--202) & 104 retron groups unassessable under alignment reliability criterion & Unassessable is not equivalent to absent\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{What to say about region Y:}
+\begin{quote}
+The Y region gives us another important example. Its historically described motif is VTG, starting in the RT7 part of the protein and extending into the C-terminal region that has been implicated in primer-RNA recognition in particular retrons. However, when we compared independent retron and group-II-intron RT groups, the literal VTG pattern did not discriminate reliably. In addition, our alignment did not confidently map the candidate Y-region positions in many retron groups. This finding does not contradict experiments showing a role for parts of the region in characterized systems. It means that a short sequence signature is not yet a reliable universal retron or RNA-partner classifier in our population.
+\end{quote}
+
+\textbf{What we learned:} A published signature needs its position, prevalence and non-retron comparator to be interpreted. Functional effects of X/Y on particular retrons are biological motivation; the current large-scale analysis measured conservation, not RT--RNA binding or DNA production.
 
 
 \section*{RT-3 (CORE) -- Do published fusion-domain definitions cover the full population?}
