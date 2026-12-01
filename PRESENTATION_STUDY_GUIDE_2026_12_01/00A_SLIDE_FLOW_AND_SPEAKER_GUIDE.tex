@@ -1,0 +1,110 @@
+
+% NEW PRESENTATION WORKBOOK; original 10 study chapters preserved.
+\chapter*{Presentation workbook I: story, suggested slides and what to explain}
+\addcontentsline{toc}{chapter}{Presentation workbook I: scientific flow and proposed slides}
+\label{guide:slides-a}
+\noindent\textbf{Read this section before building your practice presentation.} These are proposed slide titles and editable sentences, not actual slides. Each item separates \emph{slide text}, \emph{spoken explanation}, \emph{supporting evidence}, and \emph{what to master}. All ten original study-guide chapters remain later in this PDF. If time is limited, combine the optional dataset-comparison, barcode-workflow, and detailed MI slides, but preserve the central question and future functional experiment.
+
+\noindent\textbf{Evidence labels:} COMPLETED COMPUTATIONAL = existing thesis result; PUBLISHED = external study; PROPOSED = experiment or analysis that remains future work; LAB STATUS TO VERIFY = collaborative activity requiring the actual laboratory record. Do not treat hypothetical matrices as measured outcomes.
+
+\section*{Slide 1. From retron diversity to productive RT--ncRNA compatibility}
+\noindent\textbf{Suggested on-slide statement:}
+\begin{quote}
+Our goal is to understand which retron RT--ncRNA combinations productively form RT-DNA, and use this knowledge to predict and eventually design selective systems.
+\end{quote}
+\textbf{Explain aloud.} A native genomic association is a useful starting point but not the same endpoint as binding, catalysis or selective RT-DNA formation. Your project combines biological resource development, molecular analysis, evolution, model evaluation and planned functional assays. Be explicit that engineering of orthogonal systems is a future goal rather than a proven completed result.
+
+\textbf{Visual.} Simple RT + structured RNA $\longrightarrow$ branched RNA--DNA product, followed by an arrow towards measured selectivity. \textbf{Master:} the evidence ladder in Chapter~\ref{guide:argument}.
+
+\section*{Slide 2. Retron ncRNA serves as primer, template and structured substrate}
+\noindent\textbf{Suggested on-slide statement:}
+\begin{quote}
+Canonical retrons combine a specialized RT with an ncRNA whose structural and sequence features support internally primed reverse transcription and RT-DNA formation.
+\end{quote}
+\textbf{Explain aloud.} Describe the precursor, a1/a2 pairing, msr, msd, and the branching G. The $2'$-OH of the canonical branching G initiates DNA synthesis, giving a distinctive branched RNA--DNA product with a $2'$--$5'$ linkage. Different retron lineages can differ in architecture and initiation. The catalytic RT fold, binding, product generation and antiphage defence are different readouts. Mature RNA--DNA complex structures need not report the precursor's initial fold.
+
+\textbf{Visual.} Annotated precursor RNA and RT palm/fingers/thumb, with branching G and final RT-DNA. \textbf{Master:} which segment is copied and which is required for priming/organization; the difference between direct recognition and productive catalysis \cite{inouye2004,khan2025}.
+
+\section*{Slide 3. Cross-use makes orthogonality a molecular question}
+\noindent\textbf{Status: PUBLISHED EXTERNAL.}
+\noindent\textbf{Suggested on-slide statement:}
+\begin{quote}
+Overall sequence identity is not a reliable guarantee of selective retron RT--RNA use.
+\end{quote}
+\textbf{Explain aloud.} Buffington et al.\ reported broad non-native cross-use for Mva1 despite around 33--36\% RT amino-acid identity to tested alternatives, whereas Efe1 was more cognate-selective in its tested panel despite greater reported identity (approximately 44--46\%). This is a \emph{cell-based gene-editing assay}, not a purified binding or universal RT-DNA matrix \cite{buffington2025}. Therefore ask which \emph{local} RNA architectures and protein recognition-associated features determine productive combinations.
+
+\textbf{Visual.} One attributed published example, explicitly titled with its assay. \textbf{Master:} cross-use, sequence homology, biochemical output and orthogonality are different concepts.
+
+\section*{Slide 4. Professor's language analogy: broad classification is not partner compatibility}
+\noindent\textbf{Status: CONCEPTUAL, NOT A MODEL RESULT.}
+\noindent\textbf{Suggested on-slide statement:}
+\begin{quote}
+Distinguishing distant groups may be easy; distinguishing closely related partners is harder. Neither task alone measures whether two molecules function together.
+\end{quote}
+\textbf{Explain aloud.} Recognizing meaningful text versus scrambled text is easier than distinguishing related language varieties. A computational retron model can exploit different RNA families in the same way; within-family correspondence requires finer information. But historical association is not the same as functional mutual intelligibility. A non-native RNA can still work with a different RT, so the off-diagonal cells must remain unmeasured until a functional assay is performed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[draw,rounded corners,fill=gray!12,align=center,text width=2.65cm,minimum height=1.65cm] (a) at (0,0) {\textbf{Easy}\\Real text vs. shuffled\\\emph{noise cues}};
+\node[draw,rounded corners,fill=blue!10,align=center,text width=2.65cm,minimum height=1.65cm] (b) at (3.65,0) {\textbf{Coarse}\\Distant families\\\emph{ancestry cues}};
+\node[draw,rounded corners,fill=green!10,align=center,text width=2.65cm,minimum height=1.65cm] (c) at (7.3,0) {\textbf{Harder}\\Related varieties\\\emph{fine differences}};
+\node[draw,rounded corners,fill=orange!12,align=center,text width=2.65cm,minimum height=1.65cm] (d) at (10.95,0) {\textbf{Different target}\\Can pairs function?\\\emph{measure output}};
+\draw[->,thick] (a.east)--(b.west);
+\draw[->,thick] (b.east)--(c.west);
+\draw[->,thick] (c.east)--(d.west);
+\end{tikzpicture}
+\caption{The professor's analogy, redrawn as a teaching schematic. The boxes represent conceptual tasks, not measured languages, biological pairs or model scores.}
+\label{fig:guide:prof-language}
+\end{figure}
+\noindent The direct retron counterpart is:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Genomic associations & RNA A & RNA B & RNA C\\\midrule
+RT A & Associated & Unknown & Unknown\\
+RT B & Unknown & Associated & Unknown\\
+RT C & Unknown & Unknown & Associated\\\bottomrule
+\end{tabular}
+\end{center}
+Unknown means \emph{function not measured}, not a negative result. The proposed 6-by-6 activity experiment would replace each cell with a controlled RT-DNA measurement.
+
+\textbf{Visual.} Use the editable TikZ schematic above plus the compact RT--RNA grid. If the analogy distracts, retain only the grid and use the explanation in speaker notes. \textbf{Master:} family-level classification versus native-pair retrieval versus measured functional compatibility.
+
+\section*{Slide 5. One biological goal, five connected scientific objectives}
+\noindent\textbf{Suggested on-slide text:}
+\begin{quote}
+Create a traceable candidate resource; characterize RTs and ncRNAs; test native correspondence beyond shared history; evaluate predictive models; measure functional compatibility.
+\end{quote}
+\textbf{Explain aloud.} The resource supplies candidate units; the molecular chapters supply biological features and uncertainty; Task C addresses common ancestry; Study I and II reveal what model scores actually predict; the final experimental design supplies functional labels. The research took place iteratively, so this is an explanation of the scientific logic rather than a claim that every analysis was initially designed as a linear pipeline.
+
+\textbf{Visual.} Five connected boxes with completed versus proposed status; distinguish measured function from the current genomic training endpoint. \textbf{Master:} each chapter's one most important conclusion and how it motivates its successor.
+
+\section*{Slide 6. Large-scale discovery produces several different scientific populations}
+\noindent\textbf{Status: COMPLETED COMPUTATIONAL.}
+\noindent\textbf{Suggested on-slide text:}
+\begin{quote}
+$3{,}059{,}700$ RT-anchored observations led to $501{,}561$ exact RT sequences; $78{,}287$ are retron-labelled RTs and $563{,}701$ are retron-labelled physical loci. These quantities answer different questions.
+\end{quote}
+\textbf{Explain aloud.} The combined workflow retains context while joining gene calls, RT family profiles, defence-system annotations and retron RNA CMs. Detection, annotation and genomic association are distinct stages of evidence. A repeated genome record is not a new molecular sequence. A protein occurrence, exact protein, physical locus, RNA match and exact RT--RNA association are not interchangeable counts. Tool agreement is not independent biochemical validation; unresolved candidate placements are recorded rather than always deleted. The historic 30,924 exact-pair resource has prior model exposure and cannot be presented as untouched confirmatory data.
+
+\textbf{Visual (verified):} \texttt{\detokenize{figures_db_thesis_section/A1_unit_ladder.png}}. \textbf{Master:} HMM versus CM, independent counting units and the difference between breadth and confidence. Source: database chapter and research register.
+
+\section*{Slide 7. RT identity is not retron identity}
+\noindent\textbf{Status: COMPLETED COMPUTATIONAL.}
+\noindent\textbf{Suggested on-slide text:}
+\begin{quote}
+Catalytic RT features identify a polymerase framework but do not uniquely identify a retron. Homologous motif positions and literal motif strings can give very different answers.
+\end{quote}
+\textbf{Explain aloud.} The catalytic RT core is shared by retrons and other bacterial RT families. Historical RT0--RT7 regions are alignment landmarks, not eight independent domains. In 65,924 assessable protein sequences, the mapped region-X histidine occurred in about 95.2\%, compared with about 68.7\% for the literal NAxxH motif. This shows why position-aware annotations matter, but neither feature alone establishes retron-specificity. Fusion domains, predicted structural folds and phylogenetic placement supply complementary information with limitations. The next biological question is which features outside the catalytic core contribute to ncRNA recognition.
+
+\textbf{Visual (verified):} \texttt{\detokenize{figures_task_a/FigC_feature_matrix.pdf}}, ideally cropped to a simple literal-versus-position comparison. \textbf{Master:} alignments, specificity controls, and general RT versus retron system identity.
+
+\section*{Slide 8. RNA sequence detection is not a complete functional RNA map}
+\noindent\textbf{Status: COMPLETED COMPUTATIONAL.}
+\noindent\textbf{Suggested on-slide text:}
+\begin{quote}
+A CM identifies homology to a structured RNA family; it does not necessarily recover the transcribed precursor, functional RNA boundaries or experimentally validated structure.
+\end{quote}
+\textbf{Explain aloud.} The RNA model helped ascertain the candidate population, so the same family match is not independent validation. In the published 175-reference comparison, 89 had retron-model matches, 17 outgroup-only matches, and 69 no matching model call; of those 69, 40 lacked an applicable retron subtype model, 27 were missed despite model availability and two lacked a clear subtype. RNAfold predictions and pretrained embeddings are representations, while covariation provides partial comparative support with power limitations. CM intervals, precursor transcripts, predicted folds and mature complexes are different objects. That distinction matters for engineered barcodes and conditional RNA modelling.
+
+\textbf{Visual (verified):} \texttt{\detokenize{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}} and, if space permits, a simple four-object RNA-extent diagram or \texttt{\detokenize{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}}. \textbf{Master:} CM ascertainment, architecture boundaries, prediction versus observation, and what non-detection does not imply.
