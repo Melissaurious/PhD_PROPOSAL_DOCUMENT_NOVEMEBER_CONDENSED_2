@@ -1,0 +1,85 @@
+\chapter{Study I: evaluating generic protein--RNA predictors on retron systems}
+\label{guide:study1}
+\section{Why this study was justified}
+Your original modelling chapter does not ask which published neural network wins its native benchmark. It asks whether its outputs on retrons contain information about \emph{the particular RT--RNA combination} beyond general preferences for individual proteins and RNAs. This is a transfer and task-validity investigation, not a leaderboard.
+
+Protein--RNA predictors are trained for different tasks using diverse positive and negative definitions. Some identify in-cell RNA-binding sites, some predict interaction labels, some return candidate residue--nucleotide contacts, and others return an energy-like score. A numerical value from one model cannot be averaged or compared directly with a probability, logit or contact map from another. Performance on one method's published training labels is not evidence of accurate RT-DNA yield prediction.
+
+\section{What a protein or RNA representation is}
+A one-hot encoding maps a categorical nucleotide or amino acid to an indicator vector. Handcrafted representations may capture composition, motifs, k-mer frequencies, charge or domain content. A pretrained encoder learns a vector representation of sequences using an auxiliary large-scale task such as predicting masked or next tokens. For a protein of length $L$ a per-token embedding can be represented as $H_P\in\mathbb R^{L\times d_P}$; an RNA of length $N$ yields $H_R\in\mathbb R^{N\times d_R}$.
+
+If representations are pooled separately to $h_P$ and $h_R$ before concatenation, the pair decoder sees a compact description but loses direct nucleotide/residue coordinates unless other features preserve them. Late fusion can nevertheless learn nonlinear pair effects. Cross-attention can update one sequence's tokens depending on the other:
+\begin{equation}
+\operatorname{Attention}(Q,K,V)=
+\operatorname{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}\right)V.
+\end{equation}
+Here $Q$ are queries, $K$ keys and $V$ values, generally obtained by learned projections of embeddings. Attention is a computational dependency mechanism, not a physical contact measurement or a causal explanation. An apparent attention hotspot should not be called an experimentally supported RNA-binding site without further controls.
+
+Distinguish the \emph{input representation} (one-hot, physicochemical, pretrained protein/RNA model, graph) from the \emph{fusion architecture} (concatenation, graph operations, cross-attention) and the \emph{learning objective} (binary classification, affinity, contact, conditional generation). These three design dimensions should be separated when answering an architecture question.
+
+\section{What you actually evaluated}
+The original six-by-six panel contains six nominated natural RT--ncRNA associations. Its full factorial design comprises 36 possible pairs: six native-labelled diagonal cells and 30 alternative cells of \emph{unknown biochemical status}. The RT sequences are fairly divergent (reported global pairwise identity 27.6--35.9\%), so this panel is good for a broad transfer probe but not sufficient to test discrimination among very close homologs.
+
+Seven examined methods yielded scalar outputs: CORAL, ZHMolGraph, IPMiner, RPIPred, lncrnaPI, SeqMG-RPI and ProRB. RPcontact and RPFace produced positional or interface predictions instead. Released checkpoints or alternative representations generated 13 ranking views and 18 native numerical readings. The numerical reading is the unit for score-scale analyses; the distinct ranking view is the unit for the rank-based inventory. A released checkpoint is not an independent biological experiment.
+
+One important caveat: the diagonal is a nominated \emph{genomic association}, not a measured positive in a complete cross-pair activity matrix. No diagonal rank can establish specificity without experimental outcomes.
+
+\section{Question 1: do the scores depend on the pair or mainly the molecules?}
+For a complete RT-by-RNA score matrix, the chapter uses the additive decomposition
+\begin{equation}
+M_{ij}=\mu+r_i+c_j+e_{ij},\label{eq:guide:additive}
+\end{equation}
+where $\mu$ is the grand mean; $r_i$ is the RT-specific main effect; $c_j$ the RNA-specific main effect; and $e_{ij}$ the double-centered pair residual. With all cells observed, an illustrative fit is
+\begin{align}
+\mu&=\frac1{mn}\sum_{i=1}^m\sum_{j=1}^nM_{ij},\\
+r_i&=\frac1n\sum_j M_{ij}-\mu,\quad
+c_j=\frac1m\sum_i M_{ij}-\mu,\\
+e_{ij}&=M_{ij}-\mu-r_i-c_j .
+\end{align}
+The row and column residual sums are zero under this construction.
+
+Why is this biologically useful? Suppose RNA $R_3$ gets a high score with every RT. Then $c_3$ is large even if the model has no insight into which RT uses $R_3$. A pair-specific score should contain information that cannot be explained by such persistent single-molecule preferences. The pair residual is a first diagnostic, not necessarily a physical interaction term.
+
+The chapter finds that 14 of 18 native numerical readings assigned a majority of variation to a protein or RNA main effect. This proportion must be interpreted on each model's original output scale. In one model arm, the apparent pair share changed from 59.6\% on a probability scale to 6.7\% on a logit scale: nonlinear transformations can radically change a variance partition without altering the ranking of candidates. Consequently, a large $e_{ij}$ on a particular scale is not, by itself, mechanistic proof.
+
+\section{Question 2: does ranking recover the native diagonal?}
+For RT $i$, rank all candidate RNAs by the model's direction of preference and ask whether the nominated partner ranks first:
+\begin{equation}
+\operatorname{Recall@1}=\frac1m\sum_{i=1}^m
+\mathbf1\{\operatorname{rank}_i(R_i)=1\}.
+\end{equation}
+The mean reciprocal rank is
+\begin{equation}
+\operatorname{MRR}=\frac1m\sum_{i=1}^m
+\frac1{\operatorname{rank}_i(R_i)}.
+\end{equation}
+On the six-by-six \emph{one-to-one nominated diagonal}, an exactly additive matrix ($e_{ij}=0$) ranks all six RNAs identically for every RT. The six native RNAs then occupy ranks 1 to 6 once each. Therefore this entirely non-specific ranking achieves
+\begin{equation}
+\operatorname{Recall@1}=\frac16=0.1667,\qquad
+\operatorname{MRR}=\frac16\sum_{k=1}^6\frac1k=0.4083.
+\end{equation}
+These are not universal random baselines for all retrieval designs; they are \emph{exact reference values} for this six-by-six additive construction. Your study found eight of 13 ranking views at the Recall@1 reference and seven views giving all RTs the same top RNA. This result is pedagogically powerful because it shows how a model can obtain a nonzero accuracy without recognizing a specific pair.
+
+\section{A stricter assignment diagnostic}
+For a one-to-one permutation $\pi$ of six RNAs, define
+\begin{equation}
+T(\pi)=\sum_{i=1}^6 M_{i,\pi(i)}.
+\end{equation}
+Every assignment contains each RT and each RNA exactly once, so the summed RT and RNA main effects cancel from differences between assignments. What remains can depend on the pair residuals and any model nonlinearities. The one-to-one rule is a \emph{statistical diagnostic}, not a claim that each RNA must function with only one RT.
+
+There are $6!=720$ assignments. The strongest individual observed genomic assignment achieved rank 8 on one scale in one released view, but that rank is \emph{not} a $p$-value, and the scale dependence matters. A selection-aware joint-label permutation over 13 views reported $96/720=0.1333$ for achieving a best rank at least as favorable. Hence the inventory-level result does not support a robust conclusion of partner-specific diagonal recovery after examining all views.
+
+\section{What additional controls are needed before recommending an architecture?}
+The first concern is reproducibility: compare different released checkpoints, training seeds and feature variants; inspect score orientation, precision and model preprocessing. The second is biological nuisance structure: evaluate RNA-only, RT-only, GC/length, family, homology and ancestry-aware baselines. The third is correspondence versus function: unknown alternative pairs cannot be labelled inactive simply because the native diagonal is known. The fourth is transfer: a six-system panel with divergent members does not adequately test close homolog discrimination.
+
+An exploratory model ablation can compare (i) protein held fixed while RNA varies, (ii) RNA held fixed while protein varies, (iii) shuffled genomic labels only as \emph{statistical} negatives, not biochemical negatives, and (iv) biologically matched alternatives. Any performance measured after iterative feature selection on the same panel is exploratory, not an untouched final test.
+
+\section{What was learned and what follows}
+This study demonstrates what must be controlled before scores are interpreted. Model ranking can be driven by individual-molecule tendencies, output scale and selection among multiple versions. The appropriate future use is not to discard all architectures; it is to build an evaluation protocol that asks whether the two-input model improves upon single-input and evolutionary baselines, and whether it predicts an independently measured functional outcome. A new attention architecture is not automatically a scientific answer.
+
+A concise oral explanation is: \emph{We asked whether existing protein--RNA model outputs actually distinguished the RT's associated RNA; we found that many scores could be largely explained by global protein/RNA preferences, and simple additive baselines reproduced apparent retrieval. That taught us to evaluate pair information and controlled ranking before interpreting model scores as specificity.}
+
+\guidestatus{The 36-cell matrix is a model-score test, not a 36-combination RT-DNA activity assay. The 13 ranking views are repeated implementations, not 13 independent biological datasets. Equation \eqref{eq:guide:additive} decomposes scores but is not a physical energy model.}
+\guidefocus{Encoding versus embeddings; late fusion versus cross-attention; probabilities/logits; the additive matrix; why Recall@1 of 1/6 is not specific; assignment ranking and selection-aware $p$-values.}
+\guidevisual{Existing Study I diagnostic with six-by-six score matrix and marginal main effects; show one numerical toy example in backup material; retain only a compact model-objectives table in the main narrative.}
+\guidetransition{If discriminative interaction classifiers require uncertain negatives and return scores with unclear functional meaning, a conditional RNA sequence objective is a logically attractive exploratory alternative.}
