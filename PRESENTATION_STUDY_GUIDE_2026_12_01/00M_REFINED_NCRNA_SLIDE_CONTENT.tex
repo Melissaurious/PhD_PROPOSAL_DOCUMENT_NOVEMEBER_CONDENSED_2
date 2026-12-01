@@ -1,0 +1,46 @@
+\chapter*{Refined ncRNA slides: identity, structure and evidence boundaries}
+\addcontentsline{toc}{chapter}{Refined ncRNA slides with speaking notes}
+
+\section*{RNA-1 (CORE). A CM hit is not independent functional validation}
+\textbf{Title:} A covariance model detects RNA-family homology, not a proven functional precursor.
+
+\textbf{Slide text:} The collection contains 23,133 exact RNA sequences selected by a 21-model CM library. Only 39 have direct product-derived template correspondence in the available audit.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.33\textwidth}X@{}}
+\toprule
+Evidence & What it supports & What remains unknown\\\midrule
+CM hit & RNA-family sequence and structure homology & Complete molecule and biochemical activity\\
+Measured RT-DNA template & Experimentally mapped product-derived sequence & Full precursor boundaries\\
+Predicted structure & Possible base pairing & Actual RNA folding\\
+Genomic RT association & Candidate molecular context & Direct binding and RT-DNA production\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Layout:} Two numbers, 23,133 and 39, above the evidence table. Label 39 as direct product-template correspondence, not proven whole precursor identity.
+
+\textbf{What to say:}
+\begin{quote}
+For the RNA component, I separated family detection from experimental identity. Our candidate molecules were obtained using covariance models, so using their own model scores as independent validation would be circular. We have more than twenty-three thousand distinct RNA sequences but only thirty-nine directly associated with experimentally mapped RT-DNA templates in the audited set. That does not mean other candidates are false. It means that molecular evidence is uneven and that we should not treat every CM span as an experimentally established functional precursor.
+\end{quote}
+
+\section*{RNA-2 (CORE). Why does the CM library miss known RNAs?}
+\textbf{Title:} Model availability and statistical operating point limit ncRNA detection.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Classification on 175 published ncRNAs & Count\\\midrule
+Retron-family CM hit & 89\\
+Outgroup-model hit only & 17\\
+Matching subtype model not in library & 40\\
+Subtype model available, no qualifying hit & 27\\
+Published subtype unresolved & 2\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What to say:}
+\begin{quote}
+We checked our RNA search against published retron systems rather than assuming that a missed annotation meant no RNA was present. Of one hundred seventy-five reference RNAs, eighty-nine were recovered by a retron CM, while forty had no corresponding subtype model in the library. Another twenty-seven were missed despite a corresponding model. These are different problems: one is reference coverage and the other may be sensitivity or search calibration. In fact, changing the search-space calibration changed the detection of the same known RNAs. This taught us that a missing CM call is a property of the search and model collection, not evidence of biological absence.
+\end{quote}
+
+\textbf{Visual:} Stacked reference-recovery bar with separate segments for missing-model and available-but-missed. \textbf{Boundary:} Counts are from the selected reference census, not an estimate of all environmental retron RNA prevalence.
