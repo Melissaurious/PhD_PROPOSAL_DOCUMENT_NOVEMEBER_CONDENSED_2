@@ -1,0 +1,68 @@
+\chapter*{Resource: building the molecular populations for the three tasks}
+\addcontentsline{toc}{chapter}{Resource: database and three downstream populations}
+
+\noindent\textbf{Purpose:} This is not a catalogue of every mining analysis. Show how the integration works, why exact sequences and loci differ, and precisely what was available for each downstream task. The full database science belongs in \texttt{03\_GENOMIC\_RESOURCE.tex} and the thesis chapter.
+
+\section*{DB-1 (CORE) -- Why construct a new resource?}
+\textbf{Slide title:} \emph{Integrating existing detection methods yields a broad, traceable candidate collection.}
+
+\textbf{On-slide summary:} Genomic records $\rightarrow$ coding-sequence prediction $\rightarrow$ bacterial RT identification $\rightarrow$ retron/system classification $\rightarrow$ structured ncRNA search $\rightarrow$ annotation and physical-locus reconciliation.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize}]
+\node[draw,rounded corners,fill=blue!10,text width=1.8cm,align=center] (a) at (1.0,0.5) {Genome\\inputs};
+\node[draw,rounded corners,fill=blue!10,text width=2.0cm,align=center] (b) at (3.4,0.5) {ORFs / RT profiles\\Prodigal, MyRT};
+\node[draw,rounded corners,fill=teal!10,text width=2.3cm,align=center] (c) at (6.2,0.5) {System annotations\\PADLOC, DefenseFinder};
+\node[draw,rounded corners,fill=teal!10,text width=2.0cm,align=center] (d) at (9.0,0.5) {RNA CM searches\\Infernal};
+\draw[->,thick] (a.east)--(b.west);
+\draw[->,thick] (b.east)--(c.west);
+\draw[->,thick] (c.east)--(d.west);
+\node[font=\tiny] at (5.1,-0.2) {Retain local CDS and genomic coordinates; reconcile duplicates and multiple RNA calls};
+\end{tikzpicture}
+\end{center}
+
+\textbf{What to say:}
+\begin{quote}
+To study the molecular and evolutionary questions, we needed more than a list of published retron examples. We integrated established bacterial RT and defence-system annotation methods and covariance-model RNA searches, while preserving the genomic neighbourhood. This allowed RT-centric and RNA evidence to be related without discarding nearby coding sequences or assuming the closest RNA hit must be the correct partner. Crucially, we reconciled duplicate records and physical loci before interpreting frequencies. The pipeline integrates existing instruments rather than claiming a new experimentally validated detector.
+\end{quote}
+
+\textbf{For committee questions:} MyRT supplies sequence-based RT evidence; PADLOC and DefenseFinder give overlapping system annotations; Infernal identifies RNA intervals homologous to the supplied CM reference models. Tool agreement is not independent biochemical confirmation. The 21-model RNA inventory contains 19 retron profiles and two additional non-defence retron-like profiles kept separate in retron-only analyses.
+
+\section*{DB-2 (CORE) -- What exactly do the three downstream populations count?}
+\textbf{Slide title:} \emph{Three linked resources serve different molecular questions.}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.29\linewidth}rX@{}}\toprule
+\textbf{Downstream population} & \textbf{Entries} & \textbf{Scientific task}\\\midrule
+Exact RT protein sequences & 501,561 & RT characterization and comparisons; 78,287 are retron-labelled RTs (Task A)\\
+Distinct oriented candidate ncRNAs & 23,133 & RNA family, sequence and structure investigations; broad 21-model inventory (Task B)\\
+Retron-labelled physical loci & 563,701 & Genomic architecture, candidate RT--ncRNA neighbourhoods and correspondence (Task C)\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.95\linewidth,height=0.25\textheight,keepaspectratio]{figures_db_thesis_section/A1_unit_ladder.png}
+\end{center}
+\noindent{\footnotesize\emph{Existing source figure: unit ladder for detection records, loci and exact sequences. The three slide rows are \emph{different units}, not counts of independently validated functional systems.}}
+
+\textbf{What to say:}
+\begin{quote}
+The central outcome of database construction is not one impressive count; it is three question-specific molecular resources. The first deduplicates RT amino-acid sequences for molecular comparisons and includes other bacterial RT families as controls. The retron-labelled part contains 78,287 exact proteins. The second contains 23,133 distinct oriented candidate RNA sequences from the broader 21-model analysis, which can be examined for sequence and structure. The third retains 563,701 retron-labelled physical loci: genomic contexts where relationships among the RT, candidate RNAs and accessory genes can be investigated. A protein sequence may appear at many loci, and one locus may have multiple RNA model calls. Therefore these numbers must not be added or treated as equivalent counts of verified RT--RNA pairs.
+\end{quote}
+
+\textbf{Scientific caveat:} Exact sequence deduplication is not evolutionary independence; lineage weighting and within-family controls remain necessary. The broad RNA inventory includes the two additional retron-like CM categories, not only the 19 principal retron models.
+
+\section*{DB-3 (OPTIONAL) -- Why do redundancy and uncertain boundaries matter downstream?}
+\textbf{Slide title:} \emph{A large genomic collection is not automatically a large independent interaction dataset.}
+
+\textbf{On-slide findings:} The RT-anchored detection register contained 3,059,700 records but reduced to 501,561 exact RT protein sequences; retron-labelled loci and proteins require distinct denominators. The Task C full release reports 43,255 exact protein-anchor / candidate-RNA combinations, including some accessory-protein anchors and two retron-like RNA model classes. This is \emph{not} an activity-labelled independent training set.
+
+\textbf{What to say:}
+\begin{quote}
+Repeated genome deposition, close relatives and shared retron cassettes introduce dependence. Using one sequence per exact RT eliminates identical repetitions for protein chemistry, but it does not create independent evolutionary lineages. For RNA, a family-model match can be a partial fragment or competing placement rather than a mature transcript. These properties shape all downstream analyses: we chose different units for different questions, retained the annotation uncertainty, and explicitly designed controls for easy lineage and family shortcuts.
+\end{quote}
+
+\textbf{Slide handoff to Task A:} With the resource defined, our first biological question becomes: what protein-level evidence supports a candidate as an RT and, more specifically, a retron-associated RT?
+
+\section*{Data-scope correction for speaking notes}
+The historical exact-pair registry of 30,924 and the later Task C 43,255 exact combinations have different selection rules; neither should be silently equated with the 563,701 physical loci or with an experimentally verified positive--negative activity matrix. RNA sequence inventories from earlier pipeline generations also used different orientation and model-selection rules. Keep all four levels explicitly labelled if asked.
