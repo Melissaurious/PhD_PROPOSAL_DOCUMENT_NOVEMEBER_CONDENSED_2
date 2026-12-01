@@ -1,0 +1,72 @@
+\chapter{Native RT--ncRNA correspondence: the evolutionary alternative}
+\label{guide:correspondence}
+\section{What is the question, and why isn't proximity enough?}
+Genomic co-observation means that an RT or RT-associated anchor and a candidate RNA were annotated in the same local context. It does not establish a processed transcript, direct binding or productive RT-DNA synthesis. For a known retron, a native partner is usually a biologically sensible starting hypothesis. But among mined loci, the RNA may be incorrectly delimited or assigned, and the anchor may occasionally be an accessory rather than the catalytic RT.
+
+The original Task C begins with 43,255 exact combinations of a protein anchor and candidate RNA in the \emph{full release}, compared with 43,252 in a separately defined canonical database set. Of those 43,255, 9,306 involve outgroup RNA models and 1,285 have an accessory phosphoribosyltransferase anchor; neither should be automatically interpreted as a retron RT--RNA molecular pair. The 6,374 combinations used for demanding sequence analysis belong to only 226 groups at the declared 30\% RT identity threshold. Repetition and ancestry are part of the experiment's design, not a technicality to fix after computing statistics.
+
+The chapter identifies twelve published ncRNAs matching candidate sequences exactly, ten of which have the assayed RT sequence also associated with that RNA. This provides a narrow reference anchor, not proof that all remaining observed combinations are functional. Seventy of 169 published Khan-panel ncRNAs located in genomes lack a CM call at the corresponding RT, reinforcing that absence of a call is not RNA absence.
+
+\section{Experiment 1: can relatives of an RT help retrieve its RNA?}
+The first task is not to predict RT-DNA activity but to rank the \emph{cluster-associated} RNA among alternatives. A representative RT comes from a 50\%-identity RT cluster and a representative RNA from an 80\%-identity RNA cluster observed among its members. These two representatives were not necessarily directly observed together. The reported decoys belong to the same RNA CM family and host genus and are not recorded partners of that query RT. The query's five nearest RT relatives vote using associated RNA similarity, excluding relatives that share an observed partner with the query.
+
+The common summary metric is
+\begin{equation}
+\operatorname{AUC}=\Pr\{S(\text{nominated})>S(\text{decoy})\}
++\tfrac12\Pr\{S(\text{nominated})=S(\text{decoy})\},
+\end{equation}
+where higher scores are treated as better in this abstract notation. AUC evaluates \emph{ranking of the chosen labels}. It does not establish the activity status of the decoys.
+
+The validated-genus analysis reports full-sequence AUC $0.554$ against a random-score check of $0.490$ over 1,520 queries. A length-only score reaches $0.577$ and short-word composition $0.566$ in this design. In a distinct 274-query design, full sequence reaches $0.617$ against $0.524$ random-score reference and outranks length and 3-mers. The two experimental designs have different populations and controls; do not combine them into one interval or an uncomplicated success claim.
+
+The result is a useful weak association signal, but one cannot conclude that the model has isolated biochemical partner recognition. Sequence length, within-family subtypes, genus annotation and cassette inheritance all matter. The changed ordering of controls is itself a reason to insist on replicable, preregistered evaluation settings.
+
+\section{Experiment 2: is RT--RNA sequence congruence specific to the RT?}
+Genes inherited as part of one cassette can accumulate substitutions in parallel without directly interacting with each other. Task C therefore compares the association between RNA sequence distances and RT distances with the association between RNA distances and a neighbouring protein's distances. The neighbouring protein is a \emph{linked-history comparator}, not necessarily an RNA-binding negative control.
+
+For a group of representative systems define $D_R$, $D_P$ and $D_N$ as pairwise genetic distance vectors for RNA, RT and neighbour. The principal comparison is
+\begin{equation}
+\Delta r=\operatorname{cor}(D_R,D_P)-\operatorname{cor}(D_R,D_N).
+\end{equation}
+The original Task C reports mean $r=0.597$ for RT--RNA versus $r=0.707$ for neighbour--RNA, hence $\Delta r=-0.110$ with a reported interval from $-0.163$ to $-0.066$. Fourteen of 15 group-level point estimates are negative. This does not imply the neighbouring protein physically recognizes RNA. It implies that the RT is not demonstrably more informative about shared evolutionary distances than another gene whose history is linked to the same cassette.
+
+Why compare a neighbour rather than a random unrelated protein? A random protein fails to control the strongest nuisance factor: shared inheritance of the local genomic module. The price is that the neighbour may itself be under selection or even participate functionally. It is a conservative historical comparator, not a chemically inert negative.
+
+\section{Experiment 3: do neighbouring proteins change when the RNA changes?}
+Some retron architectures have recurrent associated proteins, but recurrence does not prove effector function. Your study compared windows with the same \emph{exact RT} but different RNA sequences, asking whether predefined neighbouring-protein families changed. Among 46 pairs with at least one of those groups present, six differed (13\%); the unmatched identical-RNA comparator was 201 of 1,270 (16\%). The groups were not randomized or phylogenetically matched, so interpreting the nominal percentages as a causal effect would be inappropriate.
+
+After accounting for relatedness, the independent contrast count falls to 19 at exact-RT grain and 12 at 30\%-identity RT-cluster grain; in a more restrictive comparison excluding one genus only two remain. The correct conclusion is that a convincing accessory-content association has \emph{not been detected in this design}, not that RNA changes never require accessory changes.
+
+\section{Experiment 4: mutual information and position-wise coadaptation}
+Mutual information can quantify dependence between alignment columns $X$ (an amino acid) and $Y$ (a nucleotide):
+\begin{equation}
+I(X;Y)=\sum_{x,y}p(x,y)\log\frac{p(x,y)}{p(x)p(y)}.
+\end{equation}
+If the observed joint distribution differs from independence, MI is positive. But a shared phylogenetic tree can create MI without any direct molecular contact. Thus raw MI is not a binding map.
+
+Task C aligns RTs over 191 conserved profile positions and RNAs to their CM consensus. It examines five groups, one an outgroup, with restricted RNA reassignments. Define a qualitative residual statistic:
+\begin{equation}
+\rho_{\mathcal N}=1-
+\frac{\mathbb E_{\mathcal N}[\overline I_{\mathrm{shuffle}}]}
+{\overline I_{\mathrm{observed}}},
+\end{equation}
+where $\mathcal N$ specifies the set of shuffles preserving some relationship. The reported values are residuals of the observed \emph{mean} MI under that null, not posterior probabilities of physical interaction.
+
+Preserving genus yields an average residual around 44\%, but the invalid-genus cases form one block and make this an upper-bound-like estimate. Preserving RT clusters of $\geq80\%$ identity gives mean residual around 2.6\%, and preserving $\geq95\%$ gives around 0.07\%. These small values imply that most apparent dependence is reproducible when reassignment respects close ancestry. Crucially, at the highest identity threshold 25--54\% of systems in the examined groups lack a reassignment partner. A null that cannot move many observations also has limited power to erase dependence. The result cannot be interpreted solely as a dramatic biological effect of one lineage threshold.
+
+The updated chapter reports small residuals that exceed finite-permutation replicates for several groups, but this does not establish physical coadaptation. The permutation count is 100 per setting, limiting $p$-value resolution, and the strength of the test differs across group sizes and block structure.
+
+A planted-signal calibration in the Type I-C1/I-C2 group recovered a coupling present across all or 75\% of systems, but missed signals restricted to 50\% or 25\% of systems under a clade-preserving null. This means that \emph{a minority-lineage recognition feature could exist without passing the test}. Lack of detection is not demonstrated absence.
+
+\section{A decisive molecular coverage limitation}
+One experimentally implicated Ec86 recognition region, the C-terminal 255--320 thumb-associated fragment, lies outside the 191 RT core positions used in the MI analysis \cite{inouye2004}. Consequently even ideal statistics on the core cannot refute coadaptation occurring in that excluded region. More comprehensive coverage should not mean pooling unreliable alignments across all terminal domains; it means defining region-specific comparisons with sequence and structure checks.
+
+\section{A clean summary of what Task C established}
+The supported scientific conclusion is that RT and RNA sequences are not independent across natural systems, but the current broad correspondence signatures are substantially consistent with shared evolutionary and cassette history. The analyses do not isolate transferable sequence-level recognition rules, and their power, RNA boundaries and protein-region coverage limit the conclusions. Their value is in \emph{identifying the correct confounders and informative future contrasts}.
+
+This leads directly to better model evaluation: full-sequence versus length/composition controls; same-family and lineage-matched alternatives; neighbouring-protein and family-only baselines; strict evaluation groups; direct comparison to measured RT-DNA output when available. Cross-pair function is still unknown without experiments.
+
+\guidestatus{All population definitions and numbers in this chapter are taken from the revised source Task C; its full-release count differs explicitly from the database canonical set. Null residuals and planted-signal outcomes do not verify molecular contacts.}
+\guidefocus{AUC as label-dependent ranking; linked-gene comparison as an ancestry control; why phylogenetic relatedness induces correlation and MI; restricted permutation block sizes; effective independence; the Ec86 region-coverage gap.}
+\guidevisual{The genomic-cassette inheritance illustration; revised neighbour-correlation plot; updated MI null-ladder with singleton percentages; one explicit schematic of the excluded recognition-associated RT region.}
+\guidetransition{Model scores must be evaluated against these alternatives. Study I asks whether general protein--RNA predictors express any stable pair-specific preference on a retron panel.}
