@@ -1,0 +1,49 @@
+
+\chapter*{Build these slides now: DL Study II -- RT-conditioned RNA modelling}
+\addcontentsline{toc}{chapter}{Ready-to-use conditional RNA modelling scripts}
+\label{guide:ready-dl2}
+
+\section*{DL6. Why learn an RNA conditional on an RT?}
+\noindent\textbf{Slide title:} \emph{Learning native RNA associations without labelling alternatives inactive}
+\begin{equation}
+p_\theta(R\mid P).
+\end{equation}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+Study I highlighted the limitations of interpreting interaction-model scores. A deeper problem is the lack of verified functional negatives. We know which RNA occurs with a retron RT, but do not automatically know whether that RT can use alternative RNAs. Instead of teaching a classifier that all alternatives are inactive, we adapted a protein-conditioned RNA sequence generator. Its objective is to predict the RNA observed with a supplied RT. It therefore learns genomic association from sequence data without assuming biochemical inactivity for untested pairs. That is attractive for our source data, but the output is RNA sequence likelihood, not binding strength or RT-DNA production.
+\end{quote}
+\noindent\textbf{Visual:} RT amino-acid sequence $\rightarrow$ frozen ESM-2 encoder $\rightarrow$ RNA decoder with cross-attention $\rightarrow$ next nucleotide. Cite the OpenCRISPR guide-RNA modelling component if using its architecture.
+\noindent\textbf{Understand:} Conditional sequence distribution versus binary interaction label.
+
+\section*{DL7. What is the sequence-learning objective?}
+\noindent\textbf{Slide title:} \emph{Negative log-likelihood describes RNA sequence probability, not function}
+\begin{equation}
+p_\theta(R\mid P)=\prod_{t=1}^{L}
+p_\theta(r_t\mid r_{<t},P),\qquad
+\mathrm{NLL}_{\rm token}=-\frac1L\sum_{t=1}^{L}
+\log p_\theta(r_t\mid r_{<t},P).
+\end{equation}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+The RNA decoder predicts the next nucleotide given the RT representation and the preceding RNA tokens. During training it is supplied the observed RNA prefix, a procedure called teacher forcing. We measure how surprised the model is by the observed sequence using negative log-likelihood. Lower values mean the sequence is more probable under the fitted model. They do not measure binding or catalysis. The input RNA extent also matters: in this pilot the RNA targets were largely covariance-model alignment spans, not experimentally mapped complete precursors. Better molecular boundaries from Task B may change what the model can learn.
+\end{quote}
+\noindent\textbf{Population:} 12,720 genomic association records; train/validation/test 10,180 / 1,272 / 1,268, with 3,521 genomic groups. A later audit found 16 exact training-pair duplicates among test records, so independence is incomplete.
+\noindent\textbf{Visual:} Short RNA prefix with next-nucleotide probabilities. Keep the NLL equation in backup for a non-computational audience.
+
+\section*{DL8. Does the model use the RT input?}
+\noindent\textbf{Slide title:} \emph{Pretraining and RT substitution alter predicted RNA likelihood}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lr@{}}\toprule
+Model/evaluation condition & Token NLL (lower is better)\\\midrule
+Pretrained decoder fine-tuned on retrons & $1.1761\pm0.0173$\\
+Equivalent architecture from scratch & $1.2577\pm0.0094$\\\midrule
+Nominated native RT for fixed RNA & 1.2115\\
+Alternative RT of same family & 1.2727\\
+Alternative RT of different family & 1.5550\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+We performed two simple but important checks. First we asked whether the pretrained RNA model gave a better starting point than training the same architecture from scratch. It achieved lower validation negative log-likelihood. Second, we held an RNA fixed and changed the protein supplied to the decoder. The RNA was assigned the highest likelihood with its nominated native RT, somewhat lower likelihood with an alternative RT from the same family, and still lower likelihood with an RT from a different family. Thus the learned RNA distribution responds to the protein input. But the effect may reflect retron family identity and genomic ancestry, not specific biochemical recognition. The model-seed variability shown here is not an independent biological confidence interval.
+\end{quote}
+\noindent\textbf{Visual:} Two compact NLL comparisons. Label the vertical axis RNA sequence NLL, not binding score.
