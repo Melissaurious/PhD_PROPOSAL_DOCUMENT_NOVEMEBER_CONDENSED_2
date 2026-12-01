@@ -17,6 +17,21 @@ Genomic RT association & Candidate molecular context & Direct binding and RT-DNA
 \end{tabularx}
 \end{center}
 
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize}]
+\node[draw,rounded corners,fill=blue!8,text width=2.2cm,align=center] (a) at (1.45,0.8) {Genomic RT\\neighbourhood};
+\node[draw,rounded corners,fill=teal!10,text width=2.2cm,align=center] (b) at (4.3,0.8) {CM family\\annotation};
+\node[draw,rounded corners,fill=orange!10,text width=2.3cm,align=center] (c) at (7.2,0.8) {Predicted RNA\\fold / covariation};
+\node[draw,rounded corners,fill=green!10,text width=2.2cm,align=center] (d) at (10.0,0.8) {Measured RT-DNA\\template};
+\draw[->] (a.east)--(b.west);
+\draw[->] (b.east)--(c.west);
+\draw[->] (c.east)--(d.west);
+\node[font=\tiny,align=center,text width=11cm] at (5.8,-0.05) {Different types of evidence; arrows do not imply that one computational prediction validates the next};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Conceptual RNA evidence overview, not a validated linear confidence scale.}}\par
+
 \textbf{Layout:} Two numbers, 23,133 and 39, above the evidence table. Label 39 as direct product-template correspondence, not proven whole precursor identity.
 
 \textbf{What to say:}
@@ -38,6 +53,24 @@ Published subtype unresolved & 2\\\bottomrule
 \end{tabular}
 \end{center}
 
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=0.89cm,y=0.83cm,every node/.style={font=\scriptsize}]
+\fill[teal!65] (0,0.55) rectangle (5.086,1.18);
+\fill[blue!45] (5.086,0.55) rectangle (6.057,1.18);
+\fill[orange!45] (6.057,0.55) rectangle (8.343,1.18);
+\fill[red!35] (8.343,0.55) rectangle (9.886,1.18);
+\fill[gray!55] (9.886,0.55) rectangle (10,1.18);
+\node[white,font=\small\bfseries] at (2.54,0.86) {89};
+\node[font=\small\bfseries] at (5.57,0.86) {17};
+\node[font=\small\bfseries] at (7.20,0.86) {40};
+\node[font=\small\bfseries] at (9.10,0.86) {27};
+\node[anchor=west] at (0,0.15) {Retron CM: 89\quad Outgroup only: 17\quad No model: 40};
+\node[anchor=west] at (0,-0.26) {Model available, missed: 27\quad Subtype unresolved: 2};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Reference census ($n=175$). Segment widths represent counts; the two unresolved references form the very narrow final segment.}}\par
+
 \textbf{What to say:}
 \begin{quote}
 We checked our RNA search against published retron systems rather than assuming that a missed annotation meant no RNA was present. Of one hundred seventy-five reference RNAs, eighty-nine were recovered by a retron CM, while forty had no corresponding subtype model in the library. Another twenty-seven were missed despite a corresponding model. These are different problems: one is reference coverage and the other may be sensitivity or search calibration. In fact, changing the search-space calibration changed the detection of the same known RNAs. This taught us that a missing CM call is a property of the search and model collection, not evidence of biological absence.
@@ -56,6 +89,12 @@ We checked our RNA search against published retron systems rather than assuming 
 74 matched non-retron RT-associated RNAs & 0.7436 & 0.6878\\\bottomrule
 \end{tabular}
 \end{center}
+
+\par\medskip
+\begin{center}
+\includegraphics[width=0.97\linewidth,height=0.35\textheight,keepaspectratio]{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}
+\end{center}
+\noindent{\footnotesize\emph{Existing draft Figure F-1: RNA discrimination and deployability. Panels describe different comparator populations. The source figure is draft/unapproved; verify small labels before using in final presentation.}}\par
 
 \textbf{Layout:} A paired-bar comparison with the more biologically relevant RT-associated comparator highlighted. Crop panels from \texttt{\detokenize{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}}.
 
@@ -76,6 +115,24 @@ Can model coordinates reliably transfer RNA landmarks? & Did not beat positional
 Does the consensus fold exhaust supported pairing? & 38 and 45 outside-consensus significant pairs in two families & Candidate missing helices, not confirmed physical structure\\\bottomrule
 \end{tabularx}
 \end{center}
+
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.82cm,every node/.style={font=\scriptsize}]
+\node[anchor=east] at (3,3.0) {Native precursor (unknown)};
+\node[anchor=east] at (3,2.2) {Detected CM interval};
+\node[anchor=east] at (3,1.4) {Mapped template (references)};
+\node[anchor=east] at (3,0.6) {Predicted paired regions};
+\draw[gray,very thick] (3.3,3.0)--(10,3.0);
+\fill[blue!30] (4,1.96) rectangle (9.2,2.38);
+\fill[teal!55] (4.7,1.18) rectangle (8.6,1.6);
+\fill[orange!25] (4.0,0.4) rectangle (5.35,0.82);
+\fill[orange!25] (6.0,0.4) rectangle (7.45,0.82);
+\fill[orange!25] (8.2,0.4) rectangle (9.2,0.82);
+\node[font=\tiny,align=center] at (6.7,-0.06) {Illustrative extents only: actual precursor boundaries and model-to-template geometry vary by system};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Conceptual annotation-layer diagram. The depicted extents are not reconstructed coordinates from a particular retron.}}\par
 
 \textbf{Layout:} Use an original four-track diagram rather than a dense supplementary plot: \emph{full RNA precursor} above \emph{CM interval}, above \emph{experimentally mapped RT-DNA template}, above \emph{predicted paired regions}. Use arrows to illustrate that these extents need not match. As a supporting figure, crop a relevant reference-architecture panel if its provenance and labels are checked.
 
