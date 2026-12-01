@@ -1,0 +1,93 @@
+\chapter{Functional testing, selective engineering and the remaining PhD}
+\label{guide:function}
+\section{The principal next experiment}
+The project's functional endpoint is the production of a specified RT-DNA product from a proposed RT--ncRNA pair under defined conditions. The current thesis proposes, but does not report as complete, a full 6-by-6 activity matrix involving six nominated native pairs and 30 non-native combinations. The six-system modelling panel uses Kva1, Kva2, Tsp1, Ebu1, Eas1 and Cxx1. It provides a familiar bridge from previous modelling work, but its members were chosen to sample relatively divergent systems, not necessarily the most informative within-family mechanistic contrasts.
+
+Each row of the experimental matrix uses one RT; each column one ncRNA. The diagonal is nominated by natural genomic correspondence. All 36 cells require an observed status or explicitly missing value. Labels such as \emph{cognate} and \emph{noncognate} describe nominated natural origin, not measured activity. In particular, non-native cells are not negative controls until demonstrated inactive under a validated assay.
+
+\section{What should the molecular readout be?}
+A direct functional readout may detect the expected DNA product, its length, sequence identity, relative abundance or time course. The strongest readout distinguishes intended RT-DNA from PCR artifacts, residual template DNA, RNase-associated material or background amplification. The experimental source must state whether a band is total nucleic acid, DNA-specific signal, reverse-transcription product or a downstream reporter. A cell-free system can simplify cellular confounders by controlling components, but expression, RNA folding, processing, cofactor availability, RNase activity and catalytic chemistry may still influence the yield.
+
+For each assay record include: RT and ncRNA construct identifier, full sequence and boundaries, expression/purification source, substrate concentration, reaction condition, elapsed time, product assay, background, biological and technical replicates, standards and detection limit. A robust negative is not simply a reaction with no visible band; it is a controlled reaction in which the expected product was below a quantified detection limit while competent components were present.
+
+\section{Essential controls and why each matters}
+\begin{longtable}{@{}p{0.24\linewidth}p{0.36\linewidth}p{0.31\linewidth}@{}}
+\toprule Control & What it checks & What a failure would mean\\ \midrule \endhead
+Reproducibly productive native pair & Positive system and assay feasibility & No basis to interpret alternative-pair nondetection\\
+No-RT reaction & Dependence on RT enzyme & Product could be contamination or non-RT chemistry\\
+No-RNA reaction & Dependence on the RNA substrate & Product could originate from other templates\\
+Catalytic-site-inactive RT, where feasible & RT catalytic dependence & Apparent signal may not require active RT\\
+DNA carryover and nuclease controls & Product identity and input contamination & False-positive readout possible\\
+Verified RT and RNA preparations & Protein availability and RNA integrity & Low-product cells are mechanistically ambiguous\\
+Product-identity confirmation & Expected RT-DNA sequence/length & Fluorescence or gel signal may not be intended product\\
+Independent preparation/reaction repeats & Reproducibility & A single preparation may drive the result\\
+Concentration and detection-limit calibration & Dynamic range and censored observations & Fold ratios or binary inactivity calls unstable\\
+Matched construct boundaries & RNA-context comparability & Differences might reflect misannotated RNA or vector features\\
+\bottomrule
+\end{longtable}
+Distinguish technical replication (same preparation and biological material, repeated measurement) from independently prepared experimental replicates. The unit for uncertainty must follow the biological design, not the count of sequenced reads or repeated model scores.
+
+\section{Productive compatibility, selectivity and orthogonality}
+Let $Y_{ij}$ be background-adjusted abundance for RT $i$ and RNA $j$ on a comparable assay scale. A simple within-row cross-use ratio is
+\begin{equation}
+C_{ij}=\frac{Y_{ij}}{Y_{ii}}\quad(i\ne j),
+\end{equation}
+for $Y_{ii}$ robustly above detection, with uncertainty propagated across replicates. This is only one possible descriptive metric; its denominator changes with the RT and can hide a weak intended reaction. Absolute yield also matters.
+
+For a pair of systems $(i,i)$ and $(j,j)$, a working orthogonality claim needs productive intended cells, low $Y_{ij}$ and low $Y_{ji}$ at relevant concentrations, and a stated tolerance for cross-activity. Direction matters: an RT may use another RNA without reciprocal use. If the application requires simultaneous multiplexed operation, the full system must be tested because resource competition and downstream detection may introduce crosstalk absent from separate reactions.
+
+The useful qualitative categories are: productive intended, productive cross-use, undetectable with verified competent components, and unassessable. Avoid a binary active/inactive coding until an evidence threshold and measurement protocol have been specified. Genomic diagonal membership is a different label axis.
+
+\section{Why a six-by-six matrix is necessary but not sufficient}
+The six-system matrix supplies a manageable functional calibration for correspondence models. It is \emph{not} enough independent examples to train a general function predictor from scratch, and a few very divergent RTs may not expose local molecular recognition determinants. Once the matrix is robust, choose a second panel designed around mechanistic contrasts rather than convenience alone:
+\begin{enumerate}[leftmargin=*]
+\item Closely related RTs with distinguishable natural ncRNAs, to test fine-scale discrimination.
+\item A cross-reactive RT/RNA pair and a more selective pair, selected from actual measured evidence, to test what features explain the difference.
+\item Mutations or swaps at a proposed RNA recognition stem-loop while preserving the surrounding scaffold.
+\item If tractable, RT variants at a candidate recognition-associated region while monitoring catalytic competence.
+\item Related genomic candidates whose ncRNA boundaries are uncertain, with boundary alternatives first adjudicated before interpreting function.
+\end{enumerate}
+For perturbations, a compensatory-pairing restoration test can help separate sequence identity from structural pairing: mutate one side of a helix to disrupt complementarity, then mutate the other side to restore pairing with altered sequence. Rescue supports a structural constraint at that site, although indirect effects remain possible. This is a valuable design principle from the published retron variant literature \cite{study_khan_variants2025}.
+
+\section{A mechanistic model is not a black-box architecture decision}
+After reproducible outcomes exist, build a baseline model of measured RT-DNA yield using easy inputs first: RT identity/family, RNA identity/family, length, sequence composition, and simple phylogenetic or similarity descriptors. The next ablation adds annotated catalytic and recognition-region features, RNA secondary-structure probabilities and pairing features, with full sequence or learned embeddings as another controlled comparator.
+
+An ablation asks whether removing a feature family changes \emph{independent} predictive performance. It does not prove a causal role for the feature because correlated variables can substitute for one another. Causal evidence requires experimental intervention and confirmation of the expected mechanistic effect. Additional architecture complexity is justified if a simpler model with equivalent information underperforms on the prespecified functional endpoint.
+
+\section{The barcode-design example as a small translational case}
+The laboratory barcode workflow belongs as an example of \emph{molecular priors becoming an engineering decision}, not as a second central research objective. Its scientifically useful story is:
+\begin{description}[style=nextline]
+\item[Input.] Retron scaffold and application barcode requirements.
+\item[Constraints.] Preserve known priming/recognition features; enforce barcode distinction and construct restrictions.
+\item[Candidate generation.] Produce a defined set of engineered RNAs.
+\item[Prioritization.] Assess predicted pairing retention, fold alternatives, sequence composition and manufacturability.
+\item[Experimental follow-up.] Test selected constructs and record RT-DNA product, if measurements exist.
+\end{description}
+Until the code and experimental data are inspected, treat the implemented algorithm and success rate as \emph{to be verified}. If only computational selection has been completed, describe that achievement precisely. A future visual should show a real example, not a simulated RNAfold diagram presented as an experimental result.
+
+\section{How to present collaborative roles without diminishing biological leadership}
+Yara leads wet-lab execution and the diagnostic application; Junfan leads computational architecture development and implementation; your contribution, as described in the research record and notes, is integrating biological questions and evidence into computational and experimental design. This includes discovery and curation, RT/RNA molecular priors, evaluation of alternative explanations, candidate selection, functional-panel question formulation and interpretation of model outputs. Exact collaborative authorship must be checked against project records rather than inferred from this description.
+
+A rigorous contribution statement might be: \emph{I am developing the molecular and biological evidence framework that connects natural retron diversity to interpretable protein--RNA prediction and functional testing. I lead the candidate-resource and molecular characterization analyses, evaluate whether model predictions answer retron-specific questions, and help choose experimentally informative systems and sequence variants in collaboration with colleagues responsible for architecture and assays.}
+
+To make that real, maintain a short decision log recording which scientific requirement you defined, which controls you proposed, how they changed a model or experiment, and which outputs are collaborative. Model critique and dataset construction are research contributions when they shape valid inference, not merely supporting tasks.
+
+\section{Thirty-month milestone programme}
+\begin{longtable}{@{}p{0.14\linewidth}p{0.29\linewidth}p{0.32\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Period & Question & Concrete deliverable & Decision gate\\ \midrule \endhead
+Months 1--6 & Can candidate RNAs and assay preparations be made traceable and measurable? & Provenance-graded pair registry; justified boundary choices; reproducible native RT-DNA readout and controls & Does the assay distinguish expected product from artifact?\\
+Months 7--12 & Are intended and alternative combinations reproducibly different? & Replicated native/cross-pair matrix with uncertainties and limits & Is there interpretable selectivity or cross-use to explain?\\
+Months 13--18 & Which molecular features plausibly govern those differences? & Matched variants and targeted perturbation/rescue experiments; structural support & Do changes have predicted effects beyond simple identity?\\
+Months 19--24 & Can predictive models generalize to untested functional combinations? & Predeclared baselines, lineage-aware splits, calibrated function model, independent functional evaluation & Does molecular information add predictive value?\\
+Months 25--30 & Can prediction improve candidate or sequence selection prospectively? & Prospective tests of proposed RNA variants or pairs; applications and manuscript synthesis & Is model-guided design better than controlled selection?\\ \bottomrule
+\end{longtable}
+Activities overlap; this table is a proposal, not completed-work evidence. The go/no-go logic matters more than the month labels. For example, if there is no reproducible functional assay, an elaborate activity model is premature; if the matrix provides too few informative close-homolog contrasts, prioritize a better follow-up panel rather than additional architecture complexity.
+
+\section{How additional metagenomes could fit}
+New genomic sources, including metagenomes, are useful if they contribute sequences, structures, phylogenetic contrasts or novel natural RT--RNA relationships not already represented in the current collection. Selection should be evaluated by nonredundant protein/RNA diversity, retron-family coverage and usefulness for controlled comparisons, not by the raw number of additional deposits. Source-specific assembly quality and annotation issues become especially important for incomplete contigs.
+
+\guidestatus{This chapter specifies a prospective scientific programme. The cited published Ec86/Khan/Buffington experiments are external; the in-house full functional matrix and barcode success criteria require verified local assay records.}
+\guidefocus{Functional readout, assay controls, detection limits, row-normalized cross-use, asymmetric cross-reactivity, system-level orthogonality, targeted mutations versus observational ablations, and role clarity.}
+\guidevisual{An activity-measurement workflow with controls; RT-by-RNA matrix with unknown cells, not negative cells; an engineering construct showing a proposed recognition-region perturbation; a milestone-based Gantt with decision gates.}
+\guidetransition{The last chapter turns these topics into a preparation checklist, likely committee questions, a literature reading order and an evidence-request list.}
