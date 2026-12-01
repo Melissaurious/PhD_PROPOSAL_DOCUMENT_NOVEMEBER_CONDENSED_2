@@ -44,29 +44,33 @@ For the RNA component, I separated family detection from experimental identity. 
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
-\textbf{Outcome for 175 published retron ncRNAs} & \textbf{Count}\\\midrule
-Detected by any retron-related CM model & 106\\
-No corresponding subtype model in library & 40\\
-Subtype model available, but no qualifying hit & 27\\
+\textbf{Direct CM-search outcome for 175 published ncRNAs} & \textbf{Count}\\\midrule
+Principal retron-family CMs (19 models) & 89\\
+Additional non-defence retron-like models only (2 models) & 17\\
+No corresponding subtype CM in library & 40\\
+Subtype CM available, but no qualifying hit & 27\\
 Published subtype unresolved & 2\\\midrule
 \textbf{Total} & \textbf{175}\\\bottomrule
 \end{tabularx}
 \end{center}
-\noindent{\footnotesize\emph{The 106 comprise 89 detections by the main 19 retron-family CMs and 17 only by two additional non-defence retron-like CMs. These two models are kept separate for retron-defence analysis, not because their reference RNAs are unrelated to retrons.}}\par
+\noindent{\footnotesize\emph{Broad 21-model retron-related detection: 89 + 17 = 106 references. The two additional models are analytically separated from the main retron-defence CM inventory; the 17 detected references are not labelled unrelated non-retrons.}}\par
 
 \begin{center}
 \begin{tikzpicture}[x=0.85cm,y=0.85cm,every node/.style={font=\scriptsize}]
-\fill[teal!60] (0,0.3) rectangle (6.057,0.97);
+\fill[teal!60] (0,0.3) rectangle (5.086,0.97);
+\fill[blue!40] (5.086,0.3) rectangle (6.057,0.97);
 \fill[orange!45] (6.057,0.3) rectangle (8.343,0.97);
 \fill[red!34] (8.343,0.3) rectangle (9.886,0.97);
 \fill[gray!45] (9.886,0.3) rectangle (10,0.97);
-\node[font=\small\bfseries] at (3.03,0.63) {106};
+\node[font=\small\bfseries] at (2.54,0.63) {89};
+\node[font=\scriptsize\bfseries] at (5.57,0.63) {17};
 \node[font=\small\bfseries] at (7.20,0.63) {40};
 \node[font=\small\bfseries] at (9.11,0.63) {27};
-\node[anchor=west] at (0,-0.05) {Detected: 106\quad No model: 40\quad Model available, missed: 27\quad Unresolved: 2};
+\node[anchor=west] at (0,-0.02) {Main retron CM: 89\quad Additional retron-like only: 17\quad No model: 40};
+\node[anchor=west] at (0,-0.37) {Available model but missed: 27\quad Unresolved subtype: 2};
 \end{tikzpicture}
 \end{center}
-\noindent{\footnotesize\emph{Reference counts; the two unresolved cases form the narrow grey segment.}}\par
+\noindent{\footnotesize\emph{Direct reference-census categories (not genome-wide detection sensitivity). The two unresolved cases form a narrow grey segment.}}\par
 
 \textbf{Speaker explanation:}
 \begin{quote}
