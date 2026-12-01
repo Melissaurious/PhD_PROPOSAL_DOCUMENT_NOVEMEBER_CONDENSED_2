@@ -1,0 +1,93 @@
+\chapter{Study II: RT-conditioned RNA generation and its interpretation}
+\label{guide:study2}
+\section{Why a conditional model is a different question}
+A binary interaction classifier is frequently trained with labelled positive and negative pairs. In genomic retron data, observed native neighbours can be nominated as positive \emph{associations}, but a different RNA paired with an RT is generally \emph{unmeasured}, not known to be unable to produce DNA. Published retron cross-use makes this more than a philosophical objection \cite{buffington2025}. Creating negatives by all-by-all swapping would impose an unsupported biochemical assumption if the label is meant to represent inactivity.
+
+A conditional sequence model instead estimates
+\begin{equation}
+p_\theta(R\mid P),
+\end{equation}
+the likelihood of RNA sequence $R$ given protein input $P$ under model parameters $\theta$. It can be trained on observed protein--RNA pairs without assigning every unobserved pairing a functional negative label. This avoids \emph{one particular negative-label assumption}, not all dataset biases. The model can still learn family frequency, sequence similarity, phylogeny, length, CM spans and pretraining correlations. It predicts RNA sequences, not measured RT-DNA.
+
+\section{What is actually learned by autoregressive training?}
+Let $R=(r_1,\ldots,r_N)$ be an RNA sequence represented as nucleotide tokens. The conditional distribution factorizes as
+\begin{equation}
+p_\theta(R\mid P)=\prod_{t=1}^{N}
+p_\theta(r_t\mid r_1,\ldots,r_{t-1},P).
+\label{eq:guide:cond}
+\end{equation}
+During teacher-forced training, the decoder receives the true preceding nucleotides and learns to predict the next. A common objective is negative log-likelihood:
+\begin{equation}
+\mathcal L_{\mathrm{NLL}}(P,R)=
+-\sum_{t=1}^{N}\log p_\theta(r_t\mid r_{<t},P).
+\end{equation}
+The reported per-token mean is
+\begin{equation}
+\operatorname{NLL}_{\mathrm{token}}=
+-\frac1N\sum_{t=1}^N
+\log p_\theta(r_t\mid r_{<t},P).
+\end{equation}
+Lower NLL means the RNA tokens are more probable under the model, conditional on the given RT. It \emph{does not} mean stronger binding, faster catalysis, improved cross-use or increased RT-DNA yield. Probability calibration and length/complexity effects must still be inspected.
+
+\section{What part of OpenCRISPR was adapted?}
+Ruffolo and colleagues used evolutionary sequence modelling for CRISPR--Cas systems and included a guide-RNA modelling component \cite{ruffolo2025design}. Their broader work encompassed large-scale Cas protein models, generated editor candidates and experimental validation. Those protein-generation experiments are useful background but do not need to occupy the core of your explanation.
+
+The relevant retron pilot adapts the \emph{protein-conditioned RNA} idea: a frozen ESM-2 protein encoder supplies per-residue features to an RNA decoder through cross-attention. The encoder is the molecular input representation; the RNA decoder defines the sequence-generation objective. This is not identical to a functional retron engineering pipeline because guide RNA--Cas compatibility and retron RT--ncRNA reverse transcription involve different biological mechanisms. Transfer from a CRISPR-trained component may be useful but is a hypothesis to test, not an equivalence of the systems.
+
+\section{The actual pilot dataset and why it must remain labelled exploratory}
+Your original chapter reports a pilot corpus of 12,720 RT--ncRNA association records with training/validation/test counts 10,180/1,272/1,268. The records were grouped by 3,521 genomic groups before partitioning, but the held-out audit found 16 exact train-pair duplicates among 1,268 test records. Group separation is therefore not complete molecular independence. Model seeds reflect optimization variability, not independent biological populations.
+
+The pilot used CM alignment spans, not consistently measured full-length precursor RNA sequences; msr/msd feature maps were not systematically available. The model was trained on genomic associations, not measured RT-DNA yields. The 12,720 pilot examples should not be confused with the historical 30,924 exact-pair registry or the Task C 43,255 full-release combinations. Each is a different population and selection process.
+
+\section{Does protein conditioning actually change the RNA likelihood?}
+The reported final-epoch validation NLL after fine-tuning from the pretrained CRISPR guide-RNA component was $1.1761\pm0.0173$, versus $1.2577\pm0.0094$ when the same architecture was trained from scratch (across five seeds). These are native-model-scale validation numbers; lower indicates a better fit to \emph{observed RNA tokens}, not improved biochemical activity.
+
+In an RT-substitution comparison, the chapter reports mean NLL 1.2115 for nominated partners, 1.2727 for substituted RTs from the same family and 1.5550 for substituted RTs from different families. This demonstrates that the model's RNA likelihood \emph{depends on the supplied protein}. It does not establish that dependence reflects a physical contact interface or generalizes independently of ancestry.
+
+\section{Two-alternative forced-choice: what is being tested?}
+A two-alternative forced-choice (2AFC) calculation compares a nominated association and one alternative, rewarding the model when it assigns more favorable conditional likelihood to the nominated combination. For an RNA-choice problem with RT fixed:
+\begin{equation}
+\mathrm{2AFC}_{R}
+=\frac1K\sum_{k=1}^K
+\mathbf1\left\{
+\operatorname{NLL}(P_k,R_k^{\mathrm{native}})
+<
+\operatorname{NLL}(P_k,R_k^{\mathrm{alternative}})
+\right\},
+\end{equation}
+with an explicit tie rule if needed. RT-choice holds the RNA fixed and substitutes alternative RTs; it is still evaluated using $p(R\mid P)$, but the candidate axis changes. The two directions are not mathematically interchangeable.
+
+The original chapter reports 400 held-out loci with many reused ordered comparisons:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Alternative class & RT-choice 2AFC & RNA-choice 2AFC\\ \midrule
+Different retron family & $0.9839\pm0.0013$ & $0.9304\pm0.0069$\\
+Same retron family & $0.8081\pm0.0139$ & $0.6035\pm0.0067$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Numbers are means $\pm$ standard deviations across model seeds, \emph{not} independent biological confidence intervals. Many comparisons reuse loci and protein/RNA sequences. The high different-family performance is consistent with learning coarse association structure; the within-family RNA-choice task is much harder. The same-family condition controls broad family identity but not finer lineage structure, RNA composition or cassette inheritance. These metrics must never be reported as percentage of functionally active combinations predicted.
+
+\section{Withheld-family evaluation: why a separate split matters}
+The pilot also removed families from training and compared performance with training-group-matched controls. Within-family RT-choice in four held-out-family experiments ranged from approximately 0.502 to 0.647, below their reported group-matched controls (approximately 0.612 to 0.742). Yet the control removed the same number of \emph{genomic groups}, not always the same number of training rows, and one control removed some evaluation-family rows. This supports concern about restricted family transfer but cannot isolate the causal effect of withholding a family from all changes in training composition.
+
+A stronger follow-up should independently match group and row counts, repeatedly draw removal controls, reserve test sequences by an evolutionarily meaningful grouping, and report performance by family rather than only a pooled average. Do not select the best of several holdouts and then call it a prospective external validation.
+
+\section{What the current results actually support}
+\begin{enumerate}[leftmargin=*]
+\item The protein input influences learned RNA likelihood on the pilot association corpus.
+\item Coarse between-family correspondence is easier for the model than matched within-family alternatives.
+\item Generalization to withheld families is limited under the reported pilot, with some control-design confounding.
+\item No result establishes physical binding, RT-DNA activity, measured orthogonality or validated novel RNA design.
+\end{enumerate}
+These findings justify a more rigorous model plan, not necessarily a larger architecture. First test simple protein-only, RNA-only, family-only and homology models against the conditional model; then add molecular priors in preregistered ablations. Structure information may be useful only where features and boundaries are reliable; missing structure should be represented transparently, not substituted with high-confidence predictions.
+
+\section{A tractable collaboration interface with a computational specialist}
+Biological question: Does the RNA's proposed recognition element add information about partner preference beyond family and ancestry? Data decision: define credible RNA extents and RT recognition regions. Evaluation: matched within-family alternatives, genuinely held-out evolutionary groups and, eventually, a prospective RT-DNA matrix. Computational decision: choose architectures that can encode these features (including, if justified, cross-attention or graph representations). No architectural choice is an advance unless it helps answer the biological question under controls.
+
+An appropriate oral summary is: \emph{We explored conditional generation to learn from native associations without declaring untested alternatives inactive. The model learned a measurable protein-conditioned genomic correspondence signal, but much of its success was on easier between-family comparisons and its transfer was limited. The next step is to couple these representations to molecular evidence and direct functional readouts.}
+
+\guidestatus{No generated RNA from this pilot has been established here as functional in a biochemical assay. Reported NLL, 2AFC and withheld-family results belong to their source-defined pilot populations and controls.}
+\guidefocus{Conditional probability versus binary classification; teacher forcing; per-token NLL and length; difference between RNA-choice and RT-choice; model-seed uncertainty versus independent biological replication; strict holdout design.}
+\guidevisual{One protein-encoder/conditioned-RNA-decoder schematic; the same/different-family 2AFC table; the existing Study II figure showing family-withholding controls and their caveats.}
+\guidetransition{A model of genomic associations does not deliver a function predictor. The next major experiment must establish measured RT--DNA output for native and non-native combinations.}
