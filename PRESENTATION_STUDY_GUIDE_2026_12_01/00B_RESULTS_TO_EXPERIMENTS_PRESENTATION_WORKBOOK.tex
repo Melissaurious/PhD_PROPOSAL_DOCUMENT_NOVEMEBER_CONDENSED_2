@@ -1,0 +1,135 @@
+
+% PRESENTATION WORKBOOK PART B; original ten study chapters unchanged.
+\chapter*{Presentation workbook II: correspondence, modelling and functional proposal}
+\addcontentsline{toc}{chapter}{Presentation workbook II: interpreting results and next steps}
+\label{guide:slides-b}
+
+\section*{Slide 9. Molecular priors can support retron barcode design}
+\noindent\textbf{Status: INTERNAL LAB WORKFLOW; EXPERIMENTAL STATUS TO VERIFY. Optional in short practice.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+Knowledge of retron ncRNA architecture can inform the choice of barcode insertion sites and the prioritization of engineered RNA candidates.
+\end{quote}
+\textbf{Explain aloud.} The RNA chapter identifies that some regions contribute to priming, folding and recognition, whereas other regions tolerate engineered sequence variation in characterized systems. This motivates choosing a scaffold and insertion site, generating variants, checking predicted fold retention and competing structures, and selecting candidates for testing. Published Eco1 mutational studies provide precedent \cite{study_khan_variants2025}; their position-specific rules should not be assumed universal. Your laboratory's actual code, candidate counts and RT-DNA validation are not established by the files checked. State whether success means computational selection or measured product, rather than implying the latter.
+
+\textbf{Visual.} One engineered RNA scaffold with the barcode insertion highlighted and a conceptual candidate-prioritization funnel; replace with a real tested example if Yara's data are available. \textbf{Master:} computational screening versus functional verification.
+
+\section*{Slide 10. Native RT--RNA correspondence may reflect shared cassette inheritance}
+\noindent\textbf{Status: COMPLETED COMPUTATIONAL.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+Coevolution-like sequence correspondence can arise when an RT, its RNA and neighboring genes share the same evolutionary history.
+\end{quote}
+\noindent\textbf{Main comparison:} mean RNA-distance correlation with a neighboring protein $0.707$, versus correlation with the RT $0.597$ in the examined groups.
+
+\textbf{Explain aloud.} Genes in a co-inherited cassette can accumulate sequence differences together even when a particular protein does not directly recognize the RNA. The neighboring-protein comparison is a linked-history control, not a physical nonbinding control. The fact that neighboring-protein congruence is at least as large as RT congruence weakens the case that broad sequence association is uniquely explained by RT--RNA recognition. The analysis involves dependent evolutionary groups; do not count each sequence or distance pair as an independent experiment.
+
+\textbf{Visual (repository-verified):} \texttt{\detokenize{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}} plus a small inherited-cassette sketch. \textbf{Master:} correlation, ancestry and what the neighbor controls.
+
+\section*{Slide 11. A statistical null is only as informative as its molecular window}
+\noindent\textbf{Status: COMPLETED COMPUTATIONAL. Optional detail.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+Lineage-aware tests substantially reproduce observed RT--RNA dependence, but limited shuffling and excluded recognition-associated regions constrain the conclusion.
+\end{quote}
+\textbf{Explain aloud.} Mutual information measures dependence between alignment columns, not physical contact. When RNA assignments are shuffled only among close RT relatives, many groups cannot be shuffled, so statistical power changes with the null's ancestry restriction. Your planted-signal analysis indicates that couplings restricted to a minority lineage can go undetected. The 191-position conserved RT alignment also excludes the experimentally implicated Ec86 C-terminal stem-loop-binding fragment, residues 255--320 \cite{inouye2004}. Therefore the result is not proof that coadaptation or molecular recognition is absent; it identifies what a stronger future test must cover.
+
+\textbf{Visual (verified):} \texttt{\detokenize{figures_task_c/drafts/fig3_mi_null_ladder_v2.pdf}} and a small RT map showing core versus omitted region. \textbf{Master:} MI, evolutionary restriction groups, statistical power and region coverage.
+
+\section*{Slide 12. Protein--RNA model scores may reflect molecule-wide preferences}
+\noindent\textbf{Status: COMPLETED COMPUTATIONAL STUDY I.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+Before interpreting model outputs as partner-specific recognition, test whether they depend on the RT--RNA combination rather than predominantly on either molecule alone.
+\end{quote}
+\noindent\textbf{One useful equation:}
+\[
+M_{ij}=\mu+r_i+c_j+e_{ij}.
+\]
+\textbf{Explain aloud.} A model may score one RNA highly with every RT. Such RNA-wide preference is not recognition of a specific pair. The equation decomposes a complete score grid into a grand mean, RT main effect, RNA main effect and pair-specific residual. For a six-by-six nominated diagonal, a purely additive matrix can achieve Recall@1 of $1/6$ despite identical RNA ranking for all RTs. Eight of 13 views in Study I matched that reference. The scoring units are model outputs, not binding-energy measurements, and unknown non-native combinations are not biochemical negatives.
+
+\textbf{Visual (verified):} \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure1_StudyI_predictor_diagnostic.pdf}} with clear row/column effects and genomic diagonal. \textbf{Master:} an additive reference, ranking metrics, and why a score interaction term is not automatically molecular specificity.
+
+\section*{Slide 13. RT-conditioned RNA generation predicts native sequence associations, not activity}
+\noindent\textbf{Status: COMPLETED EXPLORATORY STUDY II.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+A conditional RNA model avoids assigning unmeasured alternatives inactive labels, but broad retron-family associations are easier to learn than fine within-family correspondence.
+\end{quote}
+\noindent\textbf{Model objective:} $p_\theta(R\mid P)$ for RNA $R$ conditioned on RT protein $P$.
+
+\textbf{Explain aloud.} Training minimizes RNA token negative log-likelihood under a protein-conditioned decoder inspired by the RNA component of OpenCRISPR \cite{ruffolo2025design}. Lower NLL means higher probability assigned to the observed RNA sequence, not stronger binding or greater RT-DNA yield. The pilot RNA-choice 2AFC was $0.9304$ for different-family alternatives but $0.6035$ for same-family alternatives. This is genomic-association ranking, not functional performance. Its family-held-out tests also raise generalization concerns with some training-composition caveats. The important next question is whether molecularly informed features predict measured outcomes above family/ancestry baselines.
+
+\textbf{Visual (verified):} \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure2_StudyII_conditional_correspondence.pdf}} and a simple protein encoder $\rightarrow$ RNA decoder. \textbf{Master:} next-token likelihood, 2AFC, model-seed variability, lineage-aware holdouts and functional-data gap.
+
+\section*{Slide 14. What we learned changes what we should test next}
+\noindent\textbf{Status: SYNTHESIS OF COMPLETED WORK.}
+\paragraph{Suggested on-slide heading}
+\begin{quote}
+Scientific progress means replacing ambiguous associations with more discriminating questions and controls.
+\end{quote}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.34\textwidth}X@{}}\toprule
+Investigation & Limitation revealed & Next scientific decision\\\midrule
+RT & Generic RT signatures and literal motifs are not universally retron-specific & Test aligned positions and recognition-associated regions\\
+RNA & CM intervals and predicted folds are incomplete functional evidence & Improve precursor boundaries and feature provenance\\
+Native correspondence & Shared cassette ancestry explains substantial apparent dependence & Use lineage-aware, linked-history controls\\
+Modelling & Molecule-wide/family signals can dominate scores & Use stronger baselines and measured RT-DNA outcomes\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Explain aloud.} For every row say: the question, one result that revealed a confound, what it did not establish, and why the proposed experiment is more informative. This is a bridge from the previous results, not an assertion that every limitation is already solved.
+
+\textbf{Visual.} The four-row table above, with one highlighted next decision per row. \textbf{Master:} the distinction between a correct calculation and an adequate scientific control.
+
+\section*{Slide 15. The decisive experiment is an RT--RNA functional matrix}
+\noindent\textbf{Status: PROPOSED; LAB FEASIBILITY MAY ALREADY BE PARTLY TESTED BUT WAS NOT VERIFIED.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+Measure intended RT-DNA production across six nominated native and thirty alternative RT--ncRNA combinations, with reproducible positive reactions and assay-specific limits.
+\end{quote}
+\noindent\textbf{Blank experimental planning matrix (all functional states unknown here):}
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & R1 & R2 & R3 & R4 & R5 & R6\\\midrule
+RT1 & $\boxed{?}$ & ? & ? & ? & ? & ?\\
+RT2 & ? & $\boxed{?}$ & ? & ? & ? & ?\\
+RT3 & ? & ? & $\boxed{?}$ & ? & ? & ?\\
+RT4 & ? & ? & ? & $\boxed{?}$ & ? & ?\\
+RT5 & ? & ? & ? & ? & $\boxed{?}$ & ?\\
+RT6 & ? & ? & ? & ? & ? & $\boxed{?}$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Explain aloud.} Outlined diagonal cells are intended \emph{genomic} partners, not automatically measured positives. Experimental positives must produce the expected DNA, and product identity must be verified. Include no-RT and no-RNA reactions, competent preparations, contamination/product-identity controls, suitable catalytic controls, independently prepared replicates and detection limits. A non-detected off-diagonal reaction may reflect folding, expression, RNA processing, catalysis or detection rather than an absence of binding. Selectivity compares within-RT preference; orthogonality additionally needs acceptably low cross-use in both directions and the relevant assay context.
+
+\textbf{Visual.} The blank matrix above plus a compact construct $\rightarrow$ controlled reaction $\rightarrow$ verified RT-DNA readout schematic. \textbf{Master:} assay competence, detection limits, background subtraction, directional cross-use and the distinction between protein recognition and productive function.
+
+\section*{Slide 16. A decision-gated route to predictive and engineered retrons}
+\noindent\textbf{Status: FUTURE WORK.}
+\paragraph{Suggested on-slide sentence}
+\begin{quote}
+Establish reproducible RT-DNA production, characterize cross-reactivity, test candidate molecular determinants, evaluate function-oriented predictors and validate prioritized designs prospectively.
+\end{quote}
+\textbf{Explain aloud.} The first gate is a reliable assay, not a larger model. The second is an interpretable native/non-native matrix. The third is matched RT or RNA variants targeting candidate recognition features, including compensatory RNA-pairing changes where justified. The fourth is independent evaluation against family, length, RNA-only and phylogenetic baselines. The fifth is prospective design/selection outperforming controlled alternatives. Additional genome sources matter when they add independent lineages or informative molecular variants, not raw record count.
+
+Yara leads experimental execution and the diagnostic-platform development; Junfan leads model architecture implementation; your role is biological resource curation, molecular priors, scientifically valid targets and evaluation, candidate prioritization and interpretation, with individual contribution claims verified against actual project records.
+
+\textbf{Visual.} A 30-month timeline with go/no-go decisions and a one-line collaboration map. \textbf{Master:} what action follows if the native assay fails, if off-diagonals cross-react, or if a model does not outperform a phylogeny baseline.
+\paragraph{Closing sentence}
+\begin{quote}
+The completed work establishes a traceable molecular resource and the limits of what genomic and evolutionary evidence can tell us. The next decisive step is to measure productive combinations and test whether molecular features predict those outcomes beyond simpler baselines.
+\end{quote}
+
+\section*{How to adapt this workbook into a shorter practice talk}
+For a compact presentation, merge the language analogy and objectives (Slides 4--5); RNA and barcode workflow (Slides 8--9); the two evolutionary slides (10--11); and, if necessary, the two modelling studies (12--13), retaining one memorable result from each. The lesson synthesis and functional experiment should remain visible; do not eliminate the proposed measurement just to preserve every methods figure.
+
+\section*{What the speaker should memorize versus leave in backup}
+\begin{description}[style=nextline]
+\item[Must explain clearly.] Canonical RT-DNA biochemistry; evidence hierarchy; record versus exact protein versus locus; why a generic RT signature is not retron-specific; RNA precursor versus CM interval; shared cassette ancestry; additive matrix ranking; conditional NLL; native controls and experimental orthogonality.
+\item[Know the units of the key numbers.] $78{,}287$ exact retron-labelled RTs, $563{,}701$ retron-labelled physical loci, $65{,}924$ proteins for the region-X comparison, 175 RNA references, defined Task C evolutionary groups, six-by-six model-score rows/columns and 400 held-out loci in the conditional-model pilot.
+\item[Keep for questions.] Full tool thresholds, taxonomy concentration, individual HMM families, alternate CM geometries, structural cohort tables, the complete MI null ladder, all released model checkpoints, and bibliography details.
+\item[Scientific caution.] Prior model exposure of some pair resources, RNA-boundary uncertainty, model-seed rather than biological uncertainty, and the in-house assay/barcode workflow status should remain transparent.
+\end{description}
+
+\guidestatus{This workbook is an editorial interpretation of existing accepted computational analyses and published results, with proposed future experiments. No additional assay outcomes were created.}
+\guidefocus{For each selected slide: the scientific question, one controlled result, the permitted conclusion, the most important limitation and the next decision.}
+\guidevisual{Use the verified source paths stated above; crop figures for legibility rather than showing full thesis multipanels. The language analogy and blank functional matrix are editable LaTeX schematics.}
