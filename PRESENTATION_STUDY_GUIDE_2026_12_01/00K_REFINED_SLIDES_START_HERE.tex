@@ -8,6 +8,48 @@ This section is the newest, presentation-facing guide. It includes proposed slid
 We constructed a retron molecular resource and evaluated what protein signatures, RNA annotations and native genomic associations actually establish. We then tested whether existing protein--RNA predictors and RT-conditioned RNA generation distinguish meaningful partner relationships. The work identifies useful molecular priors and important ancestry, model and annotation confounds; productive RT-DNA compatibility still needs direct experimental testing.
 \end{quote}
 
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+\textbf{Dataset} & \textbf{Unique entries} &
+\textbf{Downstream application} \\
+\midrule
+
+RT protein sequences
+& 501,561
+& RT molecular characterization and comparative analysis
+(78,287 retron-labelled RTs) \\
+
+Candidate ncRNA sequences
+& 23,133
+& RNA sequence, structure and molecular
+feature characterization \\
+
+Retron genomic loci
+& 563,701
+& RT--ncRNA correspondence and
+genomic-context analyses \\
+
+\bottomrule
+\end{tabularx}
+
+\caption{Three analytical resources generated through
+large-scale RT and retron discovery. Counts represent
+distinct protein sequences, strand-oriented candidate
+RNA sequences, and physical retron-labelled loci,
+respectively.}
+\label{tab:downstream_datasets}
+\end{table}
+
+
+
 \section*{Slide budget}
 Three to four RT slides, three to four RNA slides, three native-correspondence slides and six to eight DL slides. The biological introduction and four database slides precede this block. Treat these as candidate slide slots, not an imposed length.
 
