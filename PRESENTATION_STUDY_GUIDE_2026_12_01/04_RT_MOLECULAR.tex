@@ -1,0 +1,66 @@
+\chapter{Characterizing retron-associated reverse transcriptases}
+\label{guide:rt}
+\section{The right two questions}
+The RT study is most coherent when divided into Q1, \emph{does this candidate have the molecular hallmarks of a reverse transcriptase?}, and Q2, \emph{does it belong to a retron biological system rather than another RT family?} The shared polymerase catalytic framework can support Q1 without deciding Q2. Group II intron RTs, diversity-generating retroelement enzymes and other bacterial RTs share core architecture. A predicted catalytic site is computational identity evidence, not a measurement of activity in every sequence.
+
+Your original RT chapter works on a retron-labelled exact-protein subset and intentionally preserves other bacterial RT families as a comparative background. This is important because a putatively retron-specific motif cannot be called specific simply because it occurs in retron-labelled positives; the denominator and independent representation of the non-retron groups matter.
+
+\section{Protein sequence and structural concepts to understand}
+A canonical RT resembles a right hand: fingers, palm and thumb support nucleotide binding, catalysis and template positioning. The historical regions RT0--RT7 are alignment features, not eight self-contained biochemical domains. The catalytic YxDD/CxDD-like element and other conserved residues must be interpreted at homologous positions; their appearance anywhere in a full-length sequence is not equivalent to a correctly aligned catalytic motif.
+
+\emph{Profile-HMM match states} provide a reproducible coordinate system. If two proteins have different insertions, residues at the same model state are hypothesized to be evolutionarily homologous positions. The alignment quality, missing segments and terminal truncations determine when the comparison is valid. Some region boundaries and RT0/RT1 interpretations remain unresolved in the broader research register; do not claim all historical regions were unambiguously located in every sequence.
+
+A simple comparison of a candidate's residues at profile match states $s_1,\ldots,s_k$ with a reference motif asks a different question from matching a literal substring. The former is position-aware; the latter is position-agnostic and can be confounded by chance appearances.
+
+\section{A consequential result: region X as an alignment feature}
+The original RT chapter compares the mapped region-X histidine with the literal motif \texttt{NAxxH} on 65,924 proteins measurable both ways. The mapped histidine is observed in approximately 95.18\% and the literal motif in approximately 68.69\%, a paired difference of 26.49 percentage points. The chapter reports 18,945 proteins with the mapped anchor but not the literal string, against 1,482 in the reverse category. This is not merely a different motif prevalence: it demonstrates that a strict published string can miss homologous chemical features in divergent sequences.
+
+The conceptual distinction is:
+\begin{equation}
+\text{literal motif}(P)=\mathbf{1}\{\texttt{NAxxH}\subset P\},
+\end{equation}
+whereas
+\begin{equation}
+\text{position-aware feature}(P)=
+\mathbf{1}\{\text{aligned amino acid at state }s_X\text{ is histidine}\}.
+\end{equation}
+Neither indicator alone establishes functional catalysis or retron-exclusive identity. The alignment-derived feature can preserve molecular meaning better when evolution alters flanking residues, but it depends on correct alignment and state assignment.
+
+\section{Why negative controls and sample size matter}
+The next question is whether a motif or domain differentiates retron proteins from other RTs. Suppose a feature has prevalence $p$ in a class and $n$ independent controls are examined. Under an idealized binomial model, the probability of observing zero occurrences is
+\begin{equation}
+\Pr(X=0\mid p,n)=(1-p)^n.
+\end{equation}
+If only a few independent non-retron groups are available, observing none is not convincing evidence of exclusivity. This simplified formula ignores phylogenetic dependence; in practice the effective number of independent lineage contrasts may be much smaller than the number of proteins. Your chapter correctly marks some discriminators as underpowered rather than declaring them retron-specific. More non-retron full-length groups are a \emph{control construction task}, not just a larger computational search.
+
+\section{Fusion domains, extensions and unknown annotation}
+Published retron types sometimes involve accessory proteins or domains fused to the RT. A domain profile hit supports homology to a family; it does not demonstrate that domain's function in this retron. Many expected fusion architectures occur only in minorities of the annotated type populations, and some large terminal extensions are not assigned by broad Pfam searches. Possible explanations include undetected divergent domains, unrecognized folds, incomplete references and genuinely different architecture.
+
+Several questions should be asked separately: Is the domain on the same chain? Does it fall outside the RT envelope? Is the predicted extension structurally coherent? Does a curated independent reference support the proposed family? Does the system show the same feature in related loci? Distinguish an \emph{RT fusion} from a separate neighbouring CDS; both may matter for defence, but neither automatically controls RNA recognition.
+
+One unanticipated domain candidate in the original chapter is PF22561, with a markedly high within-group representation. Such a finding is a candidate annotation discriminator, not a experimentally identified effector mechanism. Prioritize targeted structural inspection and independent family controls before a functional claim.
+
+\section{Structure-based follow-up: what it buys and what it does not}
+A predicted structure can reveal fold similarity when a profile HMM misses a divergent sequence. Your workflow uses ESMFold, AlphaFold 3 comparisons and Foldseek/TM-score against explicit RT, near-miss polymerase and unrelated-fold references \cite{lin2023esmfold,abramson2024af3,vankempen2024foldseek}. TM-score measures global structural alignment on an approximate 0--1 scale; a higher value supports fold resemblance, not identity of biochemical function or RNA specificity.
+
+It is useful to separate a \emph{generic RT-fold} recovery from a \emph{retron-favored fold} assignment against both retron and non-retron references. The former helps with Q1, the latter tentatively informs Q2 only when the reference set, structural quality and decision margin are adequate.
+
+Your original chapter reports a model-agreement gate across 104 ESMFold/AF3 pairs and a corrected interpretation at fold rather than residue-contact resolution. The essential oral explanation is why an internal reproducibility gate matters: without predictor consistency and appropriate negative controls, a cohort-recovery percentage does not have a stable meaning. It would be unwise to present residue-level contact predictions as validated from global-fold agreement alone.
+
+\section{Phylogeny: placement is not validation}
+Phylogenetic placement asks where a sequence attaches to a fixed reference framework, not whether its host system produces RT-DNA. Your original chapter places reference-unmatched redundancy groups using EPA-ng on a literature-derived topology. Many groups can attach to known RT branches, but a characterized non-retron RT can also attach confidently. Therefore \emph{placement confidence is a property of the assignment under a model}, not proof of the biochemical or biological class.
+
+This also explains why a very large tree is not always more informative. A reference framework, independent tips, multiple alignments and power-aware placements may make a defensible evolutionary inference; a huge rendering of thousands of nearly identical sequences may not.
+
+\section{The transition to recognition-specific features}
+The catalytic RT core is shared across RT families. The more interesting compatibility question concerns protein regions that position or discriminate RNAs. The Ec86 C-terminal thumb-associated binding fragment (255--320) is a published anchor \cite{inouye2004}. Your later Task C alignment contains 191 conserved profile positions but omits that binding fragment. It follows that failure to find covariation in the core cannot exclude recognition-specific changes elsewhere.
+
+A concrete prospective experiment is to compare predictors using (a) full-length RT sequence, (b) conserved core, (c) proposed recognition-associated or terminal extensions, and (d) matching sequence/structure features of the RNA. Keep protein-only and family-only baselines and ask whether any additional feature improves \emph{held-out functional prediction}, not merely in-sample genomic retrieval.
+
+\section{How to defend the chapter}
+The evidence is asymmetric. The conserved catalytic fold makes general RT identity plausible for accepted candidates. Distinguishing retron association is harder because apparent unique features can be shared with other RTs, under-sampled in controls, or present in a minority of a proposed type. Structure and phylogeny help adjudicate divergent candidates but do not solve biochemical specificity alone. This chapter's scientific contribution is \emph{mapping the strengths and limits of protein-derived molecular features}, not claiming that all retron RTs can now be identified without their RNAs or genomic context.
+
+\guidestatus{All numerical examples are source-reported results in the original RT molecular-characterization chapter, not numbers recalculated here. Predicted folds and phylogenetic placements are computational evidence; the Ec86 binding study is external biochemical evidence.}
+\guidefocus{RT0--RT7 as a coordinate system; motif strings versus aligned states; independence and the zero-count argument; catalytic versus recognition regions; fusion versus neighbouring domains; TM-score and placement limits.}
+\guidevisual{A canonical RT structure annotated with catalytic core and candidate RNA-recognition region; a two-column literal-versus-mapped region-X motif comparison; the existing feature matrix; one structure-controlled recovery example.}
+\guidetransition{The RNA is both template and structure-bearing partner; analogous concerns about reference coverage, coordinate boundaries and independent evidence apply to its characterization.}
