@@ -50,3 +50,46 @@ Share of score variation & 83.3\% & 10.7\% & 6.0\%\\\bottomrule
 With the complete matrix I could ask where the score variation comes from. The additive decomposition has an overall mean, an RT-wide effect, an RNA-wide effect and a remaining pair residual. Fourteen of eighteen numeric readings showed a majority of variation from molecule-wide effects. For one selected CORAL view, RNA identity explained most variation. This warns that an apparent pair prediction may not distinguish that RNA's particular RT. Importantly, this is decomposition of predicted scores, not a biological binding-energy decomposition. In another model, the residual's apparent contribution changed greatly when probabilities were converted to logits, so we also needed a rank-based evaluation.
 \end{quote}
 \textbf{Layout:} Crop the matrix and row/column effects from \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure1_StudyI_predictor_diagnostic.pdf}}. Put the equation above and result at bottom.
+
+
+\section*{DL-4 (CORE): Can retrieval succeed without pair-specific preference?}
+\textbf{Title:} An exactly additive model can retrieve one native RNA without recognizing its RT.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccc@{}}\toprule
+Hypothetical scores & RNA A & RNA B & RNA C\\\midrule
+RT A & 0.3 & \textbf{0.9} & 0.1\\
+RT B & 0.3 & \textbf{0.9} & 0.1\\
+RT C & 0.3 & \textbf{0.9} & 0.1\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{equation}
+\mathrm{Recall@1}_{\rm additive}=1/6=0.1667,\qquad
+\mathrm{MRR}_{\rm additive}=\frac16\sum_{k=1}^6\frac1k=0.4083.
+\end{equation}
+
+\textbf{What to say:}
+\begin{quote}
+I then asked whether the model ranks the nominated RNA first for its RT. But a nonzero retrieval score can still be misleading. Consider this hypothetical example: all proteins rank RNA B highest, so the model has no partner-specific choice, yet it gets the B--B diagonal pair correct. On our balanced six-by-six one-to-one genomic matching, any exactly additive matrix with a common strict RNA ranking gives Recall at one of one sixth. Eight of thirteen ranking views achieved that exact reference, and seven always preferred the same RNA. That is why model retrieval must be compared with a carefully chosen baseline, not only with zero.
+\end{quote}
+\textbf{Layout:} Show the toy 3-by-3 in large readable cells, then a small actual source panel with the 1/6 line. Label the toy as illustrative, not measured.
+
+\section*{DL-5 (CORE or backup): Does the genomic assignment survive stronger controls?}
+\textbf{Title:} The best natural pairing was not robust after assignment and model-selection controls.
+
+\begin{equation}
+T(\pi)=\sum_{i=1}^{6}M_{i,\pi(i)},\qquad 6!=720.
+\end{equation}
+\textbf{Numbers to show:} Best single-view genomic assignment rank \textbf{8/720}; selection-aware tail proportion \textbf{96/720 = 0.1333} across 13 model views.
+
+\textbf{What to say:}
+\begin{quote}
+To control molecule-wide preferences more directly, we evaluated all seven hundred twenty one-to-one pairings of the six RTs and six RNAs. Every assignment contains every molecule exactly once, so purely additive RT and RNA effects contribute the same total. Differences between assignment totals must arise from the remaining pair-score pattern. No examined model view ranked the observed genomic pairing first. The best view placed it eighth, but this is a rank, not a p-value. Because we had selected the best result after inspecting multiple model views, the same RNA relabellings were applied jointly to all views. Ninety-six of seven hundred twenty cases produced an equally or more favourable best rank. Thus no robust specific genomic matching was established in this model inventory.
+\end{quote}
+
+\textbf{Layout:} A four-step schematic: score grid, 720 assignments, genomic rank, joint relabelling across model views. A one-to-one assignment is a \emph{statistical control}, not proof each RT can function with just one RNA.
+
+\section*{Study I takeaway and transition}
+\begin{quote}
+This study did not simply search for a winning network. It established that some interaction-model scores are dominated by individual molecules, and that apparent native partner retrieval can be explained by simple baselines and model selection. We therefore investigated a different training objective that could use native genomic associations without inventing functional negative pairs.
+\end{quote}
