@@ -1,8 +1,9 @@
-% STANDALONE PRESENTATION STUDY GUIDE - PRACTICE V2
-% Opens with a read-first priority addendum; original main preserved.
-% Select THIS file as the Main document in Overleaf to read the guide.
-% Independent of Thesis.tex and Thesis_PROPOSAL_COMPACT_REVIEW_V3.tex.
-% Reading/teaching document; not part of the submitted thesis.
+% ONE-STOP PRESENTATION STUDY GUIDE - PRACTICE V2
+% IMPORTANT: Select THIS file as the Overleaf Main Document.
+% Compiles current reviewed slide scripts, scientific background, and historical alternatives.
+% Original module .tex files are included by reference and remain independently editable.
+% This is a study/slide-planning report, not a finished Beamer presentation.
+% For a shorter PDF, select PRESENTATION_REFINED_SLIDES_MAIN_2026_12_01.tex instead.
 \documentclass[12pt,a4paper,oneside]{report}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -13,6 +14,7 @@
 \usepackage{booktabs,longtable,tabularx,array}
 \usepackage{graphicx,float}
 \usepackage{tikz}
+\usetikzlibrary{patterns}
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{microtype}
@@ -27,27 +29,130 @@
 \newcommand{\guidefocus}[1]{\par\medskip\noindent\textbf{What to master.} #1\par}
 \newcommand{\guidevisual}[1]{\par\noindent\textbf{Visual evidence to consider.} #1\par}
 \newcommand{\guidetransition}[1]{\par\noindent\textbf{Transition to the next question.} #1\par}
+
 \begin{document}
 \begin{titlepage}
 \centering
-\vspace*{33mm}
+\vspace*{25mm}
 {\LARGE\bfseries Retron RT--ncRNA compatibility\par}
-\vspace{5mm}
-{\Large Scientific foundation, research evidence and defense guide\par}
-\vspace{15mm}
-{\large Preparation for a PhD proposal presentation\par}
-\vspace{10mm}
-{\large 1 December 2026\par}
+\vspace{6mm}
+{\Large Complete presentation preparation and scientific study guide\par}
+\vspace{14mm}
+{\large PhD mid-evaluation: current slides, speaker notes and scientific reference\par}
+\vspace{12mm}
+{\large Revised 1 December 2026\par}
 \vfill
-\begin{minipage}{0.85\textwidth}
+\begin{minipage}{0.86\textwidth}
 \small
-\textbf{Purpose.} This is an extensive companion for studying and defending the scientific project, not a finished slide deck or a replacement for the thesis. Completed analyses, literature findings, interpretations and proposed investigations are explicitly distinguished. Dataset counts refer to their stated populations rather than interchangeable system totals. The language-analogy matrices are teaching devices, not experiments. See the final chapter for unresolved source checks and a reading plan.
+\textbf{One-file workflow.} Select \texttt{PRESENTATION\_STUDY\_GUIDE\_MAIN\_PRACTICE\_V2.tex}
+as the Overleaf Main document. This PDF compiles the \emph{current} reviewed
+slide content first, then background material and older alternatives.
+You do not have to open a second master document.
+The included source modules remain editable without duplicating content.
+
+\textbf{Evidence rule.} Genomic co-occurrence, native sequence correspondence,
+physical interaction, RT-DNA synthesis and selective orthogonality are
+different kinds of evidence. This guide is for preparing and defending a
+presentation; it is not the submitted thesis or a finished Beamer deck.
 \end{minipage}
 \vfill
 \end{titlepage}
 \tableofcontents
 \clearpage
-\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00_PRACTICE_PRIORITY_ADDENDUM}
+
+\chapter*{How to use this single compiled guide}
+\addcontentsline{toc}{chapter}{How to use this single compiled guide}
+
+\textbf{Start with Part I.} This is the current scientific order for the
+mid-evaluation talk, incorporating the independent committee review.
+Read the slide-selection and review addenda first. The subject chapters
+then proceed from the biology to the question-specific results and future
+functional tests. For each slide, retain only one main figure and one
+defensible conclusion on the screen; use the longer paragraphs as
+\emph{speaker preparation}, not on-slide text.
+
+\textbf{Use Part II only when you need to understand or defend a point.}
+The ten extended background chapters explain literature, methods,
+definitions, limitations, experimental design and potential questions.
+They are reference material for the matching Part I topic, \emph{not}
+additional slides to present in sequence.
+
+\textbf{Part III preserves earlier workbooks and alternative scripts.}
+These draft versions are deliberately labelled as \emph{historical}:
+they may contain overlapping suggestions, preliminary slide budgets or
+alternative explanations. Consult them only for a particularly useful
+example, analogy, equation or backup response. In conflicts, check the
+original producing thesis chapter or figure data; do not merge numbers
+from different cohorts merely because two drafts use similar terms.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{0.21\linewidth}p{0.35\linewidth}X@{}}
+\toprule
+\textbf{Scientific block} & \textbf{Read first: current slides (Part I)} &
+\textbf{Use for deeper study (Part II)}\\
+\midrule
+Question and biology & OPEN-1/1M/2/3, including the retron mechanism and
+functional endpoint & Research argument; retron biology and cross-reactivity\\
+Database & DB-1/2 (DB-3 optional); distinguish exact RT proteins,
+candidate ncRNAs, genomic loci & Mining workflow, data tiers and counting units\\
+RT protein & RT-1/2; X/Y, core conservation and position-aware motifs;
+RT-3/4 optional & Protein motif, fusion, fold and phylogenetic limitations\\
+ncRNA & RNA-2/3/4; reference-model coverage, representation and
+boundary uncertainty & Covariance-model sensitivity, molecular architecture,
+covariation and structural evidence\\
+Native RT--RNA association & C-1 then C-2; RNA retrieval followed by shared
+genomic history; C-3 MI backup & Evolutionary comparisons, nulls,
+independence and genomic cassette evidence\\
+Deep learning I & DL-1--5; focus on molecule-wide effects, additive
+baseline, joint assignments & Predictor training objectives, score
+interpretation, ranking baselines and controls\\
+Deep learning II & DL-6--9; protein-conditioned RNA likelihood, within-family
+choice and holdouts & NLL, two-alternative evaluations, dependence and leakage\\
+Functional validation & END-1--3; blank activity matrix, verified RT-DNA
+controls, next decisions & Experimental design, feasibility,
+orthogonality and committee questions\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Script-writing method for each selected slide:}
+\emph{What was the question? Why this experiment or control?
+What precisely did we observe and on which unit? What does it support
+and not establish? Why does the next experiment follow?}
+Write a short explanation in your own voice from those answers.
+Keep the exact figures, denominators and evidence caveats available
+in your backup notes.
+
+\textbf{Guide status.} \emph{Current reviewed} = Part I;
+\emph{scientific reference} = Part II;
+\emph{earlier alternatives} = Part III. Completed computational work,
+published external experiments and proposed future tests must be
+identified distinctly.
+
+\part{Current reviewed slides and speaking explanations}
+\noindent\textbf{READ THIS PART FIRST.}
+The first two included modules are the navigation guide and independent
+committee-review addendum. Then read the current subject modules in
+scientific order, without interleaving historical drafts.
+
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00K_REFINED_SLIDES_START_HERE}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00T_COMMITTEE_REVIEW_ADDENDUM}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00Q_BIOLOGICAL_QUESTION_AND_HYPOTHESES}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00R_DATABASE_DATASETS_AND_SCOPE}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00L_REFINED_RT_SLIDE_CONTENT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00M_REFINED_NCRNA_SLIDE_CONTENT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00N_REFINED_CORRESPONDENCE_SLIDE_CONTENT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00O_REFINED_DL_STUDY_I_SLIDES}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00P_REFINED_DL_STUDY_II_SLIDES}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00S_SYNTHESIS_FUNCTION_AND_DEFENCE}
+
+\part{Scientific reference: understand and defend each result}
+\noindent\textbf{DO NOT PRESENT THIS PART AS ANOTHER SLIDE SEQUENCE.}
+Use the corresponding detailed background chapter when you need to
+explain a mechanism, justify a control, understand a statistical result,
+or prepare for committee questions. The order mirrors Part I.
+
 \include{PRESENTATION_STUDY_GUIDE_2026_12_01/01_RESEARCH_ARGUMENT}
 \include{PRESENTATION_STUDY_GUIDE_2026_12_01/02_BIOLOGY_AND_ANALOGY}
 \include{PRESENTATION_STUDY_GUIDE_2026_12_01/03_GENOMIC_RESOURCE}
@@ -58,6 +163,27 @@
 \include{PRESENTATION_STUDY_GUIDE_2026_12_01/08_CONDITIONAL_MODELLING}
 \include{PRESENTATION_STUDY_GUIDE_2026_12_01/09_FUNCTION_COLLABORATION_ROADMAP}
 \include{PRESENTATION_STUDY_GUIDE_2026_12_01/10_DEFENSE_AND_READING}
+
+\part{Archive: earlier presentation drafts and extended workbooks}
+\noindent\textbf{OPTIONAL / HISTORICAL ALTERNATIVES.}
+These modules are preserved inside the same PDF so nothing is lost,
+but they overlap with the reviewed Part I scripts. They are not
+automatic additions to the current presentation. Begin with the
+earlier priority and ready-script drafts, followed by the expanded
+workbook and the oldest slide-planning alternatives.
+
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00_PRACTICE_PRIORITY_ADDENDUM}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00F_READY_SLIDES_RT_WITH_SCRIPT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00G_READY_SLIDES_NCRNA_WITH_SCRIPT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00H_READY_SLIDES_CORRESPONDENCE_WITH_SCRIPT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00I_READY_SLIDES_DL_STUDY_I_WITH_SCRIPT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00J_READY_SLIDES_DL_STUDY_II_WITH_SCRIPT}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00C_EXPANDED_TALK_FLOW_AND_DATABASE}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00D_DL_STUDY_I_SLIDES_AND_EQUATIONS}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00E_DL_STUDY_II_AND_FUNCTIONAL_LINK}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00A_SLIDE_FLOW_AND_SPEAKER_GUIDE}
+\include{PRESENTATION_STUDY_GUIDE_2026_12_01/00B_RESULTS_TO_EXPERIMENTS_PRESENTATION_WORKBOOK}
+
 \clearpage
 \addcontentsline{toc}{chapter}{References}
 \bibliographystyle{unsrt}
