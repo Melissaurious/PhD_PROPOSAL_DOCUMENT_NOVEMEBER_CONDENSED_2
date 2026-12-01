@@ -93,3 +93,14 @@ Locus-conditioned RNA localization found 19/63 targets at 2\% false discovery ra
 Task B produced usable RNA representations and comparative molecular evidence, while showing that detection coverage and individual RNA boundaries are incompletely resolved. Before interpreting RT--RNA correspondence or generating engineered sequences, we need to distinguish what the RNA family model predicts from what has been directly observed.
 \end{quote}
 \textbf{Recommended main slides:} RNA-1, RNA-2, RNA-3 and RNA-4; combine RNA-1+RNA-2 if your talk is short. 
+
+
+\section*{How to explain the entire ncRNA block without reading a methods list}
+\textbf{One-minute rehearsal version:}
+\begin{quote}
+For the ncRNA, the core difficulty is different from the protein. A covariance model detects resemblance to known RNA families, but the model also defined our candidate population, so its own match cannot validate its own call. I first assessed reference coverage and showed that a large fraction of published RNAs are missed either because a suitable model does not exist or because a match is not detected at the operating threshold. This is why model absence must not be treated as biological RNA absence.
+
+I next asked whether a pretrained RNA representation could detect information that a CM misses. The embeddings discriminate selected references from broad Rfam alternatives, but the result becomes weaker against biologically relevant RT-associated RNAs, which shows that the comparator and simple sequence properties matter. Finally, I checked whether the model-defined RNA interval really represents the functional precursor. The experimental template and comparative structure analyses reveal both useful anchors and unresolved boundaries. This means that our molecular characterization provides features and hypotheses, but not a complete experimentally verified RNA architecture for every candidate.
+\end{quote}
+\textbf{If asked what exactly Task B achieved:} A graded candidate-RNA evidence inventory; a reference-model coverage audit; a comparator-controlled RNA representation assessment; and a constrained set of experimentally anchored landmarks. It did not independently validate the entire 23,133-RNA population.
+\textbf{Why this matters for DL:} A conditional model trained on CM spans could learn sequence-family or alignment-boundary patterns rather than the complete functional precursor used by a retron RT.
