@@ -1,6 +1,14 @@
+# Practice presentation workbook now integrated
+
+**Updated main document:** `PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex` now opens with two **Presentation workbook** chapters: proposed slides 1–16, exact suggested slide wording, expanded speaker explanations, scientific emphasis, literature/evidence limitations, existing verified figure locations, the professor's language analogy as an editable TikZ schematic, and a blank RT–RNA functional matrix. **All ten original scientific study chapters remain included, unchanged and in their original order after the workbook.** No original thesis chapter or original thesis master was edited.
+
+For a short first practice, combine or omit optional examples as directed in workbook II. The new sections help you construct the talk; the original ten chapters remain reference material to read carefully afterward.
+
+---
+
 # Retron RT--ncRNA compatibility — PhD proposal presentation study guide
 
-**Latest reading entry point in Overleaf:** \`PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex\` (repository root).
+**Main document (now with presentation workbook before ten study chapters):** \`PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex\` (repository root).
 
 This is a **standalone 10-chapter study document**, not a slide deck and not a replacement for the thesis. It is designed for detailed preparation before selecting the scientific results and visuals that belong in a committee-facing proposal presentation. It has approximately 15,000 words of LaTeX study content, plus references.
 
