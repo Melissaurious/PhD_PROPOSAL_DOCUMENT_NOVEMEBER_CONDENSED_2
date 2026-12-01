@@ -20,3 +20,33 @@ Contact/interface positions & RPcontact, RPFace & Hypothesized positions, not me
 We evaluated published protein--RNA models because they might provide useful information about retron partners. But before comparing predictions we had to distinguish the tasks they were trained for. Some classify interactions, another predicts binding-related quantities, and others predict possible contact positions. None directly measures productive retron reverse transcription. I therefore investigated how their outputs behave on a common retron panel rather than treating their published performance as proof they can predict biochemical compatibility.
 \end{quote}
 \textbf{Method inventory:} Seven scalar-output families plus two positional-output models; 13 ranking views and 18 numerical readings after implementation variants. Do not call those independent biological replicates.
+
+
+\section*{DL-2 (CORE): Why construct a complete 6-by-6 matrix?}
+\textbf{Title:} Factorial partner swapping can expose scores that simply favour one molecule.
+
+\textbf{On-slide copy:} Six diverse nominated RT--RNA systems; all 36 computationally scored combinations; 30 alternatives of unknown functional status.
+
+\textbf{Layout:} 6 RT rows (Kva1, Kva2, Tsp1, Ebu1, Eas1, Cxx1) by 6 RNA columns, with the native genomic diagonal outlined, not labelled biochemically active. Add arrows: fix RT and swap RNA; fix RNA and swap RT.
+
+\textbf{What to say:}
+\begin{quote}
+We selected six divergent retron systems as a small exploratory panel. Instead of scoring only each RT with its nominated genomic RNA, we computed all thirty-six combinations. The reason is experimental design: if a model prefers one RNA for every RT, it may still give an apparently convincing score to a native combination. With the complete matrix, we can observe both row and column effects and ask whether predictions depend on the combination. The RTs shared roughly 27.6 to 35.9 percent pairwise sequence identity, so this panel samples divergent systems rather than fine within-family specificity. The thirty alternative combinations were not verified inactive.
+\end{quote}
+
+\section*{DL-3 (CORE): Why decompose each score matrix?}
+\textbf{Title:} A high pair score may reflect general RT or RNA score preferences.
+\begin{equation}
+M_{ij}=\mu+r_i+c_j+e_{ij}.
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Selected illustrative CORAL view & RNA main effect & RT main effect & Pair residual\\\midrule
+Share of score variation & 83.3\% & 10.7\% & 6.0\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{What to say:}
+\begin{quote}
+With the complete matrix I could ask where the score variation comes from. The additive decomposition has an overall mean, an RT-wide effect, an RNA-wide effect and a remaining pair residual. Fourteen of eighteen numeric readings showed a majority of variation from molecule-wide effects. For one selected CORAL view, RNA identity explained most variation. This warns that an apparent pair prediction may not distinguish that RNA's particular RT. Importantly, this is decomposition of predicted scores, not a biological binding-energy decomposition. In another model, the residual's apparent contribution changed greatly when probabilities were converted to logits, so we also needed a rank-based evaluation.
+\end{quote}
+\textbf{Layout:} Crop the matrix and row/column effects from \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure1_StudyI_predictor_diagnostic.pdf}}. Put the equation above and result at bottom.
