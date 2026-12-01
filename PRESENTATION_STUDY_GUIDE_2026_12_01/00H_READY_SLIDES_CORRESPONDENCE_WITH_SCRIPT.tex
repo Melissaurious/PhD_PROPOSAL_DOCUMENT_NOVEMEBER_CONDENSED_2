@@ -1,0 +1,100 @@
+
+\chapter*{Build these slides now: Task C -- native RT--ncRNA correspondence}
+\addcontentsline{toc}{chapter}{Ready-to-use RT--ncRNA correspondence slides and scripts}
+\label{guide:ready-correspondence}
+\noindent\textbf{Start with the biological question:} Does the sequence relationship between an RT and its genomically associated RNA carry molecular partner information beyond shared inheritance? This chapter explains four optional slides and their purpose. The central warning is that a natural association, a statistical correspondence and a productive molecular partnership are three different endpoints.
+
+\section*{C1. What are the candidate native associations?}
+\noindent\textbf{Suggested title:} \emph{A genomic association is a candidate partnership, not an assay of activity}
+
+\noindent\textbf{Suggested slide claim:}
+\begin{quote}
+Mining nominates RT--ncRNA relationships, but their biological meaning depends on molecular identity, RNA boundaries and whether the anchor is actually a reverse transcriptase.
+\end{quote}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.36\textwidth}p{0.20\textwidth}X@{}}\toprule
+Task C full-release inventory & Count & Why separate?\\\midrule
+All exact protein-anchor/RNA combinations & 43,255 & Includes multiple biological statuses\\
+Pairs involving outgroup RNA models & 9,306 & Not principal retron-model RNA evidence\\
+Pairs with an accessory phosphoribosyltransferase as anchor & 1,285 & Anchor is not necessarily the RT enzyme\\
+Canonical related database selection & 43,252 & Different selection definition, not a typo\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Script:}
+\begin{quote}
+Tasks A and B characterized the molecules separately. In Task C, the next question is whether we can learn something about their relationship. But first I needed to establish what a candidate pair means. Our source release contains 43,255 exact combinations of a protein anchor and an RNA observed together. Some have outgroup RNA-family models, and in certain merged annotations the protein anchor is an accessory protein rather than the RT. So this is not a ready-made catalogue of experimentally functional RT--RNA systems. We retained the distinctions, and designed analyses asking whether the observed genomic correspondence could be explained by sequence, family and common ancestry.
+\end{quote}
+\noindent\textbf{Visual:} One locus diagram with the RT, candidate RNA and neighbour, plus a small pair-evidence legend. Do not put this inventory table on the main slide unless the committee asks about denominators. \textbf{What to master:} candidate genomic co-occurrence versus confirmed physical association, enzyme anchor versus accessory, evidence flags and pair-count definitions.
+
+\section*{C2. Can RT similarity help recover its associated RNA?}
+\noindent\textbf{Suggested title:} \emph{Can RT sequence information discriminate the associated RNA among realistic alternatives?}
+
+\noindent\textbf{Slide claim:} A sequence-based retrieval task showed a modest signal, but simple RNA length and composition controls were competitive.
+
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}\toprule
+Validated-genus retrieval comparison & AUC\\\midrule
+Full RNA sequence & 0.554\\
+RNA length only & 0.577\\
+RNA 3-mer features & 0.566\\
+Random-score check & 0.490\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Script:}
+\begin{quote}
+If an RT sequence carries information about which RNA it tends to accompany, relatives of that RT might help us retrieve the RNA associated with it. We designed a ranking experiment in which candidate alternatives were real RNAs from the same covariance-model family and host genus, not shuffled or arbitrary nucleotides. A set of the query RT's closest relatives voted using the similarity of their associated RNAs. The larger validated-genus experiment gave an AUC of 0.554 for the full RNA sequence, only slightly above a random-score check. Importantly, RNA length alone gave 0.577 and 3-mer composition 0.566. The conclusion is not that sequence contains no useful information; it is that this retrieval setup did not isolate a strong RT-specific signal beyond simple candidate properties.
+\end{quote}
+\noindent\textbf{Caveat for questions:} Query representatives can come from observed RT/RNA clusters without having been directly observed together. The 1,520-query design is not the 274-query alternative experiment, and neither labels decoys as functionally inactive. AUC measures ranking of \emph{nominated} associations.
+\noindent\textbf{Visual:} Four-bar AUC plot with source-defined denominators and a horizontal chance reference. \textbf{What to master:} AUC, decoy construction, why a length-only comparison matters.
+
+\section*{C3. Could shared cassette history explain RT--RNA correspondence?}
+\noindent\textbf{Suggested title:} \emph{Shared genomic inheritance can mimic molecular coadaptation}
+
+\noindent\textbf{Slide equation:}
+\begin{equation}
+\Delta r =
+r(D_{\rm RT},D_{\rm RNA})-
+r(D_{\rm neighbour},D_{\rm RNA}).
+\label{eq:guide:talk-neighbour}
+\end{equation}
+\noindent\textbf{Slide result:} RT--RNA mean correlation $0.597$; neighbour--RNA mean correlation $0.707$; difference $\Delta r=-0.110$ in the relevant matched groups.
+
+\noindent\textbf{Script:}
+\begin{quote}
+This led to an evolutionary alternative explanation. If an RT, its RNA and a nearby protein are inherited together as one cassette, all three can accumulate correlated substitutions even when only some of them physically interact. So rather than asking whether RT and RNA sequence distances are correlated at all, we asked whether they were \emph{more} correlated than RNA distances with a neighbouring protein that shares the same local history. We aligned the molecules for matched systems, calculated their pairwise sequence distances and compared correlations. The RNA's distances tracked the neighbouring protein at least as strongly as the RT: mean correlations were 0.707 versus 0.597. This does not show the neighbour is an RNA-binding protein. It shows that a substantial apparent RT--RNA evolutionary correspondence can be explained by shared inheritance.
+\end{quote}
+\noindent\textbf{Why the control matters:} An unrelated random protein would not reproduce the cassette history. The neighbour is a \emph{historical comparator}, not a verified molecular non-binder. Phylogenetically related sequences and pairwise distances are statistically dependent.
+\noindent\textbf{Visual:} \texttt{\detokenize{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}} plus a tiny [neighbour][RT][RNA] cassette inherited through two related lineages. \textbf{What to master:} correlation versus causation; a matched alternative explanation; why the sign of $\Delta r$ matters.
+
+\section*{C4. Do matched protein and RNA alignment positions co-vary?}
+\noindent\textbf{Suggested title:} \emph{Position-wise dependence is largely explained by lineage under the tested nulls}
+
+\noindent\textbf{Suggested slide claim:}
+\begin{quote}
+Ancestry-aware RNA reassignment reproduced much of the observed amino-acid--nucleotide dependence, while limited shuffling and incomplete RT coverage leave fine molecular coadaptation unresolved.
+\end{quote}
+\noindent\textbf{One optional equation for your speaker notes:}
+\begin{equation}
+I(X;Y)=\sum_{x,y}p(x,y)\log
+\frac{p(x,y)}{p(x)p(y)} .
+\end{equation}
+\noindent\textbf{Script:}
+\begin{quote}
+Whole-sequence similarity may miss constraints affecting only a few protein and RNA positions. I therefore examined mutual information between amino-acid and nucleotide alignment columns. But mutual information captures any statistical dependence, including shared ancestry. To distinguish that possibility, the analysis reassigned RNAs among RTs while preserving different levels of sequence or host relatedness. The observed average dependence was largely reproduced when the assignments were restricted to close relatives. However, such restricted null models also contain groups that cannot be shuffled, reducing the power to detect a real signal. A planted-signal control showed that effects restricted to minority lineages can escape detection. There is also a biological coverage limitation: the 191 conserved RT profile positions used for this analysis exclude a published Ec86 C-terminal RNA-binding fragment. So the data do not establish robust recognition-specific coadaptation in the measured window, but cannot rule it out elsewhere.
+\end{quote}
+\noindent\textbf{Numerical reference for backup:} In five examined families (one an outgroup), the mean residual dependence after preserving RT clusters was small; the source specifically reports about 2.6\% at 80\% identity and 0.07\% at 95\%, though the stricter null also leaves many systems immobile. The experimentally implicated Ec86 255--320 region is outside the tested 191-position core.
+\noindent\textbf{Visual:} \texttt{\detokenize{figures_task_c/drafts/fig3_mi_null_ladder_v2.pdf}} plus a small RT domain ruler marking included core and excluded recognition-associated fragment. \textbf{What to master:} mutual information versus physical contact, permutation null, effective sample size and molecular-region coverage.
+
+\section*{C5. Optional -- do accessory genes change with RNA variants?}
+\noindent\textbf{Slide claim:} Recurrent neighbouring proteins are useful genomic context, but conserved adjacency and protein-family changes do not independently establish a retron defence mechanism or selective RNA recognition.
+\noindent\textbf{Script:}
+\begin{quote}
+We also inspected recurrent neighbouring genes and whether they changed when an identical RT occurred with different RNAs. Some architectures recur many times, but source deposition and near-clonal groups reduce independent evidence. An observed neighbouring protein may be part of the biology, an inherited passenger or an annotation artefact. The comparisons did not establish a convincing RNA-specific accessory change after considering the limited independent contrasts. We therefore retain surrounding CDSs for future functional characterization rather than equating adjacency with mechanism.
+\end{quote}
+\noindent\textbf{Visual:} Two real annotated operon contexts, clearly labelled as genomic observations. Keep this optional if time is limited.
+
+\section*{Task C conclusion -- the paragraph to rehearse}
+\begin{quote}
+We found that naturally associated RT and RNA sequences are evolutionarily related, but the best-supported explanation for much of the broad correspondence is their shared genomic history. The positional tests were limited by independent sequence diversity and by the protein/RNA regions that could be aligned. This does not mean the native partners lack specific biochemical recognition. It means genomic sequence correspondence is not enough to establish it. Our DL evaluations therefore need family and ancestry controls, and the ultimate biological question requires RT-DNA measurements.
+\end{quote}
+\noindent\textbf{If only two slides:} use C3 and C4, with C2 as a one-line setup. Keep C1 in speaker notes. \guidestatus{Task C source values describe genomic association and evolutionary tests, not measured molecular binding or cross-pair RT-DNA activity.}
