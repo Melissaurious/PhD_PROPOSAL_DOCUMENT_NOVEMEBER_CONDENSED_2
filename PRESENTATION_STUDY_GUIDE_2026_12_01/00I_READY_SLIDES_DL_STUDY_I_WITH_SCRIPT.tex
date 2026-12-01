@@ -1,0 +1,92 @@
+
+\chapter*{Build these slides now: DL Study I -- evaluation of existing predictors}
+\addcontentsline{toc}{chapter}{Ready-to-use DL Study I slides and scripts}
+\label{guide:ready-dl1}
+\noindent\textbf{Central question.} Do published protein--RNA predictors distinguish the particular retron RT--RNA genomic pairing, or mainly score general features of each individual molecule? These slides follow the logic of your experiments rather than listing models.
+
+\section*{DL1. What do protein--RNA prediction methods actually predict?}
+\noindent\textbf{Slide title:} \emph{Protein--RNA models are trained for different biological objectives}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}p{0.28\textwidth}X@{}}\toprule
+Method category & Typical output & Limitation for retrons\\\midrule
+Interaction classifier & Pair probability or logit & Not measured RT-DNA activity\\
+Affinity predictor & Binding-associated quantity & Binding need not be productive\\
+Contact/interface predictor & Position-resolved scores & Not verified contacts\\
+Conditional sequence model & RNA likelihood given RT & Not direct compatibility outcome\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+I began by examining whether existing protein--RNA modelling methods could answer a retron-specific question. Their source datasets represent different experiments and different negative labels, so a high reported benchmark accuracy does not guarantee a useful retron outcome. Some tools classify interactions, others return binding-related or interface scores, and none directly measures RT-DNA production. Our natural genomic pairs are plausible associations, whereas swapped pairs are mostly unmeasured rather than verified inactive. Therefore I evaluated whether the tools express information about which RNA accompanies which RT, rather than simply treating their scores as functional specificity.
+\end{quote}
+\noindent\textbf{Visual:} This three-column table. Keep your nine-method architecture inventory for questions. \textbf{What to master:} learning objective, model input and label meaning.
+
+\section*{DL2. Why evaluate all 36 combinations of six systems?}
+\noindent\textbf{Slide title:} \emph{Factorial partner swapping distinguishes combination effects from molecule preferences}
+\noindent\textbf{Slide sentence:} Six nominated native systems give six RTs and six RNAs; every pair was computationally scored, producing a full $6\times6$ grid.
+\noindent\textbf{Speaker script:}
+\begin{quote}
+We chose a small panel of six diverse retron systems, with RT sequence identities of about 27.6 to 35.9 percent, to test whether existing predictors transferred to this biological setting. If we scored only the six natural RT--RNA combinations, a high score might reflect a model's general preference for one RNA or RT. Instead, we computed scores for all thirty-six combinations. This lets us hold the RT fixed while changing the RNA, and vice versa. The six diagonal cells represent nominated genomic associations; the thirty alternatives do not have known biochemical activity labels. We examined seven scalar-output model families and two models producing positional predictions, retaining distinct released implementations separately.
+\end{quote}
+\noindent\textbf{Source units:} 13 ranking views and 18 numerical readings; these are not independent biological datasets. \textbf{Visual:} $6\times6$ computational score heat map, diagonal outlined. \textbf{What to master:} the benefit of a factorial design and the difference between genomic association and functional negatives.
+
+\section*{DL3. Why decompose score variation?}
+\noindent\textbf{Slide title:} \emph{A model can score an RNA highly for every RT}
+\begin{equation}
+M_{ij}=\mu+r_i+c_j+e_{ij}.
+\end{equation}
+\noindent\textbf{Definition:} Overall mean $\mu$, RT-wide effect $r_i$, RNA-wide effect $c_j$ and pair residual $e_{ij}$ on the \emph{specified numerical score scale}.
+\noindent\textbf{Result:} Fourteen of eighteen native numerical readings have a majority of variation explained by RT and RNA main effects. In one selected CORAL view, RNA 83.3\%, RT 10.7\%, residual 6.0\%.
+\noindent\textbf{Speaker script:}
+\begin{quote}
+My first evaluation asked whether a pair score depends on the particular combination rather than the component molecules. I decomposed each complete model-score matrix into an overall mean, RT-wide preferences, RNA-wide preferences and remaining pair-specific residual variation. A model that simply favors one RNA with every RT could appear to predict many high interactions without recognizing partners. In fourteen of eighteen numerical readings, most variance came from the two molecule-wide effects. But this decomposition is scale-dependent; in one model transforming probabilities to logits greatly changed the estimated residual share without altering candidate rankings. That motivated the next step: evaluate ranking behavior against an exact simple reference.
+\end{quote}
+\noindent\textbf{Visual:} \texttt{\detokenize{DL_FINAL_FIGURES_2026_11_29/figures/Figure1_StudyI_predictor_diagnostic.pdf}}. \textbf{What to master:} additive effects are a score diagnostic, not physical energies.
+
+
+\section*{DL4. Why use an additive retrieval reference?}
+\noindent\textbf{Slide title:} \emph{Nonzero partner retrieval does not necessarily mean partner discrimination}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Hypothetical model output & RNA A & RNA B & RNA C\\\midrule
+RT A & 0.3 & \textbf{0.9} & 0.1\\
+RT B & 0.3 & \textbf{0.9} & 0.1\\
+RT C & 0.3 & \textbf{0.9} & 0.1\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+The ranking control addresses a subtle problem. Imagine that every RT gives the RNAs exactly the same ranking, as in this hypothetical table. Even though the model contains no RT-specific RNA preference, it still retrieves one natural diagonal partner correctly. In a balanced six-by-six panel where each native RNA occurs exactly once, that always gives Recall at one equal to one sixth. We therefore compared model retrieval with this exact additive reference. Eight of thirteen ranking views achieved precisely that value and seven preferred the same top RNA for all six RTs. This shows why a nonzero native retrieval accuracy can be uninformative without a carefully constructed baseline.
+\end{quote}
+\begin{equation}
+\mathrm{Recall@1}_{\rm additive}=\frac16=0.1667,\qquad
+\mathrm{MRR}_{\rm additive}=\frac16\sum_{k=1}^{6}\frac1k\approx0.4083.
+\end{equation}
+\noindent\textbf{Caution:} These exact reference values apply to this balanced one-to-one nominal diagonal, not to every model retrieval problem. \textbf{Visual:} the toy matrix alongside ranking results in Study I Figure 1.
+
+\section*{DL5. Why compare all 720 one-to-one assignments?}
+\noindent\textbf{Slide title:} \emph{Does the nominated genomic pairing rank unusually well after stronger controls?}
+\begin{equation}
+T(\pi)=\sum_{i=1}^{6}M_{i,\pi(i)},\qquad 6!=720.
+\end{equation}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+Next we asked whether the complete genomic assignment is favored beyond molecule-wide score effects. There are seven hundred and twenty one-to-one assignments of six RTs to six RNAs. Every assignment uses every molecule once, so additive RT and RNA effects contribute the same total and cancel in comparisons. The remaining differences reveal pair-pattern structure in the model scores. No model view ranked the natural assignment first. The best apparent view ranked it eighth, but this rank is not itself a p-value. After correcting for having searched thirteen ranking views through shared relabellings, ninety-six of seven hundred and twenty alternatives gave a best rank at least as favorable. The descriptive tail proportion was 0.1333. Thus the tested inventory did not supply robust evidence of unique genomic partner recovery.
+\end{quote}
+\noindent\textbf{Crucial interpretation:} A one-to-one assignment is a statistical comparison, not a claim that an RT can only productively use one RNA. \textbf{Visual:} score grid $\rightarrow$ 720 assignments $\rightarrow$ ranked genomic matching $\rightarrow$ across-view permutation.
+
+\section*{Study I summary -- what did this research contribute?}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.31\textwidth}X@{}}\toprule
+Finding & Next scientific requirement\\\midrule
+Model scores often show strong single-molecule preferences & Protein-only, RNA-only and additive score baselines\\
+Nonzero retrieval can occur with identical ranking for all RTs & Retrieval-specific null controls\\
+The selected best assignment did not survive across-view correction & Avoid checkpoint/view cherry-picking\\
+Off-diagonal biological activities are unknown & Do not use unmeasured swaps as verified negative labels\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Speaker script:}
+\begin{quote}
+Study I was a research-design investigation, not just a method leaderboard. It showed which confounds can make a protein--RNA score look more specific than it really is: individual-molecule preferences, numerical score scale, weak retrieval baselines and model-view selection. We did not establish that all published models fail their intended tasks. Instead, we learned what an adequate retron-specific evaluation requires and why native genomic associations alone do not provide reliable functional negative labels. That is the reason we explored conditional RNA generation next.
+\end{quote}
+\guidestatus{All reported numerical values are model-score and genomic-partner evaluations from the original Study I chapter; no RT-DNA activity experiment is represented by this computational matrix.}
