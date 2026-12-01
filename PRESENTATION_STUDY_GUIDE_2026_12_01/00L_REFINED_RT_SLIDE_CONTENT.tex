@@ -22,6 +22,32 @@ Structure / phylogeny & RT fold and evolutionary context & Can recover divergent
 \end{tabularx}
 \end{center}
 
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=0.77cm,y=0.75cm,every node/.style={font=\scriptsize}]
+\node[draw,rounded corners,fill=blue!8,text width=3.0cm,align=center] at (2.15,1.15) {\textbf{Q1: RT identity}\\Catalytic core and conserved RT alignment};
+\node[draw,rounded corners,fill=teal!9,text width=3.0cm,align=center] at (7.0,1.15) {\textbf{Q2: retron identity}\\Motifs, architecture, structure and genomic evidence};
+\draw[->,thick] (3.78,1.15)--(5.23,1.15);
+\fill[blue!22] (0.55,-0.2) rectangle (2.25,0.38);
+\fill[orange!35] (2.25,-0.2) rectangle (3.43,0.38);
+\fill[blue!22] (3.43,-0.2) rectangle (5.00,0.38);
+\fill[blue!22] (6.15,-0.2) rectangle (7.58,0.38);
+\fill[orange!35] (7.58,-0.2) rectangle (9.18,0.38);
+\draw (0.55,-0.2) rectangle (2.25,0.38);
+\draw (2.25,-0.2) rectangle (3.43,0.38);
+\draw (3.43,-0.2) rectangle (5.00,0.38);
+\draw (6.15,-0.2) rectangle (7.58,0.38);
+\draw (7.58,-0.2) rectangle (9.18,0.38);
+\node at (1.40,0.08) {RT2};
+\node at (2.84,0.08) {X: NAxxH};
+\node at (4.22,0.08) {RT3};
+\node at (6.86,0.08) {RT7};
+\node at (8.36,0.08) {Y: VTG / C-term.};
+\node[font=\tiny,align=center] at (4.92,-0.68) {Conceptual historical sequence landmarks; not to scale};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Visual for RT-1: historical RT regions and X/Y motif context. This is a schematic, not a residue-accurate alignment.}}\par
+
 \textbf{Figure suggestion:} At top left, show two boxes: Q1 (RT catalytic identity) and Q2 (retron-associated identity). Under them show a not-to-scale historical sequence annotation: RT2 -- X:NAxxH -- RT3, then RT7/VTG -- region Y extends to C-terminus. This illustrates where X and Y are \emph{relative} to the historical RT regions; it is not a complete RT0--RT7 alignment or a structure model. For a literature-drawn reference, see \cite{simon2019,mestre2020}.
 
 \textbf{What to say -- expanded spoken script:}
@@ -60,6 +86,12 @@ Exact sequence \texttt{NAxxH} & 65,924 & 68.69\%\\
 \end{center}
 
 \textbf{Slide question:} Does the molecular feature disappear when the \emph{motif string} disappears, or did the protein simply evolve different flanking residues?
+
+\par\medskip
+\begin{center}
+\includegraphics[width=0.96\linewidth,height=0.31\textheight,keepaspectratio]{figures_task_a/FigC_feature_matrix.pdf}
+\end{center}
+\noindent{\footnotesize\emph{Existing figure: prevalence, assessability and non-retron comparisons for historical RT sequence features. Focus on region X and Y when presenting.}}\par
 
 \textbf{Visual:} A real aligned sequence snippet with one highlighted H profile column and variable flanking positions, plus two percentage bars. Crop an informative panel from \texttt{\detokenize{figures_task_a/FigC_feature_matrix.pdf}} or draw a schematic and explicitly mark it conceptual; do not fabricate observed amino-acid rows.
 
@@ -104,6 +136,29 @@ Additional candidate PF22561 & 257/272 assessable chains & Recurrent unanticipat
 \end{tabularx}
 \end{center}
 
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.95cm,every node/.style={font=\scriptsize}]
+\node[anchor=east] at (1.6,2.0) {RT only};
+\node[anchor=east] at (1.6,1.2) {Annotated fusion};
+\node[anchor=east] at (1.6,0.4) {Unresolved extension};
+\fill[blue!55] (1.85,1.75) rectangle (5.1,2.2);
+\fill[blue!55] (1.85,0.95) rectangle (5.1,1.4);
+\fill[teal!50] (5.1,0.95) rectangle (7.7,1.4);
+\fill[blue!55] (1.85,0.15) rectangle (5.1,0.6);
+\fill[pattern=north east lines,pattern color=gray] (5.1,0.15) rectangle (7.7,0.6);
+\draw (1.85,1.75) rectangle (5.1,2.2);
+\draw (1.85,0.95) rectangle (7.7,1.4);
+\draw (1.85,0.15) rectangle (7.7,0.6);
+\node[white] at (3.5,1.97) {RT catalytic framework};
+\node[white] at (3.5,1.17) {RT core};
+\node at (6.4,1.17) {Profile hit};
+\node[white] at (3.5,0.37) {RT core};
+\node[fill=white,inner sep=1pt] at (6.4,0.37) {Unknown};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Conceptual protein architectures (not specific measured chains). The hatched region illustrates an unannotated extension, not a domain absence.}}\par
+
 \textbf{Layout:} Draw three protein bars: RT core alone, RT core + recognized extension, RT core + an unannotated extension. Put 17.0\% as the one large figure; leave the complete table for notes if visual space is limited. No invented domain structures.
 
 \textbf{What to say -- extended script:}
@@ -130,6 +185,18 @@ Just below RT-profile threshold; 94 groups & 47.9\% & 37.2\%\\
 No profile evidence; 149 groups & 14.8\% & 11.4\%\\\bottomrule
 \end{tabular}
 \end{center}
+
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize}]
+\node[draw,rounded corners,fill=blue!10,minimum width=3cm,minimum height=0.8cm,align=center] (a) at (1.6,0.75) {Sequence-profile\\rejected candidate};
+\node[draw,rounded corners,fill=teal!10,minimum width=3cm,minimum height=0.8cm,align=center] (b) at (5.1,0.75) {Predicted fold /\\structural comparison};
+\node[draw,rounded corners,fill=gray!10,minimum width=3cm,minimum height=0.8cm,align=center] (c) at (8.6,0.75) {General RT fold\\versus retron-favoured};
+\draw[->,thick] (a.east)--(b.west);
+\draw[->,thick] (b.east)--(c.west);
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Conceptual fold-rescue evaluation. Use the source cohort percentages below this diagram; do not present the boxes as observed 3D structures.}}\par
 
 \textbf{Layout:} One reference RT structure beside one divergent protein with a recovered RT-like fold. Show Q1 and Q2 with two differently labelled bar groups. Full source cohort table belongs in backup; the figures in this guide are evidence summaries, not structure predictions themselves.
 
