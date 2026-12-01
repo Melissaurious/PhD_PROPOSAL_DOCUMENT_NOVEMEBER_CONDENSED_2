@@ -1,3 +1,20 @@
+# Current presentation guide — consolidated reading order (1 December 2026)
+
+**Use [`PRESENTATION_REFINED_SLIDES_MAIN_2026_12_01.tex`](../PRESENTATION_REFINED_SLIDES_MAIN_2026_12_01.tex) as the Overleaf Main document for slide refinement and study.**
+
+This is now the **single curated route**: (1) biological question and hypotheses, (2) database and the three distinct populations, (3) RT molecular characterization, (4) ncRNA characterization, (5) native RT–ncRNA correspondence, (6) generic protein–RNA predictors, (7) RT-conditioned RNA modelling, and (8) functional RT-DNA experiment and synthesis. The opening `00K` section contains a **15-slide selection guide** and optional/backup choices.
+
+Each subject module is placed next to its scientific figures and contains short material for the slide, a first-person explanatory script, the main control, and the inference boundary. The scientific distinction is **genomic co-association ≠ binding ≠ productive RT-DNA synthesis**. Figures labelled conceptual are not experimental data; Task B F-1 is still marked as a draft.
+
+**Retained but not the current reading route:** `PRESENTATION_STUDY_GUIDE_MAIN_2026_12_01.tex` is the longer archive that deliberately includes earlier slide attempts, workbooks, and ten original background chapters. `PRESENTATION_STUDY_GUIDE_MAIN_PRACTICE_V2.tex`, `PRESENTATION_SCRIPTS_ONLY_MAIN_2026_12_01.tex`, and the original `00A`–`00J` sections are historical alternatives, not additional material to append to the focused guide. No thesis chapter was edited during this consolidation.
+
+**Sources:** `RT_MOLECULAR_CHARACTERIZATION_V2.tex`, `ncRNA_MOLECULAR_CHARACTERIZATION__FINAL_ITERATION.tex`, `TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_V2.tex`, `RETRON_DL_CORRESPONDENCE_UNIFIED_CONDENSED_2026_11_29.tex`, the compact database chapter, and the published biology/reference literature in the bibliographies. The long source manuscripts carry the full denominators, caveats and methods; the focused guide is for building and rehearsing slides.
+
+**Independent reviewer:** see `PRESENTATION_INDEPENDENT_REVIEW_BRIEF_2026_12_01.md` in the repository root. Review the curated main document, not all historical masters, and deliver critique before making competing edits.
+
+---
+
+## Historical creation notes (retained for provenance)
 # New: ready-to-present characterization and DL speaking scripts
 
 **Fastest option for current slide creation:** set Overleaf Main document to \`PRESENTATION_SCRIPTS_ONLY_MAIN_2026_12_01.tex\`. It compiles **only** the five new ready-to-present sections, with explicit slide wording, figures, tables, and scripts:
