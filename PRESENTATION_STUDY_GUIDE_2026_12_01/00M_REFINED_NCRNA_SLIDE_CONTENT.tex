@@ -39,45 +39,44 @@ Genomic RT association & Candidate molecular context & Direct binding and RT-DNA
 For the RNA component, I separated family detection from experimental identity. Our candidate molecules were obtained using covariance models, so using their own model scores as independent validation would be circular. We have more than twenty-three thousand distinct RNA sequences but only thirty-nine directly associated with experimentally mapped RT-DNA templates in the audited set. That does not mean other candidates are false. It means that molecular evidence is uneven and that we should not treat every CM span as an experimentally established functional precursor.
 \end{quote}
 
-\section*{RNA-2 (CORE). Why does the CM library miss known RNAs?}
-\textbf{Title:} Model availability and statistical operating point limit ncRNA detection.
+\section*{RNA-2 (CORE). Why do known retron RNAs escape detection?}
+\textbf{Slide title:} Known retron RNAs exceed the coverage and sensitivity of current CM models.
 
 \begin{center}\small
-\begin{tabular}{@{}lr@{}}\toprule
-Classification on 175 published ncRNAs & Count\\\midrule
-Retron-family CM hit & 89\\
-Outgroup-model hit only & 17\\
-Matching subtype model not in library & 40\\
-Subtype model available, no qualifying hit & 27\\
-Published subtype unresolved & 2\\\bottomrule
-\end{tabular}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\textbf{Outcome for 175 published retron ncRNAs} & \textbf{Count}\\\midrule
+Detected by any retron-related CM model & 106\\
+No corresponding subtype model in library & 40\\
+Subtype model available, but no qualifying hit & 27\\
+Published subtype unresolved & 2\\\midrule
+\textbf{Total} & \textbf{175}\\\bottomrule
+\end{tabularx}
 \end{center}
+\noindent{\footnotesize\emph{The 106 comprise 89 detections by the main 19 retron-family CMs and 17 only by two additional non-defence retron-like CMs. These two models are kept separate for retron-defence analysis, not because their reference RNAs are unrelated to retrons.}}\par
 
-\par\medskip
 \begin{center}
-\begin{tikzpicture}[x=0.89cm,y=0.83cm,every node/.style={font=\scriptsize}]
-\fill[teal!65] (0,0.55) rectangle (5.086,1.18);
-\fill[blue!45] (5.086,0.55) rectangle (6.057,1.18);
-\fill[orange!45] (6.057,0.55) rectangle (8.343,1.18);
-\fill[red!35] (8.343,0.55) rectangle (9.886,1.18);
-\fill[gray!55] (9.886,0.55) rectangle (10,1.18);
-\node[white,font=\small\bfseries] at (2.54,0.86) {89};
-\node[font=\small\bfseries] at (5.57,0.86) {17};
-\node[font=\small\bfseries] at (7.20,0.86) {40};
-\node[font=\small\bfseries] at (9.10,0.86) {27};
-\node[anchor=west] at (0,0.15) {Retron CM: 89\quad Outgroup only: 17\quad No model: 40};
-\node[anchor=west] at (0,-0.26) {Model available, missed: 27\quad Subtype unresolved: 2};
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,every node/.style={font=\scriptsize}]
+\fill[teal!60] (0,0.3) rectangle (6.057,0.97);
+\fill[orange!45] (6.057,0.3) rectangle (8.343,0.97);
+\fill[red!34] (8.343,0.3) rectangle (9.886,0.97);
+\fill[gray!45] (9.886,0.3) rectangle (10,0.97);
+\node[font=\small\bfseries] at (3.03,0.63) {106};
+\node[font=\small\bfseries] at (7.20,0.63) {40};
+\node[font=\small\bfseries] at (9.11,0.63) {27};
+\node[anchor=west] at (0,-0.05) {Detected: 106\quad No model: 40\quad Model available, missed: 27\quad Unresolved: 2};
 \end{tikzpicture}
 \end{center}
-\noindent{\footnotesize\emph{Reference census ($n=175$). Segment widths represent counts; the two unresolved references form the very narrow final segment.}}\par
+\noindent{\footnotesize\emph{Reference counts; the two unresolved cases form the narrow grey segment.}}\par
 
-\textbf{What to say:}
+\textbf{Speaker explanation:}
 \begin{quote}
-We checked our RNA search against published retron systems rather than assuming that a missed annotation meant no RNA was present. Of one hundred seventy-five reference RNAs, eighty-nine were recovered by a retron CM, while forty had no corresponding subtype model in the library. Another twenty-seven were missed despite a corresponding model. These are different problems: one is reference coverage and the other may be sensitivity or search calibration. In fact, changing the search-space calibration changed the detection of the same known RNAs. This taught us that a missing CM call is a property of the search and model collection, not evidence of biological absence.
+We examined 175 published retron RNA references to determine how well the RNA search library covers known diversity. Of these, 106 were recognised by at least one retron-related model. That total includes 89 matches to the principal 19 retron models and 17 found only by the two additional retron-like models, which we keep analytically distinct.
+
+The remaining cases have different explanations. Forty references belong to subtypes for which the library does not contain a matching subtype model. These are gaps in model coverage, not experimentally absent RNAs. Another 27 references have a corresponding model but no qualifying search hit, which may be related to sequence divergence, sensitivity or search calibration. In two cases the published subtype is unresolved. Importantly, changing the statistical search-space calibration changed some calls even though the RNA sequences themselves did not change.
+
+This tells us that a negative CM search result is a property of our reference models and their reporting conditions. It does not establish absence of a retron ncRNA in the genome. That is why our next question was whether learned RNA sequence representations could supply additional information.
 \end{quote}
-
-\textbf{Visual:} Stacked reference-recovery bar with separate segments for missing-model and available-but-missed. \textbf{Boundary:} Counts are from the selected reference census, not an estimate of all environmental retron RNA prevalence.
-
+\textbf{Bottom-line slide sentence:} \emph{Missing CM annotation is not evidence that the biological retron RNA is absent.}
 
 \section*{RNA-3 (CORE). Is a learned RNA representation retron-specific?}
 \textbf{Title:} RNA embedding discrimination changes when the comparator becomes biologically relevant.
