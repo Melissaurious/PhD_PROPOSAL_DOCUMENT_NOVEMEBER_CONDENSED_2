@@ -1,0 +1,121 @@
+
+\chapter*{Expanded presentation route and detailed database slides}
+\addcontentsline{toc}{chapter}{Expanded presentation route and database slide guide}
+\label{guide:expanded-db}
+
+\section*{How to use this expansion}
+The earlier 16-slide workbook is a compact scaffold, \emph{not} a maximum slide count. This chapter and the next offer a larger approximately 28-slide route, with four full database-characterization slides and nine DL slides. They are a menu rather than a fixed quota. The ten original in-depth study chapters remain unchanged. The section headings, proposed sentences, explanations and figures are intended for direct drafting. The scientific interpretation remains separate from the short slide text.
+
+\begin{longtable}{@{}p{0.11\textwidth}p{0.44\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Slot & Suggested title & Job in the argument\\\midrule\endhead
+1 & Which RT--RNA combinations make RT-DNA? & Long-term biological endpoint\\
+2 & How a retron makes DNA & Mechanistic grounding\\
+3 & Why cross-reactivity and orthogonality matter & Published biological motivation\\
+4 & Language analogy and evidence ladder & Professor's schematic and task distinction\\
+5 & Research questions and research stages & Coherent whole-PhD programme\\
+DB1 & Multi-source discovery workflow & What was built\\
+DB2 & Counting units, redundancy and independence & What the numbers actually count\\
+DB3 & Tool concordance and incomplete RNA recovery & Evidence quality and bias\\
+DB4 & Genomic arrangements and downstream datasets & Why context must be retained\\
+RT1 & General RT identity versus retron identity & Protein evidence\\
+RT2 & Literal motifs versus aligned positions & Molecular-feature result\\
+RNA1 & RNA-family models and incomplete coverage & Annotation sensitivity\\
+RNA2 & Precursor boundaries and molecular priors & Why structures and cargo design matter\\
+C1 & Can RT relatives retrieve their RNA? & Weak ranking and basic baselines\\
+C2 & Neighbor-gene historical comparator & Evolutionary alternative\\
+C3 & MI controls and missing recognition window & Statistical power and coverage\\
+DL1 & Protein--RNA tasks and their labels & Why generic models are not function models\\
+DL2 & Six-by-six factorial prediction panel & Why partner swapping is essential\\
+DL3 & Representations, fusion and model objectives & What architectures can express\\
+DL4 & Score decomposition and scale & Where apparent pair effects come from\\
+DL5 & Recall@1 and additive reference & Why nonzero accuracy can be uninformative\\
+DL6 & One-to-one assignment and selection control & Check result stability across model views\\
+DL7 & Conditional modelling and RNA likelihood & Why avoid unsupported functional negatives\\
+DL8 & Conditioning, NLL and matching RNA/RT comparisons & What the pilot actually learned\\
+DL9 & Same-family and held-out-family tests & Remaining limits to generalization\\
+SYN & Four lessons that determine the next test & Completed work to future research\\
+EXP & Proposed RT--DNA functional cross-pair matrix & Biochemical output and assay controls\\
+NEXT & Decision-gated programme and contributions & How to finish a defensible PhD\\\bottomrule
+\end{longtable}
+
+\section*{Professor's teaching schematic: three tasks, not one}
+A model may easily discriminate biological text from shuffled symbols. It may also separate distant families through shared lineage-level patterns. Neither establishes fine partner recognition; and even recovery of the natural genomic diagonal is not a measured functional outcome. In the professor's language example, the tasks progress from \emph{real language versus noise} to \emph{related forms of language} and ultimately \emph{whether a given pair can communicate}. This is a conceptual analogy, not experimental retron data or a literal model of human language.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize,scale=0.9,transform shape]
+\node[draw,rounded corners,fill=gray!12,text width=3cm,minimum height=2cm,align=center] (a) at (0,0) {\textbf{Easy classification}\\Real vs.\ shuffled text\\\emph{gross composition}};
+\node[draw,rounded corners,fill=blue!10,text width=3cm,minimum height=2cm,align=center] (b) at (4.1,0) {\textbf{Family classification}\\Distant vs.\ related languages\\\emph{historical lineage}};
+\node[draw,rounded corners,fill=green!10,text width=3cm,minimum height=2cm,align=center] (c) at (8.2,0) {\textbf{Functional test}\\Can a specific pair work?\\\emph{measure product}};
+\draw[->,thick] (a.east)--(b.west);
+\draw[->,thick] (b.east)--(c.west);
+\end{tikzpicture}
+\caption{Editable conceptual schematic for the professor's language analogy. It illustrates task mismatch, not measured classification accuracies.}
+\label{fig:guide:professor-expanded}
+\end{figure}
+
+\noindent\textbf{Pair matrix to place beneath the schematic:}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Native genomic associates & RNA A & RNA B & RNA C\\\midrule
+RT A & Observed & ? & ?\\
+RT B & ? & Observed & ?\\
+RT C & ? & ? & Observed\\\bottomrule
+\end{tabular}
+\end{center}
+Here the question marks mean functional activity \emph{has not been measured}, not that the combinations are inactive. Even a perfect family or native-diagonal ranking need not yield the biochemical cross-use matrix. This interpretation is the link to both Study I and the proposed wet-lab experiment.
+
+\section*{DB1. Building a traceable genomic resource}
+\noindent\textbf{Slide title:} \emph{Integrated detection of RTs, retron RNA candidates and genomic context}
+
+\noindent\textbf{On-slide sentence:} We integrated existing RT-family, defence-system and structured-RNA discovery methods across 4,043,557 genome-assembly entries, retaining up to $\pm10$ kb of local genomic context.
+
+\noindent\textbf{What to explain.} Source catalogue entries are not independent successfully screened genomes. The workflow combined gene prediction, MyRT, PADLOC, DefenseFinder and RNA covariance-model searches. MyRT emphasizes RT-family sequence profiles, whereas defence-system tools use components and context and Infernal scores structured RNA homology. Tools have overlapping references; multi-tool concordance is not independent validation. Neighbouring CDSs and coordinates were preserved even when no detailed accessory annotation was possible.
+
+\noindent\textbf{Visual.} Four boxes: source genomes $\rightarrow$ CDS/RT detection $\rightarrow$ system/RNA profiles $\rightarrow$ linked RT + candidate RNA + nearby CDS context. If existing workflow is too dense, draw this simple version. \textbf{Explain well:} HMM versus CM; detection versus system annotation versus genomic association.
+
+\section*{DB2. Which unit does each number count?}
+\noindent\textbf{Slide title:} \emph{Records are not independent molecular diversity}
+
+\noindent\textbf{On-slide sentence:} Record, locus, exact protein and RT--RNA sequence pair are distinct analytical units; our dataset preserves them separately.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Unit & All RT labels & Retron-labelled\\\midrule
+RT-anchored observations & 3,059,700 & 665,321\\
+Physical loci & 2,475,684 & 563,701\\
+Exact RT protein sequences & 501,561 & 78,287\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Why this analysis was designed.} Source records repeat through deposition and near-identical organisms. Six exact retron-labelled RT sequences account for 226,671/663,308 distinct retron-labelled observations (34.17\%), whereas 35,160 of 78,287 exact retron RTs appear once. A random record-level train/test split risks leakage and taxonomic dominance. Exact proteins are right for sequence properties, whereas loci retain the associated RNA and local genes; even exact deduplication does not create phylogenetic independence.
+
+\noindent\textbf{Existing visuals, verified in repository.} \texttt{\detokenize{figures_db_thesis_section/A1_unit_ladder.png}} and, if readable as inset, \texttt{\detokenize{OVERLEAF_FIGURES_2026-11-23/figures/N23_retron_only_multiplicity_v01.png}}. \textbf{Learn:} population units and denominators, redundancy versus independent evolution.
+
+\section*{DB3. Tool concordance and incomplete RNA annotation}
+\noindent\textbf{Slide title:} \emph{Consensus-only filtering would discard biological diversity}
+
+\noindent\textbf{On-slide sentence:} All-three-tool agreement covers 53.17\% of distinct retron observations but just 25.81\% of exact retron RT proteins; RNA CM recovery is also incomplete.
+
+\noindent\textbf{Why this analysis was designed.} Rather than assume every predictor is equivalent, compare concordance separately at record and sequence unit. The result is $352{,}705/663{,}308$ distinct observations versus $20{,}203/78{,}287$ exact proteins. The latter aggregates labels across occurrences of an identical protein. A discordant call could reflect reference scope, search threshold or mistaken annotation. Requiring all three tools would remove candidates without creating a verified biochemical gold standard.
+
+The descriptive 21-RNA-model inventory contains 19 retron and two non-defence outgroup models. Among 563,072 searchable retron-labelled loci, 302,227 (53.68\%) have an included retron-model RNA hit. Separately, 242,242 lack any \emph{reported} hit across the full model panel; these are not complementary counts because the criteria differ. Another 629 loci have no valid search window. Lack of a model hit is an instrument state, not biological RNA absence.
+
+\noindent\textbf{Visual.} \texttt{\detokenize{OVERLEAF_FIGURES_2026-11-23/figures/F09_two_venns_comparative_FINAL_v01.png}}, optionally RNA model coverage in \texttt{\detokenize{OVERLEAF_FIGURES_2026-11-23/figures/F15_melissa_preferred_v01.png}}. \textbf{Learn:} separate denominators, sensitivity, tools' correlated training evidence and what a negative CM search does not establish.
+
+\section*{DB4. Candidate placement is not a functional pair}
+\noindent\textbf{Slide title:} \emph{Genomic architecture guides association while preserving uncertainty}
+
+\noindent\textbf{On-slide sentence:} RNA position, strand, overlap, nearby CDSs and alternative CM hits are retained so that different downstream questions can use appropriate evidence.
+
+\noindent\textbf{Why this analysis was designed.} Published mapping provided 240 assessable RNA placements from 208 systems: 183 upstream, 51 overlapping, six downstream, and all 240 co-oriented with the chosen RT. The mined candidate population is more heterogeneous. Apparent antisense hits can be overlapping or competing CM calls, not experimentally established transcripts. A recurrent 1,037-bp RNA--CDS spacing appears in 103,973 candidate placements but represents only 260 exact RT sequences. Therefore do not select only the shortest-distance candidate or regard thousands of repeated placements as independent biology.
+
+\noindent\textbf{Final analytical outputs:} 501,561 exact proteins for all-RT comparisons; 78,287 exact retron RT proteins; 563,701 retron-labelled physical loci; 23,133 broad candidate RNA sequences in Task B's selected population; and 326,662 linked observations (314,588 association systems) in the exploratory database inventory. These are not 326,662 unique experimentally validated RT--RNA pairs. Different historic exact-pair and Task C releases should not be collapsed into one number.
+
+\noindent\textbf{Visual.} \texttt{\detokenize{OVERLEAF_FIGURES_2026-11-23/figures/R1A3_schematic_AI_audited_custom_v01.png}} plus a compact three-resource table, if space allows. \textbf{Learn:} reference versus mined geometry; what one exact RT with several candidate RNAs implies; outcome/evidence fields for downstream modelling.
+
+\section*{If you want five database slides}
+Split DB4 into (a) evidence in genomic architecture and (b) the three final downstream resource populations. The second can show a small table for exact RT proteins, candidate RNAs and locus-resolved RT--RNA context, with the warning that no final independent functional training set has been demonstrated. This is preferable to adding another raw taxonomic count plot without an explanatory question.
+
+\section*{Suggested transition to protein and RNA chapters}
+\begin{quote}
+We have built a broad, traceable resource, but a predicted retron label and local RNA candidate do not establish the molecular identity of either component. I therefore characterized the RT and ncRNA separately before asking what their genomic correspondence means.
+\end{quote}
