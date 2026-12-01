@@ -1,0 +1,74 @@
+\chapter{The research argument: from genomic association to functional compatibility}
+\label{guide:argument}
+\section{Why this is one PhD, not six independent projects}
+The long-term objective is to understand, predict and eventually engineer productive compatibility between a retron reverse transcriptase (RT) and a non-coding RNA (ncRNA). The experimentally important outcome is formation of the intended reverse-transcribed DNA (RT-DNA, often called msDNA in the natural context), under well-defined reaction conditions. This is a narrower and more measurable objective than saying simply that a protein and an RNA interact. It is broader than finding the natural RNA adjacent to an RT in a genome.
+
+The six thesis chapters address successive obstacles: (1) why retrons are a suitable system; (2) how to collect and define credible molecular candidates; (3) what features the RT can establish; (4) what can be said about the ncRNA and its uncertain boundaries; (5) whether native correspondence contains information beyond inherited cassette history; and (6) whether existing predictors and conditional-generation models recover relevant associations. Experimental measurements then connect these computational results to biological compatibility. The actual order of investigations may have been iterative. The presentation is a \emph{scientific causal narrative}, not a claim that each study was planned after the result preceding it.
+
+\section{A precise overarching question and hypotheses}
+A defensible overarching question is:
+\begin{quote}
+\emph{Which molecular determinants govern productive RT--ncRNA compatibility across retron systems, and can they be learned to predict and prospectively design functional combinations?}
+\end{quote}
+Three distinct hypotheses can be tested:
+\begin{description}[style=nextline]
+\item[H1: Molecular determinants.] Conserved and variable protein and RNA features may influence productive reverse transcription. Comparative annotation can propose them; feature perturbations and functional assays are needed to validate causal roles.
+\item[H2: Native correspondence.] RT sequence, RNA sequence and local context may provide information about native genomic associations beyond trivial family assignments; shared inheritance and similarity must be controlled.
+\item[H3: Functional prediction.] A model informed by molecular features and measured RT-DNA outcomes may outperform composition, family, phylogeny and molecule-only baselines on prospective functional combinations. This is the \textbf{future hypothesis}, not the result of the current correspondence models.
+\end{description}
+A good proposal can have completed groundwork and open hypotheses. Avoid presenting H3 as proven merely because a conditional RNA model assigns high likelihood to native sequences.
+
+\section{Five levels of evidence that must not be conflated}
+\label{guide:evidence-ladder}
+\begin{longtable}{@{}p{0.17\linewidth}p{0.37\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Level & Positive observation & What it does not prove\\ \midrule
+\endhead
+Genomic detection & A protein and candidate structured RNA are found in a local genomic context & Transcription, direct binding or RT-DNA production\\
+Native correspondence & Sequence- or evolutionary-based scoring recovers an RNA associated with an RT & Binding or preferential biochemical activity\\
+Physical recognition & Direct binding or an interpretable interface is measured & Initiation, catalysis or product generation\\
+Productive compatibility & The expected RT-DNA is detected above the assay limit under defined conditions & Exclusive use of that RNA or global cellular functionality\\
+Selectivity and orthogonality & Intended combinations work and unintended cross-reactions stay below an application-appropriate threshold & Universal portability across hosts, expression systems or concentrations\\ \bottomrule
+\end{longtable}
+The first and second levels dominate the current computational thesis. Literature supplies localized examples of the third and fourth. A controlled activity matrix is needed to support the fifth for the laboratory's chosen panel.
+
+The arrows between these levels are not logically guaranteed. An RNA may bind but fail to serve as a reverse-transcription template. A functional pair may still bind or use many alternative RNAs. A genomic pair may encode a functional system, but its correct transcript boundaries or accessory requirements may be incompletely represented in the mined sequence.
+
+\section{What exactly is the dependent variable?}
+Let $P_i$ denote RT $i$ and $R_j$ ncRNA $j$. For assay replicate $k$, let
+\begin{equation}
+Y_{ijk}= \text{measured intended RT--DNA abundance for }(P_i,R_j)
+\end{equation}
+under defined conditions and with a stated analytical method. A measured \emph{product identity} and a measured \emph{product amount} are different outputs. An assay that merely reports a gel band or downstream gene-editing phenotype may contain additional mechanistic steps, so the inference depends on how the readout was obtained.
+
+For practical modelling, one might use a normalized log abundance
+\begin{equation}
+Z_{ij}=\log_2\!\left(\frac{\overline Y_{ij}-\overline B_{ij}+\epsilon}
+{\overline Y_{ii}-\overline B_{ii}+\epsilon}\right),
+\label{eq:guide:relative-production}
+\end{equation}
+where $B$ is matched background and $\epsilon$ a prespecified numerical offset. This is \emph{an example to design and validate}, not an analysis already performed. When the cognate denominator approaches the detection limit, such ratios become unstable and the pair should be marked unassessable or handled by a limit-of-detection-aware analysis, not forced into an orthogonality score.
+
+The difference between a biochemical endpoint and a statistical learning target is essential. The exploratory Task C targets \emph{which RNA is observed with which RT}; the conditional model targets RNA likelihood given protein. Neither is $Y_{ij}$.
+
+\section{Why the research is a biotechnology project, not just a machine-learning exercise}
+A convincing biological contribution consists of choosing meaningful molecular questions, establishing which data are trustworthy for each question, creating interpretable comparisons, selecting functionally informative constructs and connecting experimental outcomes back to mechanistic hypotheses. Architecture design and laboratory execution can be collaborative without displacing this contribution. The researcher can lead molecular resource construction, biological-prior selection, scientific interpretation, experimental-comparison design and evaluation requirements; a computational collaborator can lead model architecture and implementation; an experimental collaborator can lead assay implementation. These are proposed responsibility boundaries, not substitutes for an authorship or contribution record.
+
+\section{A good rule for presenting uncertainty}
+For every result ask: \emph{what was the question; what was the unit; what was the comparison; which alternative explanation was controlled; what did the number actually measure; what inference is not licensed; what decision follows?} A weak or negative outcome is scientifically useful when it changes the next experiment. For example: if a literal sequence motif under-recovers homologous positions, test position-aware features; if candidate RNA boundaries are uncertain, improve mapping before using them as sequence targets; if a native-pair score is explained by ancestry, design lineage-aware controls; if a model is dominated by RNA-wide preference, do not interpret diagonal ranking as specificity.
+
+\section{Suggested explanatory spine}
+An effective continuous explanation is:
+\begin{enumerate}[leftmargin=*]
+\item We want predictable, productive RT--RNA combinations, especially for multiplexed applications.
+\item Literature establishes functional recognition and also surprising cross-reactivity, so total sequence identity is not an adequate prediction rule.
+\item Natural retron diversity could help, but mined records are numerous, redundant and uncertain; we must establish analytical units and molecular confidence.
+\item The RT and RNA each contribute useful but incomplete molecular evidence.
+\item Shared cassette inheritance can mimic interaction-specific correspondence, so evolutionary controls are indispensable.
+\item Existing models provide useful diagnostics and preliminary native-correspondence learning, not measured functional specificity.
+\item The next discriminating evidence is an interpretable functional cross-pair matrix, followed by targeted molecular contrasts and prospective modelling.
+\end{enumerate}
+\guidestatus{This chapter defines the proposal's future objective. It does not assert that a functional 6-by-6 matrix is complete, that any particular non-native combination is inactive, or that a model already predicts RT-DNA output.}
+\guidefocus{The distinction among association, recognition, RT-DNA production, selectivity and orthogonality; the difference between a biological question and a training target; the concept of a decision-changing control.}
+\guidevisual{One evidence ladder and a five-objective question-to-evidence flow. A status strip should distinguish completed mining/analysis, exploratory models and future functional measurements.}
+\guidetransition{First teach enough retron mechanism and published cross-reactivity to motivate why productive compatibility is biologically interesting.}
