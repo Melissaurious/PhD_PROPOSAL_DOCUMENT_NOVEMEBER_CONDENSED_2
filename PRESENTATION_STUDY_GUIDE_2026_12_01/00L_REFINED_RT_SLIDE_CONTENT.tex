@@ -1,0 +1,46 @@
+\chapter*{Refined Task A slides: retron RT molecular evidence}
+\addcontentsline{toc}{chapter}{Refined RT slides: what to show and say}
+\label{guide:refined-rt}
+
+\section*{RT-1 (CORE) -- What does a retron RT annotation actually claim?}
+\textbf{Title:} \emph{A conserved catalytic core supports RT identity, but does not by itself identify a retron.}
+
+\textbf{On-slide copy:}
+\begin{quote}
+Q1: Is the protein a reverse transcriptase? Q2: Does the evidence identify it specifically as a retron RT?
+\end{quote}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}p{0.30\textwidth}X@{}}
+\toprule
+Evidence tested & Contribution to Q1 or Q2 & Key limitation\\\midrule
+RVT\_1 profile and catalytic residues & Q1: general RT catalytic framework & Shared with group-II intron, DGR and other RTs\\
+Historical RT0--RT7 landmarks & Homologous alignment positions & Regions, not eight separate protein domains\\
+Retron X/Y sequence features & Proposed Q2 signatures & Need prevalence in non-retron comparators\\
+Fused domains, folds and phylogeny & Independent-looking supporting evidence & Can recover related RTs without proving retron function\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Layout:} Left half: two boxes labelled Q1 and Q2. Right half: table above or small annotated RT fold. Give the take-home sentence a full line at the bottom: \emph{General RT identity and retron specificity are separate evidence questions.}
+
+\textbf{What to say (rehearse):}
+\begin{quote}
+Once the pipeline labelled a protein as a retron RT, I wanted to understand what the protein sequence actually supports. The label combines two questions: first, does it carry the reverse-transcriptase catalytic framework? Second, is it part of a retron rather than another bacterial system with a related polymerase? I aligned the accepted proteins to the RVT-1 profile and examined the conserved catalytic features. Those features strongly support an RT identity in the accepted core. But other RT families have them too. So I then examined retron-associated motifs, domain architectures, predicted folds and evolutionary placements. Each provides useful but bounded evidence; none directly tests which RNA the protein will use.
+\end{quote}
+\textbf{Avoid:} Calling Q1 catalytic motifs retron-specific; calling a predicted structure or tree placement functional validation.
+
+\section*{RT-2 (CORE) -- Why test literal motifs against homologous coordinates?}
+\textbf{Title:} \emph{Published motif strings can miss conservation at aligned molecular positions.}
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Region-X signature on the same assessable proteins & $n$ & Positive\\\midrule
+Histidine at RVT\_1 profile position 64 & 65,924 & 95.18\%\\
+Literal NAxxH pentapeptide & 65,924 & 68.69\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Visual to build:} Three short aligned example sequences with a single vertical histidine column marked; not a fabricated biological alignment. Use the source \texttt{\detokenize{figures_task_a/FigC_feature_matrix.pdf}} and crop the region-X result, or redraw as a two-bar percentage plot. A full RT feature heat map belongs in backup.
+
+\textbf{What to say:}
+\begin{quote}
+I asked whether retron signatures described as short amino-acid strings remain usable across a broad, divergent population. A literal sequence scan and a homologous-position scan are not equivalent: the surrounding residues may change while the same profile position retains the relevant amino-acid chemistry. Among 65,924 assessable RT proteins, the histidine aligned to the region-X anchor was present in about 95 percent, whereas the exact NAxxH string appeared in about 69 percent. This tells us that a position-aware representation recovers information missed by a literal word search. It does not prove that this histidine determines RNA specificity or uniquely identifies retrons, because related non-retron RTs can also carry it.
+\end{quote}
+\textbf{Takeaway:} Better molecular coordinates can improve features; uniqueness requires independent contrasts.
