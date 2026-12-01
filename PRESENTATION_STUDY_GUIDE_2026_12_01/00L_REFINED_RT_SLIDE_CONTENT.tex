@@ -2,30 +2,49 @@
 \addcontentsline{toc}{chapter}{Refined RT slides: what to show and say}
 \label{guide:refined-rt}
 
-\section*{RT-1 (CORE) -- What does a retron RT annotation actually claim?}
-\textbf{Title:} \emph{A conserved catalytic core supports RT identity, but does not by itself identify a retron.}
+\section*{RT-1 (CORE) -- What makes an RT specifically a retron RT?}
+\textbf{Suggested slide title:} \emph{A conserved catalytic core supports RT identity, but not retron identity by itself.}
 
-\textbf{On-slide copy:}
-\begin{quote}
-Q1: Is the protein a reverse transcriptase? Q2: Does the evidence identify it specifically as a retron RT?
-\end{quote}
+\textbf{Two questions to make explicit:} Q1 -- Is this protein a reverse transcriptase? Q2 -- Which features distinguish a retron-associated RT from other bacterial RTs?
+
+\textbf{Enhanced table for the slide:}
 \begin{center}\footnotesize
-\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}p{0.30\textwidth}X@{}}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}p{0.21\textwidth}p{0.36\textwidth}X@{}}
 \toprule
-Evidence tested & Contribution to Q1 or Q2 & Key limitation\\\midrule
-RVT\_1 profile and catalytic residues & Q1: general RT catalytic framework & Shared with group-II intron, DGR and other RTs\\
-Historical RT0--RT7 landmarks & Homologous alignment positions & Regions, not eight separate protein domains\\
-Retron X/Y sequence features & Proposed Q2 signatures & Need prevalence in non-retron comparators\\
-Fused domains, folds and phylogeny & Independent-looking supporting evidence & Can recover related RTs without proving retron function\\\bottomrule
+\textbf{Molecular feature} & \textbf{What it is / proposed role} & \textbf{What we tested or learned}\\\midrule
+RT0--RT7; catalytic core & Historical RT sequence regions and catalytic residues; common polymerase framework & Aligns accepted proteins as RTs (Q1), not a retron-exclusive marker\\
+Region X: \texttt{NAxxH} & Retron-associated segment between RT2 and RT3; implicated in RT-DNA initiation/catalysis in studied systems & Exact pentapeptide versus homologous histidine; position is more conserved\\
+Region Y: \texttt{VTG} & C-terminal-associated region beginning near RT7; reported involvement in recognizing the primer RNA & Triplet and positional conservation; insufficient discrimination from other RTs in tested groups\\
+Fusions and extensions & Additional domains/regions linked to some retron types & Published architectures present in subsets; many extensions remain unresolved\\
+Structure / phylogeny & RT fold and evolutionary context & Can recover divergent RT-like proteins, but not confirm their RNA specificity\\
+\bottomrule
 \end{tabularx}
 \end{center}
-\textbf{Layout:} Left half: two boxes labelled Q1 and Q2. Right half: table above or small annotated RT fold. Give the take-home sentence a full line at the bottom: \emph{General RT identity and retron specificity are separate evidence questions.}
 
-\textbf{What to say (rehearse):}
+\textbf{Figure suggestion:} At top left, show two boxes: Q1 (RT catalytic identity) and Q2 (retron-associated identity). Under them show a not-to-scale historical sequence annotation: RT2 -- X:NAxxH -- RT3, then RT7/VTG -- region Y extends to C-terminus. This illustrates where X and Y are \emph{relative} to the historical RT regions; it is not a complete RT0--RT7 alignment or a structure model. For a literature-drawn reference, see \cite{simon2019,mestre2020}.
+
+\textbf{What to say -- expanded spoken script:}
 \begin{quote}
-Once the pipeline labelled a protein as a retron RT, I wanted to understand what the protein sequence actually supports. The label combines two questions: first, does it carry the reverse-transcriptase catalytic framework? Second, is it part of a retron rather than another bacterial system with a related polymerase? I aligned the accepted proteins to the RVT-1 profile and examined the conserved catalytic features. Those features strongly support an RT identity in the accepted core. But other RT families have them too. So I then examined retron-associated motifs, domain architectures, predicted folds and evolutionary placements. Each provides useful but bounded evidence; none directly tests which RNA the protein will use.
+After we constructed the database, the next question was whether the proteins called retron reverse transcriptases carry the molecular evidence expected from the literature. But the name actually combines two questions. First, is this protein an RT? Second, is it specifically a retron-associated RT and not a different bacterial reverse transcriptase?
+
+For the first question, we examined the conserved catalytic framework using the RVT-1 profile. We also studied the historical RT0 to RT7 sequence regions, which are alignment landmarks rather than eight separate structural domains. The accepted core is consistent with general reverse-transcriptase identity. But other bacterial RT families share this catalytic machinery.
+
+The literature also describes two retron-associated regions, X and Y. Region X is found between the historical RT2 and RT3 regions and contains the NAxxH sequence motif. Experiments in particular characterized retrons suggest this region participates in productive initiation or catalysis of RT-DNA synthesis. Region Y is toward the C-terminus, beginning within the RT7 region, and includes a VTG motif implicated in recognition of the primer RNA in some characterized systems. These are biologically motivated regions to investigate; their sequence motifs are not automatically universal rules of RNA specificity.
+
+Therefore we examined conservation of the published motifs and homologous amino-acid positions, tested proposed fused domain architectures, and evaluated structural and phylogenetic evidence. The objective was to determine how much retron-specific evidence survives across a large and divergent protein population, and what features remain promising for future RT--RNA correspondence studies.
 \end{quote}
-\textbf{Avoid:} Calling Q1 catalytic motifs retron-specific; calling a predicted structure or tree placement functional validation.
+
+\textbf{What to know if asked:}
+\begin{itemize}[leftmargin=*]
+\item \textbf{X versus Y:} X includes the historical \texttt{NAxxH} motif between RT2 and RT3; Y begins around the RT7 \texttt{VTG} triplet and extends toward the C-terminus. These are sequence-region names, not separately proven protein domains \cite{simon2019,mestre2020}.
+\item \textbf{Function of X:} In some characterized retrons, region-X deletion blocks the DNA product without blocking detectable RNA association, supporting a role in initiation or catalysis rather than proving X is the sole binding determinant \cite{simon2019}.
+\item \textbf{Function of Y:} Earlier studies associate the Y region with recognition of the cognate primer \emph{msr} RNA. The mechanism and sequence requirements need not transfer unchanged across divergent retrons \cite{inouye1999,mestre2020}.
+\item \textbf{Protein fold versus function:} General RT-fold similarity is evidence of polymerase ancestry, not evidence of productive RT--DNA synthesis or pairing exclusivity.
+\end{itemize}
+
+\textbf{One-line take-home for the bottom of the slide:} \emph{Conservation supports RT identity; retron-specific recognition needs additional comparative and functional evidence.}
+
 
 \section*{RT-2 (CORE) -- Why test literal motifs against homologous coordinates?}
 \textbf{Title:} \emph{Published motif strings can miss conservation at aligned molecular positions.}
