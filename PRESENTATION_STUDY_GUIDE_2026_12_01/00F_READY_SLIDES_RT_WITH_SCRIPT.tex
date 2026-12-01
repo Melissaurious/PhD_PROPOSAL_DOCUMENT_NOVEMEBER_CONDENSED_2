@@ -1,0 +1,120 @@
+
+% Drafted from exact original RT_MOLECULAR_CHARACTERIZATION_V2.tex.
+\chapter*{Build these slides now: Task A -- retron RT characterization}
+\addcontentsline{toc}{chapter}{Ready-to-use Task A slides with complete speaking scripts}
+\label{guide:ready-rt}
+\noindent\textbf{Use this chapter as presentation material.} Each item gives a short sentence for the actual slide, a ready-made table or visual, a script you can rehearse, and a transition. This is a research \emph{explanation}, not an instruction to show every original analysis. Four core slides plus one optional structure/phylogeny slide are sufficient to demonstrate Task A. All numbers and technical claims below are grounded in the existing RT characterization chapter; original producer data were not independently recalculated.
+
+\section*{RT1. Which protein signatures should identify a retron RT?}
+\noindent\textbf{Slide title:} \emph{RT identity is not the same as retron identity}
+
+\noindent\textbf{One sentence to place prominently:}
+\begin{quote}
+The catalytic framework supports reverse transcriptase identity, but it is shared with other RT families and cannot establish retron-specific biology on its own.
+\end{quote}
+\noindent\textbf{Use this table as the main slide:}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}p{0.35\textwidth}X@{}}\toprule
+Feature & Why we examined it & What the evidence can establish\\\midrule
+Catalytic residues and \texttt{RVT\_1} RT core & Are candidates consistent with the RT polymerase framework? & General RT-family identity; not retron-specific activity\\
+Historical RT0--RT7 regions & Can homologous residue positions be compared? & Common alignment coordinates; not independent domains\\
+Published retron X/Y motifs & Are proposed signatures conserved in a broad collection? & Candidate family features, requiring non-retron comparison\\
+Fused/accessory domains & Do published architectures characterize their labelled types? & Partial architectural support, not universal type identity\\
+Predicted RT fold and tree placement & Can divergent or rejected candidates be classified? & Fold similarity and evolutionary attachment, not a direct RNA partner\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Script -- what you can say aloud:}
+\begin{quote}
+When we mine a retron RT, the annotation actually combines two claims. The first is that the protein is a reverse transcriptase. The second is that it belongs to a retron, rather than another bacterial system encoding a related polymerase. So I began by separating these questions. I examined the catalytic framework, the historical RT regions, retron-associated motif definitions, possible fused domains, structures and evolutionary placement. The accepted proteins carry the expected RT catalytic architecture, which supports the first claim. But because this framework is also present in other RT families, it cannot settle the second claim. This is why our analysis requires comparisons with non-retron RTs and why the RNA and genomic context remain important.
+\end{quote}
+\noindent\textbf{What you did:} Align the exact retron-labelled RT population to the \texttt{RVT\_1} (PF00078) profile and use aligned states for molecular-feature interrogation; distinguish exact sequences from 30\%-identity redundancy groups and published evolutionary clades.
+\noindent\textbf{Explain if asked:} RT0--RT7 are historical sequence regions. The fingers, palm and thumb are structural concepts; they do not map one-to-one onto the eight regions. A predicted catalytic motif is not an experimental polymerase assay.
+\noindent\textbf{Visual:} A simplified RT domain diagram with palm/fingers/thumb and catalytic residues; show a small \texttt{RVT\_1} profile-position ruler beneath it. You can adapt the molecular-feature matrix in RT2.
+
+\section*{RT2. What happens when published motif strings meet divergent sequences?}
+\noindent\textbf{Slide title:} \emph{Conservation at a homologous position is not the same as an exact motif string}
+
+\noindent\textbf{Slide claim:}
+\begin{quote}
+The region-X histidine remains detectable at its aligned position far more often than the literal \texttt{NAxxH} pentapeptide.
+\end{quote}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Region-X criterion & Assessable proteins & Proportion\\\midrule
+Histidine at profile state 64 & 65,924 & 95.18\%\\
+Literal \texttt{NAxxH} string & 65,924 & 68.69\%\\
+Paired difference & Same population & 26.49 percentage points\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Script:}
+\begin{quote}
+The literature often describes retron motifs as short strings. But across divergent proteins, an identical biochemical position can be conserved even when its surrounding residues change. I therefore compared two definitions of region X: searching for the literal NAxxH sequence and asking whether the homologous profile position contains histidine. On the same 65,924 assessable proteins, the aligned histidine was present in 95.18 percent, compared with only 68.69 percent for the literal motif. This is a large difference. Importantly, the histidine position is also found in some non-retron RTs, so the finding does not establish a retron-exclusive binding motif. It tells us that our molecular features should distinguish the residue's homologous position from the exact sequence spelling.
+\end{quote}
+\noindent\textbf{Why we tested it:} Profile match states make residues comparable across insertions, deletions and different protein lengths. The difference is a feature-definition result, not an estimate of functional specificity.
+\noindent\textbf{Additional finding worth one sentence, not a second table:} Literal region Y \texttt{VTG} did not discriminate from group II intron controls in the available independent groups; many mapped region-Y positions remained unassessable. Do not call the feature absent or uniquely retron-specific.
+\noindent\textbf{Visual:} Show a three-row alignment with conserved histidine in one highlighted column but changed flanking residues, then the two percentages above. The source feature matrix exists at \texttt{\detokenize{figures_task_a/FigC_feature_matrix.pdf}}; crop a relevant part rather than shrinking the whole figure.
+\noindent\textbf{Take-home conclusion:} \emph{A literal motif is not necessarily the best molecular representation, and a shared RT position is not necessarily a specific retron discriminator.}
+
+\section*{RT3. Do the published fusion-domain architectures explain our collection?}
+\noindent\textbf{Slide title:} \emph{Reported retron RT fusion architectures are not universal within their annotated types}
+
+\noindent\textbf{Slide sentence:}
+\begin{quote}
+Published domain architectures explain subsets of retron-labelled proteins, but some predicted extensions remain unannotated even after broad domain searches.
+\end{quote}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.31\textwidth}p{0.24\textwidth}X@{}}\toprule
+Investigation & Example result & Interpretation\\\midrule
+Expected fused effector domain & Present in 17.0\% of one relevant annotated type & Cannot define the entire type\\
+Unassigned terminal extensions & Median lengths of 226 and 329 aa in two architectures & Extension is present, identity unresolved\\
+Broad Pfam-A profiling & 21,979 domain profiles considered & Most large extensions remain without a convincing domain assignment\\
+Unexpected domain candidate & PF22561 in 257/272 assessable chains (94.5\%) in a defined group & Candidate discriminatory architecture; function unknown\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Script:}
+\begin{quote}
+Another literature-based idea is that certain retron types can be distinguished by domains fused to their RT. I tested those proposed architectures across the full proteins, not just the catalytic core. Some expected domains appeared in only a minority of their assigned type, even though the proteins often contained a substantial terminal extension. We then searched the complete domain-profile collection, rather than only the expected profiles, and many extensions remained unresolved. An unexpected domain family, PF22561, was strongly represented in one group, but its biological function has not been established. The lesson is that a missing profile hit is not evidence that an extension is absent or functionally irrelevant. Structure and better reference representation are needed.
+\end{quote}
+\noindent\textbf{Visual:} An RT core bar with a C-terminal extension in two example proteins; fill annotated domains, hatch unannotated extensions. Use the table above as a backup if the drawing is available. \textbf{Do not show:} 21,979 individual Pfam families.
+
+\section*{RT4. Can structure recover rejected candidates?}
+\noindent\textbf{Slide title:} \emph{Structural comparison rescues some sequence-profile misses, but generic folds are not retron proof}
+
+\noindent\textbf{Slide sentence:}
+\begin{quote}
+RT-like folds can be recovered in candidates rejected by sequence thresholds, provided structural alignment and negative controls address partial-match artefacts.
+\end{quote}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrl@{}}\toprule
+Source-defined rejected cohort & Groups & RT-fold Q1 & Retron-favoured Q2\\\midrule
+Hit just below profile threshold (C2a) & 94 & 47.9\% & 37.2\%\\
+Catalytic pair intact (C4) & 50 & 34.0\% & 26.0\%\\
+No profile evidence (C2c) & 149 & 14.8\% & 11.4\%\\
+Partial profile alignment (C2b) & 94 & 11.7\% & 4.3\%\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Script:}
+\begin{quote}
+Some candidates fail a sequence-profile threshold because they are divergent or partially annotated, not necessarily because they lack the RT fold. We predicted structures with ESMFold and compared them with known RT and non-RT reference folds using Foldseek and TM-score. A crucial part of the design was calibrating against unrelated and near-miss reference folds and avoiding artificially high scores from matching a short fragment of a larger protein. After correcting to two-sided length-normalized structural comparisons, nearly half of one just-below-threshold group still recovered an RT fold. The evidence is strongest for a general RT fold; identifying the protein as a retron RT remains a separate question. The cohort rates apply to the predicted subset, not automatically every rejected sequence in the full database.
+\end{quote}
+\noindent\textbf{What to master:} A structure similarity score is not a functional assay. ESMFold/AF3 predictor agreement at fold level cannot validate every domain orientation or RNA contact. The negative controls need comparable relative protein lengths.
+\noindent\textbf{Visual:} Simplified comparison of one accepted RT, one candidate that recovers the fold and one unrelated polymerase; alternatively show the first two Q1 rows as bars and put the entire table in backup.
+
+\section*{RT5. Optional: why phylogenetic attachment is not retron validation}
+\noindent\textbf{Slide title:} \emph{Phylogenetic placement locates divergent RTs without resolving their RNA specificity}
+
+\noindent\textbf{Slide content:} 8,794 of 10,335 reference-unmatched 30\%-identity redundancy groups (85.1\%) could be placed on the fixed published RT framework. The source analysis used EPA-ng placement rather than constructing a new tree of the entire collection.
+
+\noindent\textbf{Script:}
+\begin{quote}
+We also asked whether previously unmatched RT groups could be placed relative to a published reference framework. Most received placements, but they were distributed across the reference tree. Importantly, a characterized non-retron RT also placed with maximal confidence. So placement confidence tells us about evolutionary attachment under the reference model, not whether a sequence is a functional retron. A smaller within-type reconstruction lacked sufficient variable RT-core sites to resolve fine relationships, suggesting that additional molecular characters, potentially from recognition regions or RNA, are needed.
+\end{quote}
+\noindent\textbf{Visual:} \texttt{\detokenize{figures_task_a/F46c_tierA_placement.pdf}}. This is optional unless phylogeny is an explicit committee priority.
+
+\section*{RT conclusion slide or spoken bridge}
+\begin{quote}
+We found strong evidence supporting the RT catalytic framework, but features that are informative for general RT identity are not sufficient to determine retron-associated molecular recognition. Motif positions, domain architectures, structures and evolutionary placement provide complementary and sometimes incomplete evidence. The next question is whether the ncRNA component can be characterized with comparable molecular confidence.
+\end{quote}
+\noindent\textbf{If you only have two RT slides:} Use RT1+RT2 as one slide, and RT3+RT4 in a second. Keep RT5 in backup. \textbf{What not to claim:} a novel retron-specific motif was functionally validated; all fused domains were resolved; all RTs have experimentally measured activity.
+
+\guidestatus{Results summarized from the exact original Task A chapter. The RT structures are computational predictions, and fold/phylogeny evidence cannot establish RT--ncRNA compatibility.}
