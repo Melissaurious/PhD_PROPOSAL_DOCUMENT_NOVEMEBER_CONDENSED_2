@@ -1,0 +1,76 @@
+\chapter*{Synthesis: what the work establishes and how the next experiment tests it}
+\addcontentsline{toc}{chapter}{Synthesis: function, controls and next steps}
+
+\section*{END-1 (CORE) -- What is the scientific outcome of the completed analyses?}
+\textbf{Slide title:} \emph{Molecular annotation and genomic correspondence provide hypotheses, not yet an activity map.}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.17\linewidth}p{0.36\linewidth}X@{}}\toprule
+\textbf{Work} & \textbf{Main supported finding} & \textbf{Remaining decisive question}\\\midrule
+RT molecular & Catalytic and position-aware signatures support RT identification, while non-retron comparisons constrain specificity & Which protein positions affect recognition or catalysis?\\
+ncRNA molecular & Family-model homology and RNA representations are informative, but coverage and precursor boundaries remain incomplete & Which RNA regions are required for productive use?\\
+Native association & Retrieval and positional correlations are affected by family and shared cassette history & What correspondence remains within independent molecular contrasts?\\
+DL Studies I and II & Generic pair scores can favour molecules; conditional RNA likelihood captures broad native associations more readily than fine correspondence & Can features predict \emph{measured} product yield beyond simple controls?\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{What to say:}
+\begin{quote}
+The completed work gives us a traceable molecular resource, a more precise picture of what RT and ncRNA annotations mean, and a set of stringent evaluations for genomic correspondence and model outputs. The recurring lesson is that an apparent signal needs the right alternative explanation: a conserved polymerase motif may be shared across RT families; an RNA-model call need not capture the complete transcript; phylogenetic co-divergence can reflect inherited cassettes; and model predictions can reflect molecule-wide or family preferences. These are not simply failures. They define a more defensible experimental question and tell us which controls a future functional predictor must outperform.
+\end{quote}
+
+\section*{END-2 (CORE) -- Measure functional compatibility directly}
+\textbf{Slide title:} \emph{From candidate native association to a controlled RT--RNA activity matrix.}
+
+\textbf{Main visual:} A \emph{blank} six-by-six matrix with six nominated native combinations and 30 alternative combinations. Do not show unmeasured cells as zero or use model-predicted scores as empirical activity.
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.68cm,every node/.style={font=\scriptsize}]
+\foreach \j/\name in {1/Kva1,2/Kva2,3/Tsp1,4/Ebu1,5/Eas1,6/Cxx1}{
+  \node[rotate=45,anchor=south west] at ({\j+1.2},6.8) {\name};
+  \node[anchor=east] at (2, {6.35-\j}) {\name};
+  \foreach \i in {1,2,3,4,5,6}{
+    \ifnum\i=\j
+      \fill[teal!17] ({1.6+\i},{6.0-\j}) rectangle +(0.56,0.5);
+      \draw[teal!80!black,very thick] ({1.6+\i},{6.0-\j}) rectangle +(0.56,0.5);
+    \else
+      \fill[gray!9] ({1.6+\i},{6.0-\j}) rectangle +(0.56,0.5);
+      \draw[gray!50] ({1.6+\i},{6.0-\j}) rectangle +(0.56,0.5);
+    \fi
+    \node at ({1.88+\i},{6.25-\j}) {?};
+  }
+}
+\node[font=\tiny] at (5.35,-0.4) {Outlined cells: nominated natural combinations; all cells require measured RT-DNA outcomes};
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize\emph{Conceptual proposed functional experiment, not a measured activity heat map or evidence of off-diagonal inactivity.}}
+
+\textbf{Essential experimental controls (on-slide minimum):} Reproducibly productive intended pairs; no RT / no RNA; catalytic-site-inactive RT where feasible; product-identity verification; matched RNA boundaries and preparation; independent reactions and detection-limit calibration.
+
+\textbf{What to say:}
+\begin{quote}
+The central next experiment is a controlled matrix of RT--RNA combinations, beginning with a tractable panel that connects to our existing computational tests. For each RT we need to determine whether it produces the expected DNA from its nominated RNA and from alternative RNAs under defined assay conditions. Before interpreting any cross-reaction as low or absent, we must establish a productive intended reaction, the identity of the DNA product, enzyme and RNA competence, background levels and reproducibility. The matrix is a first functional calibration, not enough independent examples by itself to train a general molecular model. A later panel should enrich for closely related RTs with distinct RNAs and for experimentally interesting selective versus cross-reactive cases.
+\end{quote}
+
+\section*{END-3 (CORE) -- The proposed scientific decision}
+\textbf{Slide title:} \emph{Can measured molecular compatibility be predicted beyond evolutionary and compositional baselines?}
+
+\textbf{What goes on the slide:}
+\begin{enumerate}[leftmargin=*]
+\item Establish reliable RT-DNA product identity and activity labels for defined RT--RNA combinations.
+\item Test RT motifs, RNA regions and structure-aware features against RNA-only, protein-only, family and relatedness baselines.
+\item Validate on new molecular combinations and lineages, and prioritize prospective designs only after reliable functional discrimination.
+\end{enumerate}
+
+\textbf{What to say:}
+\begin{quote}
+Our next research decision is whether molecular information improves the prediction of \emph{measured} RT-DNA production beyond trivial family or molecular preferences. If experimental activity does not vary reproducibly under suitable controls, a sophisticated model will not rescue the biological question. If it does, we can test which molecular features contribute information beyond evolutionary history, introduce targeted mutations and then evaluate prospective pairs. That connects genomic diversity, mechanistic biology and engineering without overstating what current computational labels mean.
+\end{quote}
+\textbf{Closing statement:} \emph{We have built and scrutinized the candidate resource; the next decisive evidence is controlled productive RT-DNA across native and alternative pairs.}
+
+\section*{Backup questions to be ready for}
+\textbf{What is compatibility?} Formation of the expected RT-DNA under specified reaction conditions, with assessed product identity and reproducible abundance.
+
+\textbf{What is orthogonality?} A stronger \emph{application-dependent} criterion: robust intended production with sufficiently low unintended cross-use in both directions, at relevant operating concentrations. It cannot be inferred from the genomic diagonal alone.
+
+\textbf{Why not use random-swapped pairs as negative training labels?} Most have not been functionally measured, and published retrons show non-native cross-use in some conditions.
+
+\textbf{Who contributes what?} Describe collaborator roles only with verified attribution. Study design, molecular analyses, model implementation and experimental assays can involve different contributors; do not claim independent ownership without checking records.
