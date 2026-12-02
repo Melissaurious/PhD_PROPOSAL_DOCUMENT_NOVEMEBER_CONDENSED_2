@@ -1,0 +1,353 @@
+% Consolidated DL study and rehearsal supplement, 2026-12-02.
+% Study guide only: no new analyses; no thesis edits.
+\chapter{Deep learning: complete experiment-by-experiment rehearsal}
+\label{guide:dl-final-rehearsal}
+
+\section{How to study this chapter}
+This is the consolidated DL rehearsal reference following our detailed discussion on 2 December. It is not a second slide deck. For each experiment, understand the question and control, learn to read its equation and figure, rehearse the short script, and study the longer explanation for committee questions. Use the alternative scripts to find language that feels natural. Do not memorise every numerical value. Memorise the logic connecting the experiments.
+
+\textbf{Three different questions.} Study I evaluates existing protein--RNA predictors: do scores depend on the particular retron pair rather than mainly on the individual molecules, and do rankings recover native genomic associations? Study II changes the learning objective: can a protein-conditioned RNA sequence model learn natural correspondence without labelling untested pairs inactive? Future functional experiments ask whether the molecules actually produce the intended RT-DNA product. These are complementary investigations, not competing measurements of the same biological endpoint.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw,rounded corners,fill=blue!8,text width=10.8cm,align=center] (a) at (0,0)
+{\textbf{Study I: existing predictors}\\
+RT + RNA $\longrightarrow$ interaction-related score\\
+Pair dependence and genomic-partner ranking};
+\node[draw,rounded corners,fill=teal!8,text width=10.8cm,align=center] (b) at (0,-2.1)
+{\textbf{Study II: conditional sequence model}\\
+RT $\longrightarrow$ probability distribution over RNA sequences\\
+Protein conditioning and native correspondence};
+\node[draw,rounded corners,fill=orange!10,text width=10.8cm,align=center] (c) at (0,-4.2)
+{\textbf{Future functional investigation}\\
+Defined RT + RNA $\longrightarrow$ measured intended RT-DNA\\
+Compatibility and selectivity under specified conditions};
+\draw[->,thick] (a.south)--(b.north);
+\draw[->,thick] (b.south)--(c.north);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Preferred slide route}
+The local rehearsal IDs are not absolute slide numbers. They expand the DL modules in Part I. Choose the number of projected slides according to the actual time allowance.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}p{.42\linewidth}X@{}}\toprule
+\textbf{ID}&\textbf{Question / slide title}&\textbf{Visual}\\\midrule
+I-1 & Why a diverse factorial panel? & F1a/F1b; six native and 30 alternative combinations\\
+I-2 & What do existing methods predict? & Input/output schematic\\
+I-3 & Does the score depend on the molecular combination? & F2 and additive equation\\
+I-4 & Is this pattern shared by other methods? & F3, including alternate score scales\\
+I-5 & Do rankings recover native RNAs? & F4 and exact additive reference\\
+I-6 & Does the complete assignment survive controls? & Optional: 720 assignments and joint relabelling\\
+II-1 & Why conditional RNA generation? & Probability and NLL equations\\
+II-2 & How did we adapt the guide-RNA model? & Encoder/decoder, pilot split\\
+II-3 & Does pretraining help and does the protein matter? & Two separate NLL comparisons\\
+II-4 & Can the model recover finer native correspondence? & 2AFC equation and table\\
+II-5 & Can it transfer to withheld families? & Optional: LOCO matched controls\\
+Closing & What have we learned? & Joint conclusions and future evaluation plan\\\bottomrule
+\end{tabularx}
+\end{center}
+For a shorter talk combine I-1/I-2 and I-3/I-4 where legible; retain the additive baseline and within-family 2AFC result. Finish Study II after II-4 if needed, with LOCO in backup. Do not add all the explanatory material to the projected slides.
+
+\section{Study I: I-1 --- molecular diversity and factorial design}
+\textbf{Question.} Can existing interaction-related models provide useful retron-partner preferences on a controlled panel? Why score every possible combination rather than only naturally observed pairs?
+
+\textbf{On the slide.} Six nominated systems (Cxx1, Eas1, Ebu1, Kva1, Kva2, Tsp1), six subtypes, five RT clades. RT pairwise identity 27.6--35.9\%; RNA identity 45.0--54.5\%. Six native genomic associations and 30 unmeasured alternatives. Use F1a/F1b together. Selection considered subtype diversity, evidence relevant to RT-DNA production and preliminary screening; the exact selection provenance still requires reconciliation. Do not claim all six were validated as active under the same assay conditions.
+
+\begin{center}
+\IfFileExists{DL_PRESENTATION_FIGURES_2026_12_02/F1a_rt_pairwise_identity.pdf}{%
+\IfFileExists{DL_PRESENTATION_FIGURES_2026_12_02/F1b_ncrna_pairwise_identity.pdf}{%
+\includegraphics[width=.48\linewidth]{DL_PRESENTATION_FIGURES_2026_12_02/F1a_rt_pairwise_identity.pdf}\hfill
+\includegraphics[width=.48\linewidth]{DL_PRESENTATION_FIGURES_2026_12_02/F1b_ncrna_pairwise_identity.pdf}%
+}{\includegraphics[width=.95\linewidth]{F3_molecular_diversity_revised_molecule_colours_amber.png}}%
+}{\includegraphics[width=.95\linewidth]{F3_molecular_diversity_revised_molecule_colours_amber.png}}
+\end{center}
+{\footnotesize Molecular diversity panels. Sequence identity and predicted structure are not activity measurements.\par}
+
+\subsection{How to read F1a and F1b}
+F1a compares RTs with RTs. Each large number is amino-acid identity over aligned residue pairs, and the smaller number is alignment coverage of the shorter protein. Global Needleman--Wunsch alignment with BLOSUM62 and free end gaps gives 15 distinct comparisons (the heatmap is symmetric). The closest aligned pair is Ebu1--Eas1 (35.89\%); Tsp1--Cxx1 has 34.5\% identity at only about 69\% coverage. No pair reaches 40\% global aligned identity. This supports a divergent panel, not an absence of shared local recognition features. A successful method would not thereby demonstrate fine-scale discrimination among homologous proteins.
+
+F1b compares RNAs with RNAs. A raw identity near 50\% is not automatically evidence of homology: nucleotide composition and the alignment procedure can generate similarity. For each pair, both RNAs were shuffled 1,000 times while preserving dinucleotide composition, aligned and compared against their own shuffle reference.
+\[
+z=\frac{I_{\rm observed}-\overline{I}_{\rm shuffle}}{s_{\rm shuffle}}.
+\]
+The numerator is the excess identity over the shuffle mean; the denominator expresses it in units of the shuffle standard deviation. Positive $z$ means above the null mean, not necessarily significant. The revised range is $-2.092$ to $+0.830$; no pair showed significant positive sequence similarity after multiple-testing correction. The two lowest values are Tsp1--Cxx1 ($-2.09$) and Kva1--Tsp1 ($-1.57$). Do not describe both as significantly below the null. The old $-2.5/-2.0$ values came from a different, 30-replicate mononucleotide protocol. Keep the revised dinucleotide analysis consistent. No need to project this equation.
+
+Optional structure comparison: RNAfold and RNAforester results were compared with shuffled-and-refolded controls. Tsp1--Eas1 was the strongest positive comparison ($z=2.98$, Holm-adjusted $p=0.030$). These are predictions, not experimentally determined RNA folds or evidence of functional interchangeability. Retain the canonical null-referenced panel rather than the superseded chapter-local MFE-distance plot.
+
+\subsection{Why all 36 pairs?}
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.62cm,every node/.style={font=\scriptsize}]
+\foreach \j/\name in {1/Cxx1,2/Eas1,3/Ebu1,4/Kva1,5/Kva2,6/Tsp1}{
+\node[rotate=45,anchor=west] at (\j,6.4) {\name};
+\node[anchor=east] at (.45,{6.5-\j}) {\name};
+\foreach \i in {1,...,6}{
+\ifnum\i=\j
+\fill[teal!20] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\draw[teal!70!black,thick] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\node at (\i,{6.5-\j}) {N};
+\else
+\fill[gray!8] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\draw[gray!50] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\node at (\i,{6.5-\j}) {?};
+\fi
+}}
+\node at (3.5,7.7) {\textbf{ncRNA columns}};
+\node[rotate=90] at (-.9,3.5) {\textbf{RT rows}};
+\node[align=center] at (3.5,-.5) {N: nominated native association (6)\\?: unknown functional outcome (30)};
+\end{tikzpicture}
+\end{center}
+Every RT encounters the same six RNAs and every RNA encounters the same six RTs. This complete factorial design permits separation of persistent row and column tendencies from deviations associated with the combination. Six diagonal scores alone could not identify these effects. The diagonal is nominated genomic correspondence; the off-diagonal combinations are not functional negatives. A predictor preferring an alternative could be biologically correct, because retron cross-use is possible.
+
+\textbf{Short script.}
+\begin{quote}
+We selected six divergent retrons spanning six subtypes and five RT clades. Their proteins share approximately 28 to 36 percent aligned identity, while the RNA sequence similarities do not exceed composition-matched expectations significantly. By combining every RT with every RNA, we obtained 36 combinations. This lets us investigate how model scores respond to exchanging either molecule, rather than assuming a high native score demonstrates recognition. The 30 alternative pairs are not verified inactive.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+I wanted a manageable panel where I could systematically change the protein and the RNA. The systems are globally divergent, so this is a broad transfer probe, not a fine-grained homolog benchmark. If a predictor consistently favours one RNA regardless of its RT, the complete matrix will reveal that behaviour.
+\end{quote}
+
+\section{Study I: I-2 --- what do existing predictors predict?}
+\textbf{On the slide.} Use three output categories instead of the full methods table. Keep that table as backup. The implementations start from molecular sequences or their derived representations; some use predicted structural/contact-graph features. Avoid claiming all require experimentally resolved structures, or that every preprocessing pipeline is strictly sequence-only.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw,rounded corners,fill=blue!10,text width=4.6cm,align=center] (p) at (-3,2) {RT amino-acid sequence};
+\node[draw,rounded corners,fill=orange!12,text width=4.6cm,align=center] (r) at (3,2) {ncRNA nucleotide sequence};
+\node[draw,rounded corners,fill=gray!7,text width=11cm,align=center] (m) at (0,.4) {Molecular representations\\sequence features, embeddings, derived structural/graph features};
+\node[draw,rounded corners,fill=blue!7,text width=4cm,align=center] (a) at (-4.5,-2) {\textbf{Pair classification}\\CORAL, ZHMolGraph,\\IPMiner, RPIPred,\\lncrnaPI, SeqMG-RPI};
+\node[draw,rounded corners,fill=teal!8,text width=3cm,align=center] (b) at (0,-2) {\textbf{Binding affinity}\\ProRB\\predicted binding\\free energy};
+\node[draw,rounded corners,fill=orange!9,text width=3.5cm,align=center] (c) at (4.5,-2) {\textbf{Positional outputs}\\RPcontact: contacts\\RPFace: interface profiles};
+\draw[->] (p.south)--(m.north west);
+\draw[->] (r.south)--(m.north east);
+\draw[->] (m.south)--(a.north);
+\draw[->] (m.south)--(b.north);
+\draw[->] (m.south)--(c.north);
+\node[font=\small\bfseries,align=center] at (0,-3.8) {None directly measures productive retron RT-DNA synthesis};
+\end{tikzpicture}}
+\end{center}
+
+\subsection{Understand the computational distinctions}
+A one-hot representation maps each amino acid or nucleotide to an indicator vector. A $k$-mer representation counts short words. A pretrained embedding is a learned numerical sequence representation. Per-position embeddings preserve a residue or nucleotide index; pooling compresses them into one vector. A graph encodes relationships, for example predicted contacts. These are not equivalent to providing a solved protein--RNA complex.
+
+Late fusion joins independently computed molecular representations before the predictor. It does not prevent nonlinear pair effects. Cross-attention lets the representation of one molecule depend on features of the other, but attention weights are not experimentally verified contacts. CORAL uses ESM-2/DNABERT-2 and bidirectional cross-attention; ZHMolGraph uses pooled ProtT5/RNA-FM and late concatenation; SeqMG-RPI includes a protein contact graph and multiple RNA views. Detailed preprocessing for each original implementation remains a backup audit.
+
+The learning objective determines the score meaning. Classification scores reflect source interaction labels and may not be calibrated for retrons. Predicted binding free energy concerns binding, not catalytic DNA production. RPcontact predicts contacts, RPFace per-position interface profiles; neither contributes a scalar score matrix to our main inventory. Seven scalar methods yield 13 configured ranking views and 18 numerical readings, with five alternate-scale readings of the same predictions. These are not 18 or 13 independent methods. IPMiner was project-retrained on RPI488 (five seeds); SeqMG-RPI was project-trained on one ATH948 fold. Other configurations use available released checkpoints or variants. Do not average probabilities, logits, raw scores and predicted free energies or describe all runs as equivalent replications.
+
+\textbf{Short script.}
+\begin{quote}
+We evaluated methods trained for different molecular tasks: six interaction classifiers, one affinity predictor and two positional contact or interface predictors. They have different representations and outputs, none of which directly measures productive retron reverse transcription. Seven methods provide scalar scores, giving 13 ranking configurations and 18 numerical readings. We analysed them separately to ask whether scores depend on the pair and whether rankings recover native genomic partners.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+The original tasks of these methods are not our biological endpoint. An interaction probability, predicted binding energy and possible contact location are different quantities. Instead of comparing their published benchmark accuracies, we examined their behaviour on the same retron combinations.
+\end{quote}
+
+\section{Study I: I-3 --- additive decomposition}
+\textbf{Question.} Does a score depend on the particular molecular combination beyond the general tendencies of its two molecules?
+
+A model can take two sequences as inputs yet prefer one RNA independently of the RT, perhaps because of source training labels, sequence composition or other features. Scoring all combinations allows us to examine this rather than assuming both inputs are used meaningfully.
+
+\[
+\boxed{M_{ij}=\mu+r_i+c_j+e_{ij}.}
+\]
+$M_{ij}$ is the predicted score for RT $i$ and RNA $j$; $\mu$ (mu) is the mean of all 36 scores; $r_i$ is the RT-wide deviation; $c_j$ is the RNA-wide deviation; $e_{ij}$ is the residual after removing both main effects.
+\[
+\begin{aligned}
+\mu&=\frac1{36}\sum_{ij}M_{ij},\\
+r_i&=\frac16\sum_j M_{ij}-\mu,\quad
+c_j=\frac16\sum_i M_{ij}-\mu,\\
+e_{ij}&=M_{ij}-\mu-r_i-c_j.
+\end{aligned}
+\]
+Calculate row and column means, subtract the grand mean from each, then subtract the grand mean and both deviations from each cell. This double-centering produces residuals whose row and column sums equal zero. Any complete score matrix admits this decomposition. Exact additivity means the special case $e_{ij}=0$ everywhere. This is a descriptive output analysis, not the neural network's training equation, biological energy decomposition or inferred contact map.
+
+\subsection{F2: how to explain the CORAL matrix}
+\begin{center}
+\IfFileExists{DL_PRESENTATION_FIGURES_2026_12_02/F2_coral_matrix_and_marginal_effects.pdf}{%
+\includegraphics[width=\linewidth]{DL_PRESENTATION_FIGURES_2026_12_02/F2_coral_matrix_and_marginal_effects.pdf}%
+}{%
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+RT / RNA&Cxx1&Eas1&Ebu1&Kva1&Kva2&Tsp1&$r_i$\\\midrule
+Cxx1&\underline{-7.37}&-3.96&-4.36&-6.96&-5.29&\textbf{-0.56}&-2.19\\
+Eas1&-6.60&\underline{0.16}&-0.63&-4.46&-3.65&\textbf{0.97}&0.19\\
+Ebu1&-6.29&1.22&\underline{0.80}&-4.16&-0.90&\textbf{3.47}&1.58\\
+Kva1&-7.14&0.38&-0.40&\underline{-5.79}&-2.64&\textbf{2.37}&0.35\\
+Kva2&-8.55&-0.51&-0.95&-7.41&\underline{-3.16}&\textbf{4.54}&-0.12\\
+Tsp1&-7.11&-0.70&-0.76&-4.42&-3.17&\underline{\textbf{1.94}}&0.19\\\midrule
+$c_j$&-4.62&1.99&1.51&-2.98&-0.58&4.68&\\\bottomrule
+\end{tabular}\par
+{\footnotesize F2 receipt-derived table, rounded. Underlined native cells; bold row maxima. Grand mean $-2.556$.}
+}
+\end{center}
+
+Point first to one row: six predictions for one RT. Then point to one column: six predictions for one RNA. The outlined diagonal marks native genomic partners, not measured interactions. Amber bars are RNA effects, blue bars RT effects. Tsp1 RNA's $c_j=+4.68$, Cxx1 RNA's $c_j=-4.62$. Ebu1 RT has $r_i=+1.58$. Tsp1 RNA is first-ranked for every RT.
+
+For a numerical example, Kva2 RT--Tsp1 RNA has observed logit 4.54. The additive expectation is approximately $-2.556-0.115+4.680=2.009$, leaving a positive residual of 2.535. Thus pair-dependent deviations can coexist with a persistent RNA-wide preference. This residual is not evidence of biochemical recognition.
+
+The score is the pre-softmax binary class contrast, or logit, not a probability. A higher favourable class contrast means higher positive-class probability under the model. A negative logit is not a measured non-binding result. CORAL is not exactly additive: the logit-scale pair residual accounts for 6.04\% of total squared variation.
+
+\textbf{Short script.}
+\begin{quote}
+Although these models receive both molecules, their scores could be dominated by general preferences for individual RTs or RNAs. We decomposed each matrix into the overall mean, RT effect, RNA effect and remaining pair residual. In this CORAL example, the upper bars show the RNA-wide effects and the side bars the RT-wide effects. Tsp1 RNA receives the highest score for every protein. Therefore a favourable score does not necessarily distinguish the specific molecular partner.
+\end{quote}
+\textbf{Alternative script, with equation.}
+\begin{quote}
+For every cell, we first account for the average score. We then calculate how much that protein tends to raise or lower scores across RNAs, and how much that RNA raises or lowers scores across proteins. What remains is the deviation associated with the combination. These are components of output variation, not physical binding energies. The complete factorial panel is what allows us to separate these tendencies.
+\end{quote}
+
+\section{Study I: I-4 --- variance attribution and the scale problem}
+\textbf{Question.} Does the CORAL pattern extend across the model inventory, and can numerical representation change the apparent pair contribution?
+
+\[
+SS_{\rm RT}=6\sum_i r_i^2,\quad
+SS_{\rm RNA}=6\sum_j c_j^2,\quad
+SS_{\rm pair}=\sum_{ij}e_{ij}^2.
+\]
+The factor six counts how often each molecule occurs. Squared deviations quantify variation, and the balanced design makes these components orthogonal. The total sum of squares is their sum, equivalently $\sum_{ij}(M_{ij}-\mu)^2$. Divide each component by the total and multiply by 100 to obtain the stacked percentages. These are descriptive, unadjusted shares: five RT, five RNA and 25 pair degrees of freedom. Unstructured scores can have a large residual. There is no replicated experimental error estimate in a single score matrix.
+
+\subsection{F3: how to read all 18 numerical readings}
+\begin{center}
+\IfFileExists{DL_PRESENTATION_FIGURES_2026_12_02/F3_variance_components_18_native_readings.pdf}{%
+\includegraphics[width=\linewidth]{DL_PRESENTATION_FIGURES_2026_12_02/F3_variance_components_18_native_readings.pdf}%
+}{%
+\footnotesize
+\begin{tabular}{@{}llrrr@{}}\toprule
+Configuration&Scale&RT (\%)&RNA (\%)&Pair (\%)\\\midrule
+CORAL&probability&12.20&76.67&11.13\\
+\quad same&logit&10.68&83.28&6.04\\
+ZHMolGraph NPInter2 recovered&probability&17.63&74.56&7.81\\
+ZHMolGraph NPInter2 shipped&probability&4.77&91.97&3.27\\
+ZHMolGraph RPI7317 recovered&probability&26.00&14.37&59.63\\
+ZHMolGraph RPI7317 shipped&probability&69.45&24.27&6.28\\
+IPMiner&probability&1.46&97.85&0.69\\
+RPIPred W1&probability&67.95&18.36&13.69\\
+RPIPred W2&probability&12.04&26.55&61.40\\
+lncrnaPI W1&probability&86.68&5.51&7.81\\
+\quad same&raw log-odds&95.27&3.95&0.79\\
+lncrnaPI W2&probability&34.45&49.38&16.16\\
+\quad same&raw log-odds&54.64&40.79&4.57\\
+lncrnaPI W3&probability&41.57&38.23&20.20\\
+\quad same&raw log-odds&50.54&36.75&12.71\\
+SeqMG-RPI&probability&87.74&11.39&0.87\\
+\quad same&logit&87.73&11.40&0.87\\
+ProRB&kcal/mol&77.71&22.19&0.10\\\bottomrule
+\end{tabular}\par
+{\footnotesize F3 receipt-derived fallback. ZHMolGraph arms and IPMiner use decompositions of mean score matrices (five folds and five seeds); SeqMG-RPI is one fold. Rounded shares may not sum exactly to 100.}
+}
+\end{center}
+
+Blue = RT, amber = RNA, teal = pair residual. Each bar totals 100\% of variation on its own named scale. A single RT or RNA main effect exceeds 50\% in 14 of 18 readings (nine of 13 primary readings). Four primary exceptions are ZHMolGraph RPI7317 recovered and RPIPred W2 (pair-residual majority), and lncrnaPI W2/W3 probabilities (no single majority). Hence do not say all methods are additive or ignore the partner. The grouped alternate-scale rows are not independent models. IPMiner's adopted estimator is decomposition of the five-seed mean matrix, not the superseded mean of shares.
+
+\subsection{What is a logit, and why does scale matter?}
+For binary classification, $p=1/(1+\exp(-z))$ maps a logit $z$ to probability. The map is strictly increasing: it preserves order but changes numerical distances (for example $z=0,2,4$ gives $p=0.5,0.881,0.982$). Nonlinear transformations can produce a residual even when the original matrix is additive. They can also change the magnitude of an existing residual. The same lncrnaPI W1 predictions have 7.81\% pair share as probability and 0.79\% as raw log-odds, but identical candidate ranks. Use this visible F3 example rather than confusing the distinct ZHMolGraph shipped/recovered variants with a change of scale. The separate transformation diagnostic in the source chapter gives 59.6\% probability versus 6.7\% logit for one ZHMolGraph arm.
+
+\textbf{Short script.}
+\begin{quote}
+Across 18 numerical readings, a single protein or RNA main effect accounted for more than half of score variation in 14. There were exceptions, and alternative scales are not independent models. Here the same lncrnaPI predictions show a pair-residual share of about 7.8 percent on the probability scale versus 0.8 percent on the raw log-odds scale, even though the rankings are identical. This motivated a ranking-based evaluation.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+The bars describe variation in the predicted scores, not attention weights or biological importance. A large pair residual does not establish correct partner recognition, and its magnitude depends on the numerical scale. Therefore we needed to investigate whether the actual candidate preferences recover native associations.
+\end{quote}
+
+\section{Study I: I-5 --- native RNA retrieval}
+\textbf{Question.} Do the preferences recover the nominated genomic RNA for each RT?
+
+For each RT, rank all six RNAs in the favourable score direction (for predicted free energy, lower rather than higher is favourable). Recall@1 measures how often the nominated RNA ranks first:
+\[
+\mathrm{Recall@1}=\frac16\sum_{i=1}^{6}\mathbf{1}[\mathrm{rank}_i(R_i)=1].
+\]
+The indicator is one if the native RNA is first and zero otherwise. If three of six native RNAs are first, Recall@1 is 0.5. Mean reciprocal rank additionally rewards second place by $1/2$, third by $1/3$, and so on:
+\[
+\mathrm{MRR}=\frac16\sum_i\frac1{\mathrm{rank}_i(R_i)}.
+\]
+MRR can remain in backup; Recall@1 is sufficient for the main slide.
+
+\subsection{Why an exactly additive model scores one sixth}
+If $e_{ij}=0$, the grand mean and RT term are constant within a row, so RNA effects alone determine the ranking. Assuming a strict common ranking, all proteins choose the same RNA first. Each RNA belongs to exactly one native diagonal in this panel, so one association must be retrieved even without an RT-dependent preference.
+\[
+\boxed{\mathrm{Recall@1}_{\rm additive}=1/6,\qquad
+\mathrm{MRR}_{\rm additive}=\frac16\sum_{k=1}^6\frac1k=0.4083.}
+\]
+This is an exact reference for the balanced common-ranking design, not a simulated distribution, confidence band or proof of additivity for any matrix scoring 1/6. Uniform random choice has the same expected Recall@1, but the algebraic argument is different.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Illustrative ranks&R1&R2&R3&R4&R5&R6\\\midrule
+RT1&\underline{3}&4&\textbf{1}&6&2&5\\
+RT2&3&\underline{4}&\textbf{1}&6&2&5\\
+RT3&3&4&\underline{\textbf{1}}&6&2&5\\
+RT4&3&4&\textbf{1}&\underline{6}&2&5\\
+RT5&3&4&\textbf{1}&6&\underline{2}&5\\
+RT6&3&4&\textbf{1}&6&2&\underline{5}\\\bottomrule
+\end{tabular}\par
+{\footnotesize Teaching example only: every row prefers R3, so RT3 alone retrieves its nominated RNA first.}
+\end{center}
+
+\subsection{F4: how to explain the observed retrieval}
+\begin{center}
+\IfFileExists{DL_PRESENTATION_FIGURES_2026_12_02/F4_recall_at_1_thirteen_views.pdf}{%
+\includegraphics[width=\linewidth]{DL_PRESENTATION_FIGURES_2026_12_02/F4_recall_at_1_thirteen_views.pdf}%
+}{%
+\resizebox{.94\linewidth}{!}{%
+\begin{tikzpicture}[x=1.05cm,y=.34cm,every node/.style={font=\scriptsize}]
+\draw[gray!50] (0,0)--(6,0);
+\foreach \i in {0,...,6}{\node[below] at (\i,0) {\i/6};\draw[gray!20] (\i,.1)--(\i,14);}
+\draw[red!75!black,thick] (1,.1)--(1,14);
+\foreach \y/\k/\name in {13/3/lncrnaPI W3,12/2/RPIPred W2,11/2/ZHMolGraph NPInter2 recovered,10/1/CORAL,9/1/IPMiner,8/1/ProRB,7/1/RPIPred W1,6/1/SeqMG-RPI,5/1/ZHMolGraph NPInter2 shipped,4/1/lncrnaPI W1,3/1/lncrnaPI W2,2/0/ZHMolGraph RPI7317 recovered,1/0/ZHMolGraph RPI7317 shipped}{
+\node[anchor=east] at (-.2,\y) {\name};
+\fill[blue!55!black] (\k,\y) circle (2.6pt);
+}
+\node[anchor=west,text=red!75!black] at (1.1,14.3) {Additive reference};
+\node[anchor=west] at (0,-1.4) {Native RNAs ranked first out of six};
+\end{tikzpicture}}\par
+{\footnotesize Reconstructed F4 using the supplied retrieval receipt.}
+}
+\end{center}
+
+Point to the reference at 1/6. Eight configurations retrieve one, two retrieve none, two retrieve two, and one retrieves three native RNAs. Seven of 13 configurations assign the same first-ranked RNA to every RT. This last observation more directly demonstrates a persistent preference than merely attaining the reference. The five alternative scales are not plotted twice because strictly monotonic re-expression preserves ranks when preference direction is respected. Recall@1 is coarse here: each query changes it by 1/6. Above-reference retrieval is descriptive, not automatically robust evidence; zero means no nominated RNA ranked first, not that the pairs are inactive.
+
+\textbf{Short script.}
+\begin{quote}
+We ranked the six RNAs for each RT and measured how often the naturally associated RNA came first. A model with the same RNA ranking for every RT still retrieves one of the six native pairs, giving an exact additive reference of one sixth. Eight of 13 configurations reached exactly this value, two fell below and three exceeded it. Seven chose the same top RNA for every RT. The best retrieved three native RNAs, but this is limited evidence on a small panel with multiple configurations.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+The important point is not whether retrieval is above zero. Even a non-specific common ranking gets one pair right. We therefore compared each model with the reference expected without RT-dependent ranking. Much of the observed retrieval can be explained by general molecule preferences, rather than reliable partner discrimination. These are native genomic labels, not functional activity labels.
+\end{quote}
+
+\section{Study I: I-6 --- complete assignments (optional backup)}
+\textbf{Why another control?} Recall@1 evaluates each RT separately and can be affected by generally favoured RNAs. Instead compare complete one-to-one arrangements that use every RT and RNA once.
+\[
+T(\pi)=\sum_{i=1}^{6}M_{i,\pi(i)},\qquad 6!=720.
+\]
+A permutation $\pi$ specifies one arrangement. Substitution of the decomposition gives
+\[
+T(\pi)=6\mu+\sum_i r_i+\sum_j c_j+\sum_i e_{i,\pi(i)}.
+\]
+The first three terms are the same for every assignment, so additive molecule effects cancel when totals are compared. In a teaching matrix with rows $(2,8,5)$, $(3,9,6)$ and $(1,7,4)$, the diagonal sums to 15 and swapping the first two assignments also gives 15. The one-to-one constraint is a statistical diagnostic, not a biological assumption of exclusive compatibility. Nonlinear transformations can still change assignment totals and ranks.
+
+No view ranked the genomic assignment first. The best individual view (lncrnaPI W3) ranks it 8/720 on probability scale and 29/720 on raw scale. A rank is not itself a $p$-value. Selecting the best result among multiple views can make an apparent result look stronger than it is. Apply each of the 720 common RNA-label permutations to all 13 primary views and record the best rank across the views. This reproduces the selection process while preserving dependence between configurations. In 96 cases a rank at least as favourable as eight was obtained:
+\[
+p_{\rm selection-aware}=\frac{96}{720}=0.1333.
+\]
+This is an exact enumeration under the RNA-label exchangeability assumption, not a posterior probability that the model is incorrect. It does not provide compelling evidence of a preferred complete genomic assignment at conventional thresholds.
+
+\textbf{Backup script.}
+\begin{quote}
+We compared all 720 one-to-one assignments because each uses every protein and RNA once, cancelling their additive main effects. None ranked the genomic assignment first. The best rank was eight, but after accounting for selecting among 13 configurations, 96 of 720 relabellings gave an equally or more favourable best rank. Thus the apparent best result was not compelling under this control.
+\end{quote}
+If skipping this slide, mention the conclusion in one sentence after F4, and retain the full explanation here.
+
+\subsection{Other diagnostics for defence}
+Partner-swap representation checks found separate encodings in IPMiner, SeqMG-RPI, RPIPred and ZHMolGraph were partner-invariant by architecture or at the checked precision; pair dependence can enter downstream. For ZHMolGraph, median cross-checkpoint rank correlation was higher for RT marginals (0.60--0.87) than pair residuals (0.02--0.22). This cautions against picking one favourable checkpoint. Padding audits found attention on padded positions in specific RPIPred W1 and ProRB implementations; this does not establish a causal explanation of the rankings. Rank reversals test changes in RNA ordering across RTs and complement variance decomposition, but reversals alone do not imply correct recognition. These are useful future diagnostics, not separate core slides.
+
+\textbf{Study I conclusion and transition.}
+\begin{quote}
+We did not establish robust native partner recovery on our panel. Many scores were dominated by molecular main effects, and apparent retrieval could be reproduced by a simple non-specific ranking. This does not show that the methods fail at their original tasks. It gives us a set of controls for future modelling. Because unmeasured alternative combinations also cannot be labelled functionally inactive, we explored a different learning objective based on observed genomic associations.
+\end{quote}
+
+% Study II follows below.
