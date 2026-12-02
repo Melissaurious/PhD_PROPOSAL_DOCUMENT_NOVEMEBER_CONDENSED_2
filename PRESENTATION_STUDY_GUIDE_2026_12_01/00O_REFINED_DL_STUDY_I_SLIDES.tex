@@ -1,6 +1,78 @@
 \chapter*{Refined deep learning Study I slides: model scores and partner preference}
 \addcontentsline{toc}{chapter}{Refined DL Study I slides}
 
+\section*{Preferred integrated speaking script: Study I (read this first)}
+This is the recommended oral sequence, matching I-1--I-6 in the detailed DL rehearsal. The earlier slides below remain available for visuals and alternative explanations. The scripts here deliberately explain the equations while pointing to the data, not as detached mathematical definitions. Combine I-1/I-2 or I-3/I-4 if needed.
+
+\subsection*{I-1 and I-2: panel and predictors}
+\textbf{Show:} F1a/F1b diversity plots, six-by-six panel schematic and three output categories. Do not project the full method inventory unless asked.
+\begin{quote}
+We first wanted to know whether existing protein--RNA prediction methods could provide useful information about retron partner preference. We selected six divergent systems, whose RTs share approximately 28 to 36 percent aligned identity. The RNA sequence comparison also showed no significant positive similarity beyond composition-matched expectations. Rather than only evaluate the six naturally associated combinations, we scored every RT against every RNA. This gives us 36 combinations and allows us to systematically exchange one molecule while keeping the other fixed.
+
+The methods were developed for different tasks: interaction classification, binding-affinity prediction, or positional contact and interface prediction. Seven methods provided scalar scores, with different configurations giving 13 distinct ranking views and 18 numerical readings. We kept the scores on their own scales rather than averaging different quantities. The native pairs are nominated genomic associations, while the 30 alternatives are not verified inactive. Therefore we cannot calculate functional classification accuracy. Instead, we ask two questions: what drives the model's scores, and whether its preferences recover the naturally associated partners.
+\end{quote}
+\textbf{Point to:} One row = one RT with all RNAs; one column = one RNA with all RTs. The two positional predictors do not enter the scalar analysis. Higher classifier scores and lower predicted free energies are favourable.
+
+\subsection*{I-3: separate persistent molecule preferences from pair-dependent deviations}
+\textbf{Show:} F2 CORAL logit matrix with margins and
+\[
+M_{ij}=\mu+r_i+c_j+e_{ij}.
+\]
+\begin{quote}
+A model can receive two molecules yet consistently give high scores to one RNA regardless of the RT. We therefore decomposed every score into four terms. M sub i j is the actual model score for RT i and RNA j. Mu is the mean of all 36 predictions. The RT term r i measures whether this protein tends to score high or low across all six RNAs; the RNA term c j measures the corresponding tendency of an RNA across all six RTs. These terms are obtained by subtracting the grand mean from the row or column mean. Finally e i j is what remains after subtracting these three terms from the observed score.
+
+In this CORAL example, Tsp1 RNA has a positive RNA effect of 4.68, whereas Cxx1 RNA has a negative effect of minus 4.62. In fact, Tsp1 is preferred by every RT. The outline marks the native combinations, and only the Tsp1 RT retrieves its native RNA first. This is a clear example of a general RNA preference. We next wanted to quantify how much of the variation in the entire matrix is associated with each of these components, and whether the same pattern occurs in other methods.
+\end{quote}
+\textbf{Private calculation:} Kva2--Tsp1 score 4.54; additive expectation $-2.556-0.12+4.68\simeq2.00$; residual $\simeq2.54$. The positive residual is above the additive expectation, not proof of recognition or activity. Every complete matrix admits the decomposition; exact additivity is the special case where all residuals vanish.
+
+\subsection*{I-4: variance attribution and the scale problem}
+\textbf{Show:} F3 stacked bars across 18 readings, with this equation only if readable:
+\[
+SS_{\rm RT}=6\sum_i r_i^2,\quad
+SS_{\rm RNA}=6\sum_j c_j^2,\quad
+SS_{\rm pair}=\sum_{ij}e_{ij}^2.
+\qquad
+\%\text{ component}=100\,\frac{SS_{\rm component}}{SS_{\rm total}}.
+\]
+\begin{quote}
+The decomposition gives us effects for individual molecules and individual combinations, but we wanted one quantitative summary for each model. We calculated how much the scores vary around their overall mean. To measure the size of each component, we square its deviations and sum them. Squaring prevents positive and negative deviations from cancelling. The factor of six in the RT and RNA terms accounts for the fact that each molecule occurs in six combinations. Because this is a balanced factorial design, the three sums of squares add up to the total score variation. Dividing each by the total gives the percentages in these bars.
+
+Blue shows the RT-wide component, amber the RNA-wide component and teal the pair-dependent residual. For CORAL on the logit scale, approximately 83 percent is associated with RNA-wide tendencies, 11 percent with RT-wide tendencies and 6 percent with the residual. This is consistent with what we just saw in the matrix. Across the inventory, 14 of the 18 numerical readings have one molecular main effect accounting for more than half of the variation. There are exceptions. In particular, a large residual tells us that the matrix is not well described by additive molecule effects, but not that its preferences are biologically correct.
+
+There is also an important scale problem. Some classifiers provide both a raw logit and a probability. Converting between these changes numerical distances between scores, but not their order. Here, the same lncrnaPI W1 predictions attribute 7.81 percent of variation to the pair residual on the probability scale and only 0.79 percent on the raw log-odds scale. These are not two different models or two different biological results. So we cannot interpret variance percentages as intrinsic measures of molecular recognition. We next used rankings, which are preserved by this monotonic transformation, to ask whether the actual preferences identify the native RNA.
+\end{quote}
+\textbf{What to point at, in order:} CORAL logit row; the 14/18 summary; lncrnaPI W1 paired rows. Do not read all 18 bars aloud. Nine of 13 primary readings have a single main-effect majority. Alternative scales are not independent experiments. The two pair-majority primary readings are ZHMolGraph RPI7317 recovered and RPIPred W2. The ZHMolGraph 59.6 to 6.7 percent comparison is a separate same-score transformation diagnostic, not the shipped versus recovered arms.
+\par\textbf{Understand:} The total is $\sum_{ij}(M_{ij}-\mu)^2$. These are descriptive unadjusted SS shares (5, 5 and 25 degrees of freedom), not model weights, accuracy, experimental variance or an inferential ANOVA. A noisy matrix can have a large residual. The sigmoid $p=1/(1+\exp(-z))$ maps logits to probabilities. For logits 0, 2, 4, the probability values are 0.500, 0.881, 0.982: equal logit gaps become unequal probability gaps. Rankings are unchanged. No need to project the sigmoid unless asked.
+
+\subsection*{I-5: native retrieval and the exact additive reference}
+\textbf{Show:} F4 and the common-ranking toy matrix in Part IV.
+\[
+\mathrm{Recall@1}=\frac16\sum_{i=1}^{6}\mathbf1[\operatorname{rank}_i(R_i)=1].
+\]
+\begin{quote}
+Now we ask whether the model's preferences correspond to the genomic pairs. For each RT we rank the six RNAs in the favourable score direction. The indicator in this equation is one if its own RNA ranks first and zero otherwise. We average across six RTs, so every correct first-ranked native RNA contributes one sixth.
+
+But even a model with no RT-dependent RNA ranking can get one pair right. If every RT has the same strict ranking of RNAs, the same RNA is always first. Since each RNA occurs once on the native diagonal, exactly one of the six RTs will retrieve its own RNA. Thus one sixth is our exact additive reference, not a simulated threshold.
+
+The red line marks that reference. Eight of the 13 ranking configurations fall exactly on it, two fall below and three above. Seven configurations choose the same first-ranked RNA for every RT, directly demonstrating a persistent RNA preference. The best retrieves three of six native RNAs. On this small panel, a result above the line alone is not evidence of robust recognition, and the alternatives may still be functionally productive.
+\end{quote}
+\textbf{Backup:} MRR averages reciprocal native rank, rewarding second and third places as well. A strict common ranking gives $H_6/6=0.4083$. The reference is deterministic for strict common ranking, not a confidence interval. A matrix can match Recall@1 without being additive. Monotonic scale changes preserve the ranking if direction is respected.
+
+\subsection*{I-6: optional complete-assignment control and transition}
+\[
+T(\pi)=\sum_i M_{i,\pi(i)},\qquad 6!=720.
+\]
+\begin{quote}
+As a final complementary control, we compared all 720 one-to-one assignments. Each assignment uses every RT and every RNA once, so their additive main effects cancel when totals are compared. None of the configurations ranked the native assignment first. The best ranked it eighth, but we also accounted for having examined 13 configurations. Under a common RNA-label relabelling, 96 of 720 assignments achieved an equally or more favourable best rank, giving a selection-aware p-value of 0.133. This is not compelling evidence that the complete native assignment is preferred.
+\end{quote}
+\textbf{Understand:} For affinity lower total is preferred. One-to-one matching is a statistical device, not biological exclusivity. Nonlinear scale changes can change summed assignment ranks. The permutation test assumes exchangeability of RNA labels under its null; rank eight alone is not a p-value.
+
+\textbf{Study I conclusion (say even if I-6 is in backup):}
+\begin{quote}
+The value of this study is that we developed a way to interrogate model behaviour before interpreting scores as molecular recognition. We found that many predictions were dominated by individual molecule tendencies, and the native retrieval results were not consistently stronger than simple preferences. These diagnostics can be reused for future models. Since generic interaction labels also differ from our target and unmeasured alternatives cannot be treated as functional negatives, we explored a different learning objective in Study II.
+\end{quote}
+\section*{Earlier slide material and additional rehearsal notes}
+
 \section*{DL-1 (CORE): Do existing interaction models answer the retron question?}
 \textbf{Title:} Protein--RNA predictors learn different outputs, none measuring RT-DNA production.
 
