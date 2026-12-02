@@ -5,7 +5,9 @@
 \section*{FINAL BUILD ORDER -- RT characterization (use this first)}
 The biological narrative is: known features $\rightarrow$ measurement framework $\rightarrow$ catalytic conservation $\rightarrow$ motif conservation $\rightarrow$ whole-protein architecture $\rightarrow$ cross-family synthesis $\rightarrow$ complementary structural evidence. Do not show the complete FigC matrix before the domain investigation. Use five sequence-characterization slides followed by the structural recovery slide; phylogeny is optional. The earlier notes below and Part IV are for defence, not additional required slides.
 
-\subsection*{RT-1. Molecular features of reverse transcriptases and retron RTs}
+\subsection*{RT-1. Which molecular features could distinguish retron RTs?}
+\textbf{Why this investigation?} The biological objective is not to rediscover that retrons contain a polymerase. It is to assess which features are conserved and which provide additional evidence of retron identity or molecular diversity. Distinguish general RT machinery, retron-associated sequence landmarks, and full-protein architecture.
+\par\medskip
 \textbf{Put on slide:} The historical sequence schematic below and this feature table, or your existing annotated literature figure. Use a crop of the published fusion architectures (\texttt{MESTRE\_tree\_and\_retron\_operons.png}) if legible. Do not add results to this introduction.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}\toprule
@@ -18,9 +20,12 @@ Three-dimensional fold & Organization of the RT and accessory regions\\\bottomru
 \end{tabularx}
 \end{center}
 \textbf{Say:} Before characterizing our collection, I wanted to establish which molecular features have been described for reverse transcriptases. Some, such as the catalytic machinery and conserved RT regions, are shared across RT families. Others, such as regions X and Y and particular accessory-domain fusions, have been associated with retrons. We wanted to investigate how conserved these features are across our collection and whether they distinguish retron RTs from other bacterial RTs.
+\par\textbf{How to interpret and connect the result:} These published descriptions define the features to measure, rather than validated annotations of every candidate.
 \par\textbf{Understand:} Historical RT0--RT7 are alignment landmarks, not eight independent folded domains or fully mapped intervals in our resource. X/Y functions are literature observations in particular systems, not measured here.
 
-\subsection*{RT-2. A common molecular coordinate system and the RT catalytic framework}
+\subsection*{RT-2. Comparing homologous residues across divergent RT sequences}
+\textbf{Why this investigation?} Why use a profile HMM rather than search for a catalytic string? Sequence positions shift with insertions, deletions and terminal extensions. A profile built from homologous RT sequences represents conserved alignment columns and their residue preferences. HMMER aligns each protein to that model, so state 154 refers to the same model column even when the original residue numbers differ. A match state is an alignment coordinate, not a fixed physical coordinate or a guarantee of correct structural correspondence.
+\par\medskip
 \textbf{Put on slide:} Use the following teaching diagram and small results table. Add the FA2c core-conservation panel only if legible; the two tables and diagram are sufficient on their own. Move the full cohort table to backup if crowded.
 \begin{center}
 \resizebox{.88\linewidth}{!}{%
@@ -54,9 +59,12 @@ All three expected catalytic Asp residues intact &61,824/62,209 (99.38\%)\\\bott
 {\footnotesize Source: compact cohort table and uncondensed catalytic conservation result; the catalytic denominator is not the accepted-core cohort. Optional figure: \texttt{figures\_task\_a/FA2c\_rt\_core.pdf}.\par}
 \textbf{Say:} To compare these features across diverse protein sequences, we needed a common coordinate system. We aligned proteins to the Pfam RVT\_1 profile using HMMER. This profile describes a conserved RT sequence family, and its match states allow us to compare corresponding residues even when proteins have different lengths or insertions. Not all retron-labelled anchors are RTs: we separated proteins with accepted RT evidence, uncertain candidates, integrity problems and accessory enzymes. We then measured conservation of the expected catalytic residues at their homologous positions. In the jointly assessable population, more than 99 percent retained all three expected aspartates. This strongly supports the conserved RT machinery, but it does not distinguish retrons from other RTs.
 \par\textbf{Bridge:} Having established a way to measure homologous positions, we asked whether the reported retron-associated motifs are conserved.
+\par\textbf{How to interpret and connect the result:} A strongly conserved catalytic framework is expected across RT families. This is an internal positive check, not an independent validation of an HMM-selected cohort or of catalytic activity.
 \par\textbf{Understand:} The profile is an alignment instrument, not the entire experimentally defined RT domain. Its match-state coordinates must not be interpreted as actual sequence residue indices. The final figure's D at state 74 is a non-catalytic conserved control; states 154 and 155 are the DD pair. Do not call the three displayed control rows the three catalytic aspartates. The 78,292 full register differs from 78,287 canonical.
 
-\subsection*{RT-3. Conservation of retron-associated motifs: literal sequence versus homologous position}
+\subsection*{RT-3. Why trace homologous positions instead of relying on literal motifs?}
+\textbf{Why this investigation?} A literal motif search and a position-aware readout answer different biological questions. The first asks whether an exact amino-acid pattern is present in the searched sequence; the second asks which amino acid occupies a homologous alignment position. A pattern may disappear because one flanking residue changes, or appear coincidentally elsewhere. Tracing the RVT\_1 state allows us to distinguish a retained histidine, a substitution at that position and a position that cannot be assessed. It is not a more permissive definition of the entire motif: the full sequence pattern and the anchor are deliberately separate features.
+\par\medskip
 \textbf{Put on slide:} Use this schematic and the paired Region X table. Save all cross-family comparison values and the complete matrix for RT-5.
 \begin{center}
 \begin{tabular}{@{}lccccc l@{}}
@@ -77,9 +85,12 @@ Difference &26.49 percentage points\\\bottomrule
 \textbf{Small note on slide:} Region Y: literal VTG and mapped states 200--202; the mapped region is frequently unassessable.
 \par\textbf{Say:} Region X has been described by the NAxxH pattern. But in a diverse protein population, the surrounding amino acids can change while a particular homologous residue remains conserved. So we compared two ways of measuring the same feature: searching for the literal motif and checking whether the corresponding profile position contains histidine. On the same 65,924 measurable proteins, the complete motif occurs in about 69 percent, whereas the homologous histidine occurs in 95 percent. This tells us that a literal motif search can miss a conserved molecular position. We also tested the literal VTG pattern of Region Y and its mapped positions, although alignment coverage and reliability limit the latter. We will assess whether these features are retron-specific in the final comparison.
 \par\textbf{Bridge:} Motifs describe short sequence features; we next looked at the architecture of the complete protein.
+\par\textbf{How to interpret and connect the result:} The paired measurement is important because both methods were applied to the same measurable proteins. When both definitions detected the feature, they referred to the same residue in 96.76\% of cases. Thus the difference is not simply comparing unrelated positions. The appropriate conclusion is that position-aware measurement preserves information lost by the literal motif, not that all 95.18\% carry an intact Region X or are functionally active.
 \par\textbf{Understand:} The paired difference is not a sensitivity/specificity estimate. 18,945 anchor-only vs 1,482 string-only; when both hit, the location agrees in 96.76\%. Use exact protein denominators here, not the group denominators in FigC.
 
-\subsection*{RT-4. Full-protein architecture and accessory-domain annotation}
+\subsection*{RT-4. Do published accessory-domain architectures transfer across retron diversity?}
+\textbf{Why this investigation?} A short motif describes a few residues; a domain fusion describes the architecture of an entire polypeptide. The RT profile may omit genuine portions of the RT fold, and a fusion can lie beyond that profile. Therefore use the full chain and distinguish a detectable domain hit, an unannotated extension and evidence for a separately folded accessory module. A domain could be useful for classifying a subset of retrons even if not universal.
+\par\medskip
 \textbf{Put on slide:} Distinguish a literature-defined fusion from a domain-profile detection. Use the table and conceptual diagram. This is a quantitative observation about two terminal extensions, not a claim that those domains are absent.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.28\linewidth}XX@{}}\toprule
@@ -109,9 +120,12 @@ Type XII & TIR-related & Same-chain hits do not establish fold separation\\\bott
 {\footnotesize Conceptual interpretations, not observed sequence coordinates.\par}
 \textbf{Say:} Some published retron types contain an accessory domain fused to the RT. We therefore examined full protein sequences rather than only the RT-profile interval. We searched the reported domains and also the complete Pfam-A library of 21,979 profiles. Interestingly, two expected architectures, TOPRIM and DUF3800, were rarely recovered by their curated domain profiles, even though the proteins retain long C-terminal extensions. The median extensions were 226 and 329 amino acids, respectively. Other domain hits occur in only subsets of the expected proteins, and a hit does not necessarily establish a separate folded domain. So we distinguish failure to annotate a domain from biological absence of that domain.
 \par\textbf{Bridge:} We now have several types of molecular evidence. The final question is whether they actually distinguish retrons from other bacterial RT families.
+\par\textbf{How to interpret and connect the result:} The 226 and 329 aa extensions are evidence of sequence beyond the profile, not direct measurements of TOPRIM or DUF3800 domain length. The broad Pfam search tests whether other known profiles explain these extensions; a negative at the curated threshold does not exclude remote homology.
 \par\textbf{Understand:} Six targeted profiles cover four nominated domain families (Trypsin/Trypsin\_2 and TIR/TIR\_2 are related profile alternatives). The historical search had C-terminal emphasis; it does not resolve all possible fusions. A domain hit at a curated threshold is a computational detection. The compact thesis describes PF22561 as an additional computational candidate, not a known functional effector; omit from the main slide.
 
-\subsection*{RT-5. Integrated sequence evidence: which features discriminate retron RTs?}
+\subsection*{RT-5. From conservation to discrimination: comparing bacterial RT families}
+\textbf{Why this investigation?} Conservation and discrimination are different: a residue may be nearly invariant among retrons but equally common among other RTs. This is why the earlier within-population analyses must be followed by a cross-family comparison. Reducing redundancy limits repeated copies from dominating the counts, but does not establish independent evolutionary lineages. The comparison of full chains and core extracts must remain separate.
+\par\medskip
 \textbf{Put on slide:} The full FigC matrix, as large as possible. No additional dense table on the same slide. Use four numbered pointers or successive highlights: controls, Region X, Region Y, fused domains. The figure is the culmination of RT-2, RT-3 and RT-4, not another unrelated experiment.
 \begin{center}
 \includegraphics[width=.95\linewidth]{figures_task_a/FigC_feature_matrix.pdf}
@@ -142,10 +156,13 @@ Region Y & VTG 82/177 retron, 3/7 group II; mapped 35/94 retron & Limited discri
 Fused profiles & Trypsin 4/198, Trypsin\_2 3/198, TIR/TIR\_2 each 1/198; 0/21 full-length comparator & Rare detections; insufficient full-length comparator; profiles may overlap and are not additive domain counts\\\bottomrule
 \end{tabularx}
 \end{center}
+\par\textbf{How to interpret and connect the result:} The literal motif may discriminate better in the sampled full-length comparison while having lower coverage of retrons. For rare domains, zero comparator detections are expected even if both populations have the same low detection rate. The matrix is a synthesis of measured features, not a trained classifier or an exhaustive test of all bacterial RTs.
 \textbf{Understand:} Do not infer TOPRIM/DUF3800 biological absence from 0/198 profile detections. At a true frequency of 4/198 the probability of zero hits in 21 independent units is about 65\%, and for 1/198 about 90\%: the observed zeros are unsurprising. These are illustrative matched-frequency probabilities, not proof of identity or independence. A 30\%-identity redundancy group is not necessarily a lineage. The matrix compares reference units, not all 78,287 proteins or all 501,561 RTs.
 \par\textbf{Bottom line for slide:} No single measured sequence feature provides a reliable universal retron discriminator.
 
-\subsection*{RT-6. Can structural similarity recover divergent RT candidates?}
+\subsection*{RT-6. Can structural evidence recover candidates missed by sequence profiles?}
+\textbf{Why this investigation?} If an RT is sufficiently divergent, its sequence may no longer pass a profile threshold even though it retains a similar fold. We test this alternative explanation using predicted structures against experimentally characterized references, separating general RT-like fold recovery from retron-favoured matching. A short matching fragment must not be counted as a whole-fold match.
+\par\medskip
 \textbf{Put on slide:} The fragment example in Part IV (46 vs 311 residues; TM-scores 0.96 and 0.15), corrected equation and table.
 \[
 S=\min(\mathrm{TM}_{q},\mathrm{TM}_{r})
@@ -162,6 +179,7 @@ Partial profile alignment &94&11.7\%&4.3\%\\\bottomrule
 {\footnotesize ESMFold predictions, Foldseek and structural comparison; tested 30\%-identity redundancy groups, not entire cohorts. Length-ratio-matched unrelated-fold control: 0/42,904 comparisons passed.\par}
 \textbf{Bottom line:} Structural information recovers evidence for some sequence-profile misses.
 \par\textbf{Say:} For candidates not accepted by the sequence profile, we predicted structures and compared them against characterized RT folds, including non-retron RTs. A short fragment could initially appear to match a much larger reference very well. Requiring both normalizations corrected this, together with a length-ratio-matched negative control. Nearly half of weak-profile groups recovered an RT-like fold, and about a third of the intact-catalytic-pair groups did. A smaller fraction favoured a retron reference. This adds evidence for candidate identity, not biochemical activity.
+\par\textbf{How to interpret and connect the result:} TM-score normalizes structural similarity by a reference length. In the 46 versus 311 residue example the smaller score is 0.15, so the match fails the two-sided 0.50 criterion. The unrelated-fold and non-RT-polymerase controls address different false-match explanations. The results apply to sampled redundancy groups; a retron-favoured structure is additional molecular evidence, not a functional identity assignment.
 \par\textbf{Understand:} The threshold is 0.50; retron preference additionally requires a reference margin. Non-RT polymerases are a separate near-miss control. Do not use the old one-sided recovery rates. A real structural superposition is optional; the existing fragment example and table are sufficient.
 
 \subsection*{RT-7. Optional evolutionary characterization}
