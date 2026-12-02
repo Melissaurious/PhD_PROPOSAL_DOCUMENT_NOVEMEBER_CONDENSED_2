@@ -1,0 +1,129 @@
+% Detailed companion to RESOURCE-1/2. No new predictions or analyses.
+\chapter{The molecular resource as a deliverable}
+\section{Why this belongs after Task C}
+At the beginning of the talk, the database slides explain how the input populations were obtained. At the end of Tasks A--C, the resource slides explain what has been built, what the investigations have taught us about the evidence, and what reusable data are available. This closes the characterization phase and introduces the modelling phase rather than repeating the mining workflow.
+
+The deliverable is a \emph{linked, evidence-graded, multi-representation candidate retron resource}. Quality means traceable sequence and locus identifiers, reproducible provenance, explicit eligibility and uncertainty, and a clear distinction between predictions, experimental evidence and missing data. Do not claim that all candidate systems or representations are independently validated, or that a public database has already been released.
+
+\section{RESOURCE-1: asset inventory and how to explain it}
+The earlier asset-table screenshot is a useful schema, but its counts and completed-annotation claims do not all agree with later audits. Remove complete RT0--RT7 and RNA segmentation claims, experimental-position and clustering rows. Keep protein/RNA embeddings, structural predictions and evidence-bearing sequence/context fields. Do not combine different releases.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X p{.26\linewidth}@{}}
+\toprule
+\textbf{Asset} & \textbf{Data representation} & \textbf{Coverage and status}\\\midrule
+Sequence and locus resource & RT amino-acid strings, oriented RNA sequences, coordinates, strand, nearby CDSs, prediction provenance & 78,287 retron-labelled proteins; 23,133 broad RNA sequences; 563,701 physical loci\\
+RT molecular annotations & RT profile coordinates; assessable catalytic/motif residues and candidate domains; eligibility flags & Feature-specific denominators; complete RT0--RT7 map unresolved\\
+ESM-C protein embeddings & 960-dimensional residue-level and pooled vectors & 29,192 exact RTs in earlier registered release; current total to verify\\
+AlphaFold 3 RT predictions & 3D atomic coordinates, confidence outputs; single/pair representations and distance distributions if retained & Approximately 30,000 jobs; earlier table says 32,962 jobs; unique successful predictions not reconciled\\
+RiNALMo RNA embeddings & 1,280-dimensional nucleotide-level and pooled representations in registered giga-v1 release & 16,458 in earlier manifest; 17,323 pooled in latest Task B chapter\\
+RNAfold structural predictions & Secondary structure/dot-bracket; free energy and ensemble/base-pair probabilities where available & 16,357 exact sequences with predictions in Task B; ensemble-file coverage to verify\\
+Comparative RNA structure & Family alignments and CM consensus structures; covariation evidence for tested families & 21-model library; four-family principal R-scape analysis\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize Source snapshots differ; these rows are not one fully populated paired dataset. Protein embedding coverage, AF3 completion and exact overlaps require producer verification. No functional or experimental structure claim is inferred from computational representation availability.\par}
+
+The earlier \href{https://github.com/Melissaurious/RETRON_PROJECT/blob/main/data/DATA_ASSETS.tsv}{DATA\_ASSETS.tsv registry} records a frozen ESM-C 300M cache for 29,192 exact RT sequences (8 shards) and a RiNALMo giga-v1 cache for 16,458 exact RNA sequences (5 shards), including pooled and token arrays and sequence-keyed manifests. Physical existence on Ibex was unverified in that registry snapshot. The prior screenshot's 32,823 RT embeddings and 17,325 ncRNAs may refer to different releases. The recent compact RNA chapter reports 17,323 pooled embeddings and 16,357 RNAfold predictions in the broad 23,133-sequence inventory, with 5,662 having neither. Do not assume the larger pooled count also has nucleotide-level vectors for every RNA. Older ESMFold collections can be reused for comparative analyses; deduplicate their file/chain/span variants before counting distinct proteins.
+
+\subsection{An embedding is a learned numerical representation}
+For an RT of length $L_P$, residue-level ESM-C 300M embeddings form a matrix $E_P\in\mathbb{R}^{L_P\times960}$ in the registered release. For an RNA of length $L_R$, the registered RiNALMo giga-v1 representation is $E_R\in\mathbb{R}^{L_R\times1280}$, after appropriate removal of special tokens. A pooled embedding compresses the sequence-level collection of vectors to one vector (verify the actual pooling procedure). Position-specific features may support local comparisons and position-aware models; pooled representations support simpler whole-molecule comparisons. Neither is a measured binding signature. The ESM-C resource is distinct from the ESM-2 encoder used in the Study II pilot.
+
+\subsection{AlphaFold 3: what the retained outputs mean}
+Say predicted 3D structures, not crystal structures. Crystal structures are experimentally determined by X-ray crystallography; experimental retron structures can also be obtained by cryo-EM. AF3 predicts coordinates and confidence. The earlier table says embeddings were saved and the user reports retaining additional outputs, but exact completion and file coverage need auditing.
+
+The \href{https://github.com/google-deepmind/alphafold3/blob/main/docs/output.md}{official AlphaFold 3 output documentation} distinguishes standard and optional outputs. Local installations or releases may differ.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.26\linewidth}X@{}}\toprule
+Output & Meaning\\\midrule
+Model coordinates (mmCIF) & Predicted atomic positions, not experimental measurements\\
+pLDDT & Local predicted confidence (AF3 reports per atom; range 0--100)\\
+PAE & Predicted aligned error between tokens in angstroms; uncertainty in relative placement of regions\\
+pTM / ranking score & Predicted global fold confidence / model-ranking quantity; not a measured structural-alignment TM-score\\
+ipTM (where applicable) & Predicted interface confidence for multichain inputs, not binding affinity\\
+Single embeddings (optional) & Final network token features, normally 384 values per token\\
+Pair embeddings (optional) & Final network pair features, normally 128 values per token pair\\
+Distogram (optional) & Predicted distribution of distances; normally 64 distance bins per token pair\\\bottomrule
+\end{tabularx}
+\end{center}
+Standard output documentation includes per-seed/sample predictions and confidence files, with selected top-ranked output. Saving final single/pair features or distograms requires corresponding options. Do not claim that all intermediate network activations were retained. Ask BORG to inspect job commands, output directories, NPZ keys, shapes and sequence mapping; distinguish submitted jobs, completed jobs, seeds/samples and distinct inputs. Verify whether structures are isolated RTs or contain other molecules before claiming complex predictions. Input JSON, MSA or ranking metadata, if retained, are valuable provenance rather than experimentally verified annotations.
+
+\textbf{Safe slide wording:} Predicted RT structures with associated confidence information and additional retained model outputs; exact inventory under reconciliation.
+
+\subsection{RNA secondary-structure representations}
+RNAfold predicts structures for the supplied sequence. Dot-bracket notation uses matching parentheses for paired nucleotides and dots for unpaired nucleotides. If ensemble calculations were retained, a base-pair probability matrix records model-estimated probabilities across possible folds. This differs from a binary predicted structure, CM consensus or experimental evidence. Free energy and probability estimates depend on sequence extent and thermodynamic assumptions, and are not measured affinity or activity. Family consensus and covariation can nominate structural features but do not map every RNA's native architecture.
+
+\subsection{A visual alternative to the asset table}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,fill=blue!8,text width=6.1cm] (p) at (-3.6,2.8) {\textbf{RT}\\Amino-acid sequence};
+\node[draw,rounded corners,fill=orange!10,text width=6.1cm] (r) at (3.6,2.8) {\textbf{ncRNA}\\Oriented nucleotide sequence};
+\node[draw,rounded corners,text width=2.9cm,fill=blue!5] (pe) at (-5.3,.7) {ESM-C\\$L_P\times960$\\residue vectors};
+\node[draw,rounded corners,text width=2.9cm,fill=blue!5] (ps) at (-1.9,.7) {AlphaFold 3\\3D coordinates\\confidence / features};
+\node[draw,rounded corners,text width=2.9cm,fill=orange!5] (re) at (1.9,.7) {RiNALMo\\$L_R\times1280$\\nucleotide vectors};
+\node[draw,rounded corners,text width=2.9cm,fill=orange!5] (rs) at (5.3,.7) {RNAfold\\2D structure\\dot-bracket / ensemble};
+\foreach \x in {pe,ps}{\draw[->] (p.south)--(\x.north);}
+\foreach \x in {re,rs}{\draw[->] (r.south)--(\x.north);}
+\node[draw,rounded corners,fill=teal!9,text width=13.5cm] (c) at (0,-1.15) {Linked genomic context, family/feature annotations, evidence and uncertainty flags};
+\foreach \x in {pe,ps,re,rs}{\draw[->,gray] (\x.south)--(c.north);}
+\node[draw,rounded corners,fill=gray!7,text width=13.5cm] (m) at (0,-2.65) {Future controlled comparisons of molecular representations and functional assays};
+\draw[->,thick] (c)--(m);
+\end{tikzpicture}}
+\end{center}
+{\footnotesize Conceptual schema; no claim of complete representation overlap.\par}
+
+Replace the four middle blocks in the projected version with a confidence-coloured RT ribbon cartoon, optional PAE matrix, a small actual ESM-C embedding matrix, an RNAfold drawing and its matching dot-bracket string, and an actual or clearly illustrative RNA embedding matrix. Ask for a sequence-hash-matched RT--RNA example with all four representations and exact identifiers. Use a white background and large labels. A different reference structure may illustrate a representation but must not be attributed to the selected pair.
+
+\textbf{Short script.}
+\begin{quote}
+The characterization phase has produced a reusable molecular resource, not just a list of candidate genes. For the protein we retain sequence-level annotations, learned embeddings and predicted three-dimensional structures. For RNA we retain sequence representations, predicted secondary structures and family-level comparative evidence. These assets are linked to genomic context and explicit annotation uncertainty. This gives us the opportunity to compare sequence and structural representations in future modelling without recomputing everything from scratch.
+\end{quote}
+
+\textbf{Alternative script.}
+\begin{quote}
+One of the main outputs of this part of my PhD is a molecularly enriched retron resource. We have accumulated tens of thousands of protein structure prediction jobs and protein and RNA embeddings, as well as RNA secondary-structure predictions. The goal is to connect those representations to the same sequence and genomic identifiers. Once coverage and quality are reconciled, we can compare molecular features systematically and prioritize informative RT--RNA combinations.
+\end{quote}
+
+\section{RESOURCE-2: why independent characterization is difficult}
+The limitations are design constraints exposed by Tasks A--C, not a general apology for computational biology.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}\toprule
+Limitation & Scientific consequence and response\\\midrule
+Ascertainment circularity and shared references & Calling an RNA with a CM and then reusing that CM as validation is circular. Seek independent references and preserve prediction provenance.\\
+Predicted identities and candidate pair labels & System annotations can nominate accessory proteins; CM hits can be partial. Check each molecular identity and candidate association separately.\\
+Sparse experimental structures and biased coverage & Benchmark predicted geometry/confidence against characterized proteins; distinguish bound processed complexes from precursor states.\\
+Missing functional supervision & Genomic pairs are candidates, not measured active pairs. Untested alternatives are not functional negatives. Obtain product-specific outcomes.\\
+Heterogeneous RNA and RT extents & Incomplete CDSs, uncertain transcript ends, competing hits and noncanonical architectures affect modelling. Preserve alternatives and abstentions.\\
+Redundancy and shared evolutionary history & Exact molecules repeat; homologues remain dependent. Use question-specific units, sequence/lineage-aware splits and matched baselines.\\
+Missing or unequal modalities & Audit each representation's availability, eligibility and failures. Compare representations on the same eligible population.\\
+Historical evaluation exposure & Reusable embeddings do not turn previously explored sequences into a new independent benchmark. Track exposure and define prospective evaluations.\\\bottomrule
+\end{tabularx}
+\end{center}
+The four main representations are not four independent validations. All can inherit an incorrect input annotation and shared ancestry. Confidence helps prioritize candidates, not prove their molecular identity or activity.
+
+\subsection{Diversity and metagenomic expansion}
+The existing mining already extends beyond NCBI isolates: NCBI, GTDB, GEM and MGnify marine, soil and human-gut catalogues include metagenome-assembled genomes. Do not frame metagenomics as entirely future work. The opportunity is to recover greater environmental and phylogenetic diversity and underrepresented families. The database chapter illustrates sampling concentration: among the matched NCBI species subset, the ten most represented species contribute 66.21\% of detection records but an upper-bound 17.21\% of exact RT protein sequences. This is not a demonstration that metagenomic retron diversity is higher.
+
+Metagenomic assemblies can be fragmented; an RT can be partial, nearby RNA may fall outside the contig, gene calls and bins may be uncertain, taxonomy may be unresolved and overlapping catalogues may duplicate assemblies. MAG completeness/contamination, contig lengths and neighbourhood recovery need explicit checks. Sampling and quality vary across habitats. A missing RNA in a short contig is not biological absence. Broader sampling may include divergent candidates missed by existing reference models. Do not report unmeasured source-specific error rates.
+
+\textbf{Proposed next steps:} compare source-stratified exact-sequence and cluster yield, habitat/taxonomic coverage, annotation assessability, window completeness and representation missingness. Identify underrepresented molecular families, not merely named species. Expand quality-controlled metagenomic sampling only where it offers new diversity. Retain uncertain fragments for descriptive inventory but require explicit eligibility for full-length comparisons and functional assays.
+
+\textbf{Short script.}
+\begin{quote}
+The main challenge is not simply generating representations, but validating what the molecules represent. Much of our resource comes from traditional prediction methods, and using those same methods as validation would be circular. Experimental structural and functional measurements remain sparse, and incomplete boundaries and shared ancestry complicate comparisons. We already include metagenomic catalogues to extend beyond commonly studied isolates, but these introduce additional assembly and taxonomy challenges. The next stage is to use these diverse assets with explicit quality and evidence criteria, and obtain independent measurements where computation alone cannot resolve the biology.
+\end{quote}
+
+\section{How the resource supports future modelling}
+Compare the same eligible population under a predefined split: simple composition/family baselines, protein and RNA embeddings, predicted protein structure, RNA secondary structure, and combinations with or without genomic context. Use matched model capacity and training/evaluation conditions where possible; add one representation at a time to test incremental information. For genomic retrieval, family/context can predict without revealing recognition. For functional prediction, the endpoint must be independently measured RT-DNA. Comparing representations on different available populations can confound a modality effect with selection bias. These ablations are future work, not completed by Study I or II.
+
+\textbf{Transition to DL:}
+\begin{quote}
+These representations provide the substrate for future modelling, but the first question is how to evaluate a model meaningfully. Before combining all available features, we examined whether generic protein--RNA predictor scores capture pair-dependent information, and whether a conditional sequence model can recover native genomic correspondence without assigning untested combinations functional negative labels.
+\end{quote}
+
+\section{Targeted asset audit for the BORG handoff}
+Recover exact sequence-keyed manifests for every modality. Report model/version, input ID and length, output unit, dimensions, unique successful entries, canonical-population coverage, actual on-disk presence, formats, confidence and optional tensors, failures, modality overlap and evaluation exposure. For AF3 count distinct completed inputs separately from jobs/seeds/samples and inspect files rather than infer from expected flags. For RNAfold verify dot-bracket/MFE and ensemble matrices separately. Retrieve one verified multi-representation pair with actual figures and identifiers. For protein annotations report only assessable catalytic, motif and domain evidence; do not revive unresolved RT0--RT7 mapping or complete RNA segmentation.
+
+Recover existing assets, do not rerun predictions. Coverage may be omitted from the slide until reconciliation; approximate counts must carry their units and status. Current chapter and older registry counts are not a new storage audit.
