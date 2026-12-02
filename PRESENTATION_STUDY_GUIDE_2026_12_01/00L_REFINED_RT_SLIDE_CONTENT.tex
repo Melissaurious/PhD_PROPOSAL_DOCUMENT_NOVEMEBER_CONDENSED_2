@@ -73,7 +73,7 @@ Therefore we examined conservation of the published motifs and homologous amino-
 
 
 
-\subsection*{Key recovered example: the experimentally defined Eco2/Ec67 RT domain}
+\subsection*{Optional illustration: the experimentally defined Eco2/Ec67 RT domain}
 \begin{center}
 \resizebox{.92\linewidth}{!}{%
 \begin{tikzpicture}[x=.019cm,y=.75cm,every node/.style={font=\small}]
@@ -94,7 +94,7 @@ Therefore we examined conservation of the published motifs and homologous amino-
 \begin{quote}
 Before interpreting missing motifs, I asked how much of an experimentally defined retron RT is actually represented by our protein profile. In Eco2, the experimental RT domain extends from residue one to 368, whereas the profile covers 48 to 262, approximately 58 percent. The region with the highest observed RNA contact lies outside that profile envelope. This example demonstrates why the profile is a useful alignment instrument but not a complete molecular domain definition. It is one protein, cross-checked against three structural deposits, not a population-wide coverage estimate.
 \end{quote}
-Source: recovered A:C1 / FA-02, \texttt{region\_evidence\_v1.tsv}. Use this as the biological anchor for the core and motif experiments.
+Source: recovered A:C1 / FA-02, \texttt{region\_evidence\_v1.tsv}. Use only if useful for illustrating partial profile coverage; the accepted thesis results remain the main scientific narrative.
 
 \section*{RT-2 (CORE) -- Are historical retron signatures conserved across a divergent population?}
 \textbf{Slide title:} \emph{Homologous molecular positions can be conserved even when literal sequence motifs vary.}
@@ -146,22 +146,22 @@ The Y region gives us another important example. Its historically described moti
 \textbf{What we learned:} A published signature needs its position, prevalence and non-retron comparator to be interpreted. Functional effects of X/Y on particular retrons are biological motivation; the current large-scale analysis measured conservation, not RT--RNA binding or DNA production.
 
 
-\section*{RT-3 (OPTIONAL) -- Can a same-chain domain hit establish a separate fused domain?}
-\textbf{Slide title:} \emph{Protein architecture requires both domain evidence and structural boundaries.}
+\section*{RT-3 (OPTIONAL) -- Protein architecture and limitations of domain annotation}
+\textbf{Slide title:} \emph{Domain annotations do not necessarily resolve full protein architecture.}
 \begin{center}\small
-\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}X@{}}\toprule
-\textbf{Type XII TIR evidence} & \textbf{Result}\\\midrule
-Eligible proteins carrying TIR & 1,023/1,879 (54.4\%)\\
-Eligible lineage units carrying TIR & 17/144 (11.8\%)\\
-Accepted TIR carriers clearing fold-separation calibration & 106/625 (17.0\%)\\
-Accepted carriers starting inside RT-fold overhang & 519/625 (83.0\%)\\\bottomrule
+\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}\toprule
+\textbf{Observation} & \textbf{Interpretation}\\\midrule
+Same-chain RT and additional profile hits & Candidate fusion; a separate folded domain is not established by co-occurrence alone\\
+Long terminal extensions without a resolved domain & Additional sequence exists; molecular identity remains unresolved\\
+Different frequencies across sequence and redundancy units & Repeated homologues can dominate protein-level summaries\\
+\bottomrule
 \end{tabularx}
 \end{center}
 \textbf{Script.}
 \begin{quote}
-Finding two profile hits in the same chain does not necessarily demonstrate two independently folded domains. In the Type XII example, TIR evidence is much more frequent when counted per protein than per lineage. Moreover, only 17 percent of the accepted carriers cleared our fold-separation criterion. For the remaining 83 percent, profile coordinates cannot distinguish a fused effector from an extended RT fold. This is an unresolved architecture, not a claim of absent TIR.
+We also investigated the architecture of the full proteins, because the conserved RT profile does not necessarily cover all relevant regions. Some additional domains were detectable by profile searches, while other extensions remained unresolved. A profile hit on the same chain does not by itself establish a separate folded domain. This motivated the use of complementary structural evidence.
 \end{quote}
-\textbf{Evidence correction (2 December):} The historical 17.0\% value was incorrectly described as prevalence within a retron type. It is a clearance rate among 625 accepted TIR carriers. Source: S2 E1 claim decision matrix CL-06, as recovered in the BORG evidence package. Do not use the stale crosswalk reporting zero Type XII TIR calls.
+\textbf{Study note, not slide content:} The compact thesis and historical audit use conflicting interpretations of the 17\% fusion result. Omit that numerical claim from the talk for now; do not substitute a historical analysis for the final Task A refinement. Keep this slide optional.
 
 \section*{RT-4 (OPTIONAL but highly informative) -- Can structure rescue divergent RTs?}
 \textbf{Slide title:} \emph{Predicted RT-like folds recover some sequence-profile misses, provided structural controls are rigorous.}
@@ -205,7 +205,7 @@ In the predicted subset just below the RT sequence threshold, about 48 percent o
 
 
 
-\subsection*{Optional positive structural example: recovery of the Eco2 TOPRIM domain}
+\subsection*{Backup only: historical Eco2 TOPRIM calibration example}
 A frozen calibration gate passed all eight criteria for one predicted Eco2 model against the experimentally defined TOPRIM reference. Target-normalized TM-score 0.9722, target coverage 1.000, RMSD 1.18\,\AA, and 213/213 residues recovered at identical author residue numbers. Local median pLDDT 97.48 (confidence, not accuracy); no PAE available for this comparison. The matched sequence-profile baseline found RVT\_1 only and no TOPRIM hit at any score.
 \begin{quote}
 We also found a concrete case in which structure added information that the sequence-profile search missed. The predicted Eco2 model recovers the experimentally defined TOPRIM region with near-complete agreement in the structural comparison. This is a positive demonstration on one protein, not a validated large-scale structural domain caller.
