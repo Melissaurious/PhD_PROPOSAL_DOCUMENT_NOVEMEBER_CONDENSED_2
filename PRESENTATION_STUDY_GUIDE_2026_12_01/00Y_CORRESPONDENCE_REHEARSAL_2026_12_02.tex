@@ -36,7 +36,7 @@ Twelve published ncRNAs match candidate sequences exactly; ten also match the as
 \end{center}
 {\footnotesize Teaching schematic, not a particular observed locus.\par}
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
 We now move from characterizing each molecule to their relationship. Our genomic resource nominates candidate native RT--RNA associations, but molecular sequences recur and not every selected anchor is an RT. We therefore use defined populations and distinguish genomic correspondence from functional specificity.
 \end{quote}
@@ -45,7 +45,7 @@ We now move from characterizing each molecule to their relationship. Our genomic
 \subsection{Question and experimental design}
 If RT sequence carries partner information, it should help distinguish its associated RNA from plausible alternatives. Random sequences or unrelated families would be easy comparators. The study uses real candidate RNAs of the same CM family and validated host genus.
 
-A query is a representative RT from a cluster at 50\% identity paired with a representative RNA from an 80\%-identity RNA cluster found with members of that RT cluster. For most queries the representatives were not themselves observed together: the recovered audit gives at most 466/1,520 (31\%) exact co-occurring pairs. The target is therefore \emph{cluster-associated RNA retrieval}, not exact individual cognate recovery. Use the five nearest RT relatives, excluding relatives that share a partner with the query, and score candidate RNAs using their relationship to the RNAs associated with those relatives. The chapter describes the aggregation as a vote; recover the exact scoring and normalization formula from BORG rather than inventing one.
+A query is a representative RT from a cluster at 50\% identity paired with a representative RNA from an 80\%-identity RNA cluster found with members of that RT cluster. For most queries the representatives were not themselves observed together: the recovered audit gives at most 466/1,520 (31\%) exact co-occurring pairs. The target is therefore \emph{cluster-associated RNA retrieval}, not exact individual cognate recovery. Use the five nearest RT relatives, excluding relatives that share a partner with the query, and score candidate RNAs using their relationship to the RNAs associated with those relatives. The chapter describes a vote; its exact scoring and normalization formula is not specified in the reviewed text. No new analysis is required for this talk.
 
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small,align=center}]
@@ -59,6 +59,54 @@ A query is a representative RT from a cluster at 50\% identity paired with a rep
 \end{tikzpicture}
 \end{center}
 {\footnotesize Conceptual summary of nearest-relative retrieval; not an additional method.\par}
+
+\subsection{What was trained? Nothing was fitted in this retrieval analysis}
+The method reported in the current thesis is similarity-based nearest-relative retrieval, not supervised training. It uses observed cluster-level associations as a reference library. The chapter describes the aggregation as a vote; the exact similarity metrics, weighting and normalization are not specified in the reviewed text. Do not invent a fitted model, loss, training split or voting formula.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}\toprule
+\textbf{Term} & \textbf{Meaning in this experiment}\\\midrule
+Query RT & Representative of a 50\%-identity RT cluster\\
+Reference RTs & Five closest eligible RT relatives, excluding shared partners\\
+Reference RNAs & RNAs associated with those relatives\\
+Target RNA & Representative of an 80\%-identity RNA cluster associated with members of the query RT cluster\\
+Decoys & Real alternative candidate RNAs from the same CM family and validated host genus, not partners of the query\\
+Score & Similarity-based vote used to rank the target and decoys\\\bottomrule
+\end{tabularx}
+\end{center}
+The target is known for evaluation, not a measured activity label. Most representative pairs were not directly co-observed. The clustering thresholds define representative populations, not accuracy.
+
+\subsection{What changes between the ranking rules?}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}\toprule
+\textbf{Rule} & \textbf{Intuitive explanation}\\\midrule
+Full RNA sequence & Similarity of candidate sequences to RNAs associated with the RT relatives\\
+RNA length & Similarity of sequence length to those reference RNAs\\
+3-mer composition & Similarity of short-word composition; AUGUC contains AUG, UGU and GUC\\
+Family typicality & Rank by RNA-family typicality without using the RT\\
+Random-score check & Random ranking as a chance-level check\\\bottomrule
+\end{tabularx}
+\end{center}
+The first three rules still use the RNAs of RT relatives. They are alternative ranking methods, not additive components of a model.
+
+\subsection{Understanding AUC using a worked example}
+AUC means area under the receiver operating characteristic curve (AUROC). For retrieval, it measures the probability that the target has a more favourable score than a decoy, conventionally giving half credit to ties. An illustrative per-query expression is
+\[
+\mathrm{AUC}_q=\frac{N_{\rm below}+\tfrac12 N_{\rm tied}}{N_{\rm decoys}}.
+\]
+The precise aggregation and tie implementation are not specified in the reviewed thesis; this is a teaching expression, not a claim about the producing code.
+\begin{center}\small
+\begin{tabular}{@{}clcc@{}}\toprule
+Rank & Candidate & Example score & Target beats?\\\midrule
+1 & Decoy A &0.90&No\\
+2 & Target &0.80&--\\
+3 & Decoy B &0.60&Yes\\
+4 & Decoy C &0.40&Yes\\
+5 & Decoy D &0.20&Yes\\\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize Invented teaching scores; larger is more favourable here.\par}
+The target beats three of four decoys, giving AUC $3/4=0.75$, although it is not ranked first. AUC 1 means all decoys rank below the target; 0.5 is the expected random-ranking reference. AUC 0.554 does not mean 55.4\% of the 1,520 complete pairs were recovered. No confidence interval was computed for the validated-genus population.
 
 \subsection{What the metric means and why use simple descriptors}
 AUROC is the probability that a target ranks above a comparator, conventionally with half credit for ties. Chance is 0.5. It is not the fraction of whole partner predictions that are correct. Full RNA sequence, length and 3-mer composition provide alternative rules for ranking candidates based on the RNAs of the RT neighbours. Family typicality ignores the query RT. A simple descriptor may track family or lineage and therefore account for apparent retrieval; these are competing ranking rules rather than additive terms.
@@ -94,9 +142,17 @@ Random-score check&0.490\\\bottomrule
 \subsection{Why the controls changed interpretation}
 Placeholder genera, such as uncultured, did not establish a genuine same-genus comparison. Validating genera reduced 2,973 queries to 1,520 and reduced the full-sequence margin by about 45\%. On the corrected set, length and composition rank at least as well as full sequence. A separate 274-query representation comparison yielded full-sequence AUC 0.617 versus 0.524 random, with margins 0.055 over length and 0.041 over 3-mer composition, reversing their order. Only two of seven families in that design had intervals excluding chance. Do not pool these different populations or select the more favourable result. The separate exploratory embedding analysis has unmatched population and exhausted evaluation exposure; it is not independent confirmation.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-If RT sequence contains partner information, it should help retrieve an associated RNA using the RNAs of related RTs. We used real alternatives from the same RNA family and validated host genus. Full-sequence retrieval achieved an AUC of 0.554, modestly above the random-score check. RNA length and composition performed at least as well in this population. Therefore this experiment does not establish recognition-specific correspondence, and we needed a more direct control for shared evolutionary history.
+Before developing a deep-learning model, we wanted to know whether RT sequence alone provides information about its associated RNA.
+
+For this analysis we did not train a neural network. We used a nearest-relative ranking method. For each query RT, we found its five closest eligible RT relatives and collected the RNAs associated with them. We then ranked candidate RNAs according to their similarity to these reference RNAs. The candidates include the known cluster-associated target and alternative RNAs from the same CM family and validated host genus. We excluded RT relatives that share a partner with the query.
+
+We repeated the ranking using three RNA descriptions: full sequence, length alone, and the composition of short three-nucleotide words. For example, length-based retrieval asks whether the candidate resembles the RNAs of related RTs in size, without examining the complete sequence. Family typicality is a further baseline that ignores the RT.
+
+To measure performance, we used AUC: how often the target is ranked above an alternative. If the target ranks above three of four alternatives, its AUC in this illustrative example is 0.75, even if it is not ranked first. A random ranking gives an expected AUC of 0.5.
+
+Across 1,520 validated-genus queries, full-sequence ranking achieved 0.554, compared with 0.577 for length and 0.566 for three-nucleotide composition. Thus related RTs provide modest information about their associated RNAs, but full-sequence ranking does not outperform these simple descriptions in this evaluation. We cannot yet attribute the correspondence to specific recognition. One alternative explanation is shared evolutionary history, which we investigate next.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -127,19 +183,25 @@ A positive difference means the RT tracks the RNA more closely; a negative diffe
 \begin{center}
 \includegraphics[width=.94\linewidth]{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}
 \end{center}
-\textbf{Read the figure.} The principal comparison uses 15 groups whose recurrent neighbours are predicted to share an operon in at least 80\% of systems, spanning nine RNA families and 792 representative systems. RT--RNA correlation is 0.597 versus 0.707 for neighbour--RNA. Difference $-0.110$ (reported 95\% interval $[-0.163,-0.066]$). Fourteen of 15 estimates are negative. Keeping one group per RNA family gives $-0.093$. Group ranges over random 70\% subsets are descriptive stability ranges, not confidence intervals. The four mostly outside-operon groups are exploratory; do not claim a demonstrated operon effect. Recover the precise weighting/bootstrap producer from BORG before presenting the uncertainty procedure. A supplementary rank-scale figure is a sensitivity check, not an independent experiment.
+\textbf{Read the figure.} The principal comparison uses 15 groups whose recurrent neighbours are predicted to share an operon in at least 80\% of systems, spanning nine RNA families and 792 representative systems. RT--RNA correlation is 0.597 versus 0.707 for neighbour--RNA. Difference $-0.110$ (reported 95\% interval $[-0.163,-0.066]$). Fourteen of 15 estimates are negative. Keeping one group per RNA family gives $-0.093$. Group ranges over random 70\% subsets are descriptive stability ranges, not confidence intervals. The four mostly outside-operon groups are exploratory; do not claim a demonstrated operon effect. The compact thesis caption reports weighting by system count and bootstrap intervals over groups. A supplementary rank-scale figure is a sensitivity check, not an independent experiment.
 
 Partial correlation controlling neighbour reduces the mean RT--RNA correlation to 0.099; controlling RT leaves neighbour--RNA at 0.521. This follows from the correlation structure and may also reflect differing measurement noise; do not call the residual molecular coadaptation. Neighbour-as-query retrieval also favoured the neighbour in the reported small same-genus and larger same-family comparisons. These observations support a linked-history explanation without distinguishing vertical inheritance from horizontal transfer. Pairwise distances reuse systems and the neighbours are not validated functional negatives.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-RT and RNA sequence divergence may reflect inheritance of the whole cassette. To control for this, we compared another recurrent nearby protein with the RNA across the same systems. The neighbouring protein tracked RNA divergence more closely than the RT did, with correlations of 0.707 and 0.597 respectively. This supports a substantial contribution of linked genomic history. It does not exclude interaction-specific constraints at particular positions or establish that the neighbouring protein is functionally irrelevant.
+In the first analysis, related RTs provided modest information about their associated RNAs. But why should related RTs occur with related RNAs? Both may be inherited together as part of the same cassette, even without a signal of specific molecular coadaptation.
+
+We therefore compared the RT with a recurrent neighbouring protein from the same systems. For every pair of systems, we measured the proportion of differing aligned positions separately for the RT, RNA and neighbour. If two systems have similar RTs, do they also have similar RNAs? And does the neighbour show the same relationship? Correlation measures how closely these patterns of sequence divergence agree.
+
+The equation subtracts the neighbour--RNA correlation from the RT--RNA correlation. A positive difference would favour the RT; a negative difference favours the neighbour. The mean correlations were 0.597 and 0.707, respectively, giving a difference of minus 0.110. Fourteen of fifteen principal groups showed this direction.
+
+This supports shared cassette history as an important alternative explanation. The neighbour is a linked-history comparator, not a known non-interacting protein. However, comparing entire sequences could miss recognition involving only a few residues. That motivated our position-wise analysis.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
 Rather than ask whether the RT and RNA co-diverge, we asked whether they do so more than another component sharing their genomic history. In fourteen of fifteen principal groups the correlation difference was negative. Whole-sequence correspondence is therefore insufficient evidence of recognition-specific coadaptation. We next examined individual molecular positions.
 \end{quote}
-\textbf{Projection advice.} Show the difference equation and a simplified aggregate comparison; keep the group-level panel if legible. Request a large-type version of Fig2 separating the 15 principal and four exploratory groups.
+\textbf{Projection advice.} Show the difference equation and a simplified aggregate comparison; keep the group-level panel if legible. Use the existing figure or simplified aggregate comparison; no new figure is needed.
 
 \section{C3 (optional): does neighbouring protein content vary with RNA?}
 Two followed-up arrangements recur: a Type XIII-associated WGR--HEAT-like/SWIM/RT arrangement in 928 windows with an unresolved opposite-strand RNA call, and a Type V-associated four-gene interval in 216 windows across only three genera (40\% carry one identical gene set). These are prior-candidate follow-ups, not an unbiased discovery of new classes.
@@ -193,9 +255,15 @@ A separate tree-aware reassignment analysis found the strongest position pair ex
 
 A planted-signal test in one family recovered coupling introduced in 100\% or 75\% of systems (rank 1 of 17,472 tested pairs), but not in 50\% or 25\% (ranks 8 and 79; $p=1.0$ against the clade-preserving comparison). This demonstrates limited sensitivity to a minority-lineage signal in that test. Ec86 RT residues 255--320 have direct published evidence of selective binding to the recognition stem-loop, yet lie entirely outside the 191 aligned core positions. Our analysis could not examine this experimentally implicated region. Targeting homologous recognition regions with adequate independent contrasts is a proposed extension, not a completed finding.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-Whole-sequence comparisons can miss a signal concentrated in recognition regions. We calculated mutual information between aligned RT and RNA positions, then reassigned RNAs among increasingly close RT relatives to control for inherited dependence. These controls reproduced most observed MI. But this does not exclude specific recognition: close-relative shuffles leave many systems immovable, the planted-signal experiment shows limited power, and the aligned core omits the known Ec86 C-terminal recognition region.
+Whole-sequence comparisons could miss a recognition signal involving only a few amino acids or nucleotides. We therefore aligned the RTs and RNAs separately and calculated mutual information between pairs of alignment positions.
+
+The equation compares how frequently a particular amino acid and nucleotide occur together with how frequently they would occur together if the positions varied independently. High mutual information indicates statistical dependence, not necessarily direct contact. For example, one lineage might inherit histidine and guanine together, while another inherits tyrosine and adenine. This produces dependence through ancestry alone.
+
+We then reassigned RNAs among RTs within groups of increasingly close relatedness and recalculated mean mutual information. The residual measures the fraction of the original mean dependence not reproduced by those exchanges. If the original mean were 100 units and the reassigned mean 97.4 units, the residual would be 2.6 percent.
+
+In our results, the residual decreases from 44 percent for genus-preserving exchanges to 2.6 percent in 80-percent RT identity groups and 0.07 percent in 95-percent groups. Thus close-relative reassignment reproduces most of the observed dependence. But these strict groups allow fewer exchanges, and the alignment covers only 191 RT-core positions, omitting a known Ec86 recognition region. We cannot conclude that recognition is absent. Instead, these findings motivate better recognition-region representations and evolutionary controls for future modelling.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -210,7 +278,7 @@ The 14/15 negative point estimates are distinct from the group support classific
 Native sequence correspondence is partly recoverable, but family, composition and linked history explain substantial apparent signal. Whole-sequence and position-wise experiments share populations and are not independent replications. No result establishes absence of molecular recognition, functional inactivity of alternative partners or orthogonality.
 
 \begin{quote}
-The genomic analyses show that related RTs often occur with related RNAs, but much of the apparent correspondence can arise from the evolutionary history of the whole system. We could not isolate robust recognition-specific signals with the present controls and regions. This does not imply recognition is absent. Future models must therefore be evaluated against simple molecular properties, family and evolutionary relationships, and functional compatibility must be measured directly. We next examined whether existing interaction predictors and conditional RNA sequence models provide useful native correspondence information.
+These analyses establish a foundation for modelling rather than demonstrating functional specificity. We found that simple RNA properties are competitive with full-sequence retrieval, that linked neighbours track RNA divergence at least as closely as the RT, and that ancestry-preserving exchanges reproduce most mean positional dependence. Together these results motivate simple baselines, molecularly and evolutionarily controlled evaluation datasets, and better representation of recognition-relevant regions. Ultimately, direct RT-DNA measurements are required to investigate functional compatibility.
 \end{quote}
 
 \section{BORG evidence recovery priorities}
