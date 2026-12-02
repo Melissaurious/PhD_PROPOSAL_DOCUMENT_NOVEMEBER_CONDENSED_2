@@ -1,9 +1,16 @@
 % Rehearsal, not thesis results. Evidence source: current Task A chapter, compact chapter and uncondensed COPY.
 \chapter{Task A: molecular characterization of the reverse transcriptase}
+% Speaking scripts revised 2 December 2026; numerical tables and figures retained.
 \section{Scientific logic and suggested slides}
+\textbf{Rehearsal instruction.} Read only the preferred speaking scripts aloud. The surrounding equations, controls and methodological notes are private preparation. Optional examples are not additional required slides.
 There are two independent identity questions. Q1: does a candidate have an RT catalytic framework? Q2: does that RT belong to a retron rather than another RT-bearing system? An RT-like gene may be nominated by a system annotation even if the selected protein is an accessory enzyme. An authentic RT can have a conserved catalytic core yet be a group-II intron RT, a DGR RT or another family. None of the following molecular identity tests demonstrates activity or identifies its RNA partner.
 
 \textbf{Current presentation order:} The FINAL BUILD ORDER in Part I now defines the slide route. The detailed A1--A5 sections here are rehearsal chapters, not slide numbers. RT-1 introduces literature-defined features; RT-2 introduces RVT\_1, the cohort population and catalytic conservation; RT-3 explains literal versus mapped motifs; RT-4 explains full-protein fusion annotation; RT-5 synthesizes sequence findings across families using FigC; RT-6 adds structural recovery, RT-7 is optional phylogenetic placement. The main figure must appear after the fusion analysis. Do not show FigC during motif conservation alone.
+
+\textbf{Preferred opening script (RT-1).}
+\begin{quote}
+For the protein component, we wanted to distinguish two questions: whether a candidate contains a reverse-transcriptase domain, and whether it has features characteristic of retrons. We examined the historically described RT0 to RT7 sequence regions, the catalytic residues, the retron-associated X and Y regions, and accessory-domain architectures. These are different types of molecular features, so we assessed their conservation and their ability to distinguish retrons from other RT families separately.
+\end{quote}
 
 \section{A1: population, catalytic machinery and RT identity}
 \subsection{What do the population numbers mean?}
@@ -36,14 +43,13 @@ The retained uncondensed chapter reports the three expected catalytic aspartates
 \end{center}
 \textbf{How to use FA2c.} This is the core-conservation plate removed during condensation. It may be useful for the presentation if cropped into a readable catalytic-position example. Inspect the actual panel labels and denominators before using it. Explain that homologous residues are read at shared profile coordinates, not searched randomly in the protein. The figure file exists and the source chapter describes it; this pass has not re-rendered it.
 
-\textbf{Short script.}
+\textbf{Preferred speaking script.}
 \begin{quote}
-A retron annotation actually makes two claims: the protein is a reverse transcriptase, and it belongs to a retron system. We first examined whether the predicted proteins carry the conserved catalytic framework at homologous positions. The expected catalytic residues are nearly invariant where they can be assessed. This supports RT-family identity for the assessable population, but it cannot identify retrons specifically because the catalytic machinery is shared with other reverse transcriptases.
+To characterize our candidate proteins, we first needed a common way to compare equivalent residues across sequences of different lengths. We aligned the proteins to RVT\_1, a reverse-transcriptase profile from Pfam. Its match states define shared alignment positions, so insertions or differences in protein length do not change which homologous residue we compare.
+
+We then examined the three conserved catalytic aspartates. All three were present in 61,824 of the 62,209 proteins in which all three positions could be assessed, approximately 99.4\%. This supports the presence of the conserved RT catalytic machinery. However, other bacterial RT families use the same machinery, so these residues establish evidence for RT identity rather than retron-specific identity.
 \end{quote}
-\textbf{Alternative script.}
-\begin{quote}
-I first wanted to distinguish a system annotation from a property of its protein. We used a common RT profile to compare homologous positions across proteins, and explicitly recorded gaps and uncertain sequences. The catalytic framework strongly supports the presence of an RT domain. The remaining question is what, if anything, distinguishes a retron RT from other RT families.
-\end{quote}
+
 
 
 \subsection*{Optional illustration: the experimentally defined Eco2/Ec67 RT domain}
@@ -63,9 +69,9 @@ I first wanted to distinguish a system annotation from a property of its protein
 \end{tikzpicture}}
 \end{center}
 {\footnotesize Coordinate schematic of one experimentally anchored protein (Eco2/Ec67, P21325; RT 1--368, TOPRIM 369--586). Bars are to residue scale. The profile omits part of the actual RT domain; the highest observed RNA-contact region lies outside the envelope. Three deposits (9LM3, 9I2G, 9S1F) cross-check the boundary, not three independent proteins.\par}
-\textbf{Script.}
+\textbf{Preferred speaking script (optional slide or backup).}
 \begin{quote}
-Before interpreting missing motifs, I asked how much of an experimentally defined retron RT is actually represented by our protein profile. In Eco2, the experimental RT domain extends from residue one to 368, whereas the profile covers 48 to 262, approximately 58 percent. The region with the highest observed RNA contact lies outside that profile envelope. This example demonstrates why the profile is a useful alignment instrument but not a complete molecular domain definition. It is one protein, cross-checked against three structural deposits, not a population-wide coverage estimate.
+This example illustrates the extent of the sequence profile. In the experimentally characterized Eco2 protein, the RT domain extends from residues 1 to 368, followed by TOPRIM. The RVT\_1 profile covers only residues 48 to 262, or 58.4\% of the RT domain. The region with the greatest observed RNA contact lies outside that envelope. Therefore the profile provides a useful coordinate system for the conserved core, but it does not capture the entire RT or all regions potentially involved in RNA recognition.
 \end{quote}
 Source: recovered A:C1 / FA-02, \texttt{region\_evidence\_v1.tsv}. Use this as the biological anchor for the core and motif experiments.
 
@@ -110,14 +116,13 @@ In the chapter's group-level readout, histidine at state 64 occurs in 153/171 re
 \subsection{Why sample size changes the meaning of zero}
 For a feature with true frequency $q$, under independent draws the chance of observing zero positives in $n$ units is $(1-q)^n$. A common feature with $q=0.61$ and $n=21$ gives a very small probability; for a rare feature a zero is much more likely. This is a simple power intuition conditional on the hypothesized frequency and independence, not a universal test of exclusivity. The chapter identifies approximately 150--300 independent full-length non-retron units as useful for the rare-feature comparison. The 21-unit full-length comparator and the feature-specific group counts above use different eligibility definitions; obtain the exact crosswalk rather than pooling them. A group label is not automatically an independent lineage.
 
-\textbf{Short script.}
+\textbf{Preferred speaking script.}
 \begin{quote}
-We next tested whether previously described retron motifs transfer across our sequence diversity. Rather than only search the exact NAxxH pattern, we examined its homologous histidine position. The mapped histidine was present in about 95 percent of assessable proteins, but the complete motif in only 69 percent. This shows that a literal motif can miss a conserved position when its surrounding sequence changes. However, the histidine also occurs in other RT families, so conservation does not automatically imply retron specificity.
+We next examined whether the historical retron motifs remain conserved across our sequences. For Region X, we compared two measurements: the presence of the exact NAxxH pattern, where each x can be any amino acid, and the presence of histidine at its homologous position, state 64 of RVT\_1.
+
+Among 65,924 proteins assessable by both methods, the literal motif occurred in 68.7\%, whereas histidine at the corresponding position occurred in 95.2\%. In fact, 18,945 proteins retained that histidine without retaining the full motif. This means that a literal search can miss a conserved molecular position when surrounding residues change. We therefore need position-aware measurements to characterize divergent proteins, and comparison with other RT families to determine whether those features are retron-specific.
 \end{quote}
-\textbf{Alternative script.}
-\begin{quote}
-The key distinction is whether we recognize the same sequence or the same molecular position. Our paired analysis shows that those readouts disagree substantially and differently across lineages. Comparing with other RT families is essential: the more conserved residue is not necessarily the more discriminative marker. A future detector should therefore use position-aware features and several lines of evidence, rather than one universal motif.
-\end{quote}
+
 \textbf{Bridge.} If motifs are incomplete markers, might the architecture of the full protein be more discriminative?
 
 \section{A3: fused domains and unresolved extensions}
@@ -129,14 +134,13 @@ A missing Pfam hit could mean sequence divergence, annotation error, a different
 
 \textbf{Supporting material already sufficient:} Part I RT-4 includes a ready-to-copy architecture table with the published TOPRIM, DUF3800, trypsin-like and TIR-related examples, and a conceptual illustration of unresolved extensions and overlapping domain evidence. The reported median terminal extensions for the first two cases are 226 and 329 amino acids, respectively. No additional figure or analysis is required for the talk. The older fusion statistic of 17\% is intentionally omitted.
 
-\textbf{Short script.}
+\textbf{Preferred speaking script.}
 \begin{quote}
-Several retron types have been described using RT-fused accessory domains. We searched the full protein rather than only the catalytic core, but some expected domains were present in only a minority of their type and some long extensions remained unannotated. This means a missing named domain is not necessarily absence of an extension, and a published architecture is not universal within its type. These cases motivate structural comparisons.
+Several retron types are described partly by accessory domains fused to the RT. We wanted to determine whether these published architectures are consistently recovered in our population. We therefore searched complete proteins against Pfam-A, rather than restricting the search to the RT core or to previously reported domains.
+
+For two reported architectures, TOPRIM and DUF3800, the expected profile detections were largely missing even though the corresponding proteins retained C-terminal extensions with median lengths of 226 and 329 residues. This is important because a missing domain hit does not mean the protein lacks an extension. The extension could be a divergent domain, a different domain or part of an extended RT fold. These results motivate structural comparison before assigning a domain identity.
 \end{quote}
-\textbf{Alternative script.}
-\begin{quote}
-A fusion would be a strong classifier only if it were common in the target type and rare in appropriate comparison families. The data do not generally support that assumption. Rather than force a domain annotation, we retained the unresolved extensions as candidates for structural and functional study.
-\end{quote}
+
 
 \section{Sequence-characterization synthesis: FigC (RT-5)}
 \begin{center}
@@ -144,17 +148,15 @@ A fusion would be a strong classifier only if it were common in the target type 
 \end{center}
 This is the concluding comparison of the catalytic framework, X/Y motif measurements and fused-domain profiles. It is not the conclusion of all structural and phylogenetic analyses; those follow. The matrix has feature-specific redundancy-unit denominators, not protein counts. The first two columns are retron references and 21 full-length non-retron units; the subsequent myRT comparator columns contain RT-profile envelope extracts and cannot establish absence of accessory domains outside that interval. Hatching means not assessable; daggers indicate fewer than ten units and limited power. Dark blue means a larger detected fraction.
 
-\textbf{Preferred integrated script.}
+\textbf{Preferred speaking script.}
 \begin{quote}
-After characterizing these features, we brought them together to ask which ones distinguish retrons from other bacterial RTs. Each cell gives the number of redundancy units with a detected feature out of those in which it could be assessed.
+This matrix brings together the sequence-based analyses: catalytic positions, Regions X and Y, and accessory domains. Each cell reports how many assessable redundancy groups contain the feature. Darker blue means a higher detected proportion; hatching means the feature could not be assessed.
 
-At the top, the control positions are conserved across both retron and non-retron families. This confirms that the RT machinery supports RT identity, not retron specificity. State 74 is a conserved non-catalytic control; the two adjacent DD states are the catalytic pair.
+Starting with the catalytic pair, both the retron and full-length non-retron reference groups retain it. For Region X, the literal NAxxH motif is detected in 108 of 177 retron reference groups and none of the 21 full-length non-retron groups, although it occurs in some of the broader RT comparators. Histidine at the homologous position is more conserved, but also occurs in DGR and group-II intron RTs. Region Y is not discriminatory in this comparison: the VTG pattern occurs in both retrons and group-II intron RTs.
 
-For Region X, the literal pattern occurs in 108 of 177 retron reference units, compared with zero of the 21 full-length non-retron units, but we also detect it in some of the broader comparator families. The homologous histidine is more conserved and occurs in other RT families too. For Region Y, the VTG pattern is detected in both retrons and group-II intron RTs, and many mapped positions cannot be assessed reliably.
+At the bottom, the accessory-domain detections are rare in this reference panel. Zero detections in a small comparator population cannot establish that a rare feature is exclusive to retrons. The hatched cells in the shorter RT-profile extracts cannot be used to assess accessory domains outside the extracted region.
 
-Finally, the accessory-domain profile detections are rare among these retron reference units. The absence of detections in 21 full-length non-retron units is insufficient to establish exclusivity for rare features. The hatched cells are not negative results: they represent the shorter RT extracts, which cannot answer the fusion question.
-
-Together, the measurements support general RT identity and identify candidate retron-associated signatures, but no single measured feature provides a reliable universal retron discriminator. We next asked whether structural information could recover some candidates that sequence profiles fail to recognize.
+Overall, these features are useful for molecular characterization, but none provides a reliable universal retron discriminator on its own. We next investigated whether structural evidence could complement sequence-based recognition.
 \end{quote}
 \textbf{How to point to the result:} First DD rows (175/175 retron; 21/21 full-length comparator); then literal NAxxH (108/177) versus mapped H (153/171), with DGR mapped H 12/57 and group-II mapped H 4/7; then VTG (82/177 retron versus 3/7 group II); finally the six domain-profile rows. Do not read every family or every cell. Trypsin 4/198, Trypsin\_2 3/198, TIR and TIR\_2 each 1/198 are individual profile readouts, not additive domain counts. Zero TOPRIM or DUF3800 detections at the chosen threshold does not establish biological absence. Use the matched-frequency zero-detection calculation in the motif section above only if asked about power. The earlier RT population census and the paired Region X result have different denominators; the figure is a reference comparison.
 
@@ -201,20 +203,22 @@ These are rates over the predicted panel of redundancy groups, not all members o
 
 \textbf{What to project.} One clear fragment-versus-whole structural example and the cohort table, or a simple grouped bar chart constructed from it. Retrieve actual candidate/reference structural superpositions with residue coverage, both TM normalizations, pLDDT/model confidence and reference identity. Show one reliable RT-like rescue and one fragment artefact if available; do not invent PDB IDs.
 
-\textbf{Short script.}
+\textbf{Preferred speaking script.}
 \begin{quote}
-We investigated whether candidates missed by sequence profiles still recover the RT fold. An important methodological problem emerged: a short fragment can match a small part of a longer reference with a very high query-normalized score. We therefore required agreement in both length normalizations and rebuilt the negative control to match the geometry of the actual comparisons. The corrected analysis still recovers RT-like folds in about half of the weak-profile-hit groups and a third of the intact-catalytic-site groups. This supports structural recovery for selected candidates, but an RT fold is not specific to retrons.
+We then investigated proteins for which the sequence profile did not provide an accepted RT hit. We predicted their structures using ESMFold and compared them with experimentally characterized RT structures using Foldseek and structural alignment scores. We included both retron and non-retron RTs, as well as unrelated folds and non-RT polymerases, to distinguish general RT-fold recovery from a preference for retron references.
+
+An important issue was that a short fragment can align well to only part of a longer protein. For example, a 46-residue candidate scored 0.96 when normalized by its own length, but only 0.15 when normalized by the 311-residue reference. We therefore used the smaller of the two TM-scores and required it to reach 0.50. None of the 42,904 length-ratio-matched unrelated-fold comparisons reached that threshold.
+
+With this corrected criterion, we recovered an RT-like fold in 47.9\% of the 94 weak-profile-hit groups and 34\% of the 50 groups with an intact catalytic pair. The corresponding retron-reference preference rates were 37.2\% and 26\%. These results apply to the predicted representative panel. They demonstrate that structural comparison can recover candidate RT folds missed by sequence thresholds, but a structural match alone is not proof of retron identity or activity.
 \end{quote}
-\textbf{Alternative script.}
-\begin{quote}
-This experiment illustrates why the choice of measurement and control matters. Our initial structural criterion was susceptible to fragment matches. Once we addressed that, the recovery rates became lower and more meaningful. The residual recovered candidates are worth investigating further; we do not promote them directly to verified functional retrons.
-\end{quote}
+
 
 
 \subsection*{Backup only: historical Eco2 TOPRIM calibration example}
 A frozen calibration gate passed all eight criteria for one predicted Eco2 model against the experimentally defined TOPRIM reference. Target-normalized TM-score 0.9722, target coverage 1.000, RMSD 1.18\,\AA, and 213/213 residues recovered at identical author residue numbers. Local median pLDDT 97.48 (confidence, not accuracy); no PAE available for this comparison. The matched sequence-profile baseline found RVT\_1 only and no TOPRIM hit at any score.
+\textbf{Preferred speaking script (optional slide or backup).}
 \begin{quote}
-We also found a concrete case in which structure added information that the sequence-profile search missed. The predicted Eco2 model recovers the experimentally defined TOPRIM region with near-complete agreement in the structural comparison. This is a positive demonstration on one protein, not a validated large-scale structural domain caller.
+One concrete example of complementary structural evidence is the Eco2 TOPRIM domain. The sequence-profile search detected RVT\_1 but missed TOPRIM. In contrast, the predicted structure aligned to the experimentally defined TOPRIM reference with a target-normalized TM-score of 0.9722 and recovered all 213 assessed reference residues. This demonstrates recovery of a known domain in one calibrated example, not validation of a general structural domain-annotation method.
 \end{quote}
 Use a real structural superposition only if already rendered; the evidence archive contains its numerical specification, not the rendering. Source: \texttt{S3\_TOPRIM\_CALIBRATION\_GATE\_v1\_2026-11-29/01\_RESULTS/GATE\_RESULTS.tsv} and \texttt{GATE\_VERDICT.json}. Do not substitute the withdrawn historical structural matrix.
 
@@ -226,17 +230,17 @@ Use a real structural superposition only if already rendered; the evidence archi
 \end{center}
 \textbf{Read F46c.} The plotted Tier A subset shows representative groups attached to the published framework. Filled versus open marks distinguish presence/absence of an exact characterized reference in the group; abstentions remain visible. Sparse reference clades are marked. The plotted subset is not the entire placement population. In the uncondensed source, 8,794 of 10,335 reference-free core clusters (85.1\%) pass the placement rule, representing 28,783 proteins; 1,101 clusters had no eligible representative and 440 were queried but abstained. This is a different clustering frame from the 5,598-group resource, and the group definitions must be checked rather than combining them. Coverage was 1,814/1,928 usable published tips. A known non-retron RT can receive a confident forced placement, so attachment is not a specificity test. The attempted within-type de novo core tree had poor support because few variable characters resolved that depth; more sequences alone may not solve that problem.
 
-\textbf{Short script.}
+\textbf{Preferred speaking script (optional slide or backup).}
 \begin{quote}
-We also asked where our reference-free diversity attaches to the existing RT phylogeny. Instead of claiming a new phylogeny, we placed representative sequences on a fixed published topology and retained uncertain placements as abstentions. Many reference-free groups attach across the existing framework. But a known non-retron RT can also place confidently, so this supports evolutionary placement rather than independent retron identification.
+Finally, we investigated how the mined RT diversity relates to a published evolutionary framework. Using EPA-ng, we placed representative sequences onto a fixed reference topology rather than reconstructing a new tree. Of 10,335 reference-free core clusters, 8,794, or 85.1\%, passed the placement criterion. The placements were distributed across the existing framework. However, a known non-retron RT also placed confidently, demonstrating that placement confidence is not a retron-specific identity test. The analysis organizes sequence diversity in relation to known RTs, while a new phylogeny and finer within-type relationships remain separate questions.
 \end{quote}
 
 \section{Task A conclusion and questions}
 \textbf{Main conclusion.} Catalytic conservation supports generic RT identity; position-aware motifs characterize sequence diversity more faithfully than exact strings; fusions and structural/phylogenetic signals provide complementary but bounded evidence. No measured protein feature alone establishes all retron identities or explains RNA-partner selection. This is a constructive result: define assessable features and candidate structural regions, build appropriate non-retron comparators, and carry uncertain annotations into later analyses.
 
-\textbf{Closing script.}
+\textbf{Preferred speaking script.}
 \begin{quote}
-The RT investigation gave us a clearer distinction between identifying a polymerase and identifying a retron system. Conserved catalytic sites, position-aware motifs, domains and structural similarity provide useful features, but none is an independently validated universal retron marker. These features can now be used as hypotheses for later correspondence and functional tests. We therefore turned to the associated RNA, whose identity and architecture are central to productive reverse transcription.
+Together, these analyses establish a molecular characterization framework for the RT component. We identified conserved catalytic residues, showed why homologous positions are more informative than literal motifs for assessing conservation, examined full-protein architectures, and recovered candidate RT folds missed by sequence profiles. We also found that these features are not individually sufficient to establish retron identity. The resulting annotations and structural hypotheses are useful for studying protein diversity and potential recognition regions. The next question is how to characterize the RNA substrate with comparable molecular evidence.
 \end{quote}
 
 \textbf{BORG evidence priorities.} Recover the exact cohort and release crosswalk; position-wise catalytic tables, motif regex and HMM match-state alignment, feature-comparator denominators; original FigC, FA2c, FA6a and architecture table; full RT0--RT7 and X/Y mapped example from characterized structure; Pfam full-protein and candidate domain records; corrected structural threshold/margin, predicted panel selection and TM-score source tables; exact placement reference/tree version, cluster unit and eligibility rule. Ask for the producing scripts, not just figures. No further general structural prediction or new tree is required for rehearsal. Any proposed rare-feature comparator expansion or experimentally targeted recognition analysis is future work.
