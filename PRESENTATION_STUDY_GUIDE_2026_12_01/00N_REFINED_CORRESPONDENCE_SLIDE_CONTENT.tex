@@ -1,6 +1,87 @@
 \chapter*{Refined native RT--ncRNA correspondence slides}
 \addcontentsline{toc}{chapter}{Refined native correspondence slides}
 
+\section*{FINAL BUILD ORDER -- native RT--ncRNA correspondence (use this first)}
+Three main result slides. Start with a one-sentence definition: native correspondence is an inferred genomic partner relationship, not measured compatibility. Use the 43,252 canonical anchor--RNA combinations only for the resource context; the experiments use separate subsets. Do not describe the entire inventory as verified RT--RNA pairs. The detailed sections below are private rehearsal notes.
+
+\subsection*{C-1. Can related RTs help retrieve the associated RNA?}
+\textbf{Put on slide:} Four-step design and numerical table. These are cluster-associated RNA representatives, not necessarily exact co-observed pairs.
+\begin{center}
+\resizebox{.96\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,fill=blue!10,text width=3.1cm] (a) at (0,0) {Query RT\\50\% identity group};
+\node[draw,rounded corners,fill=blue!10,text width=3.1cm] (b) at (3.8,0) {Five closest RTs\\exclude shared partners};
+\node[draw,rounded corners,fill=orange!12,text width=3.1cm] (c) at (7.6,0) {Associated RNAs\\80\% identity groups};
+\node[draw,rounded corners,fill=teal!10,text width=3.1cm] (d) at (11.4,0) {Rank target and decoys\\same family and genus};
+\draw[->,thick] (a)--(b);\draw[->,thick] (b)--(c);\draw[->,thick] (c)--(d);
+\end{tikzpicture}}
+\end{center}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\textbf{Candidate RNA ranking rule (1,520 validated-genus queries)} & \textbf{AUC}\\\midrule
+Full RNA sequence similarity &0.554\\
+RNA length &0.577\\
+RNA 3-mer composition &0.566\\
+RNA family typicality (without RT) &0.532\\
+Random-score check &0.490\\\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize AUC 0.5 = chance-level ranking. No interval computed for the validated-genus population. Rules are alternatives, not additive components.\par}
+\textbf{Bottom line:} Sequence-based retrieval is modest; simpler RNA properties are competitive.
+\par\textbf{Say:} We asked whether related RTs help identify their associated RNAs. We used the RNAs of the five closest RT relatives, excluding shared partners, to rank a target against real candidate RNAs from the same CM family and validated host genus. Full-sequence retrieval achieved an AUC of 0.554, but length and short-word composition performed at least as well. This does not establish specific molecular recognition. We therefore needed a control for the evolutionary history of the system.
+\par\textbf{Understand:} The cluster representative sequences were not themselves observed together for most queries. AUC 0.554 is a modest ranking advantage, not 55.4\% of partners correctly retrieved. Same family/genus limits coarse differences but not finer ancestry. The 274-query experiment is separate and belongs in backup. Use the current compact retrieval section.
+
+\subsection*{C-2. Does the RT track RNA divergence more closely than a linked neighbour?}
+\textbf{Put on slide:} Equation and numerical summary. Use existing Fig2 panel B if legible; panel A is backup. The table alone is sufficient.
+\[
+\Delta r=r(D_{\mathrm{RT}},D_{\mathrm{RNA}})
+-r(D_{\mathrm{neighbour}},D_{\mathrm{RNA}})
+\]
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\textbf{Comparison across the same representative systems} & \textbf{Mean correlation}\\\midrule
+RT distances vs RNA distances &0.597\\
+Neighbour distances vs RNA distances &0.707\\\midrule
+Difference, RT minus neighbour &$-0.110$\\
+95\% bootstrap interval over groups &$[-0.163,-0.066]$\\\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize 15 predicted same-operon comparator groups, nine RNA families, 792 representative systems; 14/15 differences negative.\par}
+\begin{center}
+\includegraphics[width=.8\linewidth]{figures_task_c/drafts/fig2_congruence_comparator_v2.pdf}
+\end{center}
+\textbf{Bottom line:} The linked neighbour tracks RNA divergence at least as closely as the RT.
+\par\textbf{Say:} Related RTs and RNAs can evolve together simply because the entire cassette is inherited together. We compared the RT with a recurrent neighbouring protein across the same systems. We aligned each molecular population separately and calculated sequence distances between systems. A positive difference would mean the RT follows RNA divergence more closely. Instead the neighbour's correlation was 0.707 compared with 0.597 for the RT, and fourteen of fifteen principal groups showed this direction. This supports shared genomic history as an alternative explanation, without excluding local recognition constraints.
+\par\textbf{Understand:} $D$ is a vector of sequence distances, not physical separation. Neighbours are linked-history comparators, not known non-binders. In Fig2, panel A ranges across subsets are descriptive, panel B bootstrap intervals are over groups. Pairwise distances reuse systems. No conclusion about vertical versus horizontal transmission. Partial correlation is not independent support.
+
+\subsection*{C-3. Does residue--nucleotide dependence survive ancestry-preserving controls?}
+\textbf{Put on slide:} A simple inherited-residue example and equation, then the residual table. Use the existing MI figure if readable; it can replace the table, not duplicate it.
+\[
+I(X;Y)=\sum_{x,y}p(x,y)\log\frac{p(x,y)}{p(x)p(y)}
+\]
+{\small $X$: amino acid in one aligned RT column. $Y$: nucleotide in one aligned RNA column. For example, H/G versus Y/A in different inherited lineages can produce high MI without a direct contact.\par}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\textbf{RNA reassignment preserves} & \textbf{Mean MI residual}\\\midrule
+Host genus &44\%\\
+RT identity groups $\geq80\%$ &2.6\%\\
+RT identity groups $\geq95\%$ &0.07\%\\\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize Five groups; 191 aligned RT-core positions. Residual = fraction of observed mean MI not reproduced by restricted reassignment. At 95\% identity, 25--54\% of systems are singleton blocks and cannot exchange RNAs.\par}
+\begin{center}
+\includegraphics[width=.80\linewidth]{figures_task_c/drafts/fig3_mi_null_ladder_v2.pdf}
+\end{center}
+\textbf{Bottom line:} Close-relative reassignment reproduces most dependence; recognition-specific coupling remains unresolved.
+\par\textbf{Say:} Whole-sequence comparisons might miss a signal localized to recognition positions. We therefore calculated mutual information between aligned RT amino-acid and RNA nucleotide positions. But two residues can covary simply because they were inherited together. We reassigned RNAs among RTs while preserving increasingly close relationships. The remaining mean MI fell from 44 percent when preserving genus to 2.6 percent at 80 percent RT identity and 0.07 percent at 95 percent. This shows how much dependence can be reproduced by close relatedness. However, restrictive shuffles allow fewer exchanges, our analysis has limited power, and the aligned core excludes an experimentally implicated Ec86 recognition region. We cannot conclude that molecular recognition is absent.
+\par\textbf{Understand:} MI compares joint frequency with frequency expected under independence; residual is not the fraction of biological interactions. Restricted nulls can preserve real lineage-confined signals too. The genus result is an upper bound because unresolved genera are pooled. The planted-signal test on one family recovered widespread coupling but not the 50\% or 25\% cases against the clade-preserving null. The Ec86 residues 255--320 are outside the 191 core positions. State singleton limitation verbally regardless of which panel is projected; do not rely on an uninspected second panel.
+
+\textbf{End the correspondence block:} Native associations contain information, but simple RNA properties and shared evolutionary history can account for a substantial part of it. Recognition beyond these factors remains unresolved. These findings inform the controls we need in future models and motivate direct RT-DNA measurements.
+
+\textbf{Next slide:} Count-free molecular resource deliverable, then DL Studies I and II. Neighbourhood variation and secondary controls remain in backup. No additional analyses or inventory needed.
+
+\section*{Extended rehearsal notes (earlier numbering; not additional required slides)}
+
 \section*{C-1 (CORE): Can RT sequence recover its associated RNA?}
 \textbf{Slide title:} Native RNA retrieval is modest; simple RNA properties are competitive.
 
