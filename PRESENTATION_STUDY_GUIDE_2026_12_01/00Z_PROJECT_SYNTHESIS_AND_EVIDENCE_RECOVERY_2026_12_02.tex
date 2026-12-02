@@ -1,0 +1,147 @@
+% Full proposal rehearsal conclusion and targeted evidence-recovery handoff.
+\chapter{Whole-project synthesis, prospective experiments and evidence recovery}
+\section{How the completed investigations fit together}
+The project is not a sequence of disconnected searches or model benchmarks. It begins with a biological endpoint (productive RT-DNA), constructs a candidate resource, tests what molecular annotations mean, investigates native correspondence and evaluates whether models capture that correspondence. The remaining decisive evidence is a measured functional outcome. The table below is a proposed closing slide, not a claim that each scientific hypothesis has been resolved.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}XX@{}}\toprule
+Work & Principal supported outcome & Implication\\\midrule
+Resource & Distinct counting units and traceable component/context predictions & Construct evaluation populations without treating deposited records as independent molecules\\
+Task A & Catalytic RT identity and position-aware features; bounded fold recovery and phylogenetic placement & Nominate protein features and recognition regions; do not assume a universal retron-specific motif\\
+Task B & Incomplete CM recovery, comparator-dependent RNA representation, incomplete precursor/landmark annotation & Improve RNA definitions and acquire independent structural and functional labels\\
+Task C & Native association is recoverable to a limited extent; linked history and molecular descriptors explain substantial signal & Test correspondence against matched evolutionary and genomic alternatives\\
+DL I/II & General molecular score tendencies and family-level shortcuts constrain correspondence inference & Reuse additive, ranking, likelihood and family-aware evaluation controls\\
+Future function & Productive compatibility not established by any of the above & Test correct RT-DNA production under controlled conditions\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Preferred synthesis script.}
+\begin{quote}
+The resource allowed us to ask separate questions about the protein, RNA and their genomic association. For the protein, conserved catalytic and position-aware features support molecular characterization, but do not by themselves establish retron specificity. For the RNA, we found that detection, structural predictions and actual molecular boundaries are different levels of evidence. When investigating native correspondence, simple molecular characteristics and shared genomic history explained a substantial part of the observed signal. Our two modelling studies reinforce this distinction, demonstrating why model predictions must be compared with appropriate baselines. These findings provide a framework for more rigorous retron modelling and nominate the next decisive experiment: measuring productive reverse transcription for defined protein--RNA combinations.
+\end{quote}
+\textbf{Short alternative.}
+\begin{quote}
+We have assembled and scrutinized a molecular resource rather than assuming that its labels are ground truth. The studies identify both useful molecular features and confounders that a future model must overcome. The next step is to connect those features to experimentally verified RT-DNA production, so that we can move from native correspondence to functional compatibility.
+\end{quote}
+
+\section{END-2: proposed functional experiment}
+\textbf{Biological hypothesis.} Molecular features of the RT and RNA influence correct RT-DNA production. Natural pairings may be active, but some alternative combinations may also be productive. We need a comparable quantitative assay before claiming selectivity or using functional negatives.
+
+\textbf{On the slide.} A blank six-by-six activity matrix linked to the previous computational panel. All 36 cells require an assay result. The diagonal represents nominated native pairs, not six already verified positive reactions. Use only independently documented preliminary results as completed evidence; the precise in-house status and collaborator roles are to be verified.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.65cm,every node/.style={font=\scriptsize}]
+\foreach \j/\name in {1/Cxx1,2/Eas1,3/Ebu1,4/Kva1,5/Kva2,6/Tsp1}{
+\node[rotate=45,anchor=west] at (\j,6.5) {\name};
+\node[anchor=east] at (.45,{6.5-\j}) {\name};
+\foreach \i in {1,...,6}{
+\ifnum\i=\j
+\fill[teal!17] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\draw[teal!80!black,thick] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\else
+\fill[gray!8] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\draw[gray!50] ({\i-.43},{6.5-\j-.43}) rectangle +(.86,.86);
+\fi
+\node at (\i,{6.5-\j}) {?};
+}}
+\node at (3.5,7.8) {\textbf{RNA preparations}};
+\node[rotate=90] at (-.9,3.5) {\textbf{RT preparations}};
+\node[align=center] at (3.5,-.5) {All cells unfilled: measure intended product identity and yield};
+\end{tikzpicture}
+\end{center}
+{\footnotesize Proposed experiment only. Use a true measured matrix only after verifying the producing records.\par}
+
+\subsection{What each control answers}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}\toprule
+Control & Purpose\\\midrule
+Reproducibly productive nominated pair & Establish that the RT, RNA and reaction conditions can produce the intended product\\
+No RT and no RNA & Estimate background or carryover independent of either required component\\
+DNA-carryover check & Distinguish newly synthesized product from template or other input DNA\\
+Catalytic-inactive RT where feasible & Test dependence on catalytically competent RT\\
+RNA integrity, correct RNA boundaries, protein recovery & Distinguish missing/degraded material from true low activity of a candidate pair\\
+Product identity and quantity & Distinguish correct product from nonspecific nucleic acid signal\\
+Independent preparations/reactions, calibrated detection and quantification & Assess reproducibility, censoring and assay sensitivity\\\bottomrule
+\end{tabularx}
+\end{center}
+If a nominated native reaction fails, do not automatically interpret its off-diagonal low signals as incompatibility. First establish competence and assay performance, including RNA precursor choice. If the correct product is reproducibly detected in an alternative combination, that is evidence of productive cross-use under the tested conditions. Low or undetectable activity is an assay-bounded observation, not a universal negative. Orthogonality is stronger than productivity: robust intended output with sufficiently low unintended cross-use in the relevant directions, concentrations and application. Confirm whether the proposed cell-free platform, purified-component preparation and readout are actually the ones selected before describing implementation details; the chapter establishes the prospective objective and controls, not a completed protocol.
+
+\textbf{Short script.}
+\begin{quote}
+The decisive experiment is to measure the expected RT-DNA product for native and alternative combinations. We first need to establish competent native reactions and verify the product's identity, rather than rely only on total nucleic acid abundance. We can then compare the 36 combinations with independent replicates and appropriate background and detection controls. If a reaction is below detection, we interpret it in the context of assay competence, not as an intrinsic biological negative. This gives us the functional outcome that the genomic and modelling investigations did not measure.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+Our computational work gives us hypotheses and a panel of candidate combinations, but it cannot define which are active. The proposed matrix converts the biological question into measurable outcomes. Once the assay is validated, we can test whether molecular features, conditional likelihood or pair-dependent score patterns explain measured cross-use and yield.
+\end{quote}
+
+\section{END-3: staged roadmap and criteria for progress}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}\toprule
+Stage & Deliverable / decision gate & If not achieved\\\midrule
+1. Validate assay & Reproducible intended RT-DNA identity and quantifiable positive reaction; background and detection characterized & Reassess RNA boundaries, material competence and reaction/readout before scoring alternatives\\
+2. Functional matrix & Comparable measured native/alternative outputs, independent replicates, uncertainty and censored values retained & Expand or refine the panel/assay; do not train on invalid negatives\\
+3. Molecular hypotheses and models & Evidence that candidate RT/RNA features improve measured outcomes or predictions beyond simple matched baselines & Reconsider feature coverage, confounding and objective; avoid increasing complexity without a valid comparison\\
+4. Prospective designs & Independent prospective evaluation of nominated designs, with selectivity under relevant conditions & Revise the design/validation loop; do not declare orthogonality from sequence preference\\\bottomrule
+\end{tabularx}
+\end{center}
+These are proposed stages and decision gates, not fabricated calendar milestones. Add a calendar or collaborators only after verifying actual commitments, resources and time allowance. The initial six-by-six panel is a tractable validation experiment, not enough independent training examples for a general model. It also cannot be an independent Study II sequence benchmark because some training exposure occurred. Subsequent sampling should deliberately include informative related RTs with different RNA partners and known selective/cross-use examples. Exact-pair and lineage-aware splits and a held-out experimental validation population must be defined before tuning.
+
+\textbf{Closing script.}
+\begin{quote}
+My immediate success criterion is a validated measurement that separates productive from nonproductive combinations under specified conditions. The computational investigations tell us what to measure and which confounders our predictors must outperform. With reliable outcomes, we can test molecular features, perform targeted perturbations and eventually evaluate prospective sequence designs. That is how the project moves from genomic diversity to an experimentally grounded understanding of partner compatibility.
+\end{quote}
+
+\section{Prioritized figure and table inventory for the presentation}
+Use this as a request list, not a requirement to include every item. The named repository assets were located in the current source tree and their intended content is supported by the thesis captions; their rendering has not been independently visually checked here. Original workstation paths and producing tables are to be recovered by the BORG inventory. No new scientific analysis is requested at this stage.
+
+{\footnotesize
+\begin{longtable}{@{}p{.19\linewidth}p{.39\linewidth}p{.34\linewidth}@{}}
+\toprule
+Block & Figure/table to prepare & Status and presentation use\\\midrule
+\endhead
+Biology & Canonical RT/ncRNA mechanism, Mestre architecture/clades, published cross-use comparison & Existing mechanism/tree assets; verify attribution and experimental endpoint for cross-use\\
+Database & Unit ladder, N23 recurrence, F09 Venn, R1A3 architecture & Existing figures and compact source counts; core unit ladder, remaining optional\\
+Task A core & FA2c RT core and FigC feature matrix; simplified mapped-versus-literal X readout & Existing plates; retrieve exact denominators and coordinate map, crop core features\\
+Task A structure & One corrected RT-like structural rescue and one fragment artefact, with both TM scores; recovery cohort table & Table current; actual structural example and original alignments to retrieve\\
+Task A context & Fusion architecture table, full-domain coordinates, F46c tree placement & Existing tree; fusion evidence recover from uncondensed material, verify group frame\\
+Task B detection & 175-reference five-category audit & Current counts; diagram in rehearsal chapter\\
+Task B embedding & F1(a/b), optional F1(d) deployment & Existing draft; request clear two-comparator plot and keep prevalence experiment distinct\\
+Task B architecture & True coordinate examples for references 888 and 376; containment table & Current table; actual source diagrams to recover, not a generic precursor claim\\
+Task B structure & F3 Ec67/Ec86, F4 covariation/power, F6 deposited folds & Draft and removed exhibits; use selectively with state and power caveats, re-layout if needed\\
+Task C retrieval & Validated-genus AUC dot plot & Reconstructed from current chapter; retrieve full-precision per-query data\\
+Task C history & Fig2 congruence comparator and supplementary rank figure & Existing draft; main comparator with uncertainty, rank check backup\\
+Task C MI & Fig3 MI null ladder with singleton fractions and recognition-region coverage & Existing draft; retain both panels, request planted-signal summary for backup\\
+DL & F1a/b, F2, F3, F4, Study II 2AFC & See complete DL rehearsal; new Study I files not yet in GitHub\\
+Future function & Blank activity matrix, staged milestones and controls & Proposed schematics; do not display hypothetical outcomes\\\bottomrule
+\end{longtable}
+}
+
+\section{How to use the pending BORG evidence inventory}
+The user's general evidence-recovery request is appropriate. Keep its twelve items per investigation and separate figure/table register. To avoid a second huge unstructured dossier, ask for a compact master index keyed by Task and scientific question, with links to detailed evidence entries. Each entry should state whether the result is current, exploratory, superseded or unresolved; identify the accepted estimator and counting unit; and link the exact producer, numerical table, original figure and any later corrections. A file's existence or modification date alone is not evidence that it is the current scientific version.
+
+Prioritize these open items because they could change slide wording or interpretation:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Database and shared units.} Confirm canonical/full release crosswalk, exact RNA and pair exports, candidate-selection rules, tool/search versions and window truncation. Distinguish record, exact molecule, physical locus, cluster and family.
+\item \textbf{Task A.} Recover the core, motif and structure cohort membership/eligibility definitions, particularly 52,109 versus 62,209 versus 65,924 measured populations and distinct cluster frames. Confirm the exact structural Q2 margin and corrected controls. Retrieve catalytic and C-terminal recognition-region examples with actual structure IDs.
+\item \textbf{Task B.} Recover reference audit membership, exact RiNALMo training/evaluation setup and independent comparator definitions, actual product interval and boundary diagrams, R-scape family names and per-pair power data, and structure molecular-state provenance.
+\item \textbf{Task C.} Recover exact cluster-target mapping and retrieval scoring, validated genera, group-level distance/bootstrap protocol, MI estimator and null-group/movable-fraction definitions, and the planted-signal power evidence. Map the omitted recognition region accurately.
+\item \textbf{Experimental programme.} Verify what has actually been done by the user or collaborators, original assay evidence, current platform, panel-selection basis and independent positive/negative controls. Separate measured from planned.
+\end{enumerate}
+Do not ask for new broad discovery, folding, phylogenetic or coevolution runs just to create slides. First recover the results and original visuals. Only after this audit decide whether a small additional investigation changes a central conclusion, e.g.\ a larger independently selected rare-feature comparator, validated individual RNA boundaries, or targeted recognition-region contrasts with sufficient independent diversity. Such proposals are not results.
+
+\section{Committee questions to rehearse across the whole proposal}
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[What is your central hypothesis?] Naturally associated RT and RNA contain molecular/evolutionary information that may aid partner correspondence and prioritize hypotheses about productive RT-DNA. Functional compatibility is the endpoint to test.
+\item[What have you completed?] Integrated candidate resources; molecular evidence and annotation audits for RT/RNA; native correspondence and evolutionary controls; two exploratory model evaluations. Do not attribute unverified laboratory results.
+\item[What is your most important scientific finding?] Candidate labels and predictions cannot substitute for direct functional evidence. The project has measured particular constraints and alternative explanations, not merely collected sequences. Choose the strongest example appropriate to the question.
+\item[Why did the RT motifs not settle retron identity?] Catalytic residues are shared across RT families; position and literal pattern differ; appropriate non-retron comparators are essential.
+\item[Why is the RNA component so difficult?] Incomplete family-model coverage, insufficient independent labels and unknown precursor boundaries; predicted folds and product maps represent different states.
+\item[Does shared ancestry exclude molecular specificity?] No. It explains much observed statistical dependence but does not rule out recognition at specific sites, especially untested regions.
+\item[What do the ML studies contribute?] Diagnostic tests of pair dependence, ranking and conditional likelihood; evidence of family/ancestral shortcuts and clear requirements for better evaluation.
+\item[What would falsify your future model claim?] Failure to improve on molecular/family/relatedness baselines in an independent, competent functional assay. A low score alone does not define a biological negative.
+\item[What is the next milestone?] Validate correct measurable RT-DNA in defined intended reactions, then quantify cross-use. Only after that assess functional prediction and selective design.
+\end{description}
+
+\section{Source and version boundary}
+This rehearsal supplement is grounded in the compact background and database chapters, the full and compact Task A/B/C chapters, the uncondensed Task A COPY where explicitly noted, the RNA and correspondence appendices, Task B figure README, and the prospective synthesis chapter. It does not supersede these sources or alter their producing analyses. Source discrepancies are recorded rather than silently resolved. Workstation inventory and omitted analysis review are pending, so this is a detailed first-pass rehearsal reference, not a completed independent evidence audit. Update this final rehearsal part selectively when the recovered evidence changes an interpretation, figure or spoken explanation.
