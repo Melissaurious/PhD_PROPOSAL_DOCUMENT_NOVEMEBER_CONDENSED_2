@@ -179,6 +179,15 @@ Finding the RNA family does not tell us the full functional RNA sequence. We com
 For future functional experiments, the exact RNA sequence we supply matters. A model can correctly identify the family but miss part of the copied template or other recognition and priming elements. The published product tells us what sequence was copied, not necessarily where transcription starts or ends. Therefore we need to keep these coordinate layers separate and verify candidate boundaries.
 \end{quote}
 
+
+\subsection*{Optional molecular example from the recovered evidence: Ec67 and Ec86}
+\IfFileExists{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}{\begin{center}\includegraphics[width=.95\linewidth]{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}\end{center}}{}
+The existing F3 architecture map is a useful example for explaining predicted versus observed coordinates. Ec67 reference 1036 (131 nt): CM a1 1--13, a2 119--131; observed pairs 10:122, 11:121, 12:120. Ec86 references 1550/1550.1: six observed pairs 7:163 through 12:158, in trans between RNA entities. These are deposited molecular states, not independent validation of the entire native precursor.
+\begin{quote}
+Here I can compare the family annotation with particular base pairs observed in deposited structures. This provides molecular anchors for some parts of the RNA architecture, but the processed or bound RNA is not necessarily the complete precursor. We therefore cannot transfer every landmark or claim that the entire secondary structure has been experimentally established.
+\end{quote}
+Use F3 only if readable at slide size. Source: BORG recovery \texttt{07\_MOLECULAR\_EXAMPLES.md} and \texttt{09\_GENERABLE\_WITHOUT\_NEW\_ANALYSIS.md}; figure paths refer to workstation/repository assets, not figures newly generated here.
+
 \section{B5: structure and covariation (optional but important for understanding)}
 \subsection{RNAfold is not experimental structure}
 RNAfold predicts thermodynamically favourable secondary structures; minimum free energy and base-pair probabilities depend on the supplied sequence, conditions and model. A covariation-supported structure uses evolutionary patterns in an alignment; neither is a direct structure measurement. Experimental protein-bound, post-synthesis complexes do not establish a free precursor conformation.
