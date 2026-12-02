@@ -268,6 +268,80 @@ in Appendix~\ref{app:dl:methods}.}
 \label{tab:dl_method_summary_main}
 \end{table}
 
+
+
+
+
+
+
+
+
+% \begin{table}[htbp]
+% \centering
+% \scriptsize
+% \renewcommand{\arraystretch}{1.14}
+% \setlength{\tabcolsep}{3pt}
+% \begin{tabularx}{\textwidth}{@{}lXXX@{}}
+% \toprule
+% Method & Protein / RNA representation and fusion &
+% Reported learning objective & Implementation examined / native output \\
+% \midrule
+% CORAL
+%  & Per-token ESM-2 / DNABERT-2; bidirectional cross-attention
+%  & Binary cross-entropy plus masked-language-model objective
+%  & Author checkpoint, epoch 9; logit and probability \\
+% ZHMolGraph
+%  & Pooled ProtT5 / RNA-FM; late concatenation
+%  & Unsupervised graph representation and binary classification
+%  & Author five-fold checkpoints, NPInter2 and RPI7317 arms; probability \\
+% IPMiner
+%  & Conjoint-triad protein / RNA 4-mers; autoencoders and late fusion
+%  & Reconstruction followed by pair classification
+%  & Project retraining, RPI488, five seeds; probability \\
+% RPIPred
+%  & One-hot or ProteinBERT / one-hot RNA; cross-attention
+%  & Categorical cross-entropy
+%  & Released W1/W2 variants; two-class probability \\
+% lncrnaPI
+%  & Composition or pretrained embeddings; feature-pipeline variants
+%  & CNN classification; tree-based objective incompletely reported
+%  & Three released feature variants; probability or CatBoost raw score \\
+% SeqMG-RPI
+%  & ESM-2 protein contact graph / multiple RNA views; late fusion
+%  & Training loss not specified in reviewed paper
+%  & Project-trained ATH948 fold; probability and logit \\
+% ProRB
+%  & ESM-C / RNA-FM; joint interaction operators
+%  & Representation alignment, masked-LM and affinity prediction
+%  & Author checkpoint; predicted binding free energy \\
+% \midrule
+% RPcontact
+%  & ESM-2 / ERNIE-RNA; positional cross-attention
+%  & Position-resolved contact supervision
+%  & Released model; contact map \\
+% RPFace
+%  & Gated protein / RNA views; bidirectional cross-attention
+%  & Graded interface-target cross-entropy
+%  & Released model; per-position interface profiles \\
+% \bottomrule
+% \end{tabularx}
+% \caption{Methods applied to the six-retron panel, integrating the
+% reported learning objective with the sequence representations and
+% execution used in this study. The first seven contribute scalar
+% pair-level readings; the last two yield position-resolved outputs.
+% Author checkpoints and project-trained implementations are not
+% equivalent reproductions. None of these outputs measures retron
+% RT-DNA synthesis.}
+% \label{tab:dl_method_summary_main}
+% \end{table}
+
+
+
+
+
+
+
+
 Each score matrix has RTs as rows and ncRNAs as columns. Scores from
 different methods were \emph{not} averaged: probabilities, logits,
 CatBoost scores and ProRB's predicted binding energies have different
@@ -481,6 +555,7 @@ RTs 1.2727 and different-family substituted RTs 1.5550.
 These comparisons support genuine \emph{dependence of the
 model's predictions on protein input}; they do not isolate
 a molecular recognition mechanism.
+
 
 The principal genomic-correspondence experiment scored
 400 held-out loci against alternative RTs and RNAs.
