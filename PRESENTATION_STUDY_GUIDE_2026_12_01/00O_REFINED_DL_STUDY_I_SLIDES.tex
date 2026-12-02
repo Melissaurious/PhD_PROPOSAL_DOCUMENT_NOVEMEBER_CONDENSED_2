@@ -73,7 +73,11 @@ As a final complementary control, we compared all 720 one-to-one assignments. Ea
 
 \textbf{Study I conclusion (say even if I-6 is in backup):}
 \begin{quote}
-The value of this study is that we developed a way to interrogate model behaviour before interpreting scores as molecular recognition. We found that many predictions were dominated by individual molecule tendencies, and the native retrieval results were not consistently stronger than simple preferences. These diagnostics can be reused for future models. Since generic interaction labels also differ from our target and unmeasured alternatives cannot be treated as functional negatives, we explored a different learning objective in Study II.
+The main contribution of Study I was to establish an evaluation framework for retron protein--RNA models. By scoring all combinations, separating RT and RNA effects, checking score-scale sensitivity and evaluating native partner rankings against simple baselines, we identified limitations that would not be apparent from a high interaction score alone.
+
+Many predictions were dominated by general molecule preferences, and native retrieval was not consistently better than the additive reference. This teaches us that future models must be evaluated for the additional information they learn about the specific combination, not only their overall predictive performance. We can reuse these controls to compare architectures, molecular representations and training strategies. We must also keep model selection separate from final evaluation.
+
+Because generic interaction labels do not correspond directly to RT-DNA synthesis, and unmeasured alternative pairs cannot be treated as functionally inactive, we investigated a different learning objective in Study II.
 \end{quote}
 \section*{Earlier slide material and additional rehearsal notes}
 
@@ -212,7 +216,11 @@ To control molecule-wide preferences more directly, we evaluated all seven hundr
 
 \section*{Study I takeaway and transition}
 \begin{quote}
-This study did not simply search for a winning network. It established that some interaction-model scores are dominated by individual molecules, and that apparent native partner retrieval can be explained by simple baselines and model selection. We therefore investigated a different training objective that could use native genomic associations without inventing functional negative pairs.
+The main contribution of Study I was to establish an evaluation framework for retron protein--RNA models. By scoring all combinations, separating RT and RNA effects, checking score-scale sensitivity and evaluating native partner rankings against simple baselines, we identified limitations that would not be apparent from a high interaction score alone.
+
+Many predictions were dominated by general molecule preferences, and native retrieval was not consistently better than the additive reference. This teaches us that future models must be evaluated for the additional information they learn about the specific combination, not only their overall predictive performance. We can reuse these controls to compare architectures, molecular representations and training strategies. We must also keep model selection separate from final evaluation.
+
+Because generic interaction labels do not correspond directly to RT-DNA synthesis, and unmeasured alternative pairs cannot be treated as functionally inactive, we investigated a different learning objective in Study II.
 \end{quote}
 
 
