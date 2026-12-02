@@ -350,4 +350,265 @@ Partner-swap representation checks found separate encodings in IPMiner, SeqMG-RP
 We did not establish robust native partner recovery on our panel. Many scores were dominated by molecular main effects, and apparent retrieval could be reproduced by a simple non-specific ranking. This does not show that the methods fail at their original tasks. It gives us a set of controls for future modelling. Because unmeasured alternative combinations also cannot be labelled functionally inactive, we explored a different learning objective based on observed genomic associations.
 \end{quote}
 
-% Study II follows below.
+\section{Study II: II-1 --- why conditional RNA generation?}
+\textbf{Question.} Can we learn naturally co-observed RT--RNA sequences without declaring untested pairings functionally inactive?
+
+Study I applied existing classifiers, affinity and positional predictors. Study II instead fits a conditional RNA sequence distribution using a larger pilot corpus of observed genomic associations. Its learning objective does not require a complete functional six-by-six matrix or experimentally labelled inactive pairs. The six-system panel is also not an independent Study II benchmark because several exact or closely related pairs occur in training. These are distinct reasons. Do not claim Study I retrained all predictors on swapped retron negatives, or that all of its methods have a binary classification objective.
+
+\subsection{The two equations and how to explain them}
+\[
+p_\theta(R\mid P)=\prod_{t=1}^{L}p_\theta(r_t\mid r_{<t},P).
+\]
+$P$ is the protein sequence, $R$ the observed RNA, $r_t$ the RNA token at position $t$, $r_{<t}$ the preceding tokens, and $\theta$ (theta) the model parameters. The expression factorizes RNA sequence probability into successive next-token probabilities conditional on the protein and RNA prefix. This is an autoregressive conditional sequence model, not a probability of biochemical activity.
+
+\[
+\operatorname{NLL}(P,R)=-\frac1L\sum_{t=1}^{L}\log p_\theta(r_t\mid r_{<t},P).
+\]
+The minus sign turns high probabilities into small penalties and low probabilities into large penalties. If the observed token receives probability 0.5, its penalty is 0.693 nats; if it receives 0.25, its penalty is 1.386. For three illustrative correct-token probabilities $(0.5,0.25,0.8)$ the mean NLL is $(0.693+1.386+0.223)/3=0.767$. Lower NLL means the model assigns a higher geometric mean probability to the observed tokens. Averaging over included tokens reduces the direct length dependence of summed NLL but does not eliminate intrinsic RNA sequence difficulty, composition or boundary effects.
+
+\textbf{Training versus generation.} Under teacher forcing, the decoder receives the true preceding RNA tokens and predicts the next token; it is not simply asked to guess a missing full sequence. During generation the model can use its own previously generated tokens to construct a new RNA. During evaluation here, known genomic RNA sequences are scored under teacher forcing. Generation is the model's capability, while genomic correspondence is the evaluated task. No newly generated retron RNA has been functionally validated in this pilot.
+
+\textbf{What to project.} Both equations on one slide, with a short definition: lower NLL = more probable observed RNA tokens given the supplied RT. Do not put all the mathematical derivation on screen.
+
+\textbf{Short script.}
+\begin{quote}
+Native genomic associations provide candidate training examples, but unobserved combinations cannot be assumed inactive, especially given published retron cross-use. We therefore explored a different objective. A conditional sequence model predicts the next RNA token using the RT and preceding RNA tokens. Its negative log-likelihood measures how surprising the observed RNA is to the model. Lower NLL means more probable RNA tokens given the supplied RT, not greater RT-DNA activity. This lets us learn from observed associations without inventing functional negative labels.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+Rather than ask whether a protein and RNA interact, we ask how probable a particular RNA sequence is when a protein is supplied. During training the decoder learns to predict each next nucleotide from the real RNA prefix. This objective can also support generation of new sequences, but here we use it to score known RNA sequences and examine genomic partner correspondence.
+\end{quote}
+
+\section{Study II: II-2 --- adapting the guide-RNA model and constructing the pilot}
+\subsection{Why the Ruffolo model?}
+Ruffolo and colleagues' CRISPR--Cas guide-RNA modelling component provided a biologically relevant precedent \cite{ruffolo2025design}. Their likelihood-derived scores reflected patterns of Cas9/guide-RNA exchangeability in a published experimental DNA-cleavage comparison (Extended Data Figure 6d). This motivates the hypothesis that conditional sequence likelihood may contain useful retron information. It does not establish exact quantitative replication of activity, binding affinity calibration or universal equivalence of likelihood and biochemical function. If showing the paper's panel, identify its experimental cleavage endpoint and attribute the original measurement correctly. Do not imply these are our retron data.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw,rounded corners,fill=blue!10,text width=2.7cm,align=center] (p) at (-5,0) {RT amino-acid\\sequence};
+\node[draw,rounded corners,fill=blue!12,text width=2.9cm,align=center] (e) at (-1.6,0) {Frozen ESM-2\\per-residue embeddings};
+\node[draw,rounded corners,fill=teal!10,text width=2.8cm,align=center] (d) at (2.1,0) {RNA decoder\\cross-attention};
+\node[draw,rounded corners,fill=orange!12,text width=2.8cm,align=center] (n) at (5.6,0) {Next RNA token\\distribution};
+\node[draw,rounded corners,fill=orange!8,text width=3cm,align=center] (r) at (2.1,-1.7) {Observed RNA prefix\\during training};
+\draw[->,thick] (p.east)--(e.west);
+\draw[->,thick] (e.east)--(d.west);
+\draw[->,thick] (r.north)--(d.south);
+\draw[->,thick] (d.east)--(n.west);
+\end{tikzpicture}}
+\end{center}
+\textbf{Read the architecture from left to right.} The frozen ESM-2 t6/8M encoder converts the RT into numerical representations of its residues. Frozen means encoder parameters are not updated in retron training. The RNA decoder uses the protein representations via cross-attention while predicting RNA tokens; this is a computational information-transfer mechanism, not a verified map of physical contacts. The appendix reports 705,930 trainable parameters excluding the encoder. RNA inputs were CM alignment spans represented as one segment, not consistently delimited full precursor RNAs or separately validated msr/msd regions. No experimentally validated secondary structure was supplied.
+
+\subsection{What was the data split trying to accomplish?}
+\begin{center}\small
+\begin{tabular}{@{}lrp{6.5cm}@{}}\toprule
+Partition&Records&Purpose\\\midrule
+Training&10,180&Learn trainable parameters\\
+Validation&1,272&Monitor model fit during development\\
+Test&1,268&Evaluate held-out records\\\midrule
+Total&12,720&Exploratory pilot corpus\\\bottomrule
+\end{tabular}
+\end{center}
+The pilot contains 11,528 distinct RT sequences, 10,471 distinct RNA sequences and 11,671 distinct exact pairs. The 3,521 genomic groups do not share group identifiers between partitions. The intent is to reduce dependence by keeping records assigned to the same defined group together rather than randomly distributing related records. The exact construction of the group identifiers is not documented in sufficient detail in the chapter and appendix. Verify the original split code/manifest before calling them assemblies, locus clusters, homolog clusters or naming a particular algorithm.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw,rounded corners,fill=blue!8,text width=5.1cm,align=center] at (-3,0) {\textbf{Group A: training}\\RT P1--RNA R1\\RT P2--RNA R2};
+\node[draw,rounded corners,fill=orange!9,text width=5.1cm,align=center] at (3,0) {\textbf{Group B: test}\\RT P1--RNA R1\\RT P3--RNA R3};
+\node[align=center,text width=11cm] at (0,-1.6) {Different group identifiers can contain an identical molecular pair.\\Conceptual example, not actual group identities.};
+\end{tikzpicture}
+\end{center}
+The model sees molecular sequences, not just genomic IDs. Distinct groups can contain identical or homologous sequences. A subsequent audit identified 16/1,268 test records (1.26\%) that duplicate exact training pairs. Therefore the grouping worked at the identifier level but failed to guarantee molecular independence. It is not established that these 16 records explain the reported metrics; that would require re-evaluation. The appendix also reports that 19.5\% of test rows have a same-family neighbour with containment at least 0.9 \emph{within the test set}. That is dependence among test observations, not measured train/test leakage.
+
+The pilot preceded the detailed reconciled database characterization. This creates a meaningful link to your resource work: distinguishing exact proteins, RNAs, pairs and physical loci facilitates better split construction. However, the absence of the later characterization is not an established cause of the exact overlaps. Future evaluation should define the intended novelty: separate exact pairs for unseen-pair retrieval, protein clusters for unfamiliar RTs, RNA clusters for unfamiliar RNAs, both axes for both-new-molecule prediction, and entire families for family transfer. Report exclusions and residual overlap rather than claiming universal independence. Pretraining exposure is a separate issue.
+
+\textbf{Short script.}
+\begin{quote}
+We adapted the guide-RNA model developed for CRISPR--Cas systems. Its likelihood scores reflected patterns of experimentally observed guide-RNA exchangeability, which motivated our retron application. Our architecture uses a frozen ESM-2 encoder and a cross-attentive RNA decoder. We used an earlier pilot of 12,720 genomic associations, not the final curated resource. Genomic groups were kept separate between partitions, but a later audit identified 16 exact training-pair duplicates in the test set. Our more detailed resource now provides the basis for stricter molecular and evolutionary splits.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+The protein encoder supplies a numerical representation of each amino acid, and the RNA decoder uses it while predicting the next nucleotide. We deliberately began with a pilot. The RNA sequences were CM-defined intervals rather than validated full precursors. We separated genomic groups to reduce overlap, but genomic separation is not equivalent to molecular sequence separation. This is why the database characterization and the distinction between records, loci and exact sequences are particularly important for the next modelling stage.
+\end{quote}
+
+\section{Study II: II-3 --- pretraining and protein-substitution experiments}
+These are two different experiments: one changes model initialization, the other changes the conditioning protein. Their absolute NLL values come from different evaluations and should not be directly compared.
+
+\subsection{A. Does pretraining help fit the pilot RNA sequences?}
+The same architecture was trained from scratch or fine-tuned from the CRISPR guide-RNA model. Final-epoch validation NLL across five model seeds was $1.2577\pm0.0094$ from scratch versus $1.1761\pm0.0173$ after fine-tuning. The lower NLL supports a benefit of the transferred initialization under the tested protocol. This does not establish what molecular mechanism transferred or whether activity predictions improved. Mean and standard deviation describe optimization variability, not independent biological datasets or a test of statistical significance across lineages.
+
+\subsection{B. Does the RT actually influence likelihood of the same RNA?}
+In a held-out 128-target protein-substitution control, fix the observed RNA and replace its native conditioning RT with another RT. If the decoder ignores protein information, changing the RT will not change the NLL of the same RNA. Here mean NLL increases with same-family and especially different-family substitutions.
+
+\begin{center}
+\resizebox{.97\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[font=\small\bfseries] at (0,2.8) {A. Validation NLL (five seeds)};
+\node[draw,rounded corners,fill=gray!7,text width=5cm,align=center] at (-3,1.7) {From scratch\\{\Large $1.2577$}\\$\pm0.0094$};
+\node[draw,rounded corners,fill=teal!8,text width=5cm,align=center] at (3,1.7) {Fine-tuned pretrained model\\{\Large $1.1761$}\\$\pm0.0173$};
+\draw[gray!50] (-6,.6)--(6,.6);
+\node[font=\small\bfseries] at (0,.1) {B. RT substitution (128 targets)};
+\node[draw,rounded corners,fill=orange!12,text width=4cm,align=center] (r) at (0,-.8) {Fixed observed ncRNA};
+\node[draw,rounded corners,fill=teal!8,text width=3.5cm,align=center] (n) at (-4,-2.25) {Genomic RT\\{\Large $1.2115$}};
+\node[draw,rounded corners,fill=blue!7,text width=3.5cm,align=center] (s) at (0,-2.25) {Same-family RT\\{\Large $1.2727$}};
+\node[draw,rounded corners,fill=blue!7,text width=3.5cm,align=center] (d) at (4,-2.25) {Different-family RT\\{\Large $1.5550$}};
+\draw[->] (r.south)--(n.north);
+\draw[->] (r.south)--(s.north);
+\draw[->] (r.south)--(d.north);
+\node[font=\small] at (0,-3.5) {Mean NLL: lower means more probable observed RNA tokens};
+\end{tikzpicture}}
+\end{center}
+{\footnotesize Reconstructed study schematic using appendix results. A and B are distinct evaluations.\par}
+
+The appendix also gives NLL 1.4129 for non-retron RT substitutions, 1.7316 for unrelated non-RT proteins, and 2.7599 for zeroed protein representations. The latter is an out-of-distribution intervention, not a biological negative. The dependence on protein input is useful evidence but could reflect family identity, evolutionary relatedness or other protein characteristics. It does not isolate a molecular interface or show protein conditioning improves every query. A matched RNA-only baseline would be a valuable future control.
+
+\textbf{Short script.}
+\begin{quote}
+Before evaluating native correspondence we checked two prerequisites. Fine-tuning improved validation RNA likelihood compared with training the same architecture from scratch. Next, we kept the RNA fixed and substituted its naturally associated RT. Mean NLL increased, particularly with a different-family substitute. This demonstrates that the RNA prediction responds to the protein input, but the effect could reflect family identity rather than specific recognition. We therefore evaluated more challenging alternatives within the same family.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+The first comparison changes the initialization and tells us whether the pretrained model is useful for the RNA sequence task. The second keeps the model and RNA fixed but changes the supplied protein, testing whether the decoder responds to protein information. These are encouraging preliminary findings, not functional compatibility measurements.
+\end{quote}
+
+\section{Study II: II-4 --- two-alternative forced choice (2AFC)}
+\textbf{Question.} Can the model distinguish a naturally associated combination from alternatives, even within the same retron family?
+
+\subsection{What 2AFC measures}
+RNA-choice fixes the RT $P_i$ and compares its native RNA $R_i$ with another RNA $R_j$. RT-choice fixes $R_i$ and compares its native RT $P_i$ with another protein $P_j$. Both are evaluations of the same conditional RNA likelihood, not a separate protein-generation model. For example, if the observed native combination has NLL 1.10 and an alternative has NLL 1.45, this is one successful comparison (invented numbers).
+
+\[
+\mathrm{2AFC}_{R}=\frac1K\sum_{k=1}^{K}
+\mathbf{1}\left[
+\operatorname{NLL}(P_k,R_k^{\rm native})
+<\operatorname{NLL}(P_k,R_k^{\rm alternative})\right].
+\]
+Here $K$ is the number of evaluated comparisons, not independent biological systems. The indicator is one for native preference and zero otherwise. This expression illustrates strict preference; check the producing implementation for its exact tie convention before specifying it. Chance for a fair two-candidate decision is 0.5. A value of 0.60 means genomic native preference in 60\% of comparisons, not 60\% accuracy on measured active/inactive pairs.
+
+\subsection{Why same-family alternatives matter}
+A model recognizing broad family membership could easily discriminate an alternative from another family. Comparing two members of the same family challenges that shortcut. However, same-family alternatives can still differ in ancestry, sequence similarity, composition and cassette history. RT-choice keeps the RNA's intrinsic sequence difficulty constant; RNA-choice changes the RNA sequence itself. This is a reason to avoid interpreting the two directions symmetrically or claiming the observed asymmetry proves RTs are biologically more important.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Alternative candidate & RT-choice & RNA-choice\\\midrule
+Different retron family & $0.9839\pm0.0013$ & $0.9304\pm0.0069$\\
+Same retron family & $0.8081\pm0.0139$ & $\mathbf{0.6035\pm0.0067}$\\\bottomrule
+\end{tabular}\par
+{\footnotesize Mean $\pm$ SD across five model seeds. Chance 0.5. Genomic partner preference, not biochemical activity.}
+\end{center}
+This evaluation uses 400 held-out loci, 139,172 ordered different-family comparisons and 20,336 same-family comparisons after excluding 92 identical-RNA alternatives. The large comparison count does not create an equally large independent biological sample: the same loci are reused. Seed SD is not biological confidence. The principal observation is the contrast in difficulty: RNA-choice drops from 93.0\% to 60.4\%, while same-family RT-choice remains 80.8\%. These results support conditional native correspondence under the pilot evaluation; they do not isolate specificity beyond fine-scale evolutionary relatedness. Do not compare 2AFC numerically with Study I Recall@1 as if they had identical candidate counts, populations or metrics.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{DL_FINAL_FIGURES_2026_11_29/figures/Figure2_StudyII_conditional_correspondence.pdf}
+\end{center}
+{\footnotesize Existing Study II figure. Panel (a) gives in-domain 2AFC. Panel (b) is a separate held-out-family experiment, with different populations. Do not subtract their values to obtain a single generalization gap.\par}
+
+\textbf{What to project.} The 2AFC equation and four-result table are enough. Explain the two candidate axes; highlight RNA-choice for same- and different-family alternatives. If using a figure, crop panel (a) only.
+
+\textbf{Short script.}
+\begin{quote}
+We next asked whether the conditional likelihood favours native genomic partners. We compared a nominated association with an alternative and counted a success when the native combination had lower NLL. In RNA-choice the RT is fixed, and in RT-choice the RNA is fixed. Different-family alternatives were relatively easy. But RNA-choice fell from 93 percent to approximately 60 percent when the alternative came from the same family. This suggests that broad family association is easier to learn than individual RNA selection. These comparisons reuse 400 loci and do not measure RT-DNA activity.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+Imagine giving the RT two candidate RNAs: one from its own genomic locus and one from another system. We ask whether the native RNA receives the more favourable likelihood. Recognizing a broad retron family might be enough for an easy comparison, so we also used alternatives from the same family. Performance was substantially weaker in this condition. The model captures some genomic correspondence, but we still need controls for more local evolutionary relationships and RNA sequence difficulty.
+\end{quote}
+\textbf{Finishing Study II here.} This is a coherent ending for the main talk. Conclude on pretraining, protein dependence and the difficulty of within-family correspondence. Retain LOCO as backup; do not make a firm statement about unseen-family transfer without presenting or explicitly referencing its separate analysis.
+
+\section{Study II: II-5 --- held-out-family evaluation (LOCO; backup)}
+LOCO is a separate retraining experiment using the same within-family RT-choice metric. In each of four family-specific evaluations, remove all relevant training groups of the target family, retrain and evaluate on that family. Compare with a control removing the same number of training groups but retaining representation of the family. The control is needed because excluding a family also reduces training data.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Withheld family & Family withheld & Group-matched control\\\midrule
+TypeIB1 & $0.6017\pm0.0217$ & $0.7419\pm0.0084$\\
+TypeIIIA3 & $0.5363\pm0.0274$ & $0.6115\pm0.0185$\\
+TypeIV & $0.5020\pm0.0380$ & $0.7136\pm0.0348$\\
+TypeXIII\_Mx65 & $0.6474\pm0.0161$ & $0.7391\pm0.0241$\\\bottomrule
+\end{tabular}\par
+{\footnotesize Within-family RT-choice. Three initializations on one removal draw per main arm. Compare arms within each family, not directly to the 400-locus in-domain results.}
+\end{center}
+Each withheld-family arm performs below its respective control. But group sizes differ: TypeIB1 removed 454 rows in LOCO versus 285 in the group-matched control. A distinct row-matched TypeIB1 comparison gave $0.7113\pm0.0260$ over three independent removal draws; this is not interchangeable with the group-matched value. TypeXIII\_Mx65's group-matched draw retained 282 of 315 family rows. The TypeIV random-control seed 2 has a flagged unexplained validation-loss outlier. The main arms' three seeds do not provide independently resampled training controls. Each family has its own evaluation population. These results suggest restricted transfer under the pilot design but cannot isolate family absence from training exposure and composition. Future control draws should match removal of both rows and groups as closely as possible, repeat independent draws, and audit evolutionary separation.
+
+\textbf{Backup script.}
+\begin{quote}
+We tested transfer by withholding four families in separate training experiments. To control for reduced training data, comparison models removed the same number of genomic groups while retaining representation of the evaluation family. All four excluded-family models had lower within-family RT-choice. However, the controls did not fully match the number of training records, and main removal draws were not independently repeated. Thus the results raise a generalization concern rather than establishing the isolated effect of family exclusion.
+\end{quote}
+
+\section{Conclusions of the DL investigations}
+\subsection{Proposed final slide: evidence and implications}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.16\linewidth}p{.39\linewidth}X@{}}\toprule
+&\textbf{What we learned}&\textbf{Implication}\\\midrule
+Study I & 14/18 readings have a single-molecule majority; 8/13 ranking configurations reach the additive reference & Evaluate pair-dependent information, scale sensitivity and rankings against simple controls\\
+Study II & Conditional learning is feasible; RNA NLL responds to RT input; RNA-choice 93.0\% versus 60.4\% & Test fine correspondence beyond family, sequence difficulty and evolutionary relationships\\
+Function & Neither study evaluates a complete measured independent RT-DNA matrix & Establish product identity, assay competence and quantitative activity outcomes before calibrating functional predictions\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Preferred synthesis script.}
+\begin{quote}
+Study I showed why generic interaction predictions require careful evaluation: many scores were dominated by individual-molecule effects, and rankings did not establish robust native-partner recovery on our panel. Study II demonstrated that conditional RNA modelling can learn from genomic associations without defining unmeasured functional negatives. The model responds to the RT input, but selecting RNAs within the same family remains much more challenging than distinguishing families. Together, these results provide an evaluation strategy for future retron models. We now need to test correspondence beyond simple molecular and evolutionary shortcuts using the curated resource, and establish whether those signals are informative about measured RT-DNA production.
+\end{quote}
+\textbf{Alternative short conclusion.}
+\begin{quote}
+High predicted interaction scores, native genomic correspondence and productive compatibility are three different claims. We developed controls to distinguish general molecular preferences from pair information, and found that conditional sequence models learn coarse family associations more readily than finer partner selection. The next step is not simply a bigger network, but a better molecular benchmark and direct functional measurements.
+\end{quote}
+
+\subsection{How to harness our analyses for future models}
+The following is a proposed research plan, not completed results. It connects the data resource, molecular characterization and correspondence analyses to testable modelling decisions.
+
+{\footnotesize
+\begin{longtable}{@{}p{.24\linewidth}p{.33\linewidth}p{.35\linewidth}@{}}
+\toprule
+\textbf{Problem identified}&\textbf{Reusable analysis or control}&\textbf{Future decision or deliverable}\\\midrule
+\endhead
+Genomic repeats and molecular overlap & Audit exact proteins, RNAs, pairs and loci; construct novelty-specific clustered splits & Report overlaps, exclusions and family representation before model training\\
+General RT/RNA preferences & Factorial panels, additive decomposition, rank reversals, protein-only and RNA-only baselines & Require evidence of incremental pair information, not high scores alone\\
+Score-scale and checkpoint sensitivity & Compare native score scales and rankings; check preprocessing, padding masks, folds and seeds & Predefine score direction and model-selection protocol; reserve an untouched test set\\
+Family and ancestry shortcuts & Same-family comparisons; matched lineage, composition and cassette alternatives; family-only and nearest-neighbour baselines & Test incremental native correspondence beyond simpler evolutionary explanations\\
+Incomplete RNA architecture & Compare well-defined CM spans, experimentally anchored extents and sequence/structure representations & Determine whether better RNA boundaries or structural features improve controlled evaluation\\
+Unresolved recognition features & Test candidate RT regions from Task A and RNA elements from Task B via controlled ablations or perturbations & Identify hypotheses about recognition without claiming attention weights or sequence motifs are verified contacts\\
+Family transfer & Match group and row removal; repeat draws; evaluate genuinely withheld families & Distinguish within-family interpolation from new-family transfer\\
+Missing activity labels & Verify correct RT-DNA and yield across native and alternative combinations & Train/calibrate a distinct activity model only with reliable functional outcomes\\
+\bottomrule
+\end{longtable}
+}
+
+An important future baseline is an unconditional RNA model $p_\theta(R)$ compared with an RT-conditioned model $p_\theta(R\mid P)$ on the same observed RNA tokens and split. A conditional-minus-unconditional log-likelihood is a candidate way to investigate incremental protein information, not an established retron functional score; matched training, capacity and calibration would be needed. Compare against simple length, GC, $k$-mer, family and homology baselines before interpreting deep embeddings. For same-family matching, control finer evolutionary relatedness as indicated by Task C. Use quantitative measured RT-DNA yields, or calibrated classification of verified outcomes, for the separate future functional task.
+
+Do not assume a more complex architecture will help. The appendix reports two inconclusive exploratory modifications: an RNA dot-bracket objective changed pooled RT-choice by $-0.0010$; a contrastive recipe that changed multiple choices reduced RT-choice from 0.9532 to 0.9072. Neither establishes that RNA structure or contrastive learning is intrinsically unhelpful. Future experiments should isolate one change, use matched capacity/training and compare independent evaluation populations.
+
+\subsection{Functional validation is the decisive next evidence}
+The proposed six-by-six RT-DNA assay is a different experiment from Study I's computational score matrix. Establish reproducibly productive intended reactions and correct product identity, no-RT and no-RNA controls, template carryover checks, catalytic-inactive RT where feasible, RNA integrity, protein competence, independent preparations and appropriate detection/quantification limits. Undetected cross-use is not an absolute negative if the assay is incompetent or precursor boundaries are incomplete. Orthogonality means productive intended reactions with sufficiently low unintended cross-use in the relevant directions and conditions. A genomic diagonal is not orthogonality.
+
+The six-system panel is useful for feasibility and comparison of score patterns with measured activity but is too small and previously exposed to some Study II training to provide a definitive independent benchmark. Expand deliberately toward informative within-family contrasts and systems with different reported cross-use behaviour. Separate model tuning from prospective validation. Predefine functional metrics and thresholds. Once activity is measured, ask whether conditional likelihood, pair residuals or molecular features predict it beyond simpler baselines rather than assuming they do.
+
+\section{Committee questions and answers to rehearse}
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[Why six systems?] A tractable, complete factorial probe across divergent molecules, not a representative or fine-scale benchmark. Confirm exact experimental selection provenance before claiming all are active.
+\item[Why are off-diagonal pairs not negatives?] Their functional outcomes are unmeasured, and published cross-use shows natural association is not exclusive compatibility.
+\item[Does a high pair residual prove recognition?] No. It is variation beyond additive effects on a named scale. Noise and nonlinear transformations may also generate it; there are 25 residual degrees of freedom.
+\item[Why distinguish 13 views from 18 readings?] Seven scalar methods yield 13 ranking configurations; five have an alternative numerical representation of the same predictions.
+\item[Does Recall@1 of 1/6 prove additivity?] No. It is the exact reference for a common strict ranking on this balanced panel; different ranking patterns can reach it.
+\item[Why not call the best predictor 50 percent accurate?] It ranks three nominated RNAs first out of six, not three experimentally verified functional combinations. The small panel and selection across configurations constrain inference.
+\item[Why 720 assignments?] Six factorial one-to-one arrangements. Each includes every molecule once, cancelling purely additive effects. This is not a biological exclusivity assumption.
+\item[Why is rank eight not the p-value?] Rank describes the position of the genomic assignment. The joint relabelling analysis reproduces best-view selection, giving 96/720 under exchangeability.
+\item[Does lower NLL mean stronger binding?] No. It means higher geometric mean probability of the observed RNA tokens given protein and prefix. It is not an activity or affinity measurement.
+\item[Where is the generative component?] The decoder can generate sequences token by token, but we evaluated known sequence likelihood and partner ranking. No new RNA design is functionally verified here.
+\item[Does pretraining prove transfer of recognition?] No. It improves validation sequence fit in the tested pilot.
+\item[Did your split prevent leakage?] Group IDs do not overlap, but 16/1,268 test rows duplicate training pairs. The exact group construction still needs verification. Novelty-specific molecular splits are proposed.
+\item[Why is RT-choice better than RNA-choice?] Different candidate axes of the same conditional score; RNA-choice also varies intrinsic RNA difficulty. The result does not establish relative biological importance.
+\item[Is 60.4 percent significantly above chance?] The source reports a descriptive mean across seeds; reused loci and relatedness require independent-unit uncertainty and matched nulls before a strong inferential claim.
+\item[Can you predict functional orthogonality now?] No. We need controlled productive RT-DNA measurements and cross-use outcomes under defined assay conditions.
+\end{description}
+
+\section{Final study checklist and source status}
+Be able to explain without reading: why all 36 cells are needed; each additive term; how sums of squares become percentages; why a score transformation changes variance but not ranking; why a non-specific model achieves 1/6; why one-to-one assignment totals cancel marginal effects; why 96/720 differs from rank 8; conditional likelihood versus activity; teacher forcing versus generation; genomic versus molecular separation; why within-family 2AFC is harder; and how the studies motivate stronger future evaluation.
+
+The producing scientific sources are the current condensed DL chapter and supporting appendix: \texttt{RETRON\_DL\_CORRESPONDENCE\_UNIFIED\_CONDENSED\_2026\_11\_29.tex} and \texttt{APPENDIX\_DL\_CORRESPONDENCE\_SUPPORT\_2026\_11\_29.tex}. The new Study I figures are documented by \texttt{PRESENTATION\_FIGURE\_SET.md}, \texttt{README(4).md}, \texttt{F1\_VALUES\_RECEIPT.tsv} and \texttt{VALUES\_RECEIPT.tsv}, supplied on 2 December. F2/F3 fallback tables and F4 plot use the supplied receipt values; teaching diagrams are explanatory reconstructions, not additional computations.
+
+The new five PDF panels are not yet in the repository. To display the originals automatically, copy the five named PDF assets into the root directory \texttt{DL\_PRESENTATION\_FIGURES\_2026\_12\_02/}. In their absence, this chapter uses the existing canonical diversity plate, the existing Study II figure and receipt-derived tables/plot. It is therefore designed to remain usable in the single master without requiring external documents. Use the simplified presentation versions when they are available.
+
+Outstanding source checks: precise genomic-group definition and six-system selection history; Cxx1 RNA boundary discrepancy (122 versus historical 142 nt) where relevant; revised dinucleotide-null values versus old mononucleotide-null values; the M.4 register-gloss correction documented by the workstation; exact 2AFC tie handling if needed. These uncertainties do not change the main reported counts, but should not be silently resolved in oral claims. No thesis chapter, raw result or historical figure is overwritten by this rehearsal supplement.
+
