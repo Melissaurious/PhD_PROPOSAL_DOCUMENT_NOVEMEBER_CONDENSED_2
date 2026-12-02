@@ -2,9 +2,11 @@
 \addcontentsline{toc}{chapter}{Refined ncRNA slides with speaking notes}
 
 \section*{FINAL BUILD ORDER -- ncRNA characterization (use this first)}
-Four main slides; the structural/comparative result is optional. The earlier detailed sections are background for rehearsal, not extra slides. Copy only the indicated slide content. No additional analysis is needed.
+Five scientific questions; use RNA-5 as a brief main-slide structural result if time allows, or summarize it orally at the end of RNA-4. The earlier detailed sections are background for rehearsal, not extra slides. Copy only the indicated slide content. No additional analysis is needed.
 
-\subsection*{RNA-1. What molecular features characterize the RNA substrate?}
+\subsection*{RNA-1. From a candidate RNA sequence to a molecular substrate}
+\textbf{Why this investigation?} The RNA problem parallels the RT problem, but with a different measurement instrument. A covariance model (CM) is a probabilistic family model combining sequence and consensus base pairing; unlike the RT protein profile, it can encode paired positions. A CM match defines a candidate homologous interval, not necessarily the complete transcribed or processed RNA. The identity question and the architecture question therefore need separate evidence.
+\par\medskip
 \textbf{Put on slide:} Use the canonical retron architecture illustration already introduced in the opening. Label the following features; do not suggest that these are mapped on every candidate.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}\toprule
@@ -18,9 +20,12 @@ Secondary structure & Which pairing patterns are predicted or supported?\\\botto
 \end{center}
 \textbf{Slide footer:} 23,133 exact oriented candidate RNAs; nominated by 21 covariance models.
 \par\textbf{Say:} Having characterized the protein, we turned to the RNA substrate. The canonical retron RNA provides a structured primer and template, with particular sequence and structural landmarks. We wanted to determine whether we could identify the RNA independently of the method that nominated it, and whether we could annotate its molecular architecture. Because the initial population was selected by covariance models, the model match cannot independently validate that same population.
+\par\textbf{How to interpret and connect the result:} Point to the canonical a1/a2, msr and msd labels and the initiation site. Do not imply all RNA families have the same architecture or that the predicted RNA interval provides verified molecular coordinates. This distinction motivates the remaining slides.
 \par\textbf{Understand:} A CM encodes family sequence and conserved pairing. Canonical branch G and a1/a2 describe characterized systems, not universal features; Se72 is a documented exception to internal initiation. An experimentally sequenced product identifies a copied template, not the full precursor.
 
-\subsection*{RNA-2. How well does the CM library detect known retron RNAs?}
+\subsection*{RNA-2. Distinguishing missing family models from missed RNA detections}
+\textbf{Why this investigation?} Why use published RNA sequences rather than count CM hits in our own dataset? The candidate inventory was selected by those same models, so recovering its defining features would be circular. Known reference sequences offer a more informative test of model coverage and detection on those references.
+\par\medskip
 \textbf{Put on slide:} The following census table or equivalent horizontal stacked bar. Keep all five categories visible; do not show a binary sensitivity pie chart.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
@@ -35,9 +40,12 @@ Total &175\\\bottomrule
 \end{center}
 \textbf{Bottom line:} 106 detected by the broad library; a missing hit can reflect library coverage or detection sensitivity.
 \par\textbf{Say:} We tested our library directly against 175 published retron RNA sequences. The main retron models detected 89 and the additional retron-like models another 17. Of the remaining 69, 40 did not have a corresponding subtype model, and 27 had a model but no qualifying hit. We therefore distinguish a missing model from a missed detection. This means that CM non-detection does not establish absence of the biological RNA.
+\par\textbf{How to interpret and connect the result:} Point first to the 89 main-model detections, then the 17 additional-model detections and finally the 40 missing-model versus 27 missed-despite-model categories. The distinction matters: adding a new family model addresses coverage, whereas changing or improving an existing model addresses sensitivity. Neither conclusion proves absence of the RNA in a genome. The 68 positives in the next study are its separately eligible CM-invisible reference subset; do not silently equate them with all 69 undetected references.
 \par\textbf{Understand:} This is a direct search of known sequences, not a genome-wide sensitivity estimate or negative-class test. Six references lost a hit on changing database size alone; the main-model count is reported separately as 89 to 81 at 5.7 Mb. Keep this calibration detail for questions. Source: compact RNA chapter, detection-limits section.
 
-\subsection*{RNA-3. Do learned RNA representations add useful information?}
+\subsection*{RNA-3. Can learned RNA representations complement covariance models?}
+\textbf{Why this investigation?} A CM tests similarity to a specified family model; an RNA language model represents sequence using patterns learned during pretraining. The question is whether that representation provides additional discriminatory information for references missed by the CMs. Length and GC are simple alternative explanations, and a comparison with other RT-associated RNAs tests a more relevant and more difficult distinction than generic RNA families.
+\par\medskip
 \textbf{Put on slide:} Use the following table or crop panels (a) and (b) from the existing F1 figure. A side-by-side comparison makes the result self-explanatory.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
@@ -49,9 +57,12 @@ Total &175\\\bottomrule
 {\footnotesize AUROC 0.5 = chance ranking. Different comparator populations, same positives; not before/after training. Comparators are not experimentally verified negatives.\par}
 \textbf{Bottom line:} Learned representations contain useful information; retron-specific discrimination remains unresolved.
 \par\textbf{Say:} We asked whether a frozen RNA language-model representation captures information in known retron RNAs missed by our CMs. Against length- and GC-matched Rfam RNAs, AUROC was about 0.856 while the simple baseline was near chance. Against a more biologically relevant RT-associated comparator processed through the same pipeline, performance fell and length and GC were already informative. So the representation adds information, but we cannot establish that it is specifically diagnostic of retron RNA.
+\par\textbf{How to interpret and connect the result:} Explain AUROC as the probability of ranking a reference positive above a comparator (with the conventional treatment of ties). On the Rfam comparison the embedding substantially outperforms length/GC; in the harder comparison the baseline already achieves 0.6878, while the embedding achieves 0.7436. This supports conditional discrimination but not independent retron specificity. The comparator sets differ in both biological difficulty and provenance. The next question is not another classification score: even if RNA identity is supported, have we recovered the relevant RNA interval?
 \par\textbf{Understand:} AUROC measures ranking of positives above comparators, not classification accuracy at a threshold. The 74 are selected from a pool of 112; use 74 for this result. The interval for the difference crosses the prespecified gate, so do not claim a definitive specificity result. Existing figure: \texttt{figures\_task\_b/drafts/F1\_discrimination\_vs\_deployability.pdf}. Full plate is backup; no regeneration required.
 
-\subsection*{RNA-4. Does the CM-defined interval contain the measured DNA template?}
+\subsection*{RNA-4. Does RNA-family detection recover the functional template boundaries?}
+\textbf{Why this investigation?} For molecular modelling and experimental RNA preparation, correct family assignment is insufficient if the extracted interval omits a region involved in reverse transcription. Product sequencing provides a molecular landmark independent of the CM boundary convention: it identifies an RNA interval copied into DNA. Compare the two in the same genomic coordinate frame, not merely by sequence length.
+\par\medskip
 \textbf{Put on slide:} The following coordinate schematic and compact results table. They explain the difference between identifying a family and locating the functional substrate.
 \begin{center}
 \resizebox{.9\linewidth}{!}{%
@@ -79,9 +90,12 @@ Marginal overhangs (coordinate uncertainty) &7 nt; 5 nt\\\bottomrule
 \end{center}
 \textbf{Bottom line:} Family detection does not establish complete RNA boundaries.
 \par\textbf{Say:} For future functional studies we need to know whether the RNA we supply contains the actual reverse-transcription template. We compared CM intervals with sequenced RT-DNA products. Of 36 comparable references, 32 contained the measured template, but two substantial shortfalls show that the CM can omit part of the copied sequence. The product tells us which sequence was copied, not the complete native transcript. We therefore need explicit molecular mapping rather than treating the predicted interval as a fully defined precursor.
+\par\textbf{How to interpret and connect the result:} The denominator ladder matters: 81 measured templates, 36 comparable with CM placements, 32 contained. The two large shortfalls demonstrate real extent limitations. Product-derived intervals project completely onto 39 exact candidate RNAs, but still do not identify native transcript ends, the complete msr or all a1/a2 positions. This motivates better mapping before treating RNAfold inputs or model inputs as complete precursors.
 \par\textbf{Understand:} 30 of the 32 have single unambiguous placements; two have competing placements, not containment failures. Table T5 in the compact chapter gives references 888/376 and 1840/1914. Family landmark transfer did not convincingly outperform the fractional-position baseline (median overlap 0.9296 vs 0.8986, $p=0.076$). No complete per-molecule msr/precursor map is established. Do not reinstate removed structural figures as evidence of full precursor folds.
 
-\subsection*{RNA-5. Optional: comparative and predicted structural evidence}
+\subsection*{RNA-5. Which RNA structural features have comparative support? (short main slide or backup)}
+\textbf{Why this investigation?} There are two distinct types of structural evidence: thermodynamic folding predicts a favourable structure for a particular sequence, while comparative covariation asks whether changes at two aligned positions support a conserved pairing. Neither alone is an experimentally observed precursor structure. Because the CM already encodes a consensus structure, covariation inside that consensus is not independent of the alignment process.
+\par\medskip
 \textbf{Put on slide only if time permits:} This compact table substitutes for the removed dense F4 figure. The four columns are four tested family alignments, not four independent replicates of the same population.
 \begin{center}\small
 \begin{tabular}{@{}lrrrr@{}}\toprule
@@ -91,6 +105,7 @@ Power-based expected count &30.4&47.2&40.8&59.6\\\bottomrule
 \end{tabular}
 \end{center}
 \textbf{Say:} We tested comparative support for the proposed secondary structures. In four family alignments, the observed covarying-pair counts were close to power-based expectations. Two families also showed significant pairs outside the proposed consensus. These are candidate additional features, but the alignments are CM-conditioned and the shuffled control is not fully matched. They do not establish experimentally verified helices.
+\par\textbf{How to interpret and connect the result:} Use the table to show observed versus expected counts at the estimated statistical power. Two of the four families additionally yielded 38 and 45 significant pairs outside the consensus, which are candidate extra structural features, not confirmed helices. A separate RNAfold boundary-perturbation experiment on 1,086 RNAs from three families found median pair retention of 85.1, 77.6 and 91.1\% for extent changes of $\pm50$ nt; this tests stability of predictions, not their correctness. Mention the latter in one sentence or backup. For the main talk, retain at least the short structural interpretation, because secondary structure is central to the molecular-feature inventory.
 \par\textbf{Understand:} R-scape tests correlated substitutions, not RT binding. Similar sequences may have negligible power. RNAfold stability under boundary changes is a separate prediction experiment. Use the existing thesis prose for structural examples; no new RNAfold or comparative analysis is needed.
 \par\textbf{Optional deployment backup:} 19/63 locus-conditioned targets at the specified 2\% FDR threshold versus 1.14\% precision at 50\% recall in the separate 177,349-region test (prevalence about 1:698). Keep the two populations distinct. Useful discrimination in a selected population does not establish genome-wide deployability.
 
