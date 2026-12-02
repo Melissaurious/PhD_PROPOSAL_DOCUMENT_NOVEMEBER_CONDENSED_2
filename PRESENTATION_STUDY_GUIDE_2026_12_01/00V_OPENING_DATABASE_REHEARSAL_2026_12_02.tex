@@ -60,6 +60,54 @@ A large catalogue is useful only if we understand what the entries represent. Th
 
 The source inventory was 4,043,557 assembly entries (including MAGs), not four million proven independent screened genomes. The RT-anchored population contains 3,059,700 detection records. Up to 10 kb on each side of the anchor were retained where available. Verify the effective search window and truncated-window accounting from the pipeline manifest before presenting exact methods parameters. The broader integrated record inventory and the RT-anchored chapter population must not be conflated.
 
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\textwidth}{
+    @{}
+    >{\raggedright\arraybackslash}p{0.24\textwidth}
+    >{\raggedright\arraybackslash}p{0.23\textwidth}
+    >{\raggedright\arraybackslash}X
+    @{}
+}
+\toprule
+\textbf{Molecular dataset} &
+\textbf{Inventory} &
+\textbf{Scientific purpose} \\
+\midrule
+
+Unique RT protein sequences &
+501,561 bacterial RTs; 
+78,287 retron-labelled &
+Characterization of RT molecular features and 
+identification of discriminative signatures 
+across RT families. \\
+
+Unique ncRNA sequences &
+23,133 across 21 CM models &
+Characterization of RNA sequence and structural 
+features relevant to substrate recognition 
+and reverse transcription. \\
+
+Unique physical loci &
+563,701 retron-labelled loci &
+Investigation of retron genomic architecture, 
+component organization and accessory proteins. \\
+
+Unique candidate RT--ncRNA pairs &
+43,252 canonical combinations &
+Investigation of native molecular correspondence 
+and development of protein--RNA prediction models. \\
+
+\bottomrule
+\end{tabularx}
+
+\end{table}
+
+
 \textbf{Short script.}
 \begin{quote}
 To study molecular diversity systematically, we integrated complementary RT-family, defence-system and structured RNA searches across several genome catalogues. We also retained nearby coding sequences and genomic coordinates for subsequent analyses. The output was a large candidate resource rather than an experimentally validated retron catalogue. The first challenge was therefore defining what we were counting.
@@ -134,3 +182,238 @@ The reference placements gave us a biological context for interpreting our candi
 Recover the accepted pipeline manifest (tool releases, thresholds, gene calling, effective windows and missing-window accounting), canonical versus full-release unit crosswalk, reference mapping evidence, final RNA/pair export definitions, and numerical source tables for N23, F09 and the architecture figure. Request slide-size plots from existing results rather than a new broad search. The current database and compact background chapters provide the numbers above; figure binaries are repository assets, not visually re-audited in this pass. The source catalogue/appendix is authoritative for detailed source provenance. Check attribution and suitability of the published biology illustration before reuse.
 
 \textbf{Committee questions.} Why not count systems from records? Different units and redundancy. Why not require consensus? Complementary detector coverage and correlated evidence. Why not claim all loci are operons? Co-transcription has not been demonstrated. Why is the exact RT list not a gold standard? It carries system-level predictions and uncertain anchors. Why use genomic data? It provides candidate native associations at scale but not measured functional labels.
+
+
+
+\begin{figure}[htbp]
+\centering
+
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid,
+    vgrid={*{2}{draw=none}, dotted},
+    x unit=0.46cm,
+    y unit title=0.65cm,
+    y unit chart=0.65cm,
+    title height=0.8,
+    title label font=\small\bfseries,
+    title/.append style={fill=gray!8, draw=white},
+    bar height=0.55,
+    bar label font=\small,
+    bar label node/.append style={align=right},
+    bar/.append style={draw=none, rounded corners=1pt},
+    canvas/.append style={fill=white, draw=none}
+]{1}{24}
+
+% Timeline
+\gantttitle{Year 1}{12}
+\gantttitle{Year 2}{12}\\
+
+\gantttitlelist{1,...,24}{1}\\
+
+% Resource development
+\ganttbar[
+    bar/.append style={fill=resourceblue}
+]{Pipeline deployment and data curation}{1}{3}\\
+
+\ganttbar[
+    bar/.append style={fill=resourceblue}
+]{Consolidation of molecular characterization}{1}{3}\\
+
+% Computational modelling
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Benchmark construction and baselines}{3}{6}\\
+
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Multimodal model development}{4}{12}\\
+
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Representation ablation studies}{6}{15}\\
+
+% Experimental collaboration
+\ganttbar[
+    bar/.append style={fill=experimentamber}
+]{Experimental matrix expansion}{4}{18}\\
+
+\ganttbar[
+    bar/.append style={fill=experimentamber}
+]{Experimental data normalization}{6}{18}\\
+
+% Functional modelling
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Functional compatibility modelling}{12}{21}\\
+
+\ganttbar[
+    bar/.append style={fill=designpurple}
+]{Candidate selection and design}{12}{24}\\
+
+\ganttbar[
+    bar/.append style={fill=experimentamber}
+]{Iterative experimental validation}{15}{24}\\
+
+% Final deliverables
+\ganttbar[
+    bar/.append style={fill=finalgrey}
+]{Thesis and resource consolidation}{19}{24}
+
+\end{ganttchart}%
+}
+
+\vspace{0.4cm}
+
+% Legend
+\small
+\begin{tabular}{@{}lll@{}}
+\textcolor{resourceblue}{\rule{0.35cm}{0.2cm}}
+Resource and characterization
+&
+\textcolor{modelteal}{\rule{0.35cm}{0.2cm}}
+Computational modelling
+&
+\textcolor{experimentamber}{\rule{0.35cm}{0.2cm}}
+Experimental collaboration
+\\[5pt]
+\textcolor{designpurple}{\rule{0.35cm}{0.2cm}}
+Candidate design
+&
+\textcolor{finalgrey}{\rule{0.35cm}{0.2cm}}
+Final deliverables
+&
+\end{tabular}
+
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+\centering
+
+\makebox[\textwidth][c]{%
+\resizebox{1.08\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid,
+    vgrid={*{2}{draw=none}, dotted},
+    x unit=0.75cm,
+    y unit title=0.65cm,
+    y unit chart=0.75cm,
+    title height=0.8,
+    title label font=\small\bfseries,
+    title/.append style={fill=gray!8, draw=white},
+    bar height=0.55,
+    bar label font=\small,
+    bar label node/.append style={align=right},
+    bar/.append style={draw=none, rounded corners=1pt},
+    canvas/.append style={fill=white, draw=none}
+]{1}{24}
+
+% ======================================
+% Timeline
+% ======================================
+
+\gantttitle{Year 1}{12}
+\gantttitle{Year 2}{12}\\
+
+\gantttitlelist{1,...,24}{1}\\
+
+% ======================================
+% Resource development
+% ======================================
+
+\ganttbar[
+    bar/.append style={fill=resourceblue}
+]{Pipeline deployment and data curation}{1}{3}\\
+
+\ganttbar[
+    bar/.append style={fill=resourceblue}
+]{Consolidation of molecular characterization}{1}{3}\\
+
+% ======================================
+% Computational modelling
+% ======================================
+
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Benchmark construction and baselines}{3}{6}\\
+
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Multimodal model development}{4}{12}\\
+
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Representation ablation studies}{6}{15}\\
+
+% ======================================
+% Experimental collaboration
+% ======================================
+
+\ganttbar[
+    bar/.append style={fill=experimentamber}
+]{Experimental matrix expansion}{4}{18}\\
+
+\ganttbar[
+    bar/.append style={fill=experimentamber}
+]{Experimental data normalization}{6}{18}\\
+
+% ======================================
+% Functional modelling
+% ======================================
+
+\ganttbar[
+    bar/.append style={fill=modelteal}
+]{Functional compatibility modelling}{12}{21}\\
+
+\ganttbar[
+    bar/.append style={fill=designpurple}
+]{Candidate selection and design}{12}{24}\\
+
+\ganttbar[
+    bar/.append style={fill=experimentamber}
+]{Iterative experimental validation}{15}{24}\\
+
+% ======================================
+% Final deliverables
+% ======================================
+
+\ganttbar[
+    bar/.append style={fill=finalgrey}
+]{Thesis and resource consolidation}{19}{24}
+
+\end{ganttchart}%
+}%
+}
+
+\vspace{0.4cm}
+
+% ======================================
+% Legend
+% ======================================
+
+\small
+\begin{tabular}{@{}lll@{}}
+
+\textcolor{resourceblue}{\rule{0.35cm}{0.2cm}}
+Resource and characterization
+&
+\textcolor{modelteal}{\rule{0.35cm}{0.2cm}}
+Computational modelling
+&
+\textcolor{experimentamber}{\rule{0.35cm}{0.2cm}}
+Experimental collaboration
+\\[5pt]
+
+\textcolor{designpurple}{\rule{0.35cm}{0.2cm}}
+Candidate design
+&
+\textcolor{finalgrey}{\rule{0.35cm}{0.2cm}}
+Final deliverables
+&
+\\
+
+\end{tabular}
+
+\end{figure}
