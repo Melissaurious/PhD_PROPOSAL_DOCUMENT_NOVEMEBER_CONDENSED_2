@@ -72,6 +72,30 @@ Therefore we examined conservation of the published motifs and homologous amino-
 \textbf{One-line take-home for the bottom of the slide:} \emph{Conservation supports RT identity; retron-specific recognition needs additional comparative and functional evidence.}
 
 
+
+\subsection*{Key recovered example: the experimentally defined Eco2/Ec67 RT domain}
+\begin{center}
+\resizebox{.92\linewidth}{!}{%
+\begin{tikzpicture}[x=.019cm,y=.75cm,every node/.style={font=\small}]
+\draw[fill=blue!16] (1,1) rectangle (369,1.75);
+\draw[fill=teal!19] (369,1) rectangle (587,1.75);
+\node at (185,1.38) {Experimental RT domain};
+\node at (478,1.38) {TOPRIM};
+\draw[fill=blue!58] (48,0) rectangle (263,.65);
+\node[white] at (155,.32) {PF00078};
+\foreach \x/\lab in {1/1,369/369,587/587}{\draw[gray] (\x,1.76)--(\x,2.02);\node[above] at (\x,2.02) {\lab};}
+\node[below] at (48,-.07) {48};
+\node[below] at (263,-.07) {262};
+\node[anchor=west] at (270,.32) {215/368 residues (58.42\%)};
+\end{tikzpicture}}
+\end{center}
+{\footnotesize Coordinate schematic of one experimentally anchored protein (Eco2/Ec67, P21325; RT 1--368, TOPRIM 369--586). Bars are to residue scale. The profile omits part of the actual RT domain; the highest observed RNA-contact region lies outside the envelope. Three deposits (9LM3, 9I2G, 9S1F) cross-check the boundary, not three independent proteins.\par}
+\textbf{Script.}
+\begin{quote}
+Before interpreting missing motifs, I asked how much of an experimentally defined retron RT is actually represented by our protein profile. In Eco2, the experimental RT domain extends from residue one to 368, whereas the profile covers 48 to 262, approximately 58 percent. The region with the highest observed RNA contact lies outside that profile envelope. This example demonstrates why the profile is a useful alignment instrument but not a complete molecular domain definition. It is one protein, cross-checked against three structural deposits, not a population-wide coverage estimate.
+\end{quote}
+Source: recovered A:C1 / FA-02, \texttt{region\_evidence\_v1.tsv}. Use this as the biological anchor for the core and motif experiments.
+
 \section*{RT-2 (CORE) -- Are historical retron signatures conserved across a divergent population?}
 \textbf{Slide title:} \emph{Homologous molecular positions can be conserved even when literal sequence motifs vary.}
 
@@ -179,6 +203,14 @@ In the predicted subset just below the RT sequence threshold, about 48 percent o
 
 \textbf{Takeaway:} Structure is useful evidence for \emph{RT-like fold recovery}; the retron identity and biochemical partner questions remain separate.
 
+
+
+\subsection*{Optional positive structural example: recovery of the Eco2 TOPRIM domain}
+A frozen calibration gate passed all eight criteria for one predicted Eco2 model against the experimentally defined TOPRIM reference. Target-normalized TM-score 0.9722, target coverage 1.000, RMSD 1.18\,\AA, and 213/213 residues recovered at identical author residue numbers. Local median pLDDT 97.48 (confidence, not accuracy); no PAE available for this comparison. The matched sequence-profile baseline found RVT\_1 only and no TOPRIM hit at any score.
+\begin{quote}
+We also found a concrete case in which structure added information that the sequence-profile search missed. The predicted Eco2 model recovers the experimentally defined TOPRIM region with near-complete agreement in the structural comparison. This is a positive demonstration on one protein, not a validated large-scale structural domain caller.
+\end{quote}
+Use a real structural superposition only if already rendered; the evidence archive contains its numerical specification, not the rendering. Source: \texttt{S3\_TOPRIM\_CALIBRATION\_GATE\_v1\_2026-11-29/01\_RESULTS/GATE\_RESULTS.tsv} and \texttt{GATE\_VERDICT.json}. Do not substitute the withdrawn historical structural matrix.
 
 \section*{Task A conclusion -- use as spoken transition, not a separate results catalogue}
 \begin{quote}
