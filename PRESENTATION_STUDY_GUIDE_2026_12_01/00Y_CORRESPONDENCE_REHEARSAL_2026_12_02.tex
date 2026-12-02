@@ -146,15 +146,15 @@ Placeholder genera, such as uncultured, did not establish a genuine same-genus c
 
 \textbf{Preferred speaking script.}
 \begin{quote}
-We first asked whether the sequence of an RT provides information about its associated RNA. To test this, we used a similarity-based nearest-relative ranking method. For each query RT, we identified its five closest eligible RT relatives and used their associated RNAs as references. We then ranked the candidate RNAs according to how similar they were to these reference RNAs.
+We asked whether related RT sequences can help identify their associated RNAs. We used a nearest-relative ranking method: for each query RT, we identified its five closest eligible RT relatives and used their associated RNAs as references. We ranked the candidate RNAs according to their similarity to these references.
 
-The target was an RNA known to be associated with the query RT's sequence cluster. The alternatives were real RNAs from the same covariance-model family and host genus, so the method could not succeed simply by distinguishing different RNA families or broad host groups. We also excluded reference RTs that shared a partner with the query.
+The target was an RNA associated with the query RT's sequence cluster. The alternatives came from the same covariance-model family and validated host genus, making the comparison more challenging than distinguishing unrelated RNAs. We excluded reference RTs sharing a partner with the query.
 
-We repeated the ranking using three descriptions of the RNA: its full sequence, its length, and its three-nucleotide composition. The latter describes the frequency of short nucleotide words. We also included a family-typicality baseline that ranked RNAs without using the query RT, and a random-score baseline.
+We repeated this ranking using full RNA sequence, RNA length and the frequency of three-nucleotide words. We also included a family-typicality baseline that ignores the RT, and random scores.
 
-To evaluate performance, we used AUC, which measures how often the associated RNA ranks above an alternative. A value of 0.5 corresponds to chance. Across 1,520 queries, full-sequence ranking achieved an AUC of 0.554, compared with 0.577 using RNA length, 0.566 using three-nucleotide composition, and 0.490 using random scores.
+Performance was measured using AUC: the probability that the associated RNA ranks above an alternative, with 0.5 representing chance. Across 1,520 queries, full sequence achieved 0.554, compared with 0.577 for length, 0.566 for nucleotide-word composition, 0.532 for family typicality and 0.490 for random scores.
 
-These results indicate modest information about RNA association, but full-sequence similarity did not outperform simple RNA descriptors in this evaluation. We therefore cannot attribute the observed correspondence to specific molecular recognition. This motivated us to investigate whether shared evolutionary history could explain the relationship.
+Thus, related RTs provide some information about RNA association, but full-sequence ranking did not outperform simpler RNA descriptions. We cannot yet attribute this correspondence to molecular recognition, so we next investigated the contribution of shared evolutionary history.
 \end{quote}
 
 
