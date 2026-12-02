@@ -250,11 +250,15 @@ For binary classification, $p=1/(1+\exp(-z))$ maps a logit $z$ to probability. T
 
 \textbf{Preferred integrated speaking script.}
 \begin{quote}
-The decomposition gives us effects for individual molecules and individual combinations, but we wanted one quantitative summary for each model. We calculated how much the scores vary around their overall mean. To measure the size of each component, we square its deviations and sum them. Squaring prevents positive and negative deviations from cancelling. The factor of six in the RT and RNA terms accounts for the fact that each molecule occurs in six combinations. Because this is a balanced factorial design, the three sums of squares add up to the total score variation. Dividing each by the total gives the percentages in these bars.
+On the previous slide, we separated each predicted score into an RT effect, an RNA effect and a residual associated with the particular combination. Here, we use those same three components to summarize the variation across the entire score matrix.
 
-Blue shows the RT-wide component, amber the RNA-wide component and teal the pair-dependent residual. For CORAL on the logit scale, approximately 83 percent is associated with RNA-wide tendencies, 11 percent with RT-wide tendencies and 6 percent with the residual. This is consistent with what we just saw in the matrix. Across the inventory, 14 of the 18 numerical readings have one molecular main effect accounting for more than half of the variation. There are exceptions. In particular, a large residual tells us that the matrix is not well described by additive molecule effects, but not that its preferences are biologically correct.
+We calculate the sum of squares of each component and divide it by the total score variation. This gives the percentages represented in the stacked bars. For example, in the CORAL matrix we just saw, approximately 83 percent of the variation is associated with the RNA effect, 11 percent with the RT effect and 6 percent with the pair residual.
 
-There is also an important scale problem. Some classifiers provide both a raw logit and a probability. Converting between these changes numerical distances between scores, but not their order. Here, the same lncrnaPI W1 predictions attribute 7.81 percent of variation to the pair residual on the probability scale and only 0.79 percent on the raw log-odds scale. These are not two different models or two different biological results. So we cannot interpret variance percentages as intrinsic measures of molecular recognition. We next used rankings, which are preserved by this monotonic transformation, to ask whether the actual preferences identify the native RNA.
+Repeating this analysis across the different methods, we found that in 14 of the 18 numerical readings, either the RT or the RNA effect alone accounted for more than half of the score variation.
+
+However, these percentages depend on how the scores are expressed. For example, the same lncrnaPI W1 predictions give approximately 7.8 percent pair variation on the probability scale and only 0.8 percent on the log-odds scale, even though the candidate rankings are unchanged.
+
+So this analysis tells us what contributes to score variation, but not whether the model prefers the correct native partner. That is what we investigate next using rankings.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -525,11 +529,19 @@ This evaluation uses 400 held-out loci, 139,172 ordered different-family compari
 
 \textbf{Preferred integrated speaking script.}
 \begin{quote}
-We evaluated 400 held-out loci by comparing a native association with an alternative. In this equation, for RNA-choice, the RT is fixed. We compare the NLL of its native RNA with that of another RNA, and count one when the native RNA has lower NLL. Averaging across the comparisons gives the proportion of native preferences. For RT-choice we reverse which molecule is held fixed, but we still use the same conditional RNA likelihood. A fair two-choice reference is 50 percent.
+We next wanted to determine whether the model prefers the naturally associated partner over an alternative. We used 400 held-out loci and performed two types of comparison.
 
-The table separates alternatives from different families and from the same family. Different-family RNA-choice reaches about 93 percent, but when the alternative belongs to the same family, this falls to about 60 percent. RT-choice is about 98 percent for different-family and 81 percent for same-family alternatives. This indicates that distinguishing broad family correspondence is easier than distinguishing finer native RNA associations. The two directions are not equivalent: when the RNA is fixed its intrinsic sequence difficulty is held constant, whereas changing the RNA changes that difficulty as well.
+In RNA-choice, we keep the RT fixed and give it two candidate RNAs: its native RNA and an RNA from another system. We calculate the NLL of both combinations. If the native RNA has the lower NLL, the model has made the preferred choice.
 
-These results support feasibility of conditional modelling, but they do not establish recognition independent of finer ancestry or functional compatibility. We need stricter molecular splits, simple family and sequence baselines, and ultimately experimental RT-DNA measurements.
+In RT-choice, we do the opposite: we keep the RNA fixed and compare its native RT with an alternative RT. Again, we ask whether the native combination has the lower NLL. Both tests use the same RNA likelihood model; we are not predicting protein sequences.
+
+The equation simply counts the comparisons in which the native combination receives the lower NLL, and divides by the total number of comparisons. This is our two-alternative forced-choice score, or 2AFC. A random choice between two candidates would give 50 percent on average.
+
+We then asked whether the alternatives belonged to different retron families or the same family. For RNA-choice, performance decreases from approximately 93 percent for different-family alternatives to 60 percent for same-family alternatives. For RT-choice, the corresponding values are 98 and 81 percent.
+
+This tells us that broad family correspondence is easier to recover than finer native partner relationships. The two directions also measure different things: keeping the RNA fixed controls for its intrinsic sequence difficulty, whereas changing the RNA does not. We therefore cannot interpret the higher RT-choice score as evidence that the protein is biologically more important.
+
+These results are encouraging for learning native genomic correspondence, but the alternatives are not experimentally verified inactive pairs. We still need stronger evolutionary controls and measured RT-DNA production to investigate functional compatibility.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
