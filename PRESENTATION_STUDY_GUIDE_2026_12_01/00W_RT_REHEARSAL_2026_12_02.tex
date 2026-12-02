@@ -3,17 +3,7 @@
 \section{Scientific logic and suggested slides}
 There are two independent identity questions. Q1: does a candidate have an RT catalytic framework? Q2: does that RT belong to a retron rather than another RT-bearing system? An RT-like gene may be nominated by a system annotation even if the selected protein is an accessory enzyme. An authentic RT can have a conserved catalytic core yet be a group-II intron RT, a DGR RT or another family. None of the following molecular identity tests demonstrates activity or identifies its RNA partner.
 
-\begin{center}\small
-\begin{tabularx}{\linewidth}{@{}lp{.39\linewidth}X@{}}\toprule
-Slide & Question & Visual\\\midrule
-A1 (core) & What is measured and what is an RT? & Cohort/unit summary; catalytic core and homologous positions\\
-A2 (core) & Does a literature motif transfer across diversity? & Literal versus mapped Region X; FigC comparison\\
-A3 (optional) & Do fused domains define the type? & Architecture/fusion examples and unresolved extensions\\
-A4 (core if time) & Can structure rescue sequence-ambiguous candidates? & Two-sided TM-score example and cohort table\\
-A5 (optional) & Where do divergent candidates attach in the reference tree? & F46c placement; abstentions\\\bottomrule
-\end{tabularx}
-\end{center}
-If pressed for time, show A1/A2 and summarize A4. Keep the fusion and phylogenetic investigations as meaningful backup, not as failures. Do not collapse all five into a single claim of retron specificity.
+\textbf{Current presentation order:} The FINAL BUILD ORDER in Part I now defines the slide route. The detailed A1--A5 sections here are rehearsal chapters, not slide numbers. RT-1 introduces literature-defined features; RT-2 introduces RVT\_1, the cohort population and catalytic conservation; RT-3 explains literal versus mapped motifs; RT-4 explains full-protein fusion annotation; RT-5 synthesizes sequence findings across families using FigC; RT-6 adds structural recovery, RT-7 is optional phylogenetic placement. The main figure must appear after the fusion analysis. Do not show FigC during motif conservation alone.
 
 \section{A1: population, catalytic machinery and RT identity}
 \subsection{What do the population numbers mean?}
@@ -115,10 +105,7 @@ A feature occurring in most retron-labelled proteins might simply be a common RT
 
 In the chapter's group-level readout, histidine at state 64 occurs in 153/171 retron units, but also 12/57 DGR units, 4/7 group-II-intron units and 2/3 units of one unclassified family. The literal sequence pattern is more discriminative in the tested population; it is not universally present or proven universally exclusive. Literal VTG occurs in 82/177 retron units and 3/7 group-II units; 104 retron units are unassessable for the mapped Y anchor. Treat Y as indicative, not a discriminator.
 
-\begin{center}
-\includegraphics[width=\linewidth]{figures_task_a/FigC_feature_matrix.pdf}
-\end{center}
-\textbf{Read FigC.} The rows distinguish literature features and different scoring definitions. The comparison is counted in redundancy units. Consult the exact legend; distinguish observed presence, assessed absence, unassessable positions and underpowered comparisons. Do not interpret a blank cell as zero or an absent pattern as missing function. For the main slide, request a reduced Region-X/Region-Y figure or crop only the decisive rows. Retain the complete matrix in backup.
+\textbf{Presentation order:} Explain the paired Region X measurement here, without showing the complete matrix. Cross-family readouts are interpreted together with fusion-domain rows in the synthesis section after A3 below.
 
 \subsection{Why sample size changes the meaning of zero}
 For a feature with true frequency $q$, under independent draws the chance of observing zero positives in $n$ units is $(1-q)^n$. A common feature with $q=0.61$ and $n=21$ gives a very small probability; for a rare feature a zero is much more likely. This is a simple power intuition conditional on the hypothesized frequency and independence, not a universal test of exclusivity. The chapter identifies approximately 150--300 independent full-length non-retron units as useful for the rare-feature comparison. The 21-unit full-length comparator and the feature-specific group counts above use different eligibility definitions; obtain the exact crosswalk rather than pooling them. A group label is not automatically an independent lineage.
@@ -140,7 +127,7 @@ Search the full protein, not just its RT core. The final thesis describes the fu
 
 A missing Pfam hit could mean sequence divergence, annotation error, a different domain, a truncated CDS or an extended RT fold. Conversely, an overlapping domain call does not establish a physically independent fusion; a compact chain may be too short to contain two separate full domains. Domain and boundary evidence must be interpreted with structure and appropriate controls. Presence within a type and absence outside it are separate tests.
 
-\textbf{Supporting material to request.} Recover the architecture table excluded from the condensed chapter, the full Pfam-domain calls/coordinates, and matched examples of a recovered fusion, a long unannotated extension and a known reference. Request images showing RT and putative accessory extent on the same sequence coordinate scale and, if available, structurally supported domain boundaries. Use the current thesis's qualitative architectural conclusions; omit the disputed TIR statistic and avoid historical crosswalks. Do not use unverified images as definitive architecture.
+\textbf{Supporting material already sufficient:} Part I RT-4 includes a ready-to-copy architecture table with the published TOPRIM, DUF3800, trypsin-like and TIR-related examples, and a conceptual illustration of unresolved extensions and overlapping domain evidence. The reported median terminal extensions for the first two cases are 226 and 329 amino acids, respectively. No additional figure or analysis is required for the talk. The older fusion statistic of 17\% is intentionally omitted.
 
 \textbf{Short script.}
 \begin{quote}
@@ -150,6 +137,26 @@ Several retron types have been described using RT-fused accessory domains. We se
 \begin{quote}
 A fusion would be a strong classifier only if it were common in the target type and rare in appropriate comparison families. The data do not generally support that assumption. Rather than force a domain annotation, we retained the unresolved extensions as candidates for structural and functional study.
 \end{quote}
+
+\section{Sequence-characterization synthesis: FigC (RT-5)}
+\begin{center}
+\includegraphics[width=\linewidth]{figures_task_a/FigC_feature_matrix.pdf}
+\end{center}
+This is the concluding comparison of the catalytic framework, X/Y motif measurements and fused-domain profiles. It is not the conclusion of all structural and phylogenetic analyses; those follow. The matrix has feature-specific redundancy-unit denominators, not protein counts. The first two columns are retron references and 21 full-length non-retron units; the subsequent myRT comparator columns contain RT-profile envelope extracts and cannot establish absence of accessory domains outside that interval. Hatching means not assessable; daggers indicate fewer than ten units and limited power. Dark blue means a larger detected fraction.
+
+\textbf{Preferred integrated script.}
+\begin{quote}
+After characterizing these features, we brought them together to ask which ones distinguish retrons from other bacterial RTs. Each cell gives the number of redundancy units with a detected feature out of those in which it could be assessed.
+
+At the top, the control positions are conserved across both retron and non-retron families. This confirms that the RT machinery supports RT identity, not retron specificity. State 74 is a conserved non-catalytic control; the two adjacent DD states are the catalytic pair.
+
+For Region X, the literal pattern occurs in 108 of 177 retron reference units, compared with zero of the 21 full-length non-retron units, but we also detect it in some of the broader comparator families. The homologous histidine is more conserved and occurs in other RT families too. For Region Y, the VTG pattern is detected in both retrons and group-II intron RTs, and many mapped positions cannot be assessed reliably.
+
+Finally, the accessory-domain profile detections are rare among these retron reference units. The absence of detections in 21 full-length non-retron units is insufficient to establish exclusivity for rare features. The hatched cells are not negative results: they represent the shorter RT extracts, which cannot answer the fusion question.
+
+Together, the measurements support general RT identity and identify candidate retron-associated signatures, but no single measured feature provides a reliable universal retron discriminator. We next asked whether structural information could recover some candidates that sequence profiles fail to recognize.
+\end{quote}
+\textbf{How to point to the result:} First DD rows (175/175 retron; 21/21 full-length comparator); then literal NAxxH (108/177) versus mapped H (153/171), with DGR mapped H 12/57 and group-II mapped H 4/7; then VTG (82/177 retron versus 3/7 group II); finally the six domain-profile rows. Do not read every family or every cell. Trypsin 4/198, Trypsin\_2 3/198, TIR and TIR\_2 each 1/198 are individual profile readouts, not additive domain counts. Zero TOPRIM or DUF3800 detections at the chosen threshold does not establish biological absence. Use the matched-frequency zero-detection calculation in the motif section above only if asked about power. The earlier RT population census and the paired Region X result have different denominators; the figure is a reference comparison.
 
 \section{A4: structural recovery of candidates rejected by sequence methods}
 \textbf{Question.} Does a missing accepted profile hit reflect absence of an RT fold or divergent sequence recognition? Q1 is generic RT-like fold recovery; Q2 is preferential correspondence to retron references by the prescribed margin. The latter is a computational structural classification, not validated system identity.
