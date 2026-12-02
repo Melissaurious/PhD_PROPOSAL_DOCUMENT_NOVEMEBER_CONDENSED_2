@@ -1,0 +1,67 @@
+% Presentation insert after Task C and before DL. Counts provisional where explicitly marked.
+\chapter*{Resource deliverable: from genomic mining to molecular representations}
+\addcontentsline{toc}{chapter}{Resource deliverable: molecular representations and limitations}
+\noindent\textbf{Placement:} After the Task C conclusions, before the introduction of Study I. These two slides close the molecular-characterization block and introduce the reason to compare representations in future models. They are not a new analysis or a claim that all assets were used in the pilot DL studies.
+
+\section*{RESOURCE-1 (CORE) -- A molecularly annotated, multi-representation retron resource}
+\textbf{Title:} \emph{From genomic discovery to a reusable molecular resource.}
+
+\textbf{One-line message:} Linked protein, RNA and genomic-context records enriched with sequence-derived and structure-derived representations for comparative analysis and future modelling.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X p{.25\linewidth}@{}}
+\toprule
+\textbf{Molecular asset} & \textbf{Representation / annotation} & \textbf{Reported coverage}\\
+\midrule
+RT sequences and features & Amino-acid sequences, RT profiles, assessable catalytic/motif positions and domain calls & 78,287 exact retron-labelled proteins (inventory)\\
+Protein embeddings & ESM-C 300M; residue-level and pooled vectors & $\sim$29,000 RTs (registered release)\\
+Predicted RT 3D structures & AlphaFold 3 coordinates, confidence estimates and retained model representations where available & $\sim$30,000 jobs (provisional; audit pending)\\
+Candidate RNA sequences & Oriented sequences, CM families, scores and interval coordinates & 23,133 exact sequences (broad inventory)\\
+RNA embeddings & RiNALMo; nucleotide-level and pooled vectors & $\sim$17,000 pooled sequences (chapter inventory)\\
+Predicted RNA 2D structure & RNAfold structures; dot-bracket representation; ensemble features where retained & $\sim$16,000 RNAfold predictions (chapter inventory)\\
+Comparative RNA structure & Family alignments and CM consensus; R-scape support in tested families & 21-model library; covariation evaluated in selected families\\
+Genomic context and candidate associations & Strand, positions, nearby CDSs and provenance; linked exact sequence identifiers & 563,701 retron-labelled physical loci\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize Coverage refers to different registered inventories and units; not all representations cover every molecule, and the overlap is not yet reconciled. Predicted structures are not crystallographic structures. AF3 job count is approximate and not an audited number of distinct successful protein predictions. Exact counts and optional saved tensors will be finalized from the asset manifest.\par}
+
+\textbf{Projection advice:} For a shorter slide, display only four representation rows: protein embeddings, protein 3D structure, RNA embeddings and RNA 2D structure. Show the underlying sequence and context inventories as a separate one-line header. Do not list unresolved RT0--RT7 segmentation, msr/msd/a1/a2 coordinates, experimental position labels or clustering as completed deliverables. A family consensus is not an experimentally determined structure or nucleotide-resolved annotation of every sequence.
+
+\textbf{Suggested visual:} Use a real AF3 RT cartoon coloured by local confidence, a real RNAfold secondary-structure drawing with its dot-bracket string, and a small embedding matrix or vector schematic. Label the latter as conceptual unless it uses actual values. Use the same RT--RNA association if all representations genuinely exist for it, otherwise identify the separate examples. See the detailed rehearsal module for a white-background teaching diagram.
+
+\textbf{What to say:}
+\begin{quote}
+The outcome of these three tasks is more than a mined sequence collection. We are building a linked molecular resource in which the genomic evidence, protein and RNA sequences, and their available molecular representations can be examined together. We have generated protein and RNA language-model embeddings, tens of thousands of protein structure prediction jobs, and thousands of RNA secondary-structure predictions. We also retain annotation evidence and genomic context. This means that future models can compare sequence-only representations with structural and context-derived features, using the same carefully defined molecular populations. These are available computational assets, not experimentally verified structures or functional interaction labels.
+\end{quote}
+
+\section*{RESOURCE-2 (CORE) -- Representation coverage is not validation coverage}
+\textbf{Title:} \emph{A broad resource with explicit uncertainty: what limits independent characterization?}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}
+\toprule
+\textbf{Current limitation} & \textbf{Design response / ongoing or proposed refinement}\\
+\midrule
+Reference and method circularity & Preserve detection provenance; use independent curated positives and relevant non-retron comparisons\\
+Predicted identity, limited functional labels & Separate candidate genomic association, binding and productive RT-DNA; acquire measured outcomes\\
+Sparse experimental structural coverage & Retain predictions and confidence; benchmark against available experimental structures and distinguish molecular states\\
+RNA/CDS boundaries and partial sequences & Retain uncertainty and alternative annotations; validate full precursor and recognition-region coordinates\\
+Uneven lineage and habitat sampling & Separate exact molecules and loci; use source/lineage-aware comparisons and independent splits\\
+Incomplete or unequal representation coverage & Audit sequence-hash joins, eligibility, missingness, model provenance and prior evaluation exposure\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Diversity message:} The original mining includes NCBI, GTDB, GEM and MGnify (marine, soil and human-gut) collections, including metagenome-assembled genomes. This broadens environmental and taxonomic opportunity beyond reference isolates, but it does not guarantee balanced or independently sampled lineages. Fragmented assemblies, incomplete neighbourhoods, gene-calling errors, binning/contamination and poorly resolved taxonomy can reduce annotation reliability. Repeated or overlapping catalogues also create redundancy. Future expansion should target underrepresented lineages and habitats with appropriate quality checks, rather than simply maximize records. These are general challenges of metagenomic mining; do not assert measured rates for them without source-stratified evidence.
+
+\textbf{What to say:}
+\begin{quote}
+A critical limitation is that many candidates were discovered by the same methods we might otherwise use to validate them. Agreement with those methods therefore is not independent proof. The limited experimental structures and activity labels also constrain molecular interpretation, and the RNA precursor boundaries are not always known. By incorporating metagenomic catalogues we broaden the search beyond commonly studied isolates, but introduce additional assembly, taxonomy and annotation challenges. The objective is therefore not only scale, but a resource that explicitly records evidence, uncertainty and missing representations so that future tests can be designed appropriately.
+\end{quote}
+
+\textbf{Transition to DL:}
+\begin{quote}
+Having established the molecular resource and its evidence limits, we can now ask which computational objectives and representations are appropriate for learning RT--RNA correspondence. Our initial DL studies were pilot evaluations, not yet a systematic comparison of every representation in this resource.
+\end{quote}
