@@ -56,7 +56,7 @@ I first wanted to distinguish a system annotation from a property of its protein
 \end{quote}
 
 
-\subsection*{Key recovered example: the experimentally defined Eco2/Ec67 RT domain}
+\subsection*{Optional illustration: the experimentally defined Eco2/Ec67 RT domain}
 \begin{center}
 \resizebox{.92\linewidth}{!}{%
 \begin{tikzpicture}[x=.019cm,y=.75cm,every node/.style={font=\small}]
@@ -136,11 +136,11 @@ The key distinction is whether we recognize the same sequence or the same molecu
 \section{A3: fused domains and unresolved extensions}
 \textbf{Question.} Are the published fused effector domains common within their nominated retron types and sufficiently exclusive to distinguish them?
 
-Search the full protein, not just its RT core. The chapter searched the full Pfam-A library (21,979 profiles) rather than only literature-nominated domains. The 2 December evidence recovery corrects the 17.0\% example: 106/625 accepted Type XII TIR carriers clear the 106-residue fold-separation calibration, whereas 519/625 start within the RT-fold overhang. This is not a type prevalence. Actual TIR prevalence is 1,023/1,879 eligible proteins (54.4\%) versus 17/144 eligible lineage units (11.8\%). A same-chain hit is not proof of a separate folded effector. Two expected architectures are scarcely recovered despite median C-terminal extensions of 226 and 329 residues. Other domain calls are sparse. PF22561 occurs in 257/272 assessable chains (94.5\%) in the reported candidate family; its functional identity is unresolved. Do not label it a validated effector or a new retron class.
+Search the full protein, not just its RT core. The final thesis describes the full Pfam-A search, variation in detected architectures and unresolved extensions. These observations motivate structural interpretation rather than treating a same-chain profile hit as proof of a separate folded effector. The compact thesis and recovered historical audit disagree on the interpretation of the 17.0\% result; do not project either numerical interpretation until revisiting the final refinement. Other candidate-domain counts and predicates remain in the thesis and evidence notes, not required slide content.
 
 A missing Pfam hit could mean sequence divergence, annotation error, a different domain, a truncated CDS or an extended RT fold. Conversely, an overlapping domain call does not establish a physically independent fusion; a compact chain may be too short to contain two separate full domains. Domain and boundary evidence must be interpreted with structure and appropriate controls. Presence within a type and absence outside it are separate tests.
 
-\textbf{Supporting material to request.} Recover the architecture table excluded from the condensed chapter, the full Pfam-domain calls/coordinates, and matched examples of a recovered fusion, a long unannotated extension and a known reference. Request images showing RT and putative accessory extent on the same sequence coordinate scale and, if available, structurally supported domain boundaries. Use the corrected TIR denominators above. The older Type XII zero-hit crosswalk is erroneous and must not be projected. Do not use unverified images as definitive architecture.
+\textbf{Supporting material to request.} Recover the architecture table excluded from the condensed chapter, the full Pfam-domain calls/coordinates, and matched examples of a recovered fusion, a long unannotated extension and a known reference. Request images showing RT and putative accessory extent on the same sequence coordinate scale and, if available, structurally supported domain boundaries. Use the current thesis's qualitative architectural conclusions; omit the disputed TIR statistic and avoid historical crosswalks. Do not use unverified images as definitive architecture.
 
 \textbf{Short script.}
 \begin{quote}
@@ -204,7 +204,7 @@ This experiment illustrates why the choice of measurement and control matters. O
 \end{quote}
 
 
-\subsection*{Optional positive structural example: recovery of the Eco2 TOPRIM domain}
+\subsection*{Backup only: historical Eco2 TOPRIM calibration example}
 A frozen calibration gate passed all eight criteria for one predicted Eco2 model against the experimentally defined TOPRIM reference. Target-normalized TM-score 0.9722, target coverage 1.000, RMSD 1.18\,\AA, and 213/213 residues recovered at identical author residue numbers. Local median pLDDT 97.48 (confidence, not accuracy); no PAE available for this comparison. The matched sequence-profile baseline found RVT\_1 only and no TOPRIM hit at any score.
 \begin{quote}
 We also found a concrete case in which structure added information that the sequence-profile search missed. The predicted Eco2 model recovers the experimentally defined TOPRIM region with near-complete agreement in the structural comparison. This is a positive demonstration on one protein, not a validated large-scale structural domain caller.
