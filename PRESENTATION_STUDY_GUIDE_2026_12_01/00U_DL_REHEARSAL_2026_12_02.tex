@@ -363,7 +363,11 @@ Partner-swap representation checks found separate encodings in IPMiner, SeqMG-RP
 
 \textbf{Study I conclusion and transition.}
 \begin{quote}
-We did not establish robust native partner recovery on our panel. Many scores were dominated by molecular main effects, and apparent retrieval could be reproduced by a simple non-specific ranking. This does not show that the methods fail at their original tasks. It gives us a set of controls for future modelling. Because unmeasured alternative combinations also cannot be labelled functionally inactive, we explored a different learning objective based on observed genomic associations.
+The main contribution of Study I was to establish an evaluation framework for retron protein--RNA models. By scoring all combinations, separating RT and RNA effects, checking score-scale sensitivity and evaluating native partner rankings against simple baselines, we identified limitations that would not be apparent from a high interaction score alone.
+
+Many predictions were dominated by general molecule preferences, and native retrieval was not consistently better than the additive reference. This teaches us that future models must be evaluated for the additional information they learn about the specific combination, not only their overall predictive performance. We can reuse these controls to compare architectures, molecular representations and training strategies. We must also keep model selection separate from final evaluation.
+
+Because generic interaction labels do not correspond directly to RT-DNA synthesis, and unmeasured alternative pairs cannot be treated as functionally inactive, we investigated a different learning objective in Study II.
 \end{quote}
 
 \section{Study II: II-1 --- why conditional RNA generation?}
@@ -572,17 +576,28 @@ We also tested whether correspondence can transfer to withheld families. For eac
 \section{Conclusions of the DL investigations}
 \subsection{Proposed final slide: evidence and implications}
 \begin{center}\small
-\begin{tabularx}{\linewidth}{@{}p{.16\linewidth}p{.39\linewidth}X@{}}\toprule
-&\textbf{What we learned}&\textbf{Implication}\\\midrule
-Study I & 14/18 readings have a single-molecule majority; 8/13 ranking configurations reach the additive reference & Evaluate pair-dependent information, scale sensitivity and rankings against simple controls\\
-Study II & Conditional learning is feasible; RNA NLL responds to RT input; RNA-choice 93.0\% versus 60.4\% & Test fine correspondence beyond family, sequence difficulty and evolutionary relationships\\
-Function & Neither study evaluates a complete measured independent RT-DNA matrix & Establish product identity, assay competence and quantitative activity outcomes before calibrating functional predictions\\\bottomrule
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}XX@{}}\toprule
+&\textbf{Contribution and findings}&\textbf{Implications for future modelling}\\\midrule
+Study I & Evaluation framework: factorial partner swaps, additive decomposition, scale sensitivity, native retrieval and assignment controls. Identified persistent molecule preferences and limited native recovery. & Evaluate incremental pair information; compare model variants with simple baselines; predefine score interpretation and reserve independent tests.\\
+Study II & Preliminary conditional RNA model; evidence of pretraining benefit and protein dependence. Identified difficulty of within-family selection and residual training/test sequence overlap. & Stricter molecular and evolutionary splits; RNA-only and family/homology baselines; controlled representation ablations.\\
+Next phase & Genomic correspondence is not measured RT-DNA activity. & Experimental matrix expansion, standardized quantitative readouts, candidate prioritization and iterative functional-model evaluation.\\\bottomrule
 \end{tabularx}
 \end{center}
 
+\textbf{Study II conclusion (preferred spoken version).}
+\begin{quote}
+Study II established a preliminary protein-conditioned RNA modelling approach that can learn from genomic associations without requiring experimentally unverified negative labels. Fine-tuning improved RNA likelihood, and the protein-substitution experiment showed that the model responds to the RT input.
+
+However, the much weaker RNA-choice performance within the same family showed that broad family correspondence is easier to learn than finer partner selection. The split audit also revealed exact training-pair duplicates in the held-out records, despite separation by genomic group. This identifies a concrete requirement for future training: curate molecularly non-redundant datasets, audit overlap at the protein, RNA and pair levels, and design splits according to the desired degree of evolutionary novelty.
+
+We therefore have both a preliminary modelling strategy and an evaluation strategy. In the next phase, we can compare molecular representations through controlled ablations, test the incremental benefit of protein conditioning against an RNA-only model and evaluate performance against family and sequence-similarity baselines. Ultimately, measured RT-DNA outcomes will allow us to investigate functional compatibility rather than genomic correspondence alone.
+\end{quote}
+
 \textbf{Preferred synthesis script.}
 \begin{quote}
-Study I showed why generic interaction predictions require careful evaluation: many scores were dominated by individual-molecule effects, and rankings did not establish robust native-partner recovery on our panel. Study II demonstrated that conditional RNA modelling can learn from genomic associations without defining unmeasured functional negatives. The model responds to the RT input, but selecting RNAs within the same family remains much more challenging than distinguishing families. Together, these results provide an evaluation strategy for future retron models. We now need to test correspondence beyond simple molecular and evolutionary shortcuts using the curated resource, and establish whether those signals are informative about measured RT-DNA production.
+Together, these studies contributed two complementary outcomes. Study I established how to evaluate protein--RNA predictions for retrons and identified score biases and limitations that future models must account for. Study II established a preliminary conditional modelling approach and identified the difficulty of fine partner selection and the need for stricter training-data and evaluation controls.
+
+The next step is to use the curated molecular resource to train and compare models under well-defined sequence and evolutionary splits, with simple baselines and controlled representation ablations. In close collaboration with experimental work, we will expand the measured RT-DNA compatibility matrix, prioritize informative candidates and use the resulting measurements to assess and iteratively refine functional predictions.
 \end{quote}
 \textbf{Alternative short conclusion.}
 \begin{quote}
