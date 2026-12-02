@@ -1,4 +1,4 @@
-% Presentation insert after Task C and before DL. Counts provisional where explicitly marked.
+% Final presentation asset schema: deliberately count-free; no pending asset audit required.
 \chapter*{Resource deliverable: from genomic mining to molecular representations}
 \addcontentsline{toc}{chapter}{Resource deliverable: molecular representations and limitations}
 \noindent\textbf{Placement:} After the Task C conclusions, before the introduction of Study I. These two slides close the molecular-characterization block and introduce the reason to compare representations in future models. They are not a new analysis or a claim that all assets were used in the pilot DL studies.
@@ -9,23 +9,21 @@
 \textbf{One-line message:} Linked protein, RNA and genomic-context records enriched with sequence-derived and structure-derived representations for comparative analysis and future modelling.
 
 \begin{center}\small
-\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X p{.25\linewidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.23\linewidth}X@{}}
 \toprule
-\textbf{Molecular asset} & \textbf{Representation / annotation} & \textbf{Reported coverage}\\
-\midrule
-RT sequences and features & Amino-acid sequences, RT profiles, assessable catalytic/motif positions and domain calls & 78,287 exact retron-labelled proteins (inventory)\\
-Protein embeddings & ESM-C 300M; residue-level and pooled vectors & $\sim$29,000 RTs (registered release)\\
-Predicted RT 3D structures & AlphaFold 3 coordinates, confidence estimates and retained model representations where available & $\sim$30,000 jobs (provisional; audit pending)\\
-Candidate RNA sequences & Oriented sequences, CM families, scores and interval coordinates & 23,133 exact sequences (broad inventory)\\
-RNA embeddings & RiNALMo; nucleotide-level and pooled vectors & $\sim$17,000 pooled sequences (chapter inventory)\\
-Predicted RNA 2D structure & RNAfold structures; dot-bracket representation; ensemble features where retained & $\sim$16,000 RNAfold predictions (chapter inventory)\\
-Comparative RNA structure & Family alignments and CM consensus; R-scape support in tested families & 21-model library; covariation evaluated in selected families\\
-Genomic context and candidate associations & Strand, positions, nearby CDSs and provenance; linked exact sequence identifiers & 563,701 retron-labelled physical loci\\
+\textbf{Molecular asset} & \textbf{Method} & \textbf{Data representation}\\\midrule
+Protein embeddings & ESM-C 300M & Residue-level and pooled sequence embeddings\\
+Protein 3D structures & AlphaFold 3 & Predicted atomic coordinates and structural confidence metrics\\
+Protein annotations & Profile HMMs & Conserved catalytic positions, motifs and domain evidence\\
+RNA embeddings & RiNALMo & Nucleotide-level and pooled sequence embeddings\\
+RNA secondary structures & RNAfold & Predicted folds, dot-bracket notation and thermodynamic features\\
+Comparative RNA structures & Infernal / R-scape & Family alignments, consensus structures and covariation evidence\\
+Genomic context & Integrated discovery & Linked sequences, genomic coordinates, orientation and neighbouring CDSs\\
 \bottomrule
 \end{tabularx}
 \end{center}
-{\footnotesize Coverage refers to different registered inventories and units; not all representations cover every molecule, and the overlap is not yet reconciled. Predicted structures are not crystallographic structures. AF3 job count is approximate and not an audited number of distinct successful protein predictions. Exact counts and optional saved tensors will be finalized from the asset manifest.\par}
+{\footnotesize Computational representations have different coverage; predicted structures and candidate genomic associations are not experimental validation.\par}
 
 \textbf{Projection advice:} For a shorter slide, display only four representation rows: protein embeddings, protein 3D structure, RNA embeddings and RNA 2D structure. Show the underlying sequence and context inventories as a separate one-line header. Do not list unresolved RT0--RT7 segmentation, msr/msd/a1/a2 coordinates, experimental position labels or clustering as completed deliverables. A family consensus is not an experimentally determined structure or nucleotide-resolved annotation of every sequence.
 
@@ -33,7 +31,7 @@ Genomic context and candidate associations & Strand, positions, nearby CDSs and 
 
 \textbf{What to say:}
 \begin{quote}
-The outcome of these three tasks is more than a mined sequence collection. We are building a linked molecular resource in which the genomic evidence, protein and RNA sequences, and their available molecular representations can be examined together. We have generated protein and RNA language-model embeddings, tens of thousands of protein structure prediction jobs, and thousands of RNA secondary-structure predictions. We also retain annotation evidence and genomic context. This means that future models can compare sequence-only representations with structural and context-derived features, using the same carefully defined molecular populations. These are available computational assets, not experimentally verified structures or functional interaction labels.
+The outcome of these three tasks is more than a mined sequence collection. We are building a linked molecular resource in which the genomic evidence, protein and RNA sequences, and their available molecular representations can be examined together. We have generated protein and RNA language-model embeddings, protein structure predictions, and thousands of RNA secondary-structure predictions. We also retain annotation evidence and genomic context. This means that future models can compare sequence-only representations with structural and context-derived features, using the same carefully defined molecular populations. These are computational representations, not experimentally verified structures or functional interaction labels.
 \end{quote}
 
 \section*{RESOURCE-2 (CORE) -- Representation coverage is not validation coverage}
