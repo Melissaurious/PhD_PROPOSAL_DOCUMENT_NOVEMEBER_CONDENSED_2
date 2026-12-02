@@ -1,0 +1,136 @@
+% Rehearsal reference, not a new thesis chapter. Source-verified first pass.
+\chapter{Opening and database: detailed presentation rehearsal}
+\section{How to use the complete rehearsal part}
+Read the chapters in the order of the scientific argument: biological motivation, database, RT identity, RNA identity and architecture, native correspondence, DL Studies I/II, and functional validation. Use Part I for a compressed slide selection; this final part explains experiments from first principles, including longer and shorter scripts. The full and compact proposal chapters are the scientific sources. The pending BORG evidence inventory will add producing scripts, source tables, omitted analyses and figure provenance. It is not necessary to wait for that inventory to learn the current scientific story. Do not interpret an unresolved item as a completed experiment.
+
+For every experiment, learn five things: what we wanted to know; why the control is appropriate; what was measured and on which population; what the result supports; and what question follows. Project one main result and one understandable visual at a time. Equations are teaching aids; keep technical derivations in backup unless needed for the result.
+
+\section{OPEN-1/1M: what is the biological problem?}
+\textbf{Main slide:} Which molecular features govern productive compatibility between retron RTs and ncRNAs? Show the canonical genomic module and molecular reaction. Do not start with software or database counts.
+\begin{center}
+\includegraphics[width=.7\linewidth]{retron_architecture.png}
+\end{center}
+\textbf{Read the visual.} Distinguish the RT gene and its protein product, the RNA-encoding sequence and the transcribed structured ncRNA, and optional accessory components. A canonical ncRNA provides both primer and template. The msr region contributes the RNA primer/structural and recognition features; the msd region supplies the DNA template; complementary a1/a2 regions help form the architecture. In well-characterized canonical examples, the RT initiates from the internal branching guanosine's $2'$-OH, generating an RNA-linked DNA product with a $2'$--$5'$ linkage. A processed protein-bound RT--RNA--DNA complex is a different state from the free precursor. Se72 uses a free RNA $3'$-OH, so the canonical mechanism is not universal.
+
+A reverse transcriptase is an RNA-dependent DNA polymerase; productive reverse transcription also requires appropriate substrate presentation, initiation and extension. Physical binding alone does not demonstrate these steps. RT-DNA production is not automatically antiphage defence, gene-editing efficacy or a diagnostic signal. These are separate application-dependent outcomes.
+
+\textbf{Short script.}
+\begin{quote}
+Retrons contain a reverse transcriptase and an associated non-coding RNA. In canonical systems, the RNA provides a structured primer and template for the synthesis of a characteristic RNA-linked DNA product. My central question is which molecular features determine whether a particular RT can productively use a particular RNA. I therefore distinguish identifying candidate components, inferring their native correspondence, and measuring productive compatibility.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+What makes retrons particularly interesting is that the protein--RNA interaction is only part of the biological question. The RNA has to support the initiation and synthesis of a defined DNA product. If we want to understand or engineer partner specificity, the relevant endpoint is that product, not simply a predicted interaction.
+\end{quote}
+\textbf{Supporting material:} a clear, correctly attributed published canonical structure or mechanism figure; separate schematic precursor, initiation and product. Check what the existing illustration actually labels before projection.
+
+\section{OPEN-2/3: diversity, cross-use and the research hypotheses}
+\begin{center}
+\includegraphics[width=.94\linewidth]{MESTRE_tree_and_retron_operons.png}
+\end{center}
+The Mestre 2020 reference framework contains 1,928 RT sequences, 11 RT clades and 13 system types defined in part by protein/domain architectures. Only six clades had a characterized representative at the time; characteristic RNA consensus structures were recovered for eight clades. A clade is an evolutionary grouping, a type is a system classification, and a reference tip is not a functionally validated system. Do not confuse this published framework with the later Toro topology used in Task A. Broad diversity and incomplete RNA-model coverage motivate mining rather than assuming one universal architecture.
+
+Published cellular editing comparisons report Mva1 cross-use and greater Efe1 selectivity in the tested panel. Explain that the endpoint is cellular gene editing, not purified RT-DNA production. Global divergence need not imply exclusivity. These examples motivate the project but do not establish our own activity matrix.
+
+\textbf{Put on the slide:} H1: molecular identity and architecture; H2: native correspondence beyond family/ancestry; H3: measured productive compatibility and eventual selective design. The hypotheses are not already confirmed. Use the precise question from the compact background: which molecular features govern productive compatibility, and to what extent can these be inferred from naturally associated sequences and evolutionary context?
+
+\textbf{Short script.}
+\begin{quote}
+Known retron systems span diverse evolutionary clades and genomic architectures, yet many have incomplete molecular annotations. Published cross-use also shows that naturally associated partners are not necessarily exclusive. We therefore separate three objectives: characterize the molecular components, test native correspondence beyond simple evolutionary explanations, and ultimately relate those features to measured RT-DNA production.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+A large catalogue is useful only if we understand what the entries represent. The fact that two components occur together does not tell us which features permit productive use, or whether other combinations also work. The following studies progressively investigate those distinctions.
+\end{quote}
+\textbf{Optional backup:} SELEX/RNAcompete study enrichment or binding preferences, eCLIP cellular association, PDB selected structural states, genomics candidate associations. None directly gives a large retron RT-DNA outcome matrix. Explain why genomic data are an attractive but weaker form of supervision.
+
+\section{DB-1: integrated discovery rather than a new validated detector}
+\textbf{Question.} How can we build a broad, traceable molecular population without depending on a single classification tool?
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+\node[draw,rounded corners,fill=gray!8,text width=11cm] (a) at (0,0) {Genomic catalogues: NCBI, GTDB, GEM, MGnify marine/soil/UHGG};
+\node[draw,rounded corners,fill=blue!8,text width=11cm] (b) at (0,-1.5) {Gene prediction and complementary searches\\myRT: RT families; PADLOC/DefenseFinder: system context};
+\node[draw,rounded corners,fill=orange!9,text width=11cm] (c) at (0,-3.2) {Infernal covariance-model searches\\Retain RNA candidates, score/inclusion flags, nearby CDSs and coordinates};
+\node[draw,rounded corners,fill=teal!8,text width=11cm] (d) at (0,-4.9) {Reconcile records and define distinct analytical units\\Exact protein / exact RNA / genomic locus / candidate association};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\textbf{How to explain the tools.} A protein profile HMM encodes position-dependent amino-acid distributions, gaps and insertions learned from an alignment. A covariance model represents RNA sequence and conserved paired structure. Neither is an assay. myRT primarily classifies RT families; the defence-system tools use model-dependent component and context rules. The tools have shared reference resources and correlated failure modes. Their outputs should not be treated as independent replicate measurements. Our workflow integrates these established approaches and retains context; it does not automatically annotate the function of every neighbouring CDS.
+
+The source inventory was 4,043,557 assembly entries (including MAGs), not four million proven independent screened genomes. The RT-anchored population contains 3,059,700 detection records. Up to 10 kb on each side of the anchor were retained where available. Verify the effective search window and truncated-window accounting from the pipeline manifest before presenting exact methods parameters. The broader integrated record inventory and the RT-anchored chapter population must not be conflated.
+
+\textbf{Short script.}
+\begin{quote}
+To study molecular diversity systematically, we integrated complementary RT-family, defence-system and structured RNA searches across several genome catalogues. We also retained nearby coding sequences and genomic coordinates for subsequent analyses. The output was a large candidate resource rather than an experimentally validated retron catalogue. The first challenge was therefore defining what we were counting.
+\end{quote}
+
+\section{DB-2: counting units and the downstream resources}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Unit & All RT labels & Retron-labelled\\\midrule
+Original RT-anchored records &3,059,700&665,321\\
+Distinct observations &3,051,238&663,308\\
+Reconciled genomic loci &2,847,312&632,688\\
+Physical loci &2,475,684&563,701\\
+Exact amino-acid sequences &501,561&78,287\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Explain each row.} A detection record is one pipeline observation. Repeated records may describe the same accession/position. Physical-locus reconciliation accounts for supported RefSeq/GenBank mirrors. An exact protein collapses identical amino-acid strings; it may recur at many physical loci. These operations are reconciliation/counting, not sequential biological validation or removal of incorrect sequences. Exact sequence diversity is not evolutionary independence. A protein-level property should not be weighted by genome deposition unless exposure is the question. Locus-level context must be retained even when the protein sequence is identical.
+
+\begin{center}
+\includegraphics[width=.65\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/N23_retron_only_multiplicity_v01.png}
+\end{center}
+\textbf{Read N23.} One exact sequence can recur very frequently; six proteins account for 226,671 of 663,308 distinct retron-labelled observations (34.17\%), whereas 35,160 of 78,287 exact proteins occur once (44.91\%). This explains why record counts and molecular diversity answer different questions. It does not prove each singleton is a novel lineage or every repeated record is a duplicate. In the broader 21-model search, 630 exact RTs showed stricter between-assembly RNA differences after excluding simple boundary discrepancies; preserve alternative partners rather than choosing one RNA per protein.
+
+\textbf{The resources to present.}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}p{.23\linewidth}X@{}}\toprule
+Resource & Inventory & Role\\\midrule
+Exact RT proteins & 501,561 all; 78,287 retron-labelled & Task A, protein features and comparison families\\
+Oriented candidate RNAs & 23,133 across 21 models & Task B, RNA evidence; broad model inventory, not final retron-only sequences\\
+Physical loci & 563,701 retron-labelled & Context, RNA positions, recurrent RTs and alternative associations\\
+Exploratory associations &326,662 linked observations; 314,588 association systems & Separate unit; not exact sequence pairs\\\bottomrule
+\end{tabularx}
+\end{center}
+The canonical exact association release of 43,252 anchor--RNA combinations (43,255 full release) is discussed in Task C. Do not relabel the association-system count as unique pairs or assume the later 12,720-record DL pilot came from the final resource. A proposed narrower training release must be separately verified.
+
+\textbf{Short script.}
+\begin{quote}
+The same RT may appear in many genomic records and can also occur with different RNA candidates. For this reason, we separated repeated detections, physical loci and unique molecular sequences. This yields 78,287 exact retron-labelled RT proteins and 563,701 retron-labelled physical loci, with a linked RNA and association inventory. These complementary units allow us to study protein properties without counting every repeated occurrence, while retaining the genomic context for correspondence analyses.
+\end{quote}
+\textbf{Alternative script.}
+\begin{quote}
+My output is not one number of retrons. It is a set of linked resources designed for different questions. A protein sequence is the appropriate unit for a motif survey, an RNA sequence for RNA features, and a physical locus for arrangement and candidate partners. The distinction also becomes essential when splitting machine-learning data.
+\end{quote}
+
+\section{DB-3 (optional): why not require all tools and a nearby RNA?}
+\begin{center}
+\includegraphics[width=.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F09_two_venns_comparative_FINAL_v01.png}
+\end{center}
+\textbf{Read F09.} The Venn panels use different units. Among 663,308 distinct retron-labelled observations, 352,705 (53.17\%) carry all three labels; among 78,287 exact proteins, 20,203 (25.81\%) have all three labels across recorded occurrences. Protein-level concordance can combine calls across loci. The latter is not the fraction validated by three assays. Consensus-only selection would lose many distinct candidate sequences; single-tool status is not proof of either truth or error.
+
+The CM inventory uses 19 main retron models and two additional non-defence retron-like models. Across 21 models there are 318,659 included and 14,870 borderline observations. Among 563,072 searchable retron-labelled physical loci, 302,227 (53.68\%) have at least one included hit to the 19 retron models; 242,242 (43.02\%) have no reported hit to the full panel. They are not complements, because included/main versus reported/all are different definitions. A further 629 loci lack a valid searchable window. Missing CM detection is annotation status, not absence of RNA.
+
+\textbf{Short script.}
+\begin{quote}
+The tools have different detection scopes, and their agreement changes substantially when measured per sequence rather than per observation. Requiring consensus would discard many candidate proteins. We also found incomplete RNA-model recovery. We therefore retain tool provenance, RNA scores and uncertainty rather than equating a missing call with biological absence.
+\end{quote}
+
+\section{DB-4 (optional): candidate geometry and its ambiguity}
+\begin{center}
+\includegraphics[width=.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/R1A3_schematic_AI_audited_custom_v01.png}
+\end{center}
+\textbf{Read the architecture diagram.} Compare orientation, relative position and intervening CDSs rather than assuming RNA is always directly upstream. The published Khan/Buffington reconstructed set has 240 assessable placements from 208 systems: 183 upstream, 51 overlapping, six downstream, all co-oriented with assigned RT. The mined panel has 306,553 included placements from 19 retron models; the units differ. Overlapping/antisense calls can be competing or nested hits, not established transcription. The repeated 1,037-bp spacing involves 103,973 placements but only 260 exact RT proteins; recurrence is not independent architecture diversity. The nominated anchor can also be an accessory CDS. Never infer molecular partnership solely from shortest distance.
+
+\textbf{Script.}
+\begin{quote}
+The reference placements gave us a biological context for interpreting our candidate RNA positions. Most were upstream, but overlap and downstream arrangements also exist. The computational inventory contains more heterogeneous calls, some affected by competing models, anchor identity or repeated genomic occurrences. Rather than force every RNA to its closest CDS, we preserve the possible placements and the uncertainty.
+\end{quote}
+
+\textbf{Database conclusion and bridge.} We now have distinct analytical units and traceable predictions. The next question is whether a protein annotated at a retron locus is truly an RT and whether its molecular features distinguish it from related RTs.
+
+\section{What to request from BORG and what not to redo}
+Recover the accepted pipeline manifest (tool releases, thresholds, gene calling, effective windows and missing-window accounting), canonical versus full-release unit crosswalk, reference mapping evidence, final RNA/pair export definitions, and numerical source tables for N23, F09 and the architecture figure. Request slide-size plots from existing results rather than a new broad search. The current database and compact background chapters provide the numbers above; figure binaries are repository assets, not visually re-audited in this pass. The source catalogue/appendix is authoritative for detailed source provenance. Check attribution and suitability of the published biology illustration before reuse.
+
+\textbf{Committee questions.} Why not count systems from records? Different units and redundancy. Why not require consensus? Complementary detector coverage and correlated evidence. Why not claim all loci are operons? Co-transcription has not been demonstrated. Why is the exact RT list not a gold standard? It carries system-level predictions and uncertain anchors. Why use genomic data? It provides candidate native associations at scale but not measured functional labels.
