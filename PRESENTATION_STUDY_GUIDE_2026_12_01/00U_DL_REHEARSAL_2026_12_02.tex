@@ -27,6 +27,8 @@ Compatibility and selectivity under specified conditions};
 \end{tikzpicture}
 \end{center}
 
+\noindent\textbf{Study I metric sequence.} All seven scalar methods score the same 36 combinations. First use the additive decomposition to separate persistent molecule effects from pair-dependent deviations; next quantify the components by their sums of squares and examine scale sensitivity. Then use Recall@1 and MRR to test genomic partner ranking against the exact additive reference; the optional complete-assignment test removes additive main effects from differences between assignment totals. These are complementary diagnostics, not functional classification accuracy. The updated preferred integrated scripts below explain the equations in context with the figures and findings. For a continuous oral sequence, the matching Part I Study I/II modules begin with the same integrated scripts.
+ 
 \subsection{Preferred slide route}
 The local rehearsal IDs are not absolute slide numbers. They expand the DL modules in Part I. Choose the number of projected slides according to the actual time allowance.
 \begin{center}\small
@@ -98,9 +100,9 @@ Optional structure comparison: RNAfold and RNAforester results were compared wit
 \end{center}
 Every RT encounters the same six RNAs and every RNA encounters the same six RTs. This complete factorial design permits separation of persistent row and column tendencies from deviations associated with the combination. Six diagonal scores alone could not identify these effects. The diagonal is nominated genomic correspondence; the off-diagonal combinations are not functional negatives. A predictor preferring an alternative could be biologically correct, because retron cross-use is possible.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We selected six divergent retrons spanning six subtypes and five RT clades. Their proteins share approximately 28 to 36 percent aligned identity, while the RNA sequence similarities do not exceed composition-matched expectations significantly. By combining every RT with every RNA, we obtained 36 combinations. This lets us investigate how model scores respond to exchanging either molecule, rather than assuming a high native score demonstrates recognition. The 30 alternative pairs are not verified inactive.
+We first wanted to know whether existing protein--RNA prediction methods could provide useful information about retron partner preference. We selected six divergent systems, whose RTs share approximately 28 to 36 percent aligned identity. The RNA sequence comparison also showed no significant positive similarity beyond composition-matched expectations. Rather than only evaluate the six naturally associated combinations, we scored every RT against every RNA. This gives us 36 combinations and allows us to systematically exchange one molecule while keeping the other fixed.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -135,9 +137,9 @@ Late fusion joins independently computed molecular representations before the pr
 
 The learning objective determines the score meaning. Classification scores reflect source interaction labels and may not be calibrated for retrons. Predicted binding free energy concerns binding, not catalytic DNA production. RPcontact predicts contacts, RPFace per-position interface profiles; neither contributes a scalar score matrix to our main inventory. Seven scalar methods yield 13 configured ranking views and 18 numerical readings, with five alternate-scale readings of the same predictions. These are not 18 or 13 independent methods. IPMiner was project-retrained on RPI488 (five seeds); SeqMG-RPI was project-trained on one ATH948 fold. Other configurations use available released checkpoints or variants. Do not average probabilities, logits, raw scores and predicted free energies or describe all runs as equivalent replications.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We evaluated methods trained for different molecular tasks: six interaction classifiers, one affinity predictor and two positional contact or interface predictors. They have different representations and outputs, none of which directly measures productive retron reverse transcription. Seven methods provide scalar scores, giving 13 ranking configurations and 18 numerical readings. We analysed them separately to ask whether scores depend on the pair and whether rankings recover native genomic partners.
+The methods were developed for different tasks: interaction classification, binding-affinity prediction, or positional contact and interface prediction. Seven methods provided scalar scores, with different configurations giving 13 distinct ranking views and 18 numerical readings. We kept the scores on their own scales rather than averaging different quantities. The native pairs are nominated genomic associations, while the 30 alternatives are not verified inactive. Therefore we cannot calculate functional classification accuracy. Instead, we ask two questions: what drives the model's scores, and whether its preferences recover the naturally associated partners.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -189,9 +191,11 @@ For a numerical example, Kva2 RT--Tsp1 RNA has observed logit 4.54. The additive
 
 The score is the pre-softmax binary class contrast, or logit, not a probability. A higher favourable class contrast means higher positive-class probability under the model. A negative logit is not a measured non-binding result. CORAL is not exactly additive: the logit-scale pair residual accounts for 6.04\% of total squared variation.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-Although these models receive both molecules, their scores could be dominated by general preferences for individual RTs or RNAs. We decomposed each matrix into the overall mean, RT effect, RNA effect and remaining pair residual. In this CORAL example, the upper bars show the RNA-wide effects and the side bars the RT-wide effects. Tsp1 RNA receives the highest score for every protein. Therefore a favourable score does not necessarily distinguish the specific molecular partner.
+A model can receive two molecules yet consistently give high scores to one RNA regardless of the RT. We therefore decomposed every score into four terms. M sub i j is the actual model score for RT i and RNA j. Mu is the mean of all 36 predictions. The RT term r i measures whether this protein tends to score high or low across all six RNAs; the RNA term c j measures the corresponding tendency of an RNA across all six RTs. These terms are obtained by subtracting the grand mean from the row or column mean. Finally e i j is what remains after subtracting these three terms from the observed score.
+
+In this CORAL example, Tsp1 RNA has a positive RNA effect of 4.68, whereas Cxx1 RNA has a negative effect of minus 4.62. In fact, Tsp1 is preferred by every RT. The outline marks the native combinations, and only the Tsp1 RT retrieves its native RNA first. This is a clear example of a general RNA preference. We next wanted to quantify how much of the variation in the entire matrix is associated with each of these components, and whether the same pattern occurs in other methods.
 \end{quote}
 \textbf{Alternative script, with equation.}
 \begin{quote}
@@ -244,9 +248,13 @@ Blue = RT, amber = RNA, teal = pair residual. Each bar totals 100\% of variation
 \subsection{What is a logit, and why does scale matter?}
 For binary classification, $p=1/(1+\exp(-z))$ maps a logit $z$ to probability. The map is strictly increasing: it preserves order but changes numerical distances (for example $z=0,2,4$ gives $p=0.5,0.881,0.982$). Nonlinear transformations can produce a residual even when the original matrix is additive. They can also change the magnitude of an existing residual. The same lncrnaPI W1 predictions have 7.81\% pair share as probability and 0.79\% as raw log-odds, but identical candidate ranks. Use this visible F3 example rather than confusing the distinct ZHMolGraph shipped/recovered variants with a change of scale. The separate transformation diagnostic in the source chapter gives 59.6\% probability versus 6.7\% logit for one ZHMolGraph arm.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-Across 18 numerical readings, a single protein or RNA main effect accounted for more than half of score variation in 14. There were exceptions, and alternative scales are not independent models. Here the same lncrnaPI predictions show a pair-residual share of about 7.8 percent on the probability scale versus 0.8 percent on the raw log-odds scale, even though the rankings are identical. This motivated a ranking-based evaluation.
+The decomposition gives us effects for individual molecules and individual combinations, but we wanted one quantitative summary for each model. We calculated how much the scores vary around their overall mean. To measure the size of each component, we square its deviations and sum them. Squaring prevents positive and negative deviations from cancelling. The factor of six in the RT and RNA terms accounts for the fact that each molecule occurs in six combinations. Because this is a balanced factorial design, the three sums of squares add up to the total score variation. Dividing each by the total gives the percentages in these bars.
+
+Blue shows the RT-wide component, amber the RNA-wide component and teal the pair-dependent residual. For CORAL on the logit scale, approximately 83 percent is associated with RNA-wide tendencies, 11 percent with RT-wide tendencies and 6 percent with the residual. This is consistent with what we just saw in the matrix. Across the inventory, 14 of the 18 numerical readings have one molecular main effect accounting for more than half of the variation. There are exceptions. In particular, a large residual tells us that the matrix is not well described by additive molecule effects, but not that its preferences are biologically correct.
+
+There is also an important scale problem. Some classifiers provide both a raw logit and a probability. Converting between these changes numerical distances between scores, but not their order. Here, the same lncrnaPI W1 predictions attribute 7.81 percent of variation to the pair residual on the probability scale and only 0.79 percent on the raw log-odds scale. These are not two different models or two different biological results. So we cannot interpret variance percentages as intrinsic measures of molecular recognition. We next used rankings, which are preserved by this monotonic transformation, to ask whether the actual preferences identify the native RNA.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -310,9 +318,13 @@ RT6&3&4&\textbf{1}&6&2&\underline{5}\\\bottomrule
 
 Point to the reference at 1/6. Eight configurations retrieve one, two retrieve none, two retrieve two, and one retrieves three native RNAs. Seven of 13 configurations assign the same first-ranked RNA to every RT. This last observation more directly demonstrates a persistent preference than merely attaining the reference. The five alternative scales are not plotted twice because strictly monotonic re-expression preserves ranks when preference direction is respected. Recall@1 is coarse here: each query changes it by 1/6. Above-reference retrieval is descriptive, not automatically robust evidence; zero means no nominated RNA ranked first, not that the pairs are inactive.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We ranked the six RNAs for each RT and measured how often the naturally associated RNA came first. A model with the same RNA ranking for every RT still retrieves one of the six native pairs, giving an exact additive reference of one sixth. Eight of 13 configurations reached exactly this value, two fell below and three exceeded it. Seven chose the same top RNA for every RT. The best retrieved three native RNAs, but this is limited evidence on a small panel with multiple configurations.
+Now we ask whether the model's preferences correspond to the genomic pairs. For each RT we rank the six RNAs in the favourable score direction. The indicator in this equation is one if its own RNA ranks first and zero otherwise. We average across six RTs, so every correct first-ranked native RNA contributes one sixth.
+
+But even a model with no RT-dependent RNA ranking can get one pair right. If every RT has the same strict ranking of RNAs, the same RNA is always first. Since each RNA occurs once on the native diagonal, exactly one of the six RTs will retrieve its own RNA. Thus one sixth is our exact additive reference, not a simulated threshold.
+
+The red line marks that reference. Eight of the 13 ranking configurations fall exactly on it, two fall below and three above. Seven configurations choose the same first-ranked RNA for every RT, directly demonstrating a persistent RNA preference. The best retrieves three of six native RNAs. On this small panel, a result above the line alone is not evidence of robust recognition, and the alternatives may still be functionally productive.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -336,9 +348,9 @@ p_{\rm selection-aware}=\frac{96}{720}=0.1333.
 \]
 This is an exact enumeration under the RNA-label exchangeability assumption, not a posterior probability that the model is incorrect. It does not provide compelling evidence of a preferred complete genomic assignment at conventional thresholds.
 
-\textbf{Backup script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We compared all 720 one-to-one assignments because each uses every protein and RNA once, cancelling their additive main effects. None ranked the genomic assignment first. The best rank was eight, but after accounting for selecting among 13 configurations, 96 of 720 relabellings gave an equally or more favourable best rank. Thus the apparent best result was not compelling under this control.
+As a final complementary control, we compared all 720 one-to-one assignments. Each assignment uses every RT and every RNA once, so their additive main effects cancel when totals are compared. None of the configurations ranked the native assignment first. The best ranked it eighth, but we also accounted for having examined 13 configurations. Under a common RNA-label relabelling, 96 of 720 assignments achieved an equally or more favourable best rank, giving a selection-aware p-value of 0.133. This is not compelling evidence that the complete native assignment is preferred.
 \end{quote}
 If skipping this slide, mention the conclusion in one sentence after F4, and retain the full explanation here.
 
@@ -370,9 +382,11 @@ The minus sign turns high probabilities into small penalties and low probabiliti
 
 \textbf{What to project.} Both equations on one slide, with a short definition: lower NLL = more probable observed RNA tokens given the supplied RT. Do not put all the mathematical derivation on screen.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-Native genomic associations provide candidate training examples, but unobserved combinations cannot be assumed inactive, especially given published retron cross-use. We therefore explored a different objective. A conditional sequence model predicts the next RNA token using the RT and preceding RNA tokens. Its negative log-likelihood measures how surprising the observed RNA is to the model. Lower NLL means more probable RNA tokens given the supplied RT, not greater RT-DNA activity. This lets us learn from observed associations without inventing functional negative labels.
+In Study II we changed the learning objective. Instead of asking whether a pair interacts, we ask how probable an RNA sequence is given a protein. This is useful because we have many naturally associated pairs, but cannot label all alternative combinations functionally inactive.
+
+In the first equation P is the protein and R is the RNA. The model predicts the probability of each successive RNA token given the protein and the preceding RNA tokens. Multiplying these probabilities gives the conditional sequence probability. Theta represents the learned model parameters. To evaluate observed sequences, we use the mean negative log-likelihood, or NLL. We take the negative logarithm of the probability assigned to each correct observed token, then average across the sequence. A highly probable nucleotide contributes a small penalty, while an unlikely nucleotide contributes a larger penalty. Therefore lower NLL means that the observed RNA is more likely under the model given that RT. It does not mean higher biochemical affinity or RT-DNA yield.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -422,9 +436,11 @@ The model sees molecular sequences, not just genomic IDs. Distinct groups can co
 
 The pilot preceded the detailed reconciled database characterization. This creates a meaningful link to your resource work: distinguishing exact proteins, RNAs, pairs and physical loci facilitates better split construction. However, the absence of the later characterization is not an established cause of the exact overlaps. Future evaluation should define the intended novelty: separate exact pairs for unseen-pair retrieval, protein clusters for unfamiliar RTs, RNA clusters for unfamiliar RNAs, both axes for both-new-molecule prediction, and entire families for family transfer. Report exclusions and residual overlap rather than claiming universal independence. Pretraining exposure is a separate issue.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We adapted the guide-RNA model developed for CRISPR--Cas systems. Its likelihood scores reflected patterns of experimentally observed guide-RNA exchangeability, which motivated our retron application. Our architecture uses a frozen ESM-2 encoder and a cross-attentive RNA decoder. We used an earlier pilot of 12,720 genomic associations, not the final curated resource. Genomic groups were kept separate between partitions, but a later audit identified 16 exact training-pair duplicates in the test set. Our more detailed resource now provides the basis for stricter molecular and evolutionary splits.
+We adapted a guide-RNA generation model developed for CRISPR--Cas systems, which provided a precedent for investigating protein-conditioned RNA likelihood. The frozen ESM-2 encoder converts the protein into per-residue embeddings. The decoder uses those embeddings through cross-attention while predicting the RNA tokens. We adapted this model using an earlier pilot of 12,720 genomic associations, with approximately 80 percent for training and 10 percent each for validation and testing. The RNA inputs are CM-defined intervals, not experimentally delimited precursors.
+
+Genomic groups were kept separate between partitions, but a later audit found 16 exact training-pair duplicates among the 1,268 test records. This means genomic separation does not guarantee molecular independence. The resource developed in the preceding chapters now gives us a basis for more stringent sequence and evolutionary splits.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -462,9 +478,11 @@ In a held-out 128-target protein-substitution control, fix the observed RNA and 
 
 The appendix also gives NLL 1.4129 for non-retron RT substitutions, 1.7316 for unrelated non-RT proteins, and 2.7599 for zeroed protein representations. The latter is an out-of-distribution intervention, not a biological negative. The dependence on protein input is useful evidence but could reflect family identity, evolutionary relatedness or other protein characteristics. It does not isolate a molecular interface or show protein conditioning improves every query. A matched RNA-only baseline would be a valuable future control.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-Before evaluating native correspondence we checked two prerequisites. Fine-tuning improved validation RNA likelihood compared with training the same architecture from scratch. Next, we kept the RNA fixed and substituted its naturally associated RT. Mean NLL increased, particularly with a different-family substitute. This demonstrates that the RNA prediction responds to the protein input, but the effect could reflect family identity rather than specific recognition. We therefore evaluated more challenging alternatives within the same family.
+Before asking whether the model selects native partners, we tested two prerequisites. First, does the pretrained initialization help? We trained the same architecture from scratch and compared it with the fine-tuned guide-RNA model. The validation NLL decreased from approximately 1.258 to 1.176 with fine-tuning, averaged over five seeds. This supports the usefulness of pretraining for the RNA prediction task.
+
+Second, does the model actually use information from the protein? We held the observed RNA fixed and substituted its RT in a separate held-out set of 128 targets. Mean NLL was 1.212 with the native RT, 1.273 with a same-family substitute and 1.555 with a different-family substitute. If the model ignored the protein, changing the RT would not change the likelihood of that same RNA. The observed change demonstrates dependence on protein input, but could be explained by broad family information. We therefore tested whether preferences persist when alternatives come from the same family.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -505,9 +523,13 @@ This evaluation uses 400 held-out loci, 139,172 ordered different-family compari
 
 \textbf{What to project.} The 2AFC equation and four-result table are enough. Explain the two candidate axes; highlight RNA-choice for same- and different-family alternatives. If using a figure, crop panel (a) only.
 
-\textbf{Short script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We next asked whether the conditional likelihood favours native genomic partners. We compared a nominated association with an alternative and counted a success when the native combination had lower NLL. In RNA-choice the RT is fixed, and in RT-choice the RNA is fixed. Different-family alternatives were relatively easy. But RNA-choice fell from 93 percent to approximately 60 percent when the alternative came from the same family. This suggests that broad family association is easier to learn than individual RNA selection. These comparisons reuse 400 loci and do not measure RT-DNA activity.
+We evaluated 400 held-out loci by comparing a native association with an alternative. In this equation, for RNA-choice, the RT is fixed. We compare the NLL of its native RNA with that of another RNA, and count one when the native RNA has lower NLL. Averaging across the comparisons gives the proportion of native preferences. For RT-choice we reverse which molecule is held fixed, but we still use the same conditional RNA likelihood. A fair two-choice reference is 50 percent.
+
+The table separates alternatives from different families and from the same family. Different-family RNA-choice reaches about 93 percent, but when the alternative belongs to the same family, this falls to about 60 percent. RT-choice is about 98 percent for different-family and 81 percent for same-family alternatives. This indicates that distinguishing broad family correspondence is easier than distinguishing finer native RNA associations. The two directions are not equivalent: when the RNA is fixed its intrinsic sequence difficulty is held constant, whereas changing the RNA changes that difficulty as well.
+
+These results support feasibility of conditional modelling, but they do not establish recognition independent of finer ancestry or functional compatibility. We need stricter molecular splits, simple family and sequence baselines, and ultimately experimental RT-DNA measurements.
 \end{quote}
 \textbf{Alternative script.}
 \begin{quote}
@@ -530,9 +552,9 @@ TypeXIII\_Mx65 & $0.6474\pm0.0161$ & $0.7391\pm0.0241$\\\bottomrule
 \end{center}
 Each withheld-family arm performs below its respective control. But group sizes differ: TypeIB1 removed 454 rows in LOCO versus 285 in the group-matched control. A distinct row-matched TypeIB1 comparison gave $0.7113\pm0.0260$ over three independent removal draws; this is not interchangeable with the group-matched value. TypeXIII\_Mx65's group-matched draw retained 282 of 315 family rows. The TypeIV random-control seed 2 has a flagged unexplained validation-loss outlier. The main arms' three seeds do not provide independently resampled training controls. Each family has its own evaluation population. These results suggest restricted transfer under the pilot design but cannot isolate family absence from training exposure and composition. Future control draws should match removal of both rows and groups as closely as possible, repeat independent draws, and audit evolutionary separation.
 
-\textbf{Backup script.}
+\textbf{Preferred integrated speaking script.}
 \begin{quote}
-We tested transfer by withholding four families in separate training experiments. To control for reduced training data, comparison models removed the same number of genomic groups while retaining representation of the evaluation family. All four excluded-family models had lower within-family RT-choice. However, the controls did not fully match the number of training records, and main removal draws were not independently repeated. Thus the results raise a generalization concern rather than establishing the isolated effect of family exclusion.
+We also tested whether correspondence can transfer to withheld families. For each of four families, we retrained after excluding its training groups and compared against a model removing the same number of groups while retaining family representation. All four withheld-family arms had lower within-family RT-choice. However, matching group counts did not fully match record counts, and the main control draws were not independently repeated. This suggests a transfer limitation under the pilot design, not a definitive isolated effect of family removal.
 \end{quote}
 
 \section{Conclusions of the DL investigations}
