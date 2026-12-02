@@ -17,14 +17,14 @@ If pressed for time, show A1/A2 and summarize A4. Keep the fusion and phylogenet
 
 \section{A1: population, catalytic machinery and RT identity}
 \subsection{What do the population numbers mean?}
-The database canonical protein inventory contains 78,287 exact retron-labelled sequences. The Task A full register has 78,292 (five additional sequences). Reconcile releases before presenting population-wide percentages. The chapter distinguishes exact proteins, 30\%-identity MMseqs2 redundancy groups and published clades. A cluster reduces repeated molecular sampling; it is not a phylogenetic lineage or proof of independent evolutionary change. Twelve of 160 groups carrying published clade labels span multiple clades; one spans five.
+The canonical inventory contains 78,287 exact retron-labelled proteins and the full register 78,292. The BORG package resolves the difference: the canonical selection uses file_label Retron and is_first_copy; the full release restores ten dual-shard duplicate records. Use canonical counts for the database overview and the full register for the cohort-specific analyses. The chapter distinguishes exact proteins, 30\%-identity MMseqs2 redundancy groups and published clades. A cluster reduces repeated molecular sampling; it is not a phylogenetic lineage or proof of independent evolutionary change. Twelve of 160 groups carrying published clade labels span multiple clades; one spans five.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lrX@{}}\toprule
 Cohort & Full-register count & Meaning\\\midrule
 C1 &52,109&Accepted RT core\\
 C3 &20,294&Fragment/integrity issue; not RT-negative\\
-X &2,699&Accessory phosphoribosyltransferases, not RTs\\
+X &2,699&Accessory phosphoribosyltransferases, not RTs (2,636 canonical)\\
 C2a &1,342&RT profile hit below curated threshold\\
 C2b &451&No accepted hit, aligns to RT profile\\
 C2c &1,058&No profile evidence\\
@@ -39,7 +39,7 @@ RT0--RT7 are historically described conserved sequence regions, not eight separa
 
 RVT\_1 (Pfam PF00078) is a protein profile HMM. Its match states provide a common alignment coordinate system. A match state is not the residue number in the original protein. It identifies a homologous alignment column, permitting comparison across insertions and different lengths. A gap or inaccessible state is not evidence of an absent amino-acid feature. Keep the measured denominator for each state.
 
-The retained uncondensed chapter reports the three expected catalytic aspartates in 99.90\%, 99.91\% and 99.54\% of their respective measurable proteins, and all three in 61,824 of 62,209 jointly assessable proteins (99.38\%). The third position's 307 variants include 256 asparagines. These readouts are dependent because the residues lie in the same catalytic framework; they are not three independent validations. These values come from the detailed chapter and must be checked against the current register before putting them on a slide; the compact main text retains the qualitative near-invariance finding.
+The retained uncondensed chapter reports the three expected catalytic aspartates in 99.90\%, 99.91\% and 99.54\% of their respective measurable proteins, and all three in 61,824 of 62,209 jointly assessable proteins (99.38\%). The third position's 307 variants include 256 asparagines. These readouts are dependent because the residues lie in the same catalytic framework; they are not three independent validations. These are sequence-level profile-position counts, not an independent structural validation. The BORG erratum E-P1 corrects a separate structural pilot: four rows labelled D1 actually represent the aromatic Y anchor; only Y and D2 may be cited for that deposited-structure correspondence test. E-X9 withdraws exploratory CORE-window results based on rvt1 union envelope, which contains HMM rather than sequence coordinates. Use actual alignment residue coordinates for illustrations.
 
 \begin{center}
 \includegraphics[width=.9\linewidth]{figures_task_a/FA2c_rt_core.pdf}
@@ -112,11 +112,11 @@ The key distinction is whether we recognize the same sequence or the same molecu
 \section{A3: fused domains and unresolved extensions}
 \textbf{Question.} Are the published fused effector domains common within their nominated retron types and sufficiently exclusive to distinguish them?
 
-Search the full protein, not just its RT core. The chapter searched the full Pfam-A library (21,979 profiles) rather than only literature-nominated domains. Some recovered fusions occur in a minority of chains: one nucleotide-binding effector domain occurs in 17.0\% of its type. Two expected architectures are scarcely recovered despite median C-terminal extensions of 226 and 329 residues. Other domain calls are sparse. PF22561 occurs in 257/272 assessable chains (94.5\%) in the reported candidate family; its functional identity is unresolved. Do not label it a validated effector or a new retron class.
+Search the full protein, not just its RT core. The chapter searched the full Pfam-A library (21,979 profiles) rather than only literature-nominated domains. The 2 December evidence recovery corrects the 17.0\% example: 106/625 accepted Type XII TIR carriers clear the 106-residue fold-separation calibration, whereas 519/625 start within the RT-fold overhang. This is not a type prevalence. Actual TIR prevalence is 1,023/1,879 eligible proteins (54.4\%) versus 17/144 eligible lineage units (11.8\%). A same-chain hit is not proof of a separate folded effector. Two expected architectures are scarcely recovered despite median C-terminal extensions of 226 and 329 residues. Other domain calls are sparse. PF22561 occurs in 257/272 assessable chains (94.5\%) in the reported candidate family; its functional identity is unresolved. Do not label it a validated effector or a new retron class.
 
 A missing Pfam hit could mean sequence divergence, annotation error, a different domain, a truncated CDS or an extended RT fold. Conversely, an overlapping domain call does not establish a physically independent fusion; a compact chain may be too short to contain two separate full domains. Domain and boundary evidence must be interpreted with structure and appropriate controls. Presence within a type and absence outside it are separate tests.
 
-\textbf{Supporting material to request.} Recover the architecture table excluded from the condensed chapter, the full Pfam-domain calls/coordinates, and matched examples of a recovered fusion, a long unannotated extension and a known reference. Request images showing RT and putative accessory extent on the same sequence coordinate scale and, if available, structurally supported domain boundaries. Confirm the exact type, domain name and denominator for the 17\% example before labelling a slide. Do not use unverified images as definitive architecture.
+\textbf{Supporting material to request.} Recover the architecture table excluded from the condensed chapter, the full Pfam-domain calls/coordinates, and matched examples of a recovered fusion, a long unannotated extension and a known reference. Request images showing RT and putative accessory extent on the same sequence coordinate scale and, if available, structurally supported domain boundaries. Use the corrected TIR denominators above. The older Type XII zero-hit crosswalk is erroneous and must not be projected. Do not use unverified images as definitive architecture.
 
 \textbf{Short script.}
 \begin{quote}
