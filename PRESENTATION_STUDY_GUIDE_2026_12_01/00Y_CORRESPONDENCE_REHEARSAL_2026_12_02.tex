@@ -45,7 +45,7 @@ We now move from characterizing each molecule to their relationship. Our genomic
 \subsection{Question and experimental design}
 If RT sequence carries partner information, it should help distinguish its associated RNA from plausible alternatives. Random sequences or unrelated families would be easy comparators. The study uses real candidate RNAs of the same CM family and validated host genus.
 
-A query is a representative RT from a cluster at 50\% identity paired with a representative RNA from an 80\%-identity RNA cluster found with members of that RT cluster. For most queries the representatives were not themselves observed together. The target is therefore \emph{cluster-associated RNA retrieval}, not exact individual cognate recovery. Use the five nearest RT relatives, excluding relatives that share a partner with the query, and score candidate RNAs using their relationship to the RNAs associated with those relatives. The chapter describes the aggregation as a vote; recover the exact scoring and normalization formula from BORG rather than inventing one.
+A query is a representative RT from a cluster at 50\% identity paired with a representative RNA from an 80\%-identity RNA cluster found with members of that RT cluster. For most queries the representatives were not themselves observed together: the recovered audit gives at most 466/1,520 (31\%) exact co-occurring pairs. The target is therefore \emph{cluster-associated RNA retrieval}, not exact individual cognate recovery. Use the five nearest RT relatives, excluding relatives that share a partner with the query, and score candidate RNAs using their relationship to the RNAs associated with those relatives. The chapter describes the aggregation as a vote; recover the exact scoring and normalization formula from BORG rather than inventing one.
 
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small,align=center}]
@@ -181,12 +181,12 @@ The RT alignment spans 191 conserved profile positions; RNA alignments use famil
 100\frac{\overline I_{\rm observed}-\overline I_{\rm reassigned}}
 {\overline I_{\rm observed}}.
 \]
-This is the fraction of observed mean MI not reproduced by the restricted reassignment. Verify the exact aggregation convention in the producer. The mean residual with host genus preserved is 44\% (36--64\% across groups), an upper bound because 6--44\% lacked valid genus. At 80\% RT identity the residual is 2.6\%; at 95\%, 0.07\%. At the latter setting, 25--54\% of systems are singleton blocks. Small residuals are not all zero: at 80\% identity, 1--5\% remained and exceeded all replicates in five groups; at 95\%, 0.03--0.11\% remained, exceeding all replicates in three. These are unexplained dependence, not verified recognition.
+This is the fraction of observed mean MI not reproduced by the restricted reassignment. Verify the exact aggregation convention in the producer. The mean residual with host genus preserved is 44\% (36--64\% across groups), an upper bound because 4--44\% lacked valid genus. At 80\% RT identity the residual is 2.6\%; at 95\%, 0.07\%. At the latter setting, 25--54\% of systems are singleton blocks. Small residuals are not all zero: at 80\% identity, 1--5\% remained and exceeded all replicates in five groups; at 95\%, 0.03--0.11\% remained, exceeding all replicates in three. These are unexplained dependence, not verified recognition.
 
 \begin{center}
 \includegraphics[width=.93\linewidth]{figures_task_c/drafts/fig3_mi_null_ladder_v2.pdf}
 \end{center}
-\textbf{Read both panels.} Panel (a) shows the residual as more ancestry is preserved. Panel (b) shows singleton fractions and the opportunity for reassignment. Keep both when interpreting the near-zero values. The axis is residual statistical dependence, not a biological specificity score.
+\textbf{Read both panels.} Panel (a) shows the residual as more ancestry is preserved. The existing panel (b) must not be described as a singleton-fraction plot unless replaced. The recovered figure recommendation is to plot singleton/movable-row fractions from O09 block structure alongside residuals; otherwise state the 25--54\% singleton limitation verbally. The axis is residual statistical dependence, not a biological specificity score.
 
 \subsection{Power and untested regions}
 A separate tree-aware reassignment analysis found the strongest position pair exceeded unrestricted shuffling in all three studied families but not within clades. Other substitution analyses did not establish robust coordinated changes. DCA was judged infeasible at the available effective diversity and was not fitted; do not call it a completed negative result.
