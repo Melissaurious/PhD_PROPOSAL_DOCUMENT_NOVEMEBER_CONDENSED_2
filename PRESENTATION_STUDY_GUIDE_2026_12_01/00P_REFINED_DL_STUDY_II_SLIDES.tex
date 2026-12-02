@@ -1,6 +1,68 @@
 \chapter*{Refined deep learning Study II: what conditional RNA modelling learned}
 \addcontentsline{toc}{chapter}{Refined DL Study II slides and speaking notes}
 
+\section*{Preferred integrated speaking script: Study II (read this first)}
+Follow II-1 through II-4 in the detailed DL rehearsal. Finish after 2AFC in the main talk; LOCO is backup. The point is to change the learning objective, then test whether it learns useful correspondence, not to claim functional prediction.
+
+\subsection*{II-1: conditional learning and the score}
+\textbf{Show:} Autoregressive probability and NLL equations, with the architecture schematic.
+\[
+p_\theta(R\mid P)=\prod_{t=1}^{L}p_\theta(r_t\mid r_{<t},P),
+\quad
+\mathrm{NLL}(P,R)=-\frac1L\sum_{t=1}^{L}\log p_\theta(r_t\mid r_{<t},P).
+\]
+\begin{quote}
+In Study II we changed the learning objective. Instead of asking whether a pair interacts, we ask how probable an RNA sequence is given a protein. This is useful because we have many naturally associated pairs, but cannot label all alternative combinations functionally inactive.
+
+In the first equation P is the protein and R is the RNA. The model predicts the probability of each successive RNA token given the protein and the preceding RNA tokens. Multiplying these probabilities gives the conditional sequence probability. Theta represents the learned model parameters. To evaluate observed sequences, we use the mean negative log-likelihood, or NLL. We take the negative logarithm of the probability assigned to each correct observed token, then average across the sequence. A highly probable nucleotide contributes a small penalty, while an unlikely nucleotide contributes a larger penalty. Therefore lower NLL means that the observed RNA is more likely under the model given that RT. It does not mean higher biochemical affinity or RT-DNA yield.
+\end{quote}
+\textbf{Understand:} Teacher forcing uses the observed prefix, unlike generation using previously generated tokens. Averaging over tokens reduces direct length dependence but not RNA intrinsic difficulty. A predicted probability of 0.5 gives penalty 0.693 nats; 0.25 gives 1.386. No generated RNA was functionally validated.
+
+\subsection*{II-2: adaptation and pilot dataset}
+\textbf{Show:} Encoder/decoder diagram and split table from Part IV.
+\begin{quote}
+We adapted a guide-RNA generation model developed for CRISPR--Cas systems, which provided a precedent for investigating protein-conditioned RNA likelihood. The frozen ESM-2 encoder converts the protein into per-residue embeddings. The decoder uses those embeddings through cross-attention while predicting the RNA tokens. We adapted this model using an earlier pilot of 12,720 genomic associations, with approximately 80 percent for training and 10 percent each for validation and testing. The RNA inputs are CM-defined intervals, not experimentally delimited precursors.
+
+Genomic groups were kept separate between partitions, but a later audit found 16 exact training-pair duplicates among the 1,268 test records. This means genomic separation does not guarantee molecular independence. The resource developed in the preceding chapters now gives us a basis for more stringent sequence and evolutionary splits.
+\end{quote}
+\textbf{Understand:} Training 10,180, validation 1,272, test 1,268; 3,521 groups. Exact grouping implementation is not specified in the reviewed source. Cross-attention is not a physical contact map. The CRISPR precedent is not a retron activity calibration.
+
+\subsection*{II-3: pretraining and dependence on RT input}
+\textbf{Show:} Two distinct NLL comparisons from the Part IV schematic. Lower is better for observed RNA prediction.
+\begin{quote}
+Before asking whether the model selects native partners, we tested two prerequisites. First, does the pretrained initialization help? We trained the same architecture from scratch and compared it with the fine-tuned guide-RNA model. The validation NLL decreased from approximately 1.258 to 1.176 with fine-tuning, averaged over five seeds. This supports the usefulness of pretraining for the RNA prediction task.
+
+Second, does the model actually use information from the protein? We held the observed RNA fixed and substituted its RT in a separate held-out set of 128 targets. Mean NLL was 1.212 with the native RT, 1.273 with a same-family substitute and 1.555 with a different-family substitute. If the model ignored the protein, changing the RT would not change the likelihood of that same RNA. The observed change demonstrates dependence on protein input, but could be explained by broad family information. We therefore tested whether preferences persist when alternatives come from the same family.
+\end{quote}
+\textbf{Understand:} Different experiments and denominators; don't compare absolute NLLs across A and B. Five-seed SD measures optimization variation, not biological confidence intervals. Non-retron/unrelated/zero-embedding controls are backup. The zero-vector intervention is out of distribution, not a functional negative.
+
+\subsection*{II-4: finer correspondence using two-alternative forced choice}
+\textbf{Show:} 2AFC equation and four-result table (or crop Fig2a).
+\[
+\mathrm{2AFC}_R=\frac1K\sum_k\mathbf1[
+\mathrm{NLL}(P_k,R_k^{\rm native})<
+\mathrm{NLL}(P_k,R_k^{\rm alternative})].
+\]
+\begin{quote}
+We evaluated 400 held-out loci by comparing a native association with an alternative. In this equation, for RNA-choice, the RT is fixed. We compare the NLL of its native RNA with that of another RNA, and count one when the native RNA has lower NLL. Averaging across the comparisons gives the proportion of native preferences. For RT-choice we reverse which molecule is held fixed, but we still use the same conditional RNA likelihood. A fair two-choice reference is 50 percent.
+
+The table separates alternatives from different families and from the same family. Different-family RNA-choice reaches about 93 percent, but when the alternative belongs to the same family, this falls to about 60 percent. RT-choice is about 98 percent for different-family and 81 percent for same-family alternatives. This indicates that distinguishing broad family correspondence is easier than distinguishing finer native RNA associations. The two directions are not equivalent: when the RNA is fixed its intrinsic sequence difficulty is held constant, whereas changing the RNA changes that difficulty as well.
+
+These results support feasibility of conditional modelling, but they do not establish recognition independent of finer ancestry or functional compatibility. We need stricter molecular splits, simple family and sequence baselines, and ultimately experimental RT-DNA measurements.
+\end{quote}
+\textbf{Understand:} 139,172 ordered different-family comparisons, 20,336 same-family after excluding 92 identical-RNA alternatives. These reuse 400 loci, not independent biological observations. Exact tie handling is not specified in the reviewed implementation. Do not compare 2AFC directly to Study I Recall@1. Same-family is a harder control, not proof of ancestry-independent recognition.
+
+\subsection*{II-5: optional family-withholding backup}
+\begin{quote}
+We also tested whether correspondence can transfer to withheld families. For each of four families, we retrained after excluding its training groups and compared against a model removing the same number of groups while retaining family representation. All four withheld-family arms had lower within-family RT-choice. However, matching group counts did not fully match record counts, and the main control draws were not independently repeated. This suggests a transfer limitation under the pilot design, not a definitive isolated effect of family removal.
+\end{quote}
+
+\textbf{Joint closing script:}
+\begin{quote}
+Together, these studies show why the choice of learning objective and evaluation matters. Study I provides diagnostics for detecting molecule-wide preferences, scale sensitivity and native retrieval beyond simple baselines. Study II demonstrates that conditional models learn from naturally associated pairs without defining unmeasured functional negatives, but finer RNA selection remains challenging. We can now use these same diagnostics, alongside family-aware baselines and representation ablations, to evaluate future models on the curated resource. In collaboration with experimental work, we will then test whether those predictions relate to measured RT-DNA production and iteratively refine candidate selection and functional compatibility models.
+\end{quote}
+\section*{Earlier slide material and additional rehearsal notes}
+
 \section*{DL-6 (CORE): Why conditional RNA generation?}
 \textbf{Title:} Learn naturally associated RNAs without assuming untested combinations are inactive.
 \begin{equation}
